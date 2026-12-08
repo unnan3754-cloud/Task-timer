@@ -430,7 +430,13 @@
       padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 6px; font-size: 13px; font-weight: 900; gap: 6px;
     }
-    .step-bld-btns { display: flex; gap: 5px; align-items: center; }
+    .step-bld-btns { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+    .step-bld-lbl { display: flex; align-items: center; gap: 4px; }
+    .step-min-inp {
+      width: 54px; padding: 4px 6px; border: 2px solid var(--ink); border-radius: 8px;
+      font-weight: 900; font-size: 14px; text-align: center; background: var(--white);
+      color: var(--ink); font-variant-numeric: tabular-nums;
+    }
     .sp.add-plus { background: var(--orange); }
     .sp.add-step { background: var(--green); }
     .lap-head-right { display: flex; align-items: center; gap: 6px; }
@@ -574,14 +580,17 @@
       <div class="add-sec-lbl">ステップ＆目標分（合計 <span id="addStepsTotal">15</span>分）</div>
       <div id="stepBuilderBox"></div>
       <div class="preset-row">
+        <button type="button" class="sp" onclick="setLastStepMin(1)">1分</button>
+        <button type="button" class="sp" onclick="setLastStepMin(3)">3分</button>
         <button type="button" class="sp" onclick="setLastStepMin(5)">5分</button>
         <button type="button" class="sp" onclick="setLastStepMin(10)">10分</button>
         <button type="button" class="sp" onclick="setLastStepMin(15)">15分</button>
         <button type="button" class="sp" onclick="setLastStepMin(30)">30分</button>
         <button type="button" class="sp" onclick="setLastStepMin(60)">60分</button>
-        <button type="button" class="sp add-plus" onclick="adjLastStepMin(5)">＋5分</button>
-        <button type="button" class="sp add-plus" onclick="adjLastStepMin(10)">＋10分</button>
         <button type="button" class="sp" onclick="adjLastStepMin(-5)">－5分</button>
+        <button type="button" class="sp" onclick="adjLastStepMin(-1)">－1分</button>
+        <button type="button" class="sp add-plus" onclick="adjLastStepMin(1)">＋1分</button>
+        <button type="button" class="sp add-plus" onclick="adjLastStepMin(5)">＋5分</button>
         <button type="button" class="sp add-step" onclick="addBuilderStep()">＋ステップ追加</button>
       </div>
       <div class="add-actions">
@@ -1282,9 +1291,12 @@
         var delHtml = addSteps.length > 1
           ? '<button type="button" class="del-btn" onclick="delBuilderStep(' + i + ')">×</button>'
           : '';
-        return '<div class="step-bld-row"><span>ステップ ' + (i + 1) + '：' + m + '分</span>' +
+        return '<div class="step-bld-row"><span class="step-bld-lbl">ステップ ' + (i + 1) + '：' +
+          '<input type="number" class="step-min-inp" min="1" max="240" inputmode="numeric" value="' + m + '" onchange="setBuilderStepMin(' + i + ', this.value)" />分</span>' +
           '<div class="step-bld-btns">' +
             '<button type="button" class="sp" onclick="adjBuilderStep(' + i + ',-5)">-5</button>' +
+            '<button type="button" class="sp" onclick="adjBuilderStep(' + i + ',-1)">-1</button>' +
+            '<button type="button" class="sp" onclick="adjBuilderStep(' + i + ',1)">+1</button>' +
             '<button type="button" class="sp" onclick="adjBuilderStep(' + i + ',5)">+5</button>' +
             delHtml +
           '</div></div>';
@@ -1292,17 +1304,23 @@
     }
     function setLastStepMin(v) {
       if (!addSteps.length) addSteps = [15];
-      addSteps[addSteps.length - 1] = Math.max(1, Math.min(240, Number(v) || 15));
+      addSteps[addSteps.length - 1] = Math.max(1, Math.min(240, Math.round(Number(v)) || 1));
+      renderStepBuilder();
+    }
+    function setBuilderStepMin(idx, v) {
+      if (idx < 0 || idx >= addSteps.length) return;
+      var num = parseInt(v, 10);
+      addSteps[idx] = Math.max(1, Math.min(240, isNaN(num) ? 1 : num));
       renderStepBuilder();
     }
     function adjLastStepMin(d) {
       if (!addSteps.length) addSteps = [15];
-      addSteps[addSteps.length - 1] = Math.max(5, Math.min(240, addSteps[addSteps.length - 1] + d));
+      addSteps[addSteps.length - 1] = Math.max(1, Math.min(240, addSteps[addSteps.length - 1] + d));
       renderStepBuilder();
     }
     function adjBuilderStep(idx, d) {
       if (idx < 0 || idx >= addSteps.length) return;
-      addSteps[idx] = Math.max(5, Math.min(240, addSteps[idx] + d));
+      addSteps[idx] = Math.max(1, Math.min(240, addSteps[idx] + d));
       renderStepBuilder();
     }
     function addBuilderStep() {
@@ -1727,12 +1745,24 @@
 
     function adj(deltaSec) {
       var st = steps[stepIdx];
-      if (deltaSec > 0) {
-        st.elapsedSec = Math.max(0, st.elapsedSec - deltaSec);
+      var isOver = st.elapsedSec > st.baseSec;
+      if (showElapsedMode) {
+        // 全体経過表示中：超過前まで含めて 00:00 まで戻せる（+/- は経過時間そのまま増減）
+        st.elapsedSec = Math.max(0, st.elapsedSec + deltaSec);
+      } else if (isOver) {
+        // 超過分だけ表示中（+MM:SS）：マイナスは超過分（baseSec=00:00）までしか戻せない
+        st.elapsedSec = Math.max(st.baseSec, st.elapsedSec + deltaSec);
       } else {
-        st.elapsedSec = Math.min(st.baseSec, st.elapsedSec - deltaSec);
+        // 残り時間表示中（MM:SS）：+ で残り増加（経過減少）、- で残り減少（00:00まで）
+        if (deltaSec > 0) {
+          st.elapsedSec = Math.max(0, st.elapsedSec - deltaSec);
+        } else {
+          st.elapsedSec = Math.min(st.baseSec, st.elapsedSec - deltaSec);
+        }
       }
       if (st.elapsedSec <= st.baseSec) st.alerted = false;
+      totalSec = steps.reduce(function(a, s) { return a + (Number(s.elapsedSec) || 0); }, 0);
+      if (lastLapTotalSec > totalSec) lastLapTotalSec = totalSec;
       saveCurrentState();
       renderClock();
     }
@@ -1843,15 +1873,16 @@
       if (showElapsedMode) {
         document.getElementById('digits').textContent = fmt(st.elapsedSec);
         document.getElementById('clockSub').textContent = (isOver ? ('超過 +' + fmt(-rem)) : ('残り ' + fmt(rem))) + ' / 目標 ' + fmt(st.baseSec);
-        document.getElementById('clockModeHint').textContent = '経過表示中（タップで残りへ）';
+        document.getElementById('clockModeHint').textContent = '全体時間表示中（超過前まで戻し可・タップで切替）';
       } else {
         if (!isOver) {
           document.getElementById('digits').textContent = fmt(rem);
+          document.getElementById('clockModeHint').textContent = 'タップで全体時間表示へ';
         } else {
           document.getElementById('digits').textContent = '+' + fmt(-rem);
+          document.getElementById('clockModeHint').textContent = '超過分のみ表示（タップで全体時間へ）';
         }
         document.getElementById('clockSub').textContent = '経過 ' + fmt(st.elapsedSec) + ' / 目標 ' + fmt(st.baseSec);
-        document.getElementById('clockModeHint').textContent = 'タップで経過表示へ切替';
       }
 
       if (isOver && !st.alerted) { st.alerted = true; beep(); }

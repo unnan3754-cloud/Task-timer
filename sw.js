@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-pwa-v1';
+const CACHE_NAME = 'task-timer-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
