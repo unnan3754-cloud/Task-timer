@@ -1746,18 +1746,26 @@
     function adj(deltaSec) {
       var st = steps[stepIdx];
       var isOver = st.elapsedSec > st.baseSec;
+      if (isOver) st.overLocked = true;
       if (showElapsedMode) {
-        // 全体経過表示中：超過前まで含めて 00:00 まで戻せる（+/- は経過時間そのまま増減）
+        // 全体時間表示中：+で経過増、-で経過減（超過前〜00:00まで戻せる）
         st.elapsedSec = Math.max(0, st.elapsedSec + deltaSec);
-      } else if (isOver) {
-        // 超過分だけ表示中（+MM:SS）：マイナスは超過分（baseSec=00:00）までしか戻せない
-        st.elapsedSec = Math.max(st.baseSec, st.elapsedSec + deltaSec);
+        if (st.elapsedSec < st.baseSec) st.overLocked = false;
+      } else if (isOver || st.overLocked) {
+        // 超過分のみ表示中（+MM:SS）：+で超過増、-で超過減（00:00=baseSec止まり・境界ロック）
+        if (deltaSec < 0) {
+          st.elapsedSec = Math.max(st.baseSec, st.elapsedSec + deltaSec);
+        } else {
+          st.elapsedSec = st.elapsedSec + deltaSec;
+          st.overLocked = true;
+        }
       } else {
-        // 残り時間表示中（MM:SS）：+ で残り増加（経過減少）、- で残り減少（00:00まで）
+        // 残り時間表示中（MM:SS）：+で残り増（経過減）、-で残り減（経過増）
         if (deltaSec > 0) {
           st.elapsedSec = Math.max(0, st.elapsedSec - deltaSec);
         } else {
-          st.elapsedSec = Math.min(st.baseSec, st.elapsedSec - deltaSec);
+          st.elapsedSec = st.elapsedSec - deltaSec;
+          if (st.elapsedSec > st.baseSec) st.overLocked = true;
         }
       }
       if (st.elapsedSec <= st.baseSec) st.alerted = false;
@@ -1773,6 +1781,7 @@
       if (diff <= 0) return;
       lastMs += diff * 1000;
       steps[stepIdx].elapsedSec += diff;
+      if (steps[stepIdx].elapsedSec > steps[stepIdx].baseSec) steps[stepIdx].overLocked = true;
       totalSec += diff;
       saveCurrentState();
       renderClock();
