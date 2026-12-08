@@ -960,6 +960,102 @@
       body.m-tab-tools .tm-col-right .noise-bar { display: flex !important; }
       body.m-tab-tools .tm-col-right .ov-util-row { display: flex !important; }
     }
+
+    /* === v22: #61+#30 Multi-Sound, #66 Tunnel Blur, #91 Seeded Rival, #96 Sci Calc, #45 Weekly Receipt === */
+    .noise-bar { flex-direction: column; align-items: stretch !important; gap: 8px; }
+    .v22-snd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .v22-snd-chip {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 10px; padding: 6px 4px; font-size: 11px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer; text-align: center;
+    }
+    .v22-snd-chip.on { background: #2563eb; color: #ffffff; }
+    .v22-snd-chip.off-on { background: var(--ink); color: #ffffff; }
+    .v22-mix-drawer {
+      display: none; border-top: 2px dashed #cbd5e1; padding-top: 6px; width: 100%;
+    }
+    .v22-mix-drawer.show { display: block; }
+    .v22-mix-row {
+      display: grid; grid-template-columns: 82px 1fr 34px; align-items: center; gap: 6px;
+      padding: 4px 0; font-size: 11px; font-weight: 900;
+    }
+
+    /* #66 Tunnel Blur (Clock & Lap Stay 100% Sharp; Blurred Controls Remain 1-Tap Clickable) */
+    .ov .ov-top, .ov .step-chips-bar, .ov .adj-row, .ov #stepNavRow, .ov #finBtn,
+    .ov #mFinBtn, .ov .mode-bar, .ov .noise-bar, .ov .ov-util-row, .ov .m-drawer-tabs, .ov .lap-card {
+      transition: filter .28s ease, opacity .28s ease;
+    }
+    .ov.tunnel-active .ov-top,
+    .ov.tunnel-active .step-chips-bar,
+    .ov.tunnel-active .adj-row,
+    .ov.tunnel-active #stepNavRow,
+    .ov.tunnel-active #finBtn,
+    .ov.tunnel-active #mFinBtn,
+    .ov.tunnel-active .mode-bar,
+    .ov.tunnel-active .noise-bar,
+    .ov.tunnel-active .ov-util-row,
+    .ov.tunnel-active .m-drawer-tabs,
+    .ov.tunnel-active .lap-card {
+      filter: blur(3.2px);
+      opacity: .42;
+    }
+
+    /* #91 Date-Seeded Random Rival Card */
+    .rival-card {
+      background: #f8fafc; border: var(--border); border-radius: 18px;
+      padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .rival-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .rival-title { font-size: 12px; font-weight: 900; }
+    .rival-bdg {
+      font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      border: 2px solid var(--ink); background: #dcfce7; color: #166534;
+    }
+    .rival-bdg.behind { background: #fee2e2; color: #991b1b; }
+    .rival-track {
+      height: 12px; background: #e2e8f0; border: 2px solid var(--ink);
+      border-radius: 999px; overflow: hidden; margin: 3px 0 6px;
+    }
+    .rival-fill-me { height: 100%; background: #2563eb; transition: width .3s; }
+    .rival-fill-bot { height: 100%; background: #c2410c; transition: width .3s; }
+    .rival-meta { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+
+    /* #96 Built-in Physics/Chemistry Mini Calculator */
+    .sci-calc-box {
+      display: none; background: var(--white); border: var(--border); border-radius: 16px;
+      padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .sci-calc-box.show { display: block; }
+    .sc-disp {
+      background: #0f172a; color: #38bdf8; border: 2.5px solid var(--ink); border-radius: 10px;
+      padding: 8px 10px; text-align: right; font-family: monospace; margin-bottom: 7px;
+    }
+    .sc-expr { font-size: 10px; color: #94a3b8; min-height: 13px; }
+    .sc-val { font-size: 20px; font-weight: 900; word-break: break-all; }
+    .sc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .sc-k {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 9px; padding: 8px 2px; font-size: 12.5px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .sc-k:active { transform: translateY(2px); box-shadow: none; }
+    .sc-k.op { background: #e0f2fe; color: #0369a1; }
+    .sc-k.sci { background: #fef08a; font-size: 11px; }
+    .sc-k.eq { background: #2563eb; color: #ffffff; }
+    .sc-k.clr { background: #fee2e2; color: #991b1b; }
+    .sc-consts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+    .sc-cbtn {
+      border: 2px solid var(--ink); background: #f8fafc; color: var(--ink);
+      border-radius: 999px; padding: 3px 8px; font-size: 10px; font-weight: 900; cursor: pointer;
+    }
+
+    /* #45 Weekly Receipt Tabs */
+    .rcp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .rcp-tab {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 999px; padding: 5px 6px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+    .rcp-tab.on { background: var(--ink); color: var(--white); }
   </style>
 </head>
 <body ontouchstart="">
@@ -1007,6 +1103,19 @@
         </div>
       </div>
       <div class="blk-grid" id="blkGrid" aria-label="1時間ブロック進捗"></div>
+    </section>
+
+    <!-- v22 #91 Date-Seeded Random Rival Bot -->
+    <section class="rival-card" id="rivalCard">
+      <div class="rival-head">
+        <span class="rival-title" id="rivalNameLbl">仮想ライバル並走</span>
+        <span class="rival-bdg" id="rivalDiffBdg">計算中</span>
+      </div>
+      <div class="rival-meta"><span>自分</span><span id="rivalMeMin">0分</span></div>
+      <div class="rival-track"><div class="rival-fill-me" id="rivalMeFill" style="width:0%"></div></div>
+      <div class="rival-meta"><span id="rivalBotLbl">ライバル</span><span id="rivalBotMin">0分</span></div>
+      <div class="rival-track"><div class="rival-fill-bot" id="rivalBotFill" style="width:0%"></div></div>
+      <div id="rivalTendencyLbl" style="font-size:10px;font-weight:800;color:var(--muted);margin-top:4px;"></div>
     </section>
 
     <!-- Time-Limit Countdown Banner (#2 ETA + ±30m adjust) -->
@@ -1266,22 +1375,68 @@
       </div>
 
       <div class="noise-bar">
-        <div class="noise-pills">
-          <svg class="v6-ico" style="margin-right:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
-          <button type="button" class="n-pill on" id="nOff" onclick="setNoiseMode('off')">OFF</button>
-          <button type="button" class="n-pill" id="nRain" onclick="setNoiseMode('rain')">雨音</button>
-          <button type="button" class="n-pill" id="nCafe" onclick="setNoiseMode('cafe')">カフェ</button>
+        <div class="v22-snd-grid">
+          <button type="button" class="v22-snd-chip off-on" id="v22SndOff" onclick="v22SelectSoundPreset('off')">OFF</button>
+          <button type="button" class="v22-snd-chip" id="v22SndRain40" onclick="v22SelectSoundPreset('rain40')">雨＋40Hz</button>
+          <button type="button" class="v22-snd-chip" id="v22SndFire" onclick="v22SelectSoundPreset('fire')">焚き火</button>
+          <button type="button" class="v22-snd-chip" id="v22SndLib" onclick="v22SelectSoundPreset('lib')">図書館</button>
+          <button type="button" class="v22-snd-chip" id="v22SndTrain" onclick="v22SelectSoundPreset('train')">新幹線</button>
+          <button type="button" class="v22-snd-chip" id="v22SndCustom" onclick="v22ToggleCustomMix()">詳細 ▾</button>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;">
-          <span>音量</span>
-          <input type="range" id="noiseVol" min="0" max="100" value="35" style="width:74px;" oninput="updateNoiseVolume(this.value)" />
+        <div class="v22-mix-drawer" id="v22MixDrawer">
+          <div class="v22-mix-row"><span>雨音</span><input type="range" id="v22MRain" min="0" max="100" value="45" oninput="v22OnMixSlider()"><span id="v22VRain">45%</span></div>
+          <div class="v22-mix-row"><span>焚き火</span><input type="range" id="v22MFire" min="0" max="100" value="0" oninput="v22OnMixSlider()"><span id="v22VFire">0%</span></div>
+          <div class="v22-mix-row"><span>新幹線</span><input type="range" id="v22MTrain" min="0" max="100" value="0" oninput="v22OnMixSlider()"><span id="v22VTrain">0%</span></div>
+          <div class="v22-mix-row"><span>図書館</span><input type="range" id="v22MLib" min="0" max="100" value="15" oninput="v22OnMixSlider()"><span id="v22VLib">15%</span></div>
+          <div class="v22-mix-row"><span>40Hzガンマ</span><input type="range" id="v22MGamma" min="0" max="100" value="30" oninput="v22OnMixSlider()"><span id="v22VGamma">30%</span></div>
         </div>
       </div>
 
-      <!-- #24 Wake Lock Badge + Dark Eye Toggle -->
-      <div class="ov-util-row">
+      <!-- #24 Wake Lock + Dark Eye + v22 #66 Tunnel Blur + #96 Sci Calc -->
+      <div class="ov-util-row" style="flex-wrap:wrap;gap:6px;">
         <span class="wake-bdg" id="wakeBadge">画面点灯維持：待機</span>
-        <button class="pill-btn" id="darkEyeBtn" style="min-height:34px;padding:5px 12px;font-size:12px;" onclick="toggleDarkEye()">🌙 目休め暗め</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn" id="tunnelBlurBtn" style="min-height:32px;padding:4px 10px;font-size:11.5px;" onclick="toggleTunnelBlur()">集中ブラー: OFF</button>
+          <button type="button" class="pill-btn" id="sciCalcBtn" style="min-height:32px;padding:4px 10px;font-size:11.5px;" onclick="toggleSciCalc()">電卓</button>
+          <button type="button" class="pill-btn" id="darkEyeBtn" style="min-height:32px;padding:4px 10px;font-size:11.5px;" onclick="toggleDarkEye()">目休め暗め</button>
+        </div>
+      </div>
+
+      <!-- v22 #96 Physics & Chemistry Mini Calculator -->
+      <div class="sci-calc-box" id="sciCalcBox">
+        <div class="sc-disp">
+          <div class="sc-expr" id="scExpr">物理・化学電卓（×10^ / -log10 / 有効3桁）</div>
+          <div class="sc-val" id="scVal">0</div>
+        </div>
+        <div class="sc-grid">
+          <button type="button" class="sc-k clr" onclick="scClr()">C</button>
+          <button type="button" class="sc-k sci" onclick="scSci('log')">-log10</button>
+          <button type="button" class="sc-k sci" onclick="scSci('sqrt')">√</button>
+          <button type="button" class="sc-k sci" onclick="scSig3()">有効3桁</button>
+          <button type="button" class="sc-k" onclick="scIn('7')">7</button>
+          <button type="button" class="sc-k" onclick="scIn('8')">8</button>
+          <button type="button" class="sc-k" onclick="scIn('9')">9</button>
+          <button type="button" class="sc-k op" onclick="scIn('/')">÷</button>
+          <button type="button" class="sc-k" onclick="scIn('4')">4</button>
+          <button type="button" class="sc-k" onclick="scIn('5')">5</button>
+          <button type="button" class="sc-k" onclick="scIn('6')">6</button>
+          <button type="button" class="sc-k op" onclick="scIn('*')">×</button>
+          <button type="button" class="sc-k" onclick="scIn('1')">1</button>
+          <button type="button" class="sc-k" onclick="scIn('2')">2</button>
+          <button type="button" class="sc-k" onclick="scIn('3')">3</button>
+          <button type="button" class="sc-k op" onclick="scIn('-')">−</button>
+          <button type="button" class="sc-k" onclick="scIn('0')">0</button>
+          <button type="button" class="sc-k" onclick="scIn('.')">.</button>
+          <button type="button" class="sc-k sci" onclick="scIn('e')">×10^</button>
+          <button type="button" class="sc-k eq" onclick="scEq()">＝</button>
+        </div>
+        <div class="sc-consts">
+          <button type="button" class="sc-cbtn" onclick="scConst('8.31e3')">R=8.31×10³</button>
+          <button type="button" class="sc-cbtn" onclick="scConst('22.4')">22.4</button>
+          <button type="button" class="sc-cbtn" onclick="scConst('6.02e23')">N_A</button>
+          <button type="button" class="sc-cbtn" onclick="scConst('9.8')">g=9.8</button>
+          <button type="button" class="sc-cbtn" onclick="scConst('9.65e4')">F=9.65×10⁴</button>
+        </div>
       </div>
 
       <div class="up-next-card" id="upNextCard">
@@ -1367,19 +1522,24 @@
   <!-- Study Receipt Modal -->
   <div class="rcp-ov" id="rcpOv" onclick="closeReceiptBg(event)">
     <div class="rcp-paper">
+      <div class="rcp-tabs">
+        <button type="button" class="rcp-tab on" id="rcpTabDay" onclick="switchReceiptTab('day')">今日のレシート</button>
+        <button type="button" class="rcp-tab" id="rcpTabWeek" onclick="switchReceiptTab('week')">週次ロング</button>
+      </div>
       <div class="rcp-head">
-        <div class="rcp-store">STUDY RECEIPT</div>
+        <div class="rcp-store" id="rcpStoreTitle">STUDY RECEIPT</div>
         <div class="rcp-date" id="rcpDate">本日の学習記録</div>
       </div>
       <div id="rcpItems"></div>
       <div class="rcp-total">
-        <span>TOTAL</span>
+        <span id="rcpTotalLbl">TOTAL</span>
         <span id="rcpTotalVal">00:00</span>
       </div>
       <div style="font-size:11.5px;font-weight:800;line-height:1.6;" id="rcpStats"></div>
       <div class="rcp-barcode" aria-hidden="true"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
         <button type="button" class="pill-btn" onclick="copyReceiptText()">コピー</button>
+        <button type="button" class="pill-btn" style="background:#dcfce7;color:#166534;" onclick="downloadReceiptPng()">PNG保存</button>
         <button type="button" class="pill-btn on" onclick="closeReceipt()">閉じる</button>
       </div>
     </div>
@@ -3664,9 +3824,7 @@
 
     function setNoiseMode(mode) {
       noiseMode = mode;
-      document.getElementById('nOff').className = 'n-pill' + (mode === 'off' ? ' on' : '');
-      document.getElementById('nRain').className = 'n-pill' + (mode === 'rain' ? ' on' : '');
-      document.getElementById('nCafe').className = 'n-pill' + (mode === 'cafe' ? ' on' : '');
+      if (typeof v22SelectSoundPreset === 'function') v22SelectSoundPreset(mode === 'rain' ? 'rain40' : (mode === 'cafe' ? 'lib' : 'off'));
       syncAmbientAudio();
     }
     function updateNoiseVolume(val) {
@@ -4049,6 +4207,429 @@
         if (mm) mm.textContent = showElapsedMode ? '全体 ⇄ 残り' : '残り ⇄ 全体';
       };
     }
+
+    // === v22: #61+#30 Multi-Sound + 40Hz, #66 Tunnel Blur, #91 Seeded Rival, #96 Sci Calc, #45 Weekly Receipt ===
+    var v22SoundPreset = 'off';
+    var v22MixVals = { rain: 45, fire: 0, train: 0, lib: 15, gamma: 30 };
+    try {
+      var savedMix = JSON.parse(localStorage.getItem('v22_sound_mix') || 'null');
+      if (savedMix && typeof savedMix === 'object') v22MixVals = savedMix;
+    } catch (e) {}
+    var v22AudioOn = false, v22Ctx = null, v22Gains = {};
+
+    function v22MakeNoise(ctx, mode) {
+      var sz = ctx.sampleRate * 2, buf = ctx.createBuffer(1, sz, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
+      for (var i = 0; i < sz; i++) {
+        var w = Math.random() * 2 - 1;
+        if (mode === 'rain') { d[i] = (last + 0.045 * w) / 1.045; last = d[i]; d[i] *= 1.8; }
+        else if (mode === 'fire') { d[i] = (last + 0.018 * w) / 1.018 + (Math.random() > 0.9994 ? (Math.random() - 0.5) : 0); last = d[i] * 0.985; }
+        else if (mode === 'train') { d[i] = (last + 0.012 * w) / 1.012 * (0.8 + 0.2 * Math.sin(i / 4200)); last = d[i]; d[i] *= 2.2; }
+        else { d[i] = (last + 0.008 * w) / 1.008; last = d[i]; }
+      }
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.start();
+      return src;
+    }
+    function v22StartAudio() {
+      if (v22AudioOn) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        v22Ctx = new AC();
+        function wire(m, f) {
+          var src = v22MakeNoise(v22Ctx, m), fl = v22Ctx.createBiquadFilter(), g = v22Ctx.createGain();
+          fl.type = 'lowpass'; fl.frequency.value = f;
+          src.connect(fl); fl.connect(g); g.connect(v22Ctx.destination);
+          return g;
+        }
+        v22Gains.rain = wire('rain', 950);
+        v22Gains.fire = wire('fire', 620);
+        v22Gains.train = wire('train', 290);
+        v22Gains.lib = wire('lib', 400);
+        var mrg = v22Ctx.createChannelMerger(2), o1 = v22Ctx.createOscillator(), o2 = v22Ctx.createOscillator();
+        o1.frequency.value = 200; o2.frequency.value = 240;
+        v22Gains.gamma = v22Ctx.createGain();
+        o1.connect(mrg, 0, 0); o2.connect(mrg, 0, 1); mrg.connect(v22Gains.gamma); v22Gains.gamma.connect(v22Ctx.destination);
+        o1.start(); o2.start();
+        v22AudioOn = true;
+      } catch (e) {}
+    }
+    function v22StopAudio() {
+      v22AudioOn = false;
+      try { if (v22Ctx) v22Ctx.close(); } catch (e) {}
+      v22Ctx = null; v22Gains = {};
+    }
+    function v22ApplyGains(active) {
+      var scales = { rain: 0.30, fire: 0.30, train: 0.30, lib: 0.20, gamma: 0.10 };
+      ['rain','fire','train','lib','gamma'].forEach(function(k) {
+        var cap = k.charAt(0).toUpperCase() + k.slice(1);
+        var el = document.getElementById('v22M' + cap);
+        var vl = document.getElementById('v22V' + cap);
+        if (el) el.value = v22MixVals[k];
+        if (vl) vl.textContent = v22MixVals[k] + '%';
+        if (v22Gains[k] && v22Ctx) {
+          var target = active ? (v22MixVals[k] / 100) * scales[k] : 0;
+          v22Gains[k].gain.setTargetAtTime(target, v22Ctx.currentTime, 0.03);
+        }
+      });
+    }
+    function v22SelectSoundPreset(k) {
+      v22SoundPreset = k;
+      ['Off','Rain40','Fire','Lib','Train'].forEach(function(nm) {
+        var b = document.getElementById('v22Snd' + nm);
+        if (b) b.className = 'v22-snd-chip' + (nm.toLowerCase() === k ? (k === 'off' ? ' off-on' : ' on') : '');
+      });
+      if (k === 'off') { v22StopAudio(); return; }
+      var map = {
+        rain40: { rain: 50, fire: 0, train: 0, lib: 15, gamma: 30 },
+        fire: { rain: 10, fire: 60, train: 0, lib: 10, gamma: 0 },
+        lib: { rain: 0, fire: 0, train: 0, lib: 55, gamma: 15 },
+        train: { rain: 10, fire: 0, train: 55, lib: 0, gamma: 20 }
+      }[k];
+      if (map) {
+        v22MixVals = map;
+        try { localStorage.setItem('v22_sound_mix', JSON.stringify(v22MixVals)); } catch (e) {}
+      }
+      if (running) { v22StartAudio(); v22ApplyGains(true); }
+      else { v22ApplyGains(false); showV6Toast('計測開始時に音が鳴ります'); }
+    }
+    function v22ToggleCustomMix() {
+      var d = document.getElementById('v22MixDrawer');
+      var b = document.getElementById('v22SndCustom');
+      if (d) d.classList.toggle('show');
+      if (b && d) b.classList.toggle('on', d.classList.contains('show'));
+    }
+    function v22OnMixSlider() {
+      ['rain','fire','train','lib','gamma'].forEach(function(k) {
+        var cap = k.charAt(0).toUpperCase() + k.slice(1);
+        var el = document.getElementById('v22M' + cap);
+        if (el) v22MixVals[k] = Number(el.value);
+      });
+      if (v22SoundPreset === 'off') v22SoundPreset = 'custom';
+      try { localStorage.setItem('v22_sound_mix', JSON.stringify(v22MixVals)); } catch (e) {}
+      if (running) { v22StartAudio(); v22ApplyGains(true); }
+      else v22ApplyGains(false);
+    }
+
+    // Hook existing ambient audio lifecycle cleanly
+    if (typeof syncAmbientAudio === 'function') {
+      var _origSyncAmbV22 = syncAmbientAudio;
+      syncAmbientAudio = function() {
+        _origSyncAmbV22();
+        if (running && v22SoundPreset !== 'off') { v22StartAudio(); v22ApplyGains(true); }
+        else if (v22AudioOn) { v22ApplyGains(false); }
+      };
+    }
+    if (typeof stopAmbientAudio === 'function') {
+      var _origStopAmbV22 = stopAmbientAudio;
+      stopAmbientAudio = function() {
+        _origStopAmbV22();
+        v22StopAudio();
+      };
+    }
+
+    // #66 Tunnel Blur Toggle
+    var tunnelBlurOn = false;
+    try { tunnelBlurOn = localStorage.getItem('v22_tunnel_blur') === '1'; } catch (e) {}
+    function syncTunnelBlurUi() {
+      var ov = document.getElementById('ov');
+      if (ov) ov.classList.toggle('tunnel-active', !!(running && tunnelBlurOn));
+      var b = document.getElementById('tunnelBlurBtn');
+      if (b) {
+        b.textContent = '集中ブラー: ' + (tunnelBlurOn ? 'ON' : 'OFF');
+        b.className = 'pill-btn' + (tunnelBlurOn ? ' on' : '');
+      }
+    }
+    function toggleTunnelBlur() {
+      tunnelBlurOn = !tunnelBlurOn;
+      try { localStorage.setItem('v22_tunnel_blur', tunnelBlurOn ? '1' : '0'); } catch (e) {}
+      syncTunnelBlurUi();
+    }
+
+    // #96 Sci Calc
+    var scBuf = '';
+    function toggleSciCalc() {
+      var box = document.getElementById('sciCalcBox');
+      var btn = document.getElementById('sciCalcBtn');
+      if (!box) return;
+      box.classList.toggle('show');
+      if (btn) btn.classList.toggle('on', box.classList.contains('show'));
+    }
+    function scIn(k) { scBuf += k; document.getElementById('scVal').textContent = scBuf || '0'; }
+    function scClr() { scBuf = ''; document.getElementById('scExpr').textContent = '物理・化学電卓'; document.getElementById('scVal').textContent = '0'; }
+    function scConst(v) { scBuf += v; document.getElementById('scVal').textContent = scBuf; }
+    function scEq() {
+      if (!scBuf) return;
+      try {
+        if (!/^[0-9eE+\-*/().\s]+$/.test(scBuf)) throw new Error();
+        var r = Function('"use strict";return (' + scBuf + ')')();
+        var out = Number(r.toPrecision(6)).toString();
+        document.getElementById('scExpr').textContent = scBuf + ' =';
+        document.getElementById('scVal').textContent = out;
+        scBuf = out;
+      } catch (e) { showV6Toast('計算式を確認してください'); }
+    }
+    function scSci(fn) {
+      if (!scBuf) return;
+      try {
+        var v = Function('"use strict";return (' + scBuf + ')')();
+        var r = fn === 'log' ? (-Math.log10(v)) : Math.sqrt(v);
+        var out = Number(r.toPrecision(4)).toString();
+        document.getElementById('scExpr').textContent = (fn === 'log' ? '-log10(' : '√(') + scBuf + ') =';
+        document.getElementById('scVal').textContent = out;
+        scBuf = out;
+      } catch (e) { showV6Toast('正の数値を入力してください'); }
+    }
+    function scSig3() {
+      if (!scBuf) return;
+      try {
+        var v = Function('"use strict";return (' + scBuf + ')')();
+        var out = Number(v).toPrecision(3);
+        document.getElementById('scExpr').textContent = '有効数字3桁:';
+        document.getElementById('scVal').textContent = out;
+        scBuf = out;
+      } catch (e) { showV6Toast('数値のみ丸められます'); }
+    }
+
+    // #91 Date-Seeded Real-Time Random Rival
+    function hashDateSeed(str) {
+      var h = 2166136261;
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return Math.abs(h);
+    }
+    function learnUserSlotWeights() {
+      // Learn morning (<12:00), day (12:00-16:00), after (16:00-21:30) distribution from completed tasks
+      var w = { m: 15, d: 30, a: 55 };
+      try {
+        var saved = JSON.parse(localStorage.getItem('v23_slot_weights') || 'null');
+        if (saved && saved.m + saved.d + saved.a > 0) w = saved;
+        if (Array.isArray(allTasks) && allTasks.length) {
+          var sm = 0, sd = 0, sa = 0;
+          allTasks.forEach(function(t) {
+            var sec = t.actualSec || t.loggedSec || 0;
+            if (sec <= 0) return;
+            var sl = String(t.timeSlot || '');
+            if (sl.indexOf('朝') !== -1) sm += sec;
+            else if (sl.indexOf('日中') !== -1) sd += sec;
+            else sa += sec;
+          });
+          var tot = sm + sd + sa;
+          if (tot >= 1800) {
+            // Smoothly blend today's real distribution into stored weights (30% weight)
+            var nm = Math.round((sm / tot) * 100), nd = Math.round((sd / tot) * 100), na = Math.max(10, 100 - nm - nd);
+            w = {
+              m: Math.round(w.m * 0.7 + nm * 0.3),
+              d: Math.round(w.d * 0.7 + nd * 0.3),
+              a: Math.round(w.a * 0.7 + na * 0.3)
+            };
+            localStorage.setItem('v23_slot_weights', JSON.stringify(w));
+          }
+        }
+      } catch (e) {}
+      var sum = Math.max(1, w.m + w.d + w.a);
+      return { m: w.m / sum, d: w.d / sum, a: w.a / sum };
+    }
+
+    function getUserRecentAvgMin(todayKey, myMin) {
+      var hist = {};
+      try { hist = JSON.parse(localStorage.getItem('v22_daily_hist') || '{}'); } catch (e) {}
+      var vals = [];
+      Object.keys(hist).sort().slice(-7).forEach(function(k) {
+        if (k !== todayKey && hist[k] && hist[k].sec >= 1800) {
+          vals.push(Math.round(hist[k].sec / 60));
+        }
+      });
+      if (!vals.length) return Math.max(180, myMin);
+      var sum = vals.reduce(function(a, b) { return a + b; }, 0);
+      return Math.round(sum / vals.length);
+    }
+
+    function renderSeededRivalCard() {
+      var el = document.getElementById('rivalCard');
+      if (!el) return;
+      var dStr = currentDate || (new Date().toISOString().slice(0, 10));
+      var seed = hashDateSeed(dStr);
+      var names = ['仙台のA判定受験生', '東北大志望ペースメーカー', '秋田推薦ライバル', '共テ9割トレーサー'];
+      var rName = names[seed % names.length];
+
+      var mySec = (typeof getTodayTotalSec === 'function') ? getTodayTotalSec() : (serverDailyTotalSec || 0);
+      var myMin = Math.round(mySec / 60);
+
+      // Adaptive target: always edges slightly ahead of user's 7-day average (+4% to +10%, ~+10..30m)
+      var userAvg = getUserRecentAvgMin(dStr, myMin);
+      var boostPct = 1.04 + ((seed >> 4) % 7) * 0.01; // 1.04 .. 1.10
+      var rGoal = Math.max(userAvg + 10, Math.round(userAvg * boostPct));
+
+      // Follow user's learned 3-slot rhythm (07:25-08:40 morning, 08:40-16:00 day, 16:00-21:30 after)
+      var sw = learnUserSlotWeights();
+      var now = new Date();
+      var mins = now.getHours() * 60 + now.getMinutes();
+      var pSlot = 0;
+      if (mins <= 445) pSlot = 0;
+      else if (mins <= 520) pSlot = sw.m * ((mins - 445) / 75);
+      else if (mins <= 960) pSlot = sw.m + sw.d * ((mins - 520) / 440);
+      else if (mins <= 1290) pSlot = sw.m + sw.d + sw.a * ((mins - 960) / 330);
+      else pSlot = 1;
+
+      // Subtle daily random wave (+/- 4%) so pace feels organic
+      var wave = Math.sin(pSlot * 6.28 + (seed % 5)) * 0.04;
+      var baseBotMin = Math.round(rGoal * Math.max(0, Math.min(1, pSlot + wave)));
+
+      // Gentle progressive edge: if user is pushing hard today, rival steps up slightly (+5..12m) up to +20% cap
+      var edgeNudge = 5 + ((seed >> 7) % 8); // 5..12 min
+      var capMin = Math.round(rGoal * 1.20);
+      var botMin = baseBotMin;
+      if (myMin > 0 && myMin >= baseBotMin && myMin < capMin - edgeNudge) {
+        botMin = Math.min(capMin, myMin + edgeNudge);
+      }
+
+      var maxM = Math.max(rGoal, myMin, botMin, 60);
+      var diff = myMin - botMin;
+
+      document.getElementById('rivalNameLbl').textContent = rName + '（学習適応型）';
+      document.getElementById('rivalMeMin').textContent = myMin + '分';
+      document.getElementById('rivalBotLbl').textContent = 'ライバル（目標 ' + rGoal + '分 / あなた平均+' + Math.round((boostPct - 1) * 100) + '%）';
+      document.getElementById('rivalBotMin').textContent = botMin + '分';
+      document.getElementById('rivalMeFill').style.width = Math.round((myMin / maxM) * 100) + '%';
+      document.getElementById('rivalBotFill').style.width = Math.round((botMin / maxM) * 100) + '%';
+      var bdg = document.getElementById('rivalDiffBdg');
+      bdg.textContent = diff >= 0 ? ('+' + diff + '分 リード！') : ('あと ' + (-diff) + '分 で逆転');
+      bdg.className = 'rival-bdg' + (diff < 0 ? ' behind' : '');
+      var tl = document.getElementById('rivalTendencyLbl');
+      if (tl) {
+        tl.textContent = '傾向学習：朝' + Math.round(sw.m * 100) + '%・日中' + Math.round(sw.d * 100) + '%・放課後' + Math.round(sw.a * 100) + '% ／ 直近平均 ' + userAvg + '分';
+      }
+    }
+
+    // #45 Weekly Long Receipt + Daily History Persistence + PNG Export
+    var rcpMode = 'day';
+    function recordDailyHistoryForWeekly(totalSec, doneCnt) {
+      try {
+        var hist = JSON.parse(localStorage.getItem('v22_daily_hist') || '{}');
+        var dKey = currentDate || (new Date().toISOString().slice(0, 10));
+        hist[dKey] = { sec: Math.max(0, Math.floor(totalSec || 0)), cnt: doneCnt || 0 };
+        localStorage.setItem('v22_daily_hist', JSON.stringify(hist));
+      } catch (e) {}
+    }
+    function buildWeeklyReceiptData() {
+      var hist = {};
+      try { hist = JSON.parse(localStorage.getItem('v22_daily_hist') || '{}'); } catch (e) {}
+      var dToday = buildReceiptData();
+      var todayKey = currentDate || (new Date().toISOString().slice(0, 10));
+      hist[todayKey] = { sec: dToday.total, cnt: dToday.items.length };
+      var days = [], wTotal = 0, wCnt = 0;
+      var wNames = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+      var baseD = new Date();
+      for (var i = 6; i >= 0; i--) {
+        var dt = new Date(baseD.getTime() - i * 86400000);
+        var y = dt.getFullYear(), m = ('0' + (dt.getMonth() + 1)).slice(-2), dd = ('0' + dt.getDate()).slice(-2);
+        var key = y + '-' + m + '-' + dd;
+        var rec = hist[key] || { sec: 0, cnt: 0 };
+        wTotal += rec.sec; wCnt += rec.cnt;
+        days.push({ label: wNames[dt.getDay()] + ' ' + m + '/' + dd, sec: rec.sec, cnt: rec.cnt });
+      }
+      return { days: days, total: wTotal, cnt: wCnt };
+    }
+    function switchReceiptTab(mode) {
+      rcpMode = mode;
+      document.getElementById('rcpTabDay').classList.toggle('on', mode === 'day');
+      document.getElementById('rcpTabWeek').classList.toggle('on', mode === 'week');
+      if (mode === 'day') {
+        var d = buildReceiptData();
+        document.getElementById('rcpStoreTitle').textContent = 'STUDY RECEIPT';
+        document.getElementById('rcpDate').textContent = (currentDate || '本日') + ' // 本日の学習記録';
+        document.getElementById('rcpItems').innerHTML = d.items.length
+          ? d.items.map(function(it) {
+              return '<div class="rcp-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(it.name) + '</span><span>' + fmt(it.sec) + '</span></div>';
+            }).join('')
+          : '<div style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">まだ完了した記録がありません</div>';
+        document.getElementById('rcpTotalLbl').textContent = 'TOTAL';
+        document.getElementById('rcpTotalVal').textContent = fmtDailyTotal(d.total);
+        document.getElementById('rcpStats').innerHTML =
+          '完了件数：' + d.items.length + '件 ／ 1時間ブロック：' + d.blocks + '本<br>' +
+          '最長集中：' + (d.top ? (esc(d.top.name) + ' (' + fmt(d.top.sec) + ')') : 'なし');
+      } else {
+        var w = buildWeeklyReceiptData();
+        document.getElementById('rcpStoreTitle').textContent = 'WEEKLY LONG RECEIPT';
+        document.getElementById('rcpDate').textContent = '直近7日間の学習精算';
+        document.getElementById('rcpItems').innerHTML = w.days.map(function(dy) {
+          return '<div class="rcp-row"><span>' + dy.label + ' (' + dy.cnt + '件)</span><span>' + fmtDailyTotal(dy.sec) + '</span></div>';
+        }).join('');
+        document.getElementById('rcpTotalLbl').textContent = 'WEEKLY TOTAL';
+        document.getElementById('rcpTotalVal').textContent = fmtDailyTotal(w.total);
+        document.getElementById('rcpStats').innerHTML =
+          '週間完了タスク：' + w.cnt + '件 ／ 1日平均：' + fmtDailyTotal(Math.round(w.total / 7));
+      }
+    }
+    function downloadReceiptPng() {
+      var c = document.createElement('canvas'); c.width = 420; c.height = 520;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#fffef7'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#18181b'; ctx.lineWidth = 6; ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+      ctx.fillStyle = '#18181b'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(rcpMode === 'week' ? 'WEEKLY STUDY RECEIPT' : 'DAILY STUDY RECEIPT', 210, 48);
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText(currentDate || '', 210, 72);
+      var rows = [];
+      var totStr = '';
+      if (rcpMode === 'week') {
+        var w = buildWeeklyReceiptData();
+        rows = w.days.map(function(dy) { return [dy.label, fmtDailyTotal(dy.sec)]; });
+        totStr = fmtDailyTotal(w.total);
+      } else {
+        var d = buildReceiptData();
+        rows = d.items.slice(0, 8).map(function(it) { return [it.name.slice(0, 16), fmt(it.sec)]; });
+        totStr = fmtDailyTotal(d.total);
+      }
+      ctx.font = 'bold 14px monospace';
+      rows.forEach(function(r, i) {
+        var y = 118 + i * 32;
+        ctx.textAlign = 'left'; ctx.fillText(r[0], 32, y);
+        ctx.textAlign = 'right'; ctx.fillText(r[1], 388, y);
+      });
+      ctx.font = 'bold 20px monospace';
+      ctx.textAlign = 'left'; ctx.fillText('TOTAL', 32, 415);
+      ctx.textAlign = 'right'; ctx.fillText(totStr, 388, 415);
+      try {
+        var a = document.createElement('a');
+        a.download = (rcpMode === 'week' ? 'weekly' : 'daily') + '_study_receipt.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showV6Toast('レシートPNGを保存しました');
+      } catch (e) { showV6Toast('PNG保存に失敗しました'); }
+    }
+
+    // Wire hooks cleanly
+    if (typeof openReceipt === 'function') {
+      var _origOpenRcpV22 = openReceipt;
+      openReceipt = function() {
+        _origOpenRcpV22();
+        switchReceiptTab('day');
+      };
+    }
+    if (typeof renderClock === 'function') {
+      var _origRenderClkV22 = renderClock;
+      renderClock = function() {
+        _origRenderClkV22();
+        syncTunnelBlurUi();
+        var sb = document.getElementById('sciCalcBtn');
+        if (sb && activeTask) {
+          var isSci = /物理|化学/.test(String(activeTask.subject || '') + String(activeTask.materialName || ''));
+          sb.style.background = isSci && !sb.classList.contains('on') ? '#fef08a' : '';
+        }
+      };
+    }
+    if (typeof updateDailyProgress === 'function') {
+      var _origUpdDailyV22 = updateDailyProgress;
+      updateDailyProgress = function() {
+        _origUpdDailyV22();
+        var d = buildReceiptData();
+        recordDailyHistoryForWeekly(d.total, d.items.length);
+        renderSeededRivalCard();
+      };
+    }
+    v22ApplyGains(false);
+    syncTunnelBlurUi();
+    renderSeededRivalCard();
+    setInterval(renderSeededRivalCard, 30000);
   </script>
 </body>
 </html>
