@@ -735,7 +735,7 @@
     .home-left, .home-right, .tm-col-left, .tm-col-right { min-width: 0; }
     .tm-col-left, .tm-col-right { display: flex; flex-direction: column; gap: 10px; }
 
-    /* iPhone Landscape (Desk Stand 2-Column) */
+    /* iPhone Landscape (Fixed Left Timer, Right-Only Independent Scroll) */
     @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
       .app { max-width: 100%; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 36px; }
       .top { margin-bottom: 8px; }
@@ -747,28 +747,38 @@
       .close-banner { padding: 9px 12px; margin-bottom: 8px; }
       .cb-time { font-size: 17px; }
 
-      .ov { padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
-      .ov-inner { max-width: 100%; gap: 8px; }
-      .tm-grid { display: grid; grid-template-columns: minmax(230px, 38%) 1fr; gap: 14px; align-items: start; }
-      .tm-col-left { position: sticky; top: 8px; }
+      body.timer-open { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+      .ov.show { height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(8px + env(safe-area-inset-bottom, 0px)); }
+      .ov-inner { max-width: 100%; height: 100%; gap: 8px; overflow: hidden; }
+      .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(230px, 38%) 1fr; gap: 14px; align-items: stretch; overflow: hidden; }
+      .tm-col-left { overflow: hidden; justify-content: flex-start; min-height: 0; }
+      .tm-col-right { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 36px; }
       .clock-card { padding: 12px 10px; margin-bottom: 0; }
-      .ring-box { width: 196px; height: 196px; }
+      .ring-box { width: 192px; height: 192px; }
       .digits { font-size: 40px; }
       .quote-pill { display: none; }
       .adj-btn { padding: 8px 2px; min-height: 38px; font-size: 12.5px; }
       .cbtn { padding: 10px 8px; min-height: 42px; font-size: 13.5px; }
     }
 
-    /* iPad Landscape & Wide Tablet (2-Column Command Center) */
+    /* iPad Landscape & Wide Tablet (Fixed Shell: Only TaskList on Home, Only Right Column on Timer!) */
     @media (min-width: 768px) and (min-height: 521px) {
-      .app { max-width: 1120px; padding: calc(18px + env(safe-area-inset-top, 0px)) 22px 48px; }
-      .home-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
-      .home-left { position: sticky; top: 16px; }
+      html, body { height: 100dvh; max-height: 100dvh; overflow: hidden; padding-bottom: 0; }
+      .app { max-width: 1120px; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; padding: calc(16px + env(safe-area-inset-top, 0px)) 22px 10px; }
+      .app > .top, .app > .top-tools { flex-shrink: 0; }
+      .home-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: stretch; overflow: hidden; }
+      .home-left { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 16px; }
+      .home-right { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+      .home-right > .tabs, .home-right > .add-trigger, .home-right > #errBox { flex-shrink: 0; }
+      .home-right > .add-box { flex-shrink: 0; max-height: 56vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      #taskList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; padding-bottom: 48px; }
 
-      .ov { padding: calc(18px + env(safe-area-inset-top, 0px)) 22px calc(60px + env(safe-area-inset-bottom, 0px)); }
-      .ov-inner { max-width: 1120px; gap: 12px; }
-      .tm-grid { display: grid; grid-template-columns: minmax(340px, 1fr) 1fr; gap: 20px; align-items: start; }
-      .tm-col-left { position: sticky; top: 16px; }
+      body.timer-open { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+      .ov.show { height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; padding: calc(16px + env(safe-area-inset-top, 0px)) 22px calc(12px + env(safe-area-inset-bottom, 0px)); }
+      .ov-inner { max-width: 1120px; height: 100%; gap: 12px; overflow: hidden; }
+      .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 1fr) 1fr; gap: 20px; align-items: stretch; overflow: hidden; }
+      .tm-col-left { overflow: hidden; justify-content: flex-start; min-height: 0; }
+      .tm-col-right { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 48px; }
       .clock-card { padding: 20px 16px; }
       .ring-box { width: 252px; height: 252px; }
       .digits { font-size: 52px; }
