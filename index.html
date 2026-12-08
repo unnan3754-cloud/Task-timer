@@ -732,7 +732,7 @@
       box-shadow: 0 3px 0 var(--ink);
     }
     .ov.dark-eye .clock-card.is-paused { background: #1e293b; }
-    .clock-card:active, .clock-card.is-pressed {
+    .clock-card.is-pressed {
       transform: translateY(6px) scale(0.985) !important;
       box-shadow: 0 0 0 var(--ink) !important;
       filter: brightness(0.96);
@@ -898,6 +898,68 @@
     .lap-90-bdg { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; }
     .lap-90-bdg.save { background: #dcfce7; color: #166534; }
     .lap-90-bdg.over { background: #fee2e2; color: #991b1b; }
+
+    /* === v21: iPhone Portrait Clean Timer Layout (iPad completely untouched) === */
+    .m-card-top, .m-card-adj, .m-primary-row, .m-drawer-tabs { display: none; }
+    .m-in-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .m-in-pill:active { transform: translateY(2px); box-shadow: none; }
+    .m-in-pill.pad { background: #18181b; color: #ffffff; }
+    .m-in-adj {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 10px; padding: 7px 2px; font-size: 11.5px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .m-in-adj:active { transform: translateY(2px); box-shadow: none; }
+    .m-d-tab {
+      border: 2.5px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 12px; padding: 9px 6px; font-size: 12px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .m-d-tab.on { background: var(--ink); color: var(--white); }
+
+    @media (max-width: 767px) and (orientation: portrait) {
+      .ov { padding-top: max(14px, env(safe-area-inset-top)); }
+      .step-chips-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .step-chips-bar .st-pill { flex-shrink: 0; }
+      .clock-card { padding: 12px 12px 13px !important; gap: 10px !important; }
+      .clock-card .ring-box { width: 224px !important; height: 224px !important; }
+      .m-card-top {
+        display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px;
+      }
+      .m-card-adj {
+        display: grid; width: 100%; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      }
+      #modeSwitchPill, #quotePill { display: none !important; }
+      .tm-col-right .adj-row,
+      .tm-col-right #stepNavRow,
+      .tm-col-right #mainCtrlRow,
+      .tm-col-right #finBtn { display: none !important; }
+      .m-primary-row {
+        display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin-bottom: 10px;
+      }
+      .m-primary-row .cbtn { margin: 0 !important; padding: 13px 10px; font-size: 14px; }
+      .m-drawer-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+      }
+      .tm-col-right .mode-bar,
+      .tm-col-right .noise-bar,
+      .tm-col-right .ov-util-row,
+      .tm-col-right .lap-card { display: none !important; }
+      body.m-tab-lap .tm-col-right .lap-card { display: block !important; }
+      body.m-tab-tools .tm-col-right .mode-bar { display: grid !important; }
+      body.m-tab-tools .tm-col-right .noise-bar { display: flex !important; }
+      body.m-tab-tools .tm-col-right .ov-util-row { display: flex !important; }
+    }
   </style>
 </head>
 <body ontouchstart="">
@@ -1107,6 +1169,10 @@
       <div class="tm-grid">
         <div class="tm-col-left">
       <div class="clock-card" id="clockCard" onpointerdown="pressClockCard(event,true)" onpointerup="pressClockCard(event,false)" onpointercancel="pressClockCard(event,false)" onpointerleave="pressClockCard(event,false)" onclick="onClockCardClick(event)">
+        <div class="m-card-top" onclick="event.stopPropagation()">
+          <button type="button" class="m-in-pill" id="mModeMini" onclick="event.stopPropagation();toggleClockDisplayMode()">残り ⇄ 全体</button>
+          <button type="button" class="m-in-pill pad" onclick="event.stopPropagation();openLapPad()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>ラップパッド</button>
+        </div>
         <div class="ring-box" id="ringBox">
           <svg class="ring-svg" viewBox="0 0 240 240">
             <defs>
@@ -1132,6 +1198,12 @@
         <!-- #20 Ghost mode toggle pill (前回 / 自己ベスト / OFF) -->
         <button type="button" class="ghost-pill" id="ghostPill" onclick="event.stopPropagation();cycleGhostMode()"></button>
         <div class="quote-pill" id="quotePill" onclick="event.stopPropagation();rotateQuote()"></div>
+        <div class="m-card-adj" onclick="event.stopPropagation()">
+          <button type="button" class="m-in-adj" onclick="event.stopPropagation();adj(-60)">-1分</button>
+          <button type="button" class="m-in-adj" onclick="event.stopPropagation();adj(-10)">-10秒</button>
+          <button type="button" class="m-in-adj" onclick="event.stopPropagation();adj(10)">+10秒</button>
+          <button type="button" class="m-in-adj" onclick="event.stopPropagation();adj(60)">+1分</button>
+        </div>
       </div>
 
       <div class="auto-banner" id="autoBanner">
@@ -1156,10 +1228,18 @@
         <button class="cbtn" id="nextBtn" onclick="nextStep()">次ステップ ▶</button>
       </div>
 
-      <div class="ctrl-row">
+      <div class="ctrl-row" id="mainCtrlRow">
         <button class="cbtn" id="pauseBtn" onclick="togglePause()">一時停止</button>
         <button class="cbtn cbtn-lap" onclick="recordLap()">ラップ固定 ＋</button>
       </div>
+      <div class="m-primary-row">
+        <button type="button" class="cbtn cbtn-lap" onclick="recordLap()">ラップ固定 ＋</button>
+        <button type="button" class="cbtn cbtn-fin" id="mFinBtn" onclick="finishAndSave()">完了して記録 ✓</button>
+      </div>
+      <nav class="m-drawer-tabs">
+        <button type="button" class="m-d-tab" id="mTabLap" onclick="toggleMobileDrawer('lap')">ラップ履歴 (<span id="mLapTabCnt">0</span>)</button>
+        <button type="button" class="m-d-tab" id="mTabTools" onclick="toggleMobileDrawer('tools')">音・設定</button>
+      </nav>
 
       <button class="cbtn cbtn-fin" id="finBtn" onclick="finishAndSave()">完了してシートへ記録 ✓</button>
       <div class="cause-box" id="causePickerBox">
@@ -2772,7 +2852,7 @@
     }
 
     function renderLaps() {
-      document.getElementById('lapCountLbl').textContent = laps.length + '件';
+      document.getElementById('lapCountLbl').textContent = laps.length + '件'; var mlc = document.getElementById('mLapTabCnt'); if (mlc) mlc.textContent = String(laps.length);
       var used = laps.map(function(l) { return l.label; });
 
       var hintBar = document.getElementById('swapHintBar');
@@ -3637,12 +3717,12 @@
     }
 
     function pressClockCard(ev, down) {
-      if (down && ev && ev.target && ev.target.closest('button, .quote-pill')) return;
+      if (down && ev && ev.target && ev.target.closest('button, .quote-pill, .m-card-top, .m-card-adj')) return;
       var cc = document.getElementById('clockCard');
       if (cc) cc.classList.toggle('is-pressed', !!down);
     }
     function onClockCardClick(ev) {
-      if (ev && ev.target && ev.target.closest('button, .quote-pill')) return;
+      if (ev && ev.target && ev.target.closest('button, .quote-pill, .m-card-top, .m-card-adj')) return;
       togglePause();
     }
     function renderV6TimerWidgets() {
@@ -3939,6 +4019,36 @@
     updateNetSyncPill();
     checkClosingCooldownBanner();
     setInterval(checkClosingCooldownBanner, 30000);
+
+    // === v21 iPhone Portrait Drawer Helpers ===
+    var mDrawerTab = '';
+    function toggleMobileDrawer(tab) {
+      mDrawerTab = (mDrawerTab === tab) ? '' : tab;
+      document.body.classList.toggle('m-tab-lap', mDrawerTab === 'lap');
+      document.body.classList.toggle('m-tab-tools', mDrawerTab === 'tools');
+      var tl = document.getElementById('mTabLap');
+      var tt = document.getElementById('mTabTools');
+      if (tl) tl.classList.toggle('on', mDrawerTab === 'lap');
+      if (tt) tt.classList.toggle('on', mDrawerTab === 'tools');
+    }
+    if (typeof closeTimer === 'function') {
+      var _origCloseTimerV21 = closeTimer;
+      closeTimer = function() {
+        mDrawerTab = '';
+        document.body.classList.remove('m-tab-lap', 'm-tab-tools');
+        var tl = document.getElementById('mTabLap'); if (tl) tl.classList.remove('on');
+        var tt = document.getElementById('mTabTools'); if (tt) tt.classList.remove('on');
+        _origCloseTimerV21();
+      };
+    }
+    if (typeof renderClock === 'function') {
+      var _origRenderClockV21 = renderClock;
+      renderClock = function() {
+        _origRenderClockV21();
+        var mm = document.getElementById('mModeMini');
+        if (mm) mm.textContent = showElapsedMode ? '全体 ⇄ 残り' : '残り ⇄ 全体';
+      };
+    }
   </script>
 </body>
 </html>
