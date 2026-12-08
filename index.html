@@ -765,7 +765,7 @@
     var DARK_EYE_KEY = 'kt_dark_eye_v1';
 
     var savedStates = {}, customTasks = [], recentCustoms = [], ghostMap = {}, pendingLogs = [];
-    var sheetTasks = [], allTasks = [];
+    var sheetTasks = [], allTasks = [], serverDailyTotalSec = null;
     var currentDate = '', selectedSlot = 'ALL', hasAutoPickedSlot = false, soundOn = false;
     var addSubj = '数学', addSlot = '放課後', quoteIdx = 0, isFlushing = false;
     var doneAccordionOpen = false, limitOffsetMin = 0, darkEyeMode = false;
@@ -992,6 +992,9 @@
       if (!res || res.error) { showErr((res && res.error) || '取得失敗'); return; }
       showErr('');
       currentDate = res.date || '';
+      serverDailyTotalSec = (typeof res.dailyTotalSec === 'number' && !isNaN(res.dailyTotalSec))
+        ? Math.max(0, Math.floor(res.dailyTotalSec))
+        : null;
       loadLimitOffsetForToday();
       sheetTasks = (res.tasks || []).map(function(t) {
         t.steps = parseSteps(t.instruction, t.range);
@@ -1139,8 +1142,14 @@
       }).then(function(r) { return r.json(); })
         .then(function(res) {
           if (res && res.ok) {
+            if (typeof res.dailyTotalSec === 'number' && !isNaN(res.dailyTotalSec)) {
+              serverDailyTotalSec = Math.max(0, Math.floor(res.dailyTotalSec));
+            } else if (serverDailyTotalSec !== null && (!nextPayload.date || nextPayload.date === currentDate)) {
+              serverDailyTotalSec += Math.max(0, Math.floor(Number(nextPayload.actualSec) || 0));
+            }
             pendingLogs.shift();
             persistPendingLogs();
+            updateDailyProgress();
             renderPendingBanner();
             sendNextPending();
           } else {
@@ -1389,12 +1398,19 @@
     }
 
     function updateDailyProgress() {
-      var total = allTasks.length, doneCount = 0, totalActual = 0;
+      var total = allTasks.length, doneCount = 0, fallbackActual = 0;
       allTasks.forEach(function(t) {
-        if (t.completed) { doneCount++; totalActual += Number(t.lastActualSec) || 0; }
+        if (t.completed) { doneCount++; fallbackActual += Number(t.lastActualSec) || 0; }
       });
+      var totalActual = fallbackActual;
+      if (serverDailyTotalSec !== null) {
+        var pendingTodaySec = pendingLogs.reduce(function(acc, p) {
+          return acc + ((!p.date || p.date === currentDate) ? Math.max(0, Math.floor(Number(p.actualSec) || 0)) : 0);
+        }, 0);
+        totalActual = serverDailyTotalSec + pendingTodaySec;
+      }
       document.getElementById('dpCount').textContent = doneCount + ' / ' + total + ' 完了';
-      document.getElementById('dpTotal').textContent = fmt(totalActual);
+      document.getElementById('dpTotal').textContent = fmtDailyTotal(totalActual);
     }
 
     function getSubjColor(subj) {
@@ -2261,6 +2277,10 @@
             if (!res || !res.ok) {
               pendingLogs.push(payload);
               persistPendingLogs();
+            } else if (typeof res.dailyTotalSec === 'number' && !isNaN(res.dailyTotalSec)) {
+              serverDailyTotalSec = Math.max(0, Math.floor(res.dailyTotalSec));
+            } else if (serverDailyTotalSec !== null) {
+              serverDailyTotalSec += Math.max(0, Math.floor(totalSec));
             }
             completeLocalTask();
           }).catch(function() {
@@ -2277,7 +2297,7 @@
 
     function completeLocalTask() {
       activeTask.completed = true;
-      activeTask.lastActualSec = totalSec;
+      activeTask.lastActualSec = (Number(activeTask.lastActualSec) || 0) + totalSec;
       if (activeTask.isCustom) persistCustomTasks();
       clearTaskState(activeTaskKey);
       closeTimer();
@@ -2329,7 +2349,18 @@
       try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
       updateWakeBadge(false);
     }
-    function fmt(s) { s = Math.max(0, Math.floor(s)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+    function fmt(s) {
+      s = Math.max(0, Math.floor(s));
+      var m = Math.floor(s / 60), r = s % 60;
+      return (m < 10 ? '0' + m : String(m)) + ':' + (r < 10 ? '0' + r : String(r));
+    }
+    function fmtDailyTotal(s) {
+      s = Math.max(0, Math.floor(s));
+      var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      var mm = m < 10 ? '0' + m : String(m);
+      var ss = r < 10 ? '0' + r : String(r);
+      return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+    }
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   </script>
 </body>
