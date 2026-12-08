@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-pwa-v6';
+const CACHE_NAME = 'task-timer-pwa-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -23,6 +23,17 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = e.request.url || '';
   if (url.indexOf('script.google.com') !== -1 || url.indexOf('script.googleusercontent.com') !== -1) {
+    return;
+  }
+  const isNav = e.request.mode === 'navigate' || url.endsWith('/') || url.indexOf('index.html') !== -1;
+  if (isNav) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
     return;
   }
   e.respondWith(

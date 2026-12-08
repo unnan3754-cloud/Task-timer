@@ -32,6 +32,7 @@
       margin: 0; background: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
       line-height: 1.45; padding-bottom: 92px;
+      overflow-x: hidden; max-width: 100%; width: 100%;
     }
 
     .app { width: 100%; max-width: 960px; margin: 0 auto; padding: calc(44px + env(safe-area-inset-top, 0px)) 10px 30px; }
@@ -483,10 +484,22 @@
 
     /* ===== v6 Upgrades: SVG Icons, On-Demand Playlist, Split Slider, Hard Stop, Lap Pad, White Noise, Receipt ===== */
     .v6-ico { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .top { flex-wrap: wrap; }
-    .top-btns { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .app { overflow-x: hidden; }
+    .top { flex-wrap: nowrap; align-items: center; margin-bottom: 10px; }
+    .brand { flex: 1; min-width: 0; }
+    .brand .title { font-size: 18px; white-space: nowrap; }
+    .brand .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-btns { display: flex; flex-wrap: nowrap; gap: 5px; flex-shrink: 0; }
+    .top-btns .pill-btn { padding: 6px 9px; font-size: 11.5px; min-height: 36px; border-radius: 12px; }
+    .top-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .top-tools .pill-btn { width: 100%; min-height: 40px; padding: 8px 10px; font-size: 13px; border-radius: 14px; }
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; }
     .pill-btn.dark-on { background: var(--ink); color: var(--white); }
+    .ov { overflow-x: hidden; }
+    .ov-inner { width: 100%; max-width: 100%; overflow-x: hidden; }
+    .ov-top-row { gap: 6px; flex-wrap: nowrap; }
+    .ov-top-row .pill-btn { padding: 6px 10px; font-size: 12px; min-height: 36px; }
+    .ov-center-meta { min-width: 0; flex: 1; overflow: hidden; }
 
     /* Playlist Tray */
     .pl-tray {
@@ -501,11 +514,11 @@
       border-radius: 999px; padding: 2px 9px; font-variant-numeric: tabular-nums;
     }
     .pl-hint { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
-    .pl-chips { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; position: relative; }
+    .pl-chips { display: flex; flex-direction: column; gap: 8px; margin-bottom: 11px; position: relative; }
     .pl-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--bg); border: 2.5px solid var(--ink); border-radius: 12px;
-      padding: 9px 10px; font-size: 12.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 9px;
+      background: var(--bg); border: 2.5px solid var(--ink); border-radius: 14px;
+      padding: 13px 12px; font-size: 14px; font-weight: 900; min-height: 52px;
       cursor: grab; user-select: none; touch-action: none; position: relative; z-index: 1; will-change: transform;
     }
     .pl-row.brk { background: #f8fafc; border-style: dashed; }
@@ -515,32 +528,38 @@
       box-shadow: 0 8px 18px rgba(24,24,27,0.22), 0 4px 0 #18181b; transition: none;
     }
     .pl-row.brk.is-dragging { background: var(--cream); }
-    .drag-grip { font-size: 17px; color: var(--muted); font-weight: 900; line-height: 1; padding: 0 3px; flex-shrink: 0; }
+    .drag-grip { font-size: 20px; color: var(--muted); font-weight: 900; line-height: 1; padding: 0 4px; flex-shrink: 0; }
     .pl-num {
-      width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--white);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--white);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0;
     }
     .pl-row.brk .pl-num {
-      width: auto; padding: 0 7px; border-radius: 999px; background: var(--white); color: var(--ink);
-      border: 2px solid var(--ink); font-size: 9.5px; letter-spacing: 0.06em;
+      width: auto; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--white); color: var(--ink);
+      border: 2px solid var(--ink); font-size: 10px; letter-spacing: 0.06em;
     }
     .mini-sq {
       border: 2px solid var(--ink); background: var(--white); color: var(--ink);
-      border-radius: 8px; padding: 2px 8px; font-size: 12px; font-weight: 900;
+      border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 900;
       box-shadow: 0 2px 0 var(--ink); cursor: pointer; flex-shrink: 0;
     }
-    .pl-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .pl-actions { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
     .pl-start-btn {
-      flex: 1; min-width: 170px; border: var(--border); background: var(--blue); color: var(--ink);
-      border-radius: 14px; padding: 11px 14px; font-size: 14px; font-weight: 900;
-      box-shadow: var(--shadow); cursor: pointer;
+      flex: 1; min-width: 0; border: 2.5px solid var(--ink); background: var(--blue); color: var(--ink);
+      border-radius: 11px; padding: 7px 10px; font-size: 12px; font-weight: 900;
+      box-shadow: 0 2.5px 0 var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .pl-start-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .pl-brk-btn {
-      border: 2.5px solid var(--ink); background: var(--white); color: var(--ink);
-      border-radius: 14px; padding: 9px 11px; font-size: 12px; font-weight: 900;
-      box-shadow: var(--shadow-sm); cursor: pointer;
+      flex-shrink: 0; border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 11px; padding: 6px 8px; font-size: 11px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer; white-space: nowrap;
     }
+    /* Compact task cards ONLY during Playlist selection mode; keep normal cards roomy */
+    .pl-mode-on .card { padding: 8px 11px 8px 16px; margin-bottom: 7px; border-radius: 14px; box-shadow: 0 2.5px 0 var(--ink); cursor: pointer; }
+    .pl-mode-on .card .card-top { margin-bottom: 2px; }
+    .pl-mode-on .card .card-mat { font-size: 14px; margin-bottom: 1px; }
+    .pl-mode-on .card .card-rng { font-size: 11.5px; margin-bottom: 0; }
+    .pl-mode-on .card .go-wide { display: none; }
     .pl-mode-on .card.done { background: var(--white); opacity: 1; }
     .pl-mode-on .card.in-queue, .pl-mode-on .card.done.in-queue { background: var(--cream); }
     .q-pos-badge {
@@ -728,13 +747,16 @@
         </div>
       </div>
       <div class="top-btns">
-        <button class="pill-btn" onclick="openReceipt()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>レシート</button>
-        <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
         <button class="pill-btn" id="soundBtn" onclick="toggleSound()">無音</button>
         <button class="pill-btn" onclick="loadTasks()">更新</button>
         <button class="pill-btn" id="apiCfgBtn" onclick="openApiModal()">設定</button>
       </div>
     </header>
+
+    <div class="top-tools">
+      <button class="pill-btn" onclick="openReceipt()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>レシート</button>
+      <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
+    </div>
 
     <section class="dp-card">
       <div class="dp-top-row">
@@ -837,17 +859,6 @@
       <div class="add-sec-lbl">ステップ＆目標分（合計 <span id="addStepsTotal">15</span>分）</div>
       <div id="stepBuilderBox"></div>
       <div class="preset-row">
-        <button type="button" class="sp" onclick="setLastStepMin(1)">1分</button>
-        <button type="button" class="sp" onclick="setLastStepMin(3)">3分</button>
-        <button type="button" class="sp" onclick="setLastStepMin(5)">5分</button>
-        <button type="button" class="sp" onclick="setLastStepMin(10)">10分</button>
-        <button type="button" class="sp" onclick="setLastStepMin(15)">15分</button>
-        <button type="button" class="sp" onclick="setLastStepMin(30)">30分</button>
-        <button type="button" class="sp" onclick="setLastStepMin(60)">60分</button>
-        <button type="button" class="sp" onclick="adjLastStepMin(-5)">－5分</button>
-        <button type="button" class="sp" onclick="adjLastStepMin(-1)">－1分</button>
-        <button type="button" class="sp add-plus" onclick="adjLastStepMin(1)">＋1分</button>
-        <button type="button" class="sp add-plus" onclick="adjLastStepMin(5)">＋5分</button>
         <button type="button" class="sp add-step" onclick="addBuilderStep()">＋ステップ追加</button>
       </div>
       <div class="add-actions">
@@ -1226,6 +1237,12 @@
       loadLocalData();
       renderPendingBanner();
       if ('serviceWorker' in navigator) {
+        var swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function() {
+          if (swReloaded) return;
+          swReloaded = true;
+          window.location.reload();
+        });
         navigator.serviceWorker.register('./sw.js').catch(function() {});
       }
       try {
@@ -2910,7 +2927,7 @@
       var sBtn = document.getElementById('plStartBtn');
       sBtn.disabled = plQueue.length === 0;
       sBtn.textContent = plQueue.length
-        ? ('▶ 連続再生スタート（' + plQueue.length + '件 / ' + totalMin + '分）')
+        ? ('▶ 連続再生（' + plQueue.length + '件・' + totalMin + '分）')
         : '▶ 下のタスクをタップして追加';
 
       if (!plQueue.length) {
