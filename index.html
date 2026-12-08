@@ -495,8 +495,11 @@
     .top-tools .pill-btn { width: 100%; min-height: 40px; padding: 8px 10px; font-size: 13px; border-radius: 14px; }
     .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; }
     .pill-btn.dark-on { background: var(--ink); color: var(--white); }
-    .ov { overflow-x: hidden; }
-    .ov-inner { width: 100%; max-width: 100%; overflow-x: hidden; }
+    body.timer-open { overflow: hidden; }
+    body.timer-open .app { display: none !important; }
+    .ov { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100vw; height: 100dvh; min-height: 100vh; z-index: 200; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .ov-inner { width: 100%; max-width: 960px; }
+    .ov-inner > * { flex-shrink: 0; }
     .ov-top-row { gap: 6px; flex-wrap: nowrap; }
     .ov-top-row .pill-btn { padding: 6px 10px; font-size: 12px; min-height: 36px; }
     .ov-center-meta { min-width: 0; flex: 1; overflow: hidden; }
@@ -572,7 +575,7 @@
 
     /* Timer Track Strip & On-Demand Split Panel */
     .ov-left-grp { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .track-strip { display: none; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; }
+    .track-strip { display: none; gap: 6px; overflow-x: auto; padding: 2px 0 4px; margin-bottom: 4px; align-items: center; min-height: 36px; flex-shrink: 0; }
     .track-strip.show { display: flex; }
     .tr-pill {
       flex: 0 0 auto; border: 2px solid var(--ink); background: var(--white); color: var(--muted);
@@ -2066,7 +2069,7 @@
     }
 
     function startTask(idx) {
-      unlockAudio();
+      warmUpNoiseBuffers();
       activeTask = allTasks[idx];
       activeTaskKey = getTaskStorageKey(activeTask);
       var gEnt = getGhostEntry(getGhostKey(activeTask));
@@ -2244,6 +2247,7 @@
       var isWarn1 = rem > 0 && rem <= 60;
       var isWarn3 = rem > 60 && rem <= 180 && st.baseSec > 180;
       var isHalf = rem > 180 && rem <= st.baseSec * 0.5 && st.baseSec >= 300;
+      document.body.classList.add('timer-open');
       ov.className = 'ov show' + (darkEyeMode ? ' dark-eye' : '') + (isOver ? ' over' : (isWarn1 ? ' warn' : ''));
 
       var darkBtn = document.getElementById('darkEyeBtn');
@@ -2331,14 +2335,14 @@
       if (showElapsedMode) {
         document.getElementById('digits').textContent = fmt(st.elapsedSec);
         document.getElementById('clockSub').textContent = (isOver ? ('超過 +' + fmt(-rem)) : ('残り ' + fmt(rem))) + ' / 目標 ' + fmt(st.baseSec);
-        document.getElementById('clockModeHint').textContent = '全体時間表示中（超過前まで戻し可・タップで切替）';
+        document.getElementById('clockModeHint').textContent = '全体時間表示';
       } else {
         if (!isOver) {
           document.getElementById('digits').textContent = fmt(rem);
-          document.getElementById('clockModeHint').textContent = 'タップで全体時間表示へ';
+          document.getElementById('clockModeHint').textContent = '残り時間表示';
         } else {
           document.getElementById('digits').textContent = '+' + fmt(-rem);
-          document.getElementById('clockModeHint').textContent = '超過分のみ表示（タップで全体時間へ）';
+          document.getElementById('clockModeHint').textContent = '超過時間表示';
         }
         document.getElementById('clockSub').textContent = '経過 ' + fmt(st.elapsedSec) + ' / 目標 ' + fmt(st.baseSec);
       }
@@ -2774,6 +2778,7 @@
       document.getElementById('padOv').classList.remove('show');
       document.getElementById('lockOv').classList.remove('show');
       document.getElementById('autoBanner').classList.remove('show');
+      document.body.classList.remove('timer-open');
       document.getElementById('ov').className = 'ov';
       updateDailyProgress();
       renderTasks();
@@ -3262,6 +3267,33 @@
       renderV6TimerWidgets();
     }
 
+    var noiseBufCache = { rain: null, cafe: null }, noiseActiveType = '';
+
+    function getCachedNoiseBuffer(mode) {
+      if (!audioCtx) return null;
+      if (noiseBufCache[mode]) return noiseBufCache[mode];
+      var bufSize = audioCtx.sampleRate * 2;
+      var buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      var lastOut = 0;
+      for (var i = 0; i < bufSize; i++) {
+        var white = Math.random() * 2 - 1;
+        lastOut = mode === 'cafe' ? ((lastOut + 0.02 * white) / 1.02) : ((lastOut + 0.08 * white) / 1.08);
+        data[i] = lastOut * (mode === 'cafe' ? 3.2 : 1.6);
+      }
+      noiseBufCache[mode] = buf;
+      return buf;
+    }
+
+    function warmUpNoiseBuffers() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        getCachedNoiseBuffer('rain');
+        getCachedNoiseBuffer('cafe');
+      } catch (e) {}
+    }
+
     function setNoiseMode(mode) {
       noiseMode = mode;
       document.getElementById('nOff').className = 'n-pill' + (mode === 'off' ? ' on' : '');
@@ -3271,23 +3303,28 @@
     }
     function updateNoiseVolume(val) {
       noiseVol = (Number(val) || 0) / 100;
-      if (noiseGain && audioCtx) noiseGain.gain.setTargetAtTime(noiseVol * 0.16, audioCtx.currentTime, 0.05);
+      if (noiseGain && audioCtx && running && noiseMode !== 'off') {
+        noiseGain.gain.setTargetAtTime(noiseVol * 0.16, audioCtx.currentTime, 0.02);
+      }
     }
     function syncAmbientAudio() {
-      stopAmbientAudio();
-      if (!running || noiseMode === 'off') return;
       try {
+        if (!running || noiseMode === 'off') {
+          if (noiseGain && audioCtx) {
+            noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.02);
+          }
+          return;
+        }
         unlockAudio();
         if (!audioCtx) return;
-        var bufSize = audioCtx.sampleRate * 2;
-        var buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        var data = buf.getChannelData(0);
-        var lastOut = 0;
-        for (var i = 0; i < bufSize; i++) {
-          var white = Math.random() * 2 - 1;
-          lastOut = noiseMode === 'cafe' ? ((lastOut + 0.02 * white) / 1.02) : ((lastOut + 0.08 * white) / 1.08);
-          data[i] = lastOut * (noiseMode === 'cafe' ? 3.2 : 1.6);
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (noiseNode && noiseActiveType === noiseMode && noiseGain) {
+          noiseGain.gain.setTargetAtTime(noiseVol * 0.16, audioCtx.currentTime, 0.02);
+          return;
         }
+        stopAmbientAudio();
+        var buf = getCachedNoiseBuffer(noiseMode);
+        if (!buf) return;
         noiseNode = audioCtx.createBufferSource();
         noiseNode.buffer = buf;
         noiseNode.loop = true;
@@ -3295,15 +3332,20 @@
         noiseFilter.type = 'lowpass';
         noiseFilter.frequency.value = noiseMode === 'rain' ? 1400 : 520;
         noiseGain = audioCtx.createGain();
-        noiseGain.gain.value = noiseVol * 0.16;
+        noiseGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        noiseGain.gain.linearRampToValueAtTime(noiseVol * 0.16, audioCtx.currentTime + 0.03);
         noiseNode.connect(noiseFilter);
         noiseFilter.connect(noiseGain);
         noiseGain.connect(audioCtx.destination);
-        noiseNode.start();
+        noiseNode.start(0);
+        noiseActiveType = noiseMode;
       } catch (e) {}
     }
     function stopAmbientAudio() {
-      try { if (noiseNode) { noiseNode.stop(); noiseNode.disconnect(); noiseNode = null; } } catch (e) {}
+      try {
+        if (noiseNode) { noiseNode.stop(); noiseNode.disconnect(); noiseNode = null; }
+        noiseActiveType = '';
+      } catch (e) {}
     }
 
     function renderV6TimerWidgets() {
