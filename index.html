@@ -721,6 +721,30 @@
       height: 30px; margin: 10px 0 12px;
       background: repeating-linear-gradient(90deg, #18181b 0 2px, transparent 2px 4px, #18181b 4px 5px, transparent 5px 8px, #18181b 8px 11px, transparent 11px 13px);
     }
+    .clock-card {
+      cursor: pointer; user-select: none;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.15s ease;
+    }
+    .clock-card.is-paused {
+      background: #f4f4f5;
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .ov.dark-eye .clock-card.is-paused { background: #1e293b; }
+    .clock-card:active, .clock-card.is-pressed {
+      transform: translateY(6px) scale(0.985) !important;
+      box-shadow: 0 0 0 var(--ink) !important;
+      filter: brightness(0.96);
+    }
+    .ring-box { transition: transform 0.08s ease; }
+    .clock-card.is-pressed .ring-box { transform: scale(0.975); }
+    .mode-switch-pill {
+      margin-top: 8px; border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 999px; padding: 4px 13px; font-size: 11.5px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .ov.dark-eye .mode-switch-pill { background: #1e293b; color: #f8fafc; border-color: #64748b; }
     .v6-toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(18px);
       background: var(--ink); color: var(--white); border: 2px solid var(--yellow);
@@ -750,12 +774,12 @@
       body.timer-open { height: 100dvh; max-height: 100dvh; overflow: hidden; }
       .ov.show { height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(8px + env(safe-area-inset-bottom, 0px)); }
       .ov-inner { max-width: 100%; height: 100%; gap: 8px; overflow: hidden; }
-      .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(230px, 38%) 1fr; gap: 14px; align-items: stretch; overflow: hidden; }
-      .tm-col-left { overflow: hidden; justify-content: flex-start; min-height: 0; }
+      .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(270px, 44%) 1fr; gap: 14px; align-items: stretch; overflow: hidden; }
+      .tm-col-left { overflow: visible; justify-content: center; min-height: 0; padding-bottom: 10px; }
       .tm-col-right { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 36px; }
-      .clock-card { padding: 12px 10px; margin-bottom: 0; }
-      .ring-box { width: 192px; height: 192px; }
-      .digits { font-size: 40px; }
+      .clock-card { padding: 8px 10px; margin-bottom: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .ring-box { width: min(252px, 64dvh); height: min(252px, 64dvh); }
+      .digits { font-size: clamp(38px, 12dvh, 56px); }
       .quote-pill { display: none; }
       .adj-btn { padding: 8px 2px; min-height: 38px; font-size: 12.5px; }
       .cbtn { padding: 10px 8px; min-height: 42px; font-size: 13.5px; }
@@ -777,11 +801,13 @@
       .ov.show { height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; padding: calc(16px + env(safe-area-inset-top, 0px)) 22px calc(12px + env(safe-area-inset-bottom, 0px)); }
       .ov-inner { max-width: 1120px; height: 100%; gap: 12px; overflow: hidden; }
       .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 1fr) 1fr; gap: 20px; align-items: stretch; overflow: hidden; }
-      .tm-col-left { overflow: hidden; justify-content: flex-start; min-height: 0; }
+      .tm-col-left { overflow: visible; justify-content: center; min-height: 0; padding-bottom: 12px; }
       .tm-col-right { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 48px; }
-      .clock-card { padding: 20px 16px; }
-      .ring-box { width: 252px; height: 252px; }
-      .digits { font-size: 52px; }
+      .clock-card { padding: 16px 16px; margin-bottom: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .ring-box { width: min(316px, 48dvh); height: min(316px, 48dvh); }
+      .digits { font-size: clamp(46px, 8dvh, 66px); }
+      .clock-sub { font-size: 14px; }
+      .clock-mode-hint { font-size: 12.5px; }
     }
 
   </style>
@@ -977,8 +1003,8 @@
 
       <div class="tm-grid">
         <div class="tm-col-left">
-      <div class="clock-card">
-        <div class="ring-box" id="ringBox" onclick="toggleClockDisplayMode()">
+      <div class="clock-card" id="clockCard" onpointerdown="pressClockCard(event,true)" onpointerup="pressClockCard(event,false)" onpointercancel="pressClockCard(event,false)" onpointerleave="pressClockCard(event,false)" onclick="onClockCardClick(event)">
+        <div class="ring-box" id="ringBox">
           <svg class="ring-svg" viewBox="0 0 240 240">
             <defs>
               <mask id="ghostMask">
@@ -999,9 +1025,10 @@
             <div class="clock-mode-hint" id="clockModeHint">タップで経過表示</div>
           </div>
         </div>
+        <button type="button" class="mode-switch-pill" id="modeSwitchPill" onclick="event.stopPropagation();toggleClockDisplayMode()">残り時間表示 ⇄ 全体時間</button>
         <!-- #20 Ghost mode toggle pill (前回 / 自己ベスト / OFF) -->
-        <button type="button" class="ghost-pill" id="ghostPill" onclick="cycleGhostMode()"></button>
-        <div class="quote-pill" id="quotePill" onclick="rotateQuote()"></div>
+        <button type="button" class="ghost-pill" id="ghostPill" onclick="event.stopPropagation();cycleGhostMode()"></button>
+        <div class="quote-pill" id="quotePill" onclick="event.stopPropagation();rotateQuote()"></div>
       </div>
 
       <div class="auto-banner" id="autoBanner">
@@ -2402,17 +2429,21 @@
         gPill.style.display = 'none';
       }
 
+      var msPill = document.getElementById('modeSwitchPill');
       if (showElapsedMode) {
         document.getElementById('digits').textContent = fmt(st.elapsedSec);
         document.getElementById('clockSub').textContent = (isOver ? ('超過 +' + fmt(-rem)) : ('残り ' + fmt(rem))) + ' / 目標 ' + fmt(st.baseSec);
-        document.getElementById('clockModeHint').textContent = '全体時間表示';
+        document.getElementById('clockModeHint').textContent = running ? '全体時間（タップで停止）' : '一時停止（タップで再開）';
+        if (msPill) msPill.textContent = '全体時間表示 ⇄ 残り・超過へ';
       } else {
         if (!isOver) {
           document.getElementById('digits').textContent = fmt(rem);
-          document.getElementById('clockModeHint').textContent = '残り時間表示';
+          document.getElementById('clockModeHint').textContent = running ? 'タップで一時停止' : '一時停止（タップで再開）';
+          if (msPill) msPill.textContent = '残り時間表示 ⇄ 全体時間へ';
         } else {
           document.getElementById('digits').textContent = '+' + fmt(-rem);
-          document.getElementById('clockModeHint').textContent = '超過時間表示';
+          document.getElementById('clockModeHint').textContent = running ? '超過中（タップで停止）' : '一時停止（タップで再開）';
+          if (msPill) msPill.textContent = '超過時間表示 ⇄ 全体時間へ';
         }
         document.getElementById('clockSub').textContent = '経過 ' + fmt(st.elapsedSec) + ' / 目標 ' + fmt(st.baseSec);
       }
@@ -2763,53 +2794,75 @@
         return;
       }
       document.getElementById('pauseBtn').textContent = '再開 ▶';
-      var tSec = steps.reduce(function(a, s) { return a + s.baseSec; }, 0);
-      var sum = steps.map(function(s) { return s.label + ':' + fmt(s.elapsedSec) + '/' + fmt(s.baseSec); }).join(' | ');
-      if (activeGhostLast > 0) {
-        var gDiff = totalSec - activeGhostLast;
-        sum += ' [前回比:' + (gDiff <= 0 ? '-' : '+') + fmt(Math.abs(gDiff)) + ']';
-      }
-      if (laps.length) {
-        sum += ' 【Laps】' + laps.map(function(lp) { return lp.label + ':' + fmt(lp.splitSec); }).join(', ');
-      }
-
-      var payload = {
-        date: currentDate, timeSlot: activeTask.timeSlot, order: activeTask.order, subject: activeTask.subject,
-        materialName: activeTask.materialName, range: activeTask.range, purposeTag: activeTask.purposeTag,
-        targetSec: tSec, actualSec: totalSec, stepSummary: sum
-      };
-
       if (totalSec > 0) {
         recordGhostEntry(getGhostKey(activeTask), totalSec);
       }
 
+      var lapSuffix = laps.length
+        ? (' 【Laps】' + laps.map(function(lp) { return lp.label + ':' + fmt(lp.splitSec); }).join(', '))
+        : '';
+
+      // 複数タイマー（ステップ）がある場合は合算せず、計測した各タイマーを別々の行として記録する
+      var targetSteps = steps.length > 1
+        ? steps.map(function(s, i) { return { step: s, idx: i }; }).filter(function(o) { return o.step.elapsedSec > 0; })
+        : [{ step: steps[0], idx: 0 }];
+      if (!targetSteps.length) {
+        targetSteps = [{ step: steps[stepIdx] || steps[0], idx: stepIdx }];
+      }
+
+      var payloads = targetSteps.map(function(o, pos) {
+        var s = o.step;
+        var summary = (steps.length > 1 ? ('[' + (o.idx + 1) + '/' + steps.length + '] ') : '') +
+          s.label + ':' + fmt(s.elapsedSec) + '/' + fmt(s.baseSec);
+        if (pos === targetSteps.length - 1) {
+          if (activeGhostLast > 0) {
+            var gDiff = totalSec - activeGhostLast;
+            summary += ' [前回比:' + (gDiff <= 0 ? '-' : '+') + fmt(Math.abs(gDiff)) + ']';
+          }
+          summary += lapSuffix;
+        }
+        return {
+          date: currentDate, timeSlot: activeTask.timeSlot, order: activeTask.order, subject: activeTask.subject,
+          materialName: activeTask.materialName, range: activeTask.range, purposeTag: activeTask.purposeTag,
+          targetSec: s.baseSec, actualSec: s.elapsedSec, stepSummary: summary
+        };
+      });
+
       var btn = document.getElementById('finBtn');
-      btn.disabled = true; btn.textContent = 'シートへ保存中...';
+      btn.disabled = true; btn.textContent = payloads.length > 1 ? ('シートへ分割保存中(0/' + payloads.length + ')...') : 'シートへ保存中...';
 
       if (gasApiUrl) {
-        fetch(gasApiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          redirect: 'follow'
-        }).then(function(r) { return r.json(); })
-          .then(function(res) {
-            if (!res || !res.ok) {
-              pendingLogs.push(payload);
+        (function sendSeq(i) {
+          if (i >= payloads.length) {
+            completeLocalTask();
+            return;
+          }
+          var pl = payloads[i];
+          if (payloads.length > 1) btn.textContent = 'シートへ分割保存中(' + (i + 1) + '/' + payloads.length + ')...';
+          fetch(gasApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(pl),
+            redirect: 'follow'
+          }).then(function(r) { return r.json(); })
+            .then(function(res) {
+              if (!res || !res.ok) {
+                pendingLogs.push(pl);
+                persistPendingLogs();
+              } else if (typeof res.dailyTotalSec === 'number' && !isNaN(res.dailyTotalSec)) {
+                serverDailyTotalSec = Math.max(0, Math.floor(res.dailyTotalSec));
+              } else if (serverDailyTotalSec !== null) {
+                serverDailyTotalSec += Math.max(0, Math.floor(pl.actualSec));
+              }
+              sendSeq(i + 1);
+            }).catch(function() {
+              pendingLogs.push(pl);
               persistPendingLogs();
-            } else if (typeof res.dailyTotalSec === 'number' && !isNaN(res.dailyTotalSec)) {
-              serverDailyTotalSec = Math.max(0, Math.floor(res.dailyTotalSec));
-            } else if (serverDailyTotalSec !== null) {
-              serverDailyTotalSec += Math.max(0, Math.floor(totalSec));
-            }
-            completeLocalTask();
-          }).catch(function() {
-            pendingLogs.push(payload);
-            persistPendingLogs();
-            completeLocalTask();
-          });
+              sendSeq(i + 1);
+            });
+        })(0);
       } else {
-        pendingLogs.push(payload);
+        payloads.forEach(function(pl) { pendingLogs.push(pl); });
         persistPendingLogs();
         completeLocalTask();
       }
@@ -3428,7 +3481,18 @@
       } catch (e) {}
     }
 
+    function pressClockCard(ev, down) {
+      if (down && ev && ev.target && ev.target.closest('button, .quote-pill')) return;
+      var cc = document.getElementById('clockCard');
+      if (cc) cc.classList.toggle('is-pressed', !!down);
+    }
+    function onClockCardClick(ev) {
+      if (ev && ev.target && ev.target.closest('button, .quote-pill')) return;
+      togglePause();
+    }
     function renderV6TimerWidgets() {
+      var cc = document.getElementById('clockCard');
+      if (cc) cc.classList.toggle('is-paused', !running);
       if (!splitDrag) renderSplitPanel();
       var hb = document.getElementById('hardStopBtn');
       if (hb) hb.className = 'mode-btn' + (hardStopOn ? ' hard-on' : '');
