@@ -495,9 +495,9 @@
     .top-tools .pill-btn { width: 100%; min-height: 40px; padding: 8px 10px; font-size: 13px; border-radius: 14px; }
     .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; }
     .pill-btn.dark-on { background: var(--ink); color: var(--white); }
-    body.timer-open { overflow: hidden; }
+    body.timer-open { overflow-x: hidden; overflow-y: auto; padding-bottom: 0; }
     body.timer-open .app { display: none !important; }
-    .ov { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100vw; height: 100dvh; min-height: 100vh; z-index: 200; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .ov { position: relative; inset: auto; width: 100%; min-height: 100vh; height: auto; z-index: 200; overflow: visible; padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
     .ov-inner { width: 100%; max-width: 960px; }
     .ov-inner > * { flex-shrink: 0; }
     .ov-top-row { gap: 6px; flex-wrap: nowrap; }
@@ -2247,7 +2247,9 @@
       var isWarn1 = rem > 0 && rem <= 60;
       var isWarn3 = rem > 60 && rem <= 180 && st.baseSec > 180;
       var isHalf = rem > 180 && rem <= st.baseSec * 0.5 && st.baseSec >= 300;
+      var wasOpen = document.body.classList.contains('timer-open');
       document.body.classList.add('timer-open');
+      if (!wasOpen) { try { window.scrollTo(0, 0); } catch (e) {} }
       ov.className = 'ov show' + (darkEyeMode ? ' dark-eye' : '') + (isOver ? ' over' : (isWarn1 ? ' warn' : ''));
 
       var darkBtn = document.getElementById('darkEyeBtn');
