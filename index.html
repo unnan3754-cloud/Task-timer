@@ -86,12 +86,19 @@
     }
     .pill-btn.on { background: var(--yellow); }
 
-    /* Today's Progress Card */
+    /* Today's Progress Card + v6 1h Visual Blocks */
     .dp-card {
       background: var(--cream); border: var(--border); border-radius: 22px;
-      box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: flex-end;
+      box-shadow: var(--shadow); padding: 15px 17px; margin-bottom: 12px;
     }
+    .dp-top-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .blk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+    .blk-cell {
+      height: 18px; background: var(--white); border: 2.5px solid var(--ink); border-radius: 999px;
+      overflow: hidden; position: relative; box-shadow: 0 2px 0 var(--ink);
+    }
+    .blk-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--green); transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .blk-plan { position: absolute; top: 0; bottom: 0; background: #f87171; transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .dp-lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     .dp-val { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .dp-right { text-align: right; }
@@ -143,13 +150,16 @@
       box-shadow: var(--shadow-sm); cursor: pointer; text-align: center;
       display: flex; align-items: center; justify-content: center; gap: 3px;
     }
-    .tab.on { background: var(--yellow); }
-    .tab.all-done { background: #dcfce7; }
+    .tab.on { background: var(--ink); color: var(--white); }
+    .tab.all-done { background: var(--white); color: var(--muted); }
+    .tab.on.all-done { background: var(--ink); color: var(--white); }
     .tab-bdg {
-      display: inline-block; background: var(--ink); color: var(--white);
+      display: inline-block; background: rgba(24,24,27,0.1); color: var(--ink);
       border-radius: 999px; padding: 0 6px; font-size: 10.5px; font-weight: 900; line-height: 1.45;
     }
-    .tab-bdg.done { background: #16a34a; }
+    .tab.on .tab-bdg { background: rgba(255,255,255,0.22); color: var(--white); }
+    .tab-bdg.done { background: rgba(24,24,27,0.1); color: var(--muted); }
+    .tab.on .tab-bdg.done { background: rgba(255,255,255,0.22); color: var(--white); }
 
     /* Add Task Trigger + Drawer (#13 Recent history, #16 Target slot) */
     .add-trigger {
@@ -470,6 +480,233 @@
       box-shadow: 0 6px 14px rgba(0,0,0,0.28); transform: translate(-50%, -120%);
       display: none;
     }
+
+    /* ===== v6 Upgrades: SVG Icons, On-Demand Playlist, Split Slider, Hard Stop, Lap Pad, White Noise, Receipt ===== */
+    .v6-ico { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .top { flex-wrap: wrap; }
+    .top-btns { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .pill-btn.dark-on { background: var(--ink); color: var(--white); }
+
+    /* Playlist Tray */
+    .pl-tray {
+      display: none; background: var(--white); border: var(--border); border-radius: 20px;
+      box-shadow: var(--shadow); padding: 13px 14px; margin-bottom: 12px;
+    }
+    .pl-tray.show { display: block; }
+    .pl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .pl-title { font-size: 14px; font-weight: 900; }
+    .pl-eta {
+      font-size: 11px; font-weight: 900; background: var(--cream); border: 2px solid var(--ink);
+      border-radius: 999px; padding: 2px 9px; font-variant-numeric: tabular-nums;
+    }
+    .pl-hint { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .pl-chips { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; position: relative; }
+    .pl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 2.5px solid var(--ink); border-radius: 12px;
+      padding: 9px 10px; font-size: 12.5px; font-weight: 800;
+      cursor: grab; user-select: none; touch-action: none; position: relative; z-index: 1; will-change: transform;
+    }
+    .pl-row.brk { background: #f8fafc; border-style: dashed; }
+    .pl-row.smooth-shift { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .pl-row.is-dragging {
+      cursor: grabbing; z-index: 30; background: var(--yellow);
+      box-shadow: 0 8px 18px rgba(24,24,27,0.22), 0 4px 0 #18181b; transition: none;
+    }
+    .pl-row.brk.is-dragging { background: var(--cream); }
+    .drag-grip { font-size: 17px; color: var(--muted); font-weight: 900; line-height: 1; padding: 0 3px; flex-shrink: 0; }
+    .pl-num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--white);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex-shrink: 0;
+    }
+    .pl-row.brk .pl-num {
+      width: auto; padding: 0 7px; border-radius: 999px; background: var(--white); color: var(--ink);
+      border: 2px solid var(--ink); font-size: 9.5px; letter-spacing: 0.06em;
+    }
+    .mini-sq {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 8px; padding: 2px 8px; font-size: 12px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer; flex-shrink: 0;
+    }
+    .pl-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .pl-start-btn {
+      flex: 1; min-width: 170px; border: var(--border); background: var(--blue); color: var(--ink);
+      border-radius: 14px; padding: 11px 14px; font-size: 14px; font-weight: 900;
+      box-shadow: var(--shadow); cursor: pointer;
+    }
+    .pl-start-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pl-brk-btn {
+      border: 2.5px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 14px; padding: 9px 11px; font-size: 12px; font-weight: 900;
+      box-shadow: var(--shadow-sm); cursor: pointer;
+    }
+    .pl-mode-on .card.done { background: var(--white); opacity: 1; }
+    .pl-mode-on .card.in-queue, .pl-mode-on .card.done.in-queue { background: var(--cream); }
+    .q-pos-badge {
+      display: none; min-width: 26px; height: 26px; border-radius: 50%;
+      border: 2.5px solid var(--ink); background: var(--yellow); color: var(--ink);
+      font-size: 12px; font-weight: 900; align-items: center; justify-content: center;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+    .pl-mode-on .q-pos-badge.show { display: inline-flex; }
+
+    /* Timer Track Strip & On-Demand Split Panel */
+    .ov-left-grp { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .track-strip { display: none; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; }
+    .track-strip.show { display: flex; }
+    .tr-pill {
+      flex: 0 0 auto; border: 2px solid var(--ink); background: var(--white); color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 900;
+    }
+    .tr-pill.on { background: var(--blue); color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+    .tr-pill.brk.on { background: var(--green); }
+    .tr-pill.done { background: #e4e4e7; text-decoration: line-through; }
+
+    .split-bar {
+      display: none; background: var(--white); border: 2.5px solid var(--ink); border-radius: 16px;
+      box-shadow: var(--shadow-sm); padding: 10px 12px; margin-bottom: 10px; color: var(--ink);
+    }
+    .split-bar.show { display: block; }
+    .split-bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 900; margin-bottom: 7px; }
+    .split-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sp-chip {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 10px; padding: 6px 4px; font-size: 11.5px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .sp-chip.on { background: var(--ink); color: var(--white); }
+    .split-slider-wrap { margin-top: 10px; padding: 6px 14px 2px; user-select: none; touch-action: none; }
+    .split-track {
+      position: relative; width: 100%; height: 34px;
+      border: 2.5px solid var(--ink); border-radius: 12px;
+      background: var(--white); box-shadow: 0 2px 0 var(--ink);
+    }
+    .split-seg-wrap { position: absolute; inset: 0; display: flex; border-radius: 9px; overflow: hidden; }
+    .split-seg {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 900; font-variant-numeric: tabular-nums;
+      overflow: hidden; white-space: nowrap; pointer-events: none; color: var(--ink);
+    }
+    .split-seg:nth-child(1) { background: var(--cream); }
+    .split-seg:nth-child(2) { background: #e0f2fe; }
+    .split-seg:nth-child(3) { background: #dcfce7; }
+    .split-handle {
+      position: absolute; top: -5px; bottom: -5px; width: 22px; transform: translateX(-50%);
+      background: var(--white); border: 2.5px solid var(--ink); border-radius: 999px;
+      box-shadow: 0 3px 0 var(--ink); cursor: ew-resize; z-index: 10;
+      display: flex; align-items: center; justify-content: center; touch-action: none;
+    }
+    .split-handle::after { content: ""; width: 4px; height: 14px; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+    .split-handle.active { background: var(--yellow); transform: translateX(-50%) scale(1.06); }
+
+    /* Mode Bar (Hard Stop + Full-Screen Lap Pad) & White Noise Bar */
+    .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 9px; }
+    .mode-btn {
+      border: 2.5px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 14px; padding: 9px 10px; font-size: 12px; font-weight: 900;
+      box-shadow: var(--shadow-sm); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .mode-left { display: inline-flex; align-items: center; gap: 5px; }
+    .mode-dot {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.04em;
+      padding: 2px 7px; border-radius: 999px; border: 1.5px solid var(--ink); background: #f4f4f5; color: var(--muted);
+    }
+    .mode-btn.hard-on { background: #18181b; color: #ffffff; }
+    .mode-btn.hard-on .mode-dot { background: #ef4444; color: #ffffff; border-color: #ef4444; }
+
+    .noise-bar {
+      background: var(--white); border: 2.5px solid var(--ink); border-radius: 16px;
+      box-shadow: var(--shadow-sm); padding: 8px 11px; margin-bottom: 10px; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .noise-pills { display: flex; gap: 5px; align-items: center; }
+    .n-pill {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 900; cursor: pointer;
+    }
+    .n-pill.on { background: var(--green); }
+
+    /* Auto-Advance & Up Next */
+    .auto-banner {
+      display: none; background: var(--yellow); border: var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 11px; color: var(--ink);
+    }
+    .auto-banner.show { display: block; }
+    .auto-msg { font-size: 13.5px; font-weight: 900; margin-bottom: 8px; }
+    .auto-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .up-next-card {
+      background: var(--white); border: var(--border); border-radius: 18px; color: var(--ink);
+      box-shadow: var(--shadow-sm); padding: 11px 14px; margin-top: 10px;
+      display: none; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .up-next-card.show { display: flex; }
+
+    /* Full-Screen Tap Lap Pad */
+    .pad-ov {
+      position: fixed; inset: 0; z-index: 260; background: #18181b; color: #fefce8;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; user-select: none; cursor: pointer; transition: background 0.12s ease;
+    }
+    .pad-ov.show { display: flex; }
+    .pad-ov.flash { background: #27272a; }
+    .pad-exit {
+      position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; z-index: 265;
+      border: 2.5px solid #fefce8; background: #18181b; color: #fefce8;
+      border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .pad-digits { font-size: 72px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+    .pad-hint { font-size: 14px; font-weight: 800; color: var(--yellow); margin-top: 14px; }
+    .pad-last {
+      margin-top: 22px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.22);
+      border-radius: 16px; padding: 10px 18px; font-size: 13px; font-weight: 800; text-align: center;
+    }
+
+    /* Hard Stop TIME UP Lock */
+    .lock-ov {
+      position: fixed; inset: 0; z-index: 270; background: rgba(24,24,27,0.88);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .lock-ov.show { display: flex; }
+    .lock-card {
+      width: 100%; max-width: 400px; background: var(--red); border: 4px solid var(--ink);
+      border-radius: 26px; box-shadow: 0 8px 0 var(--ink); padding: 24px 20px; text-align: center; color: var(--ink);
+    }
+    .lock-title { font-size: 32px; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .lock-sub { font-size: 13px; font-weight: 900; margin-bottom: 16px; }
+
+    /* Study Receipt Modal */
+    .rcp-ov {
+      position: fixed; inset: 0; z-index: 250; background: rgba(24,24,27,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+    }
+    .rcp-ov.show { display: flex; }
+    .rcp-paper {
+      width: 100%; max-width: 380px; background: #fffdf7; color: var(--ink);
+      border: var(--border); border-radius: 18px; box-shadow: 0 8px 0 var(--ink);
+      padding: 18px 18px 16px; font-family: ui-monospace, "SF Mono", "Hiragino Sans", monospace;
+    }
+    .rcp-head { text-align: center; border-bottom: 2.5px dashed var(--ink); padding-bottom: 10px; margin-bottom: 10px; }
+    .rcp-store { font-size: 16px; font-weight: 900; letter-spacing: 0.08em; }
+    .rcp-date { font-size: 11px; color: var(--muted); font-weight: 800; margin-top: 2px; }
+    .rcp-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; padding: 4px 0; }
+    .rcp-total {
+      border-top: 2.5px dashed var(--ink); border-bottom: 2.5px dashed var(--ink);
+      padding: 10px 0; margin: 10px 0; display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 18px; font-weight: 900;
+    }
+    .rcp-barcode {
+      height: 30px; margin: 10px 0 12px;
+      background: repeating-linear-gradient(90deg, #18181b 0 2px, transparent 2px 4px, #18181b 4px 5px, transparent 5px 8px, #18181b 8px 11px, transparent 11px 13px);
+    }
+    .v6-toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: var(--ink); color: var(--white); border: 2px solid var(--yellow);
+      border-radius: 999px; padding: 9px 16px; font-size: 12px; font-weight: 900;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 300;
+    }
+    .v6-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -491,21 +728,26 @@
         </div>
       </div>
       <div class="top-btns">
-        <button class="pill-btn" id="apiCfgBtn" onclick="openApiModal()">設定</button>
+        <button class="pill-btn" onclick="openReceipt()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>レシート</button>
+        <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
         <button class="pill-btn" id="soundBtn" onclick="toggleSound()">無音</button>
         <button class="pill-btn" onclick="loadTasks()">更新</button>
+        <button class="pill-btn" id="apiCfgBtn" onclick="openApiModal()">設定</button>
       </div>
     </header>
 
     <section class="dp-card">
-      <div>
-        <div class="dp-lbl">きょうの進捗</div>
-        <div class="dp-val" id="dpCount">0 / 0 完了</div>
+      <div class="dp-top-row">
+        <div>
+          <div class="dp-lbl">きょうの進捗</div>
+          <div class="dp-val" id="dpCount">0 / 0 完了</div>
+        </div>
+        <div class="dp-right">
+          <div class="dp-lbl">累計計測</div>
+          <div class="dp-val" id="dpTotal">00:00</div>
+        </div>
       </div>
-      <div class="dp-right">
-        <div class="dp-lbl">累計計測</div>
-        <div class="dp-val" id="dpTotal">00:00</div>
-      </div>
+      <div class="blk-grid" id="blkGrid" aria-label="1時間ブロック進捗"></div>
     </section>
 
     <!-- Time-Limit Countdown Banner (#2 ETA + ±30m adjust) -->
@@ -532,6 +774,21 @@
     <section class="pending-banner" id="pendingBanner">
       <span id="pendingTxt">未送信の記録が 0件あります</span>
       <button class="pill-btn" id="flushBtn" onclick="flushPendingLogs()">今すぐ送信</button>
+    </section>
+
+    <!-- v6 On-Demand Continuous Playlist Tray -->
+    <section class="pl-tray" id="plTray">
+      <div class="pl-head">
+        <div class="pl-title">連続再生プレイリスト</div>
+        <span class="pl-eta" id="plEtaChip">キュー空</span>
+      </div>
+      <div class="pl-hint">下のタスクをタップで追加・解除。行を上下にドラッグして順番を入れ替えられます。</div>
+      <div class="pl-chips" id="plChips"></div>
+      <div class="pl-actions">
+        <button type="button" class="pl-start-btn" id="plStartBtn" onclick="startPlaylist()" disabled>▶ 下のタスクをタップして追加</button>
+        <button type="button" class="pl-brk-btn" onclick="addPlBreak(3)">＋3分休憩</button>
+        <button type="button" class="pl-brk-btn" onclick="addPlBreak(5)">＋5分休憩</button>
+      </div>
     </section>
 
     <!-- #1 Slot Tabs with Unfinished Count Badges & All-Done Color -->
@@ -619,12 +876,50 @@
   <section class="ov" id="ov">
     <div class="ov-inner">
       <div class="ov-top-row">
-        <button class="pill-btn" onclick="closeTimer()">閉じる</button>
+        <div class="ov-left-grp">
+          <button class="pill-btn" onclick="closeTimer()">閉じる</button>
+          <button class="pill-btn" id="splitToggleBtn" onclick="toggleSplitPanel()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="12" y1="4" x2="12" y2="20"/></svg>分割</button>
+        </div>
         <div class="ov-center-meta">
           <div class="ov-sub" id="tSub"></div>
           <div class="ov-mat" id="tMat"></div>
         </div>
         <button class="pill-btn" onclick="resetCurrentTimer()">リセット</button>
+      </div>
+
+      <div class="track-strip" id="trackStrip"></div>
+
+      <div class="split-bar" id="splitBar">
+        <div class="split-bar-head">
+          <span>タイマー分割</span>
+          <span id="splitModeLbl" style="color:var(--muted);">分割なし</span>
+        </div>
+        <div class="split-pills" id="splitPills"></div>
+        <div class="split-slider-wrap" id="splitSliderWrap" style="display:none;"></div>
+      </div>
+
+      <div class="mode-bar">
+        <button type="button" class="mode-btn" id="hardStopBtn" onclick="toggleHardStop()">
+          <span class="mode-left"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></svg>時間切れ停止</span>
+          <span class="mode-dot" id="hardStopDot">OFF</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="openLapPad()">
+          <span class="mode-left"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>ラップパッド</span>
+          <span class="mode-dot">全画面</span>
+        </button>
+      </div>
+
+      <div class="noise-bar">
+        <div class="noise-pills">
+          <svg class="v6-ico" style="margin-right:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+          <button type="button" class="n-pill on" id="nOff" onclick="setNoiseMode('off')">OFF</button>
+          <button type="button" class="n-pill" id="nRain" onclick="setNoiseMode('rain')">雨音</button>
+          <button type="button" class="n-pill" id="nCafe" onclick="setNoiseMode('cafe')">カフェ</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;">
+          <span>音量</span>
+          <input type="range" id="noiseVol" min="0" max="100" value="35" style="width:74px;" oninput="updateNoiseVolume(this.value)" />
+        </div>
       </div>
 
       <!-- #24 Wake Lock Badge + Dark Eye Toggle -->
@@ -662,6 +957,14 @@
         <div class="quote-pill" id="quotePill" onclick="rotateQuote()"></div>
       </div>
 
+      <div class="auto-banner" id="autoBanner">
+        <div class="auto-msg" id="autoMsg">5秒後に次のタスクへ自動で切り替わります...</div>
+        <div class="auto-btns">
+          <button type="button" class="cbtn" onclick="extendPlaylistTrack(300)">＋5分延長</button>
+          <button type="button" class="cbtn cbtn-fin" style="margin:0;" onclick="advancePlaylistAfterSave()">今すぐ次へ ▶</button>
+        </div>
+      </div>
+
       <div class="adj-row">
         <button class="adj-btn" onclick="adj(-60)">-1分</button>
         <button class="adj-btn" onclick="adj(-10)">-10秒</button>
@@ -680,6 +983,14 @@
       </div>
 
       <button class="cbtn cbtn-fin" id="finBtn" onclick="finishAndSave()">完了してシートへ記録 ✓</button>
+
+      <div class="up-next-card" id="upNextCard">
+        <div>
+          <div style="font-size:10.5px;font-weight:800;color:var(--muted);">UP NEXT</div>
+          <div style="font-size:13.5px;font-weight:900;" id="upNextName">次のタスク</div>
+        </div>
+        <button type="button" class="mini-sq" onclick="skipPlaylistTrack()">スキップ ⏭</button>
+      </div>
 
       <section class="lap-card">
         <div class="lap-card-head">
@@ -730,6 +1041,49 @@
   </div>
 
   <script id="init-data" type="application/json">{}</script>
+
+  <!-- Full-Screen Tap Lap Pad -->
+  <div class="pad-ov" id="padOv" onclick="onPadTap(event)">
+    <button type="button" class="pad-exit" onclick="closeLapPad(event)">パッド解除 ×</button>
+    <div style="font-size:13px;font-weight:800;opacity:0.75;margin-bottom:8px;" id="padTitle"></div>
+    <div class="pad-digits" id="padDigits">00:00</div>
+    <div class="pad-hint">画面のどこをタップしてもラップ記録</div>
+    <div class="pad-last" id="padLast">まだラップはありません</div>
+  </div>
+
+  <!-- Hard Stop TIME UP Lock -->
+  <div class="lock-ov" id="lockOv">
+    <div class="lock-card">
+      <div class="lock-title">TIME UP</div>
+      <div class="lock-sub" id="lockSub">時間切れのため計測を終了しました</div>
+      <div style="background:var(--white);border:2.5px solid var(--ink);border-radius:14px;padding:12px;margin-bottom:14px;font-size:13px;font-weight:900;" id="lockSummary"></div>
+      <button type="button" class="cbtn cbtn-fin" style="width:100%;margin:0;" onclick="finishFromHardStop()">記録して終了 ✓</button>
+    </div>
+  </div>
+
+  <!-- Study Receipt Modal -->
+  <div class="rcp-ov" id="rcpOv" onclick="closeReceiptBg(event)">
+    <div class="rcp-paper">
+      <div class="rcp-head">
+        <div class="rcp-store">STUDY RECEIPT</div>
+        <div class="rcp-date" id="rcpDate">本日の学習記録</div>
+      </div>
+      <div id="rcpItems"></div>
+      <div class="rcp-total">
+        <span>TOTAL</span>
+        <span id="rcpTotalVal">00:00</span>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;line-height:1.6;" id="rcpStats"></div>
+      <div class="rcp-barcode" aria-hidden="true"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="pill-btn" onclick="copyReceiptText()">コピー</button>
+        <button type="button" class="pill-btn on" onclick="closeReceipt()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="v6-toast" id="v6Toast"></div>
+
   <script>
     window.onerror = function(msg, src, line) {
       var b = document.getElementById('errBox');
@@ -1411,6 +1765,7 @@
       }
       document.getElementById('dpCount').textContent = doneCount + ' / ' + total + ' 完了';
       document.getElementById('dpTotal').textContent = fmtDailyTotal(totalActual);
+      renderHourBlocks(totalActual);
     }
 
     function getSubjColor(subj) {
@@ -1510,10 +1865,30 @@
       rngEl.textContent = (t.range ? t.range + ' ' : '') + '(目標 ' + fmt(totalGoalSec) + ')';
       card.appendChild(rngEl);
 
+      var qPos = plQueue.findIndex(function(q) { return q.taskKey === key; });
+      if (qPos >= 0) card.classList.add('in-queue');
+      var qBdg = document.createElement('span');
+      qBdg.className = 'q-pos-badge' + (qPos >= 0 ? ' show' : '');
+      qBdg.textContent = qPos >= 0 ? String(qPos + 1) : '';
+      topRow.lastChild.appendChild(qBdg);
+
+      card.onclick = function(ev) {
+        if (ev.target && ev.target.closest('.del-btn')) return;
+        if (playlistMode) {
+          toggleTaskInPlaylist(t, key, totalGoalSec);
+        }
+      };
+
       var btn = document.createElement('button');
       btn.className = 'go-wide' + (hasWip ? ' wip' : (t.completed ? ' done' : ''));
-      btn.textContent = hasWip ? '続きから ▶' : (t.completed ? '再計測 ▶' : '開始 ▶');
-      btn.onclick = function() { startTask(idx); };
+      btn.textContent = playlistMode
+        ? (qPos >= 0 ? ('✓ プレイリスト #' + (qPos + 1) + '（タップで解除）') : '＋ プレイリストへ追加')
+        : (hasWip ? '続きから ▶' : (t.completed ? '再計測 ▶' : '開始 ▶'));
+      btn.onclick = function(ev) {
+        ev.stopPropagation();
+        if (playlistMode) toggleTaskInPlaylist(t, key, totalGoalSec);
+        else startTask(idx);
+      };
       card.appendChild(btn);
 
       return card;
@@ -1713,8 +2088,19 @@
       var fb = document.getElementById('finBtn');
       fb.disabled = false; fb.textContent = '完了してシートへ記録 ✓';
 
+      splitPanelOpen = false;
+      splitMode = '1';
+      splitCuts = [];
+      hardLocked = false;
+      clearInterval(plAutoTimer);
+      var ab = document.getElementById('autoBanner');
+      if (ab) ab.classList.remove('show');
+      var lo = document.getElementById('lockOv');
+      if (lo) lo.classList.remove('show');
+
       saveCurrentState();
       renderLaps(); updStep(); renderClock(); renderFloatingBar(); reqWake();
+      syncAmbientAudio();
       clearInterval(tick); tick = setInterval(onTick, 250);
     }
 
@@ -1760,6 +2146,7 @@
     }
 
     function adj(deltaSec) {
+      if (hardLocked || !steps[stepIdx]) return;
       var st = steps[stepIdx];
       var isOver = st.elapsedSec > st.baseSec;
       if (isOver) st.overLocked = true;
@@ -1785,6 +2172,12 @@
         }
       }
       if (st.elapsedSec <= st.baseSec) st.alerted = false;
+      if (hardStopOn && st.elapsedSec >= st.baseSec && stepIdx === steps.length - 1) {
+        st.elapsedSec = st.baseSec;
+        totalSec = steps.reduce(function(a, s) { return a + (Number(s.elapsedSec) || 0); }, 0);
+        triggerHardStop();
+        return;
+      }
       totalSec = steps.reduce(function(a, s) { return a + (Number(s.elapsedSec) || 0); }, 0);
       if (lastLapTotalSec > totalSec) lastLapTotalSec = totalSec;
       saveCurrentState();
@@ -1792,13 +2185,36 @@
     }
 
     function onTick() {
-      if (!running) return;
+      if (!running || hardLocked) return;
       var diff = Math.floor((Date.now() - lastMs) / 1000);
       if (diff <= 0) return;
       lastMs += diff * 1000;
-      steps[stepIdx].elapsedSec += diff;
-      if (steps[stepIdx].elapsedSec > steps[stepIdx].baseSec) steps[stepIdx].overLocked = true;
+      var st = steps[stepIdx];
+      var prev = st.elapsedSec;
+      st.elapsedSec += diff;
       totalSec += diff;
+      if (prev < st.baseSec && st.elapsedSec >= st.baseSec) {
+        if (hardStopOn) {
+          var excess = st.elapsedSec - st.baseSec;
+          st.elapsedSec = st.baseSec;
+          totalSec = Math.max(0, totalSec - excess);
+          if (stepIdx < steps.length - 1) {
+            stepIdx++;
+            updStep();
+            showV6Toast('次の区切りへ自動移行しました');
+          } else {
+            triggerHardStop();
+            return;
+          }
+        } else {
+          st.overLocked = true;
+          if (playlistActive && stepIdx === steps.length - 1 && plRunIdx < plRunList.length - 1) {
+            triggerPlAutoBanner();
+          }
+        }
+      } else if (st.elapsedSec > st.baseSec) {
+        st.overLocked = true;
+      }
       saveCurrentState();
       renderClock();
     }
@@ -1911,6 +2327,7 @@
       }
 
       if (isOver && !st.alerted) { st.alerted = true; beep(); }
+          renderV6TimerWidgets();
     }
 
     // ---- Laps (#27 Undo last lap + iPhone Touch Drag & Tap Swap Fix) ----
@@ -2233,15 +2650,27 @@
     }
 
     function togglePause() {
+      if (hardLocked) return;
+      clearInterval(plAutoTimer);
+      var ab = document.getElementById('autoBanner');
+      if (ab) ab.classList.remove('show');
       running = !running;
       document.getElementById('pauseBtn').textContent = running ? '一時停止' : '再開 ▶';
       if (running) { lastMs = Date.now(); reqWake(); clearInterval(tick); tick = setInterval(onTick, 250); } else { relWake(); }
+      syncAmbientAudio();
       saveCurrentState();
       renderClock();
     }
 
     function finishAndSave() {
-      running = false; clearInterval(tick); relWake();
+      running = false; clearInterval(tick); clearInterval(plAutoTimer); relWake(); stopAmbientAudio();
+      document.getElementById('autoBanner').classList.remove('show');
+      document.getElementById('lockOv').classList.remove('show');
+      hardLocked = false;
+      if (activeTask && activeTask.isBreak) {
+        completeLocalTask();
+        return;
+      }
       document.getElementById('pauseBtn').textContent = '再開 ▶';
       var tSec = steps.reduce(function(a, s) { return a + s.baseSec; }, 0);
       var sum = steps.map(function(s) { return s.label + ':' + fmt(s.elapsedSec) + '/' + fmt(s.baseSec); }).join(' | ');
@@ -2296,10 +2725,22 @@
     }
 
     function completeLocalTask() {
-      activeTask.completed = true;
-      activeTask.lastActualSec = (Number(activeTask.lastActualSec) || 0) + totalSec;
-      if (activeTask.isCustom) persistCustomTasks();
-      clearTaskState(activeTaskKey);
+      if (activeTask && !activeTask.isBreak) {
+        activeTask.completed = true;
+        activeTask.lastActualSec = (Number(activeTask.lastActualSec) || 0) + totalSec;
+        if (activeTask.isCustom) persistCustomTasks();
+        clearTaskState(activeTaskKey);
+      }
+      if (playlistActive && plRunIdx < plRunList.length - 1) {
+        plRunIdx++;
+        updateDailyProgress();
+        updateClosingBanner();
+        renderPendingBanner();
+        renderSlotTabs();
+        launchPlaylistTrackAt(plRunIdx);
+        return;
+      }
+      playlistActive = false;
       closeTimer();
       updateDailyProgress();
       updateClosingBanner();
@@ -2310,9 +2751,14 @@
     }
 
     function closeTimer() {
-      if (activeTask && totalSec > 0) saveCurrentState();
-      running = false; clearInterval(tick); relWake();
+      if (activeTask && !activeTask.isBreak && totalSec > 0) saveCurrentState();
+      running = false; clearInterval(tick); clearInterval(plAutoTimer); relWake(); stopAmbientAudio();
+      playlistActive = false; padOpen = false; hardLocked = false; splitPanelOpen = false;
+      document.getElementById('padOv').classList.remove('show');
+      document.getElementById('lockOv').classList.remove('show');
+      document.getElementById('autoBanner').classList.remove('show');
       document.getElementById('ov').className = 'ov';
+      updateDailyProgress();
       renderTasks();
       renderFloatingBar();
     }
@@ -2362,6 +2808,579 @@
       return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
     }
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    // ===== v6 Features: 1h Blocks, On-Demand Playlist, Split Slider, Hard Stop, Lap Pad, White Noise, Receipt =====
+    var playlistMode = false, plQueue = [], plDragCtx = null;
+    var playlistActive = false, plRunList = [], plRunIdx = 0, plAutoSec = 0, plAutoTimer = null;
+    var splitPanelOpen = false, splitMode = '1', splitCuts = [], splitDrag = null;
+    var hardStopOn = false, hardLocked = false, padOpen = false;
+    var noiseMode = 'off', noiseVol = 0.35, noiseNode = null, noiseGain = null, noiseFilter = null;
+
+    function showV6Toast(msg) {
+      var el = document.getElementById('v6Toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._v6ToastId);
+      window._v6ToastId = setTimeout(function() { el.classList.remove('show'); }, 2200);
+    }
+
+    function getPlannedPlSec() {
+      return plQueue.reduce(function(acc, q) { return acc + (q.isBreak ? 0 : (Number(q.goalSec) || 0)); }, 0);
+    }
+
+    function renderHourBlocks(totalActualSec) {
+      var grid = document.getElementById('blkGrid');
+      if (!grid) return;
+      var plannedSec = playlistMode ? getPlannedPlSec() : 0;
+      var projectedSec = totalActualSec + plannedSec;
+      var fullBlocks = Math.floor(totalActualSec / 3600);
+      var slots = Math.max(5, fullBlocks + 1, Math.ceil(projectedSec / 3600));
+      grid.style.gridTemplateColumns = 'repeat(' + slots + ', 1fr)';
+      var out = '';
+      for (var i = 0; i < slots; i++) {
+        var bStart = i * 3600, bEnd = (i + 1) * 3600;
+        var actIn = Math.max(0, Math.min(3600, totalActualSec - bStart));
+        var actPct = (actIn / 3600) * 100;
+        var pStart = Math.max(bStart, totalActualSec);
+        var pEnd = Math.min(bEnd, projectedSec);
+        var pIn = Math.max(0, pEnd - pStart);
+        var pLeft = ((pStart - bStart) / 3600) * 100;
+        var pWidth = (pIn / 3600) * 100;
+        out += '<div class="blk-cell"><div class="blk-fill" style="width:' + actPct.toFixed(1) + '%"></div>' +
+          (pWidth > 0 ? '<div class="blk-plan" style="left:' + pLeft.toFixed(1) + '%;width:' + pWidth.toFixed(1) + '%"></div>' : '') +
+        '</div>';
+      }
+      grid.innerHTML = out;
+    }
+
+    // ---- On-Demand Playlist ----
+    function togglePlaylistMode() {
+      playlistMode = !playlistMode;
+      document.getElementById('plTray').className = 'pl-tray' + (playlistMode ? ' show' : '');
+      var appEl = document.querySelector('.app');
+      if (appEl) appEl.classList.toggle('pl-mode-on', playlistMode);
+      var btn = document.getElementById('plToggleBtn');
+      if (btn) btn.className = 'pill-btn' + (playlistMode ? ' dark-on' : '');
+      renderPlaylistTray();
+      updateDailyProgress();
+      renderTasks();
+    }
+
+    function toggleTaskInPlaylist(t, key, goalSec) {
+      var idx = plQueue.findIndex(function(q) { return q.taskKey === key; });
+      if (idx >= 0) {
+        plQueue.splice(idx, 1);
+      } else {
+        plQueue.push({
+          qid: 'Q' + Date.now() + Math.random(),
+          taskKey: key,
+          title: (t.materialName || '') + (t.range ? (' ' + t.range) : ''),
+          goalSec: Math.max(60, Number(goalSec) || 900),
+          isBreak: false
+        });
+      }
+      renderPlaylistTray();
+      updateDailyProgress();
+      renderTasks();
+    }
+
+    function addPlBreak(min) {
+      plQueue.push({ qid: 'B' + Date.now(), taskKey: null, title: '小休憩（' + min + '分）', goalSec: min * 60, isBreak: true });
+      renderPlaylistTray();
+    }
+
+    function removePlItem(ev, i) {
+      ev.stopPropagation();
+      plQueue.splice(i, 1);
+      renderPlaylistTray();
+      updateDailyProgress();
+      renderTasks();
+    }
+
+    function renderPlaylistTray() {
+      var box = document.getElementById('plChips');
+      if (!box) return;
+      var totalMin = Math.round(plQueue.reduce(function(a, q) { return a + q.goalSec; }, 0) / 60);
+      var now = new Date();
+      var etaM = (now.getHours() * 60 + now.getMinutes() + totalMin) % 1440;
+      document.getElementById('plEtaChip').textContent = plQueue.length
+        ? ('合計 ' + totalMin + '分 → ' + ('0' + Math.floor(etaM / 60)).slice(-2) + ':' + ('0' + (etaM % 60)).slice(-2) + '終了')
+        : 'キュー空';
+      var sBtn = document.getElementById('plStartBtn');
+      sBtn.disabled = plQueue.length === 0;
+      sBtn.textContent = plQueue.length
+        ? ('▶ 連続再生スタート（' + plQueue.length + '件 / ' + totalMin + '分）')
+        : '▶ 下のタスクをタップして追加';
+
+      if (!plQueue.length) {
+        box.innerHTML = '<div style="font-size:12px;font-weight:800;color:var(--muted);text-align:center;padding:8px;">下のタスクをタップするとここに追加されます</div>';
+        return;
+      }
+      box.innerHTML = plQueue.map(function(q, i) {
+        var m = Math.round(q.goalSec / 60);
+        return '<div class="pl-row' + (q.isBreak ? ' brk' : '') + '" data-idx="' + i + '">' +
+          '<div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">' +
+            '<span class="drag-grip">≡</span>' +
+            '<span class="pl-num">' + (q.isBreak ? 'REST' : (i + 1)) + '</span>' +
+            '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(q.title) + '</span>' +
+            '<span style="color:var(--muted);font-size:11px;flex-shrink:0;">' + m + '分</span>' +
+          '</div>' +
+          '<button type="button" class="mini-sq" onclick="removePlItem(event,' + i + ')">×</button>' +
+        '</div>';
+      }).join('');
+      bindSmoothPlDrag();
+    }
+
+    function bindSmoothPlDrag() {
+      var container = document.getElementById('plChips');
+      var rows = Array.prototype.slice.call(container.querySelectorAll('.pl-row'));
+      rows.forEach(function(row, idx) {
+        row.addEventListener('pointerdown', function(e) {
+          if (e.target && e.target.closest('button')) return;
+          e.preventDefault();
+          row.setPointerCapture(e.pointerId);
+          var stride = rows.length > 1 ? (rows[1].offsetTop - rows[0].offsetTop) : (row.offsetHeight + 6);
+          rows.forEach(function(r, i) { if (i !== idx) r.classList.add('smooth-shift'); });
+          row.classList.add('is-dragging');
+          plDragCtx = { row: row, rows: rows, pointerId: e.pointerId, originIdx: idx, targetIdx: idx, startY: e.clientY, stride: stride };
+        });
+        row.addEventListener('pointermove', function(e) {
+          if (!plDragCtx || plDragCtx.row !== row || plDragCtx.pointerId !== e.pointerId) return;
+          e.preventDefault();
+          var dy = e.clientY - plDragCtx.startY;
+          var minDy = -plDragCtx.originIdx * plDragCtx.stride;
+          var maxDy = (plDragCtx.rows.length - 1 - plDragCtx.originIdx) * plDragCtx.stride;
+          row.style.transform = 'translateY(' + Math.max(minDy - 12, Math.min(maxDy + 12, dy)) + 'px)';
+          var newTarget = Math.max(0, Math.min(plDragCtx.rows.length - 1, plDragCtx.originIdx + Math.round(dy / plDragCtx.stride)));
+          if (newTarget !== plDragCtx.targetIdx) {
+            plDragCtx.targetIdx = newTarget;
+            plDragCtx.rows.forEach(function(r, i) {
+              if (i === plDragCtx.originIdx) return;
+              if (plDragCtx.targetIdx > plDragCtx.originIdx && i > plDragCtx.originIdx && i <= plDragCtx.targetIdx) {
+                r.style.transform = 'translateY(' + (-plDragCtx.stride) + 'px)';
+              } else if (plDragCtx.targetIdx < plDragCtx.originIdx && i >= plDragCtx.targetIdx && i < plDragCtx.originIdx) {
+                r.style.transform = 'translateY(' + plDragCtx.stride + 'px)';
+              } else {
+                r.style.transform = 'translateY(0px)';
+              }
+            });
+          }
+        });
+        function endDrag(e) {
+          if (!plDragCtx || plDragCtx.row !== row) return;
+          try { row.releasePointerCapture(e.pointerId); } catch (err) {}
+          var from = plDragCtx.originIdx, to = plDragCtx.targetIdx;
+          plDragCtx = null;
+          if (from !== to) { var mv = plQueue.splice(from, 1)[0]; plQueue.splice(to, 0, mv); }
+          renderPlaylistTray();
+          renderTasks();
+        }
+        row.addEventListener('pointerup', endDrag);
+        row.addEventListener('pointercancel', endDrag);
+      });
+    }
+
+    function startPlaylist() {
+      if (!plQueue.length) return;
+      plRunList = plQueue.slice();
+      plRunIdx = 0;
+      playlistActive = true;
+      launchPlaylistTrackAt(0);
+    }
+
+    function launchPlaylistTrackAt(idx) {
+      var item = plRunList[idx];
+      if (!item) { closeTimer(); return; }
+      if (item.isBreak) {
+        unlockAudio();
+        activeTask = {
+          isBreak: true, subject: '休憩', materialName: item.title, range: 'INTERVAL / 小休憩',
+          timeSlot: '', order: '', purposeTag: '', steps: [{ label: '休憩', targetSec: item.goalSec }]
+        };
+        activeTaskKey = '';
+        activeGhostLast = 0; activeGhostBest = 0;
+        steps = [{ label: '休憩', baseSec: item.goalSec, elapsedSec: 0, alerted: false }];
+        stepIdx = 0; laps = []; lapPool = []; lastLapTotalSec = 0; totalSec = 0;
+        splitPanelOpen = false; splitMode = '1'; splitCuts = []; hardLocked = false;
+        running = true; lastMs = Date.now();
+        document.getElementById('tSub').textContent = 'INTERVAL / 小休憩';
+        document.getElementById('tMat').textContent = item.title;
+        document.getElementById('pauseBtn').textContent = '一時停止';
+        var fb = document.getElementById('finBtn');
+        fb.disabled = false; fb.textContent = idx < plRunList.length - 1 ? '休憩を終えて次へ ▶' : '休憩を終了 ✓';
+        renderLaps(); updStep(); renderClock(); reqWake(); syncAmbientAudio();
+        clearInterval(tick); tick = setInterval(onTick, 250);
+        return;
+      }
+      var tIdx = allTasks.findIndex(function(t) { return getTaskStorageKey(t) === item.taskKey; });
+      if (tIdx >= 0) {
+        startTask(tIdx);
+        var fb2 = document.getElementById('finBtn');
+        if (fb2 && idx < plRunList.length - 1) fb2.textContent = '記録して次のタスクへ ▶';
+      } else {
+        if (idx < plRunList.length - 1) { plRunIdx++; launchPlaylistTrackAt(plRunIdx); }
+        else { closeTimer(); }
+      }
+    }
+
+    function triggerPlAutoBanner() {
+      running = false; clearInterval(tick);
+      plAutoSec = 5;
+      var nxt = plRunList[plRunIdx + 1];
+      document.getElementById('autoBanner').classList.add('show');
+      document.getElementById('autoMsg').textContent = plAutoSec + '秒後に「' + nxt.title + '」へ自動で切り替わります...';
+      clearInterval(plAutoTimer);
+      plAutoTimer = setInterval(function() {
+        plAutoSec--;
+        if (plAutoSec <= 0) { clearInterval(plAutoTimer); advancePlaylistAfterSave(); }
+        else { document.getElementById('autoMsg').textContent = plAutoSec + '秒後に「' + nxt.title + '」へ自動で切り替わります...'; }
+      }, 1000);
+    }
+
+    function extendPlaylistTrack(sec) {
+      clearInterval(plAutoTimer);
+      document.getElementById('autoBanner').classList.remove('show');
+      if (steps[stepIdx]) { steps[stepIdx].baseSec += sec; steps[stepIdx].overLocked = false; }
+      running = true; lastMs = Date.now(); clearInterval(tick); tick = setInterval(onTick, 250);
+      syncAmbientAudio();
+      showV6Toast('+5分延長して継続します');
+      renderClock();
+    }
+
+    function advancePlaylistAfterSave() {
+      clearInterval(plAutoTimer);
+      document.getElementById('autoBanner').classList.remove('show');
+      finishAndSave();
+    }
+
+    function skipPlaylistTrack() {
+      if (!playlistActive) return;
+      clearInterval(plAutoTimer);
+      document.getElementById('autoBanner').classList.remove('show');
+      if (plRunIdx < plRunList.length - 1) { plRunIdx++; launchPlaylistTrackAt(plRunIdx); }
+      else { closeTimer(); }
+    }
+
+    // ---- On-Demand Inside-Timer Splitter with Draggable Bar ----
+    function getTaskTotalGoalMin() {
+      var sumSec = steps.reduce(function(a, s) { return a + (Number(s.baseSec) || 0); }, 0);
+      return Math.max(1, Math.round(sumSec / 60));
+    }
+
+    function toggleSplitPanel() {
+      if (!activeTask || activeTask.isBreak || getTaskTotalGoalMin() < 4) {
+        showV6Toast('4分以上のタスクで分割できます');
+        return;
+      }
+      splitPanelOpen = !splitPanelOpen;
+      renderSplitPanel();
+    }
+
+    function applyTimerSplit(mode) {
+      var totalMin = getTaskTotalGoalMin();
+      splitMode = mode;
+      if (mode === '2' && totalMin >= 2) splitCuts = [Math.ceil(totalMin / 2)];
+      else if (mode === '3' && totalMin >= 3) {
+        var c1 = Math.round(totalMin / 3), c2 = Math.round((totalMin * 2) / 3);
+        splitCuts = [Math.max(1, c1), Math.min(totalMin - 1, Math.max(c1 + 1, c2))];
+      } else { splitCuts = []; }
+      rebuildSplitSteps(totalMin);
+      updStep();
+      renderClock();
+      renderSplitPanel();
+    }
+
+    function rebuildSplitSteps(totalMin) {
+      var carried = steps.reduce(function(a, s) { return a + (Number(s.elapsedSec) || 0); }, 0);
+      if (!splitCuts.length) {
+        steps = [{ label: '通し', baseSec: totalMin * 60, elapsedSec: 0, alerted: false, overLocked: false }];
+      } else {
+        var pts = [0].concat(splitCuts).concat([totalMin]);
+        var labels = splitCuts.length === 1 ? ['前半', '後半'] : ['区切り1', '区切り2', '区切り3'];
+        steps = [];
+        for (var i = 0; i < pts.length - 1; i++) {
+          steps.push({ label: labels[i] || ('区切り' + (i + 1)), baseSec: (pts[i + 1] - pts[i]) * 60, elapsedSec: 0, alerted: false, overLocked: false });
+        }
+      }
+      var remC = carried;
+      stepIdx = 0;
+      for (var j = 0; j < steps.length; j++) {
+        if (remC <= 0) break;
+        if (j < steps.length - 1 && remC >= steps[j].baseSec) {
+          steps[j].elapsedSec = steps[j].baseSec;
+          remC -= steps[j].baseSec;
+          stepIdx = j + 1;
+        } else {
+          steps[j].elapsedSec = remC;
+          if (steps[j].elapsedSec > steps[j].baseSec) steps[j].overLocked = true;
+          remC = 0;
+          stepIdx = j;
+        }
+      }
+      totalSec = steps.reduce(function(a, s) { return a + s.elapsedSec; }, 0);
+      saveCurrentState();
+    }
+
+    function renderSplitPanel() {
+      var btn = document.getElementById('splitToggleBtn');
+      var bar = document.getElementById('splitBar');
+      var totalMin = getTaskTotalGoalMin();
+      var canSplit = activeTask && !activeTask.isBreak && totalMin >= 4;
+      if (btn) {
+        btn.style.display = canSplit ? 'inline-flex' : 'none';
+        btn.className = 'pill-btn' + (splitPanelOpen ? ' dark-on' : '');
+      }
+      if (bar) bar.className = 'split-bar' + (splitPanelOpen && canSplit ? ' show' : '');
+      if (!splitPanelOpen || !canSplit) return;
+
+      var opts = [{ k: '1', l: '1本通し' }, { k: '2', l: '2分割' }, { k: '3', l: '3分割' }];
+      document.getElementById('splitPills').innerHTML = opts.map(function(o) {
+        return '<button type="button" class="sp-chip' + (splitMode === o.k ? ' on' : '') + '" onclick="applyTimerSplit(\'' + o.k + '\')">' + o.l + '</button>';
+      }).join('');
+      document.getElementById('splitModeLbl').textContent = steps.length > 1
+        ? steps.map(function(s) { return Math.round(s.baseSec / 60) + '分'; }).join(' ＋ ')
+        : '分割なし';
+
+      var wrap = document.getElementById('splitSliderWrap');
+      if (!splitCuts.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      var segHtml = steps.map(function(st) {
+        var m = Math.round(st.baseSec / 60);
+        return '<div class="split-seg" style="width:' + ((m / totalMin) * 100).toFixed(2) + '%;">' + m + '分</div>';
+      }).join('');
+      var handlesHtml = splitCuts.map(function(cutMin, hIdx) {
+        return '<div class="split-handle" data-hidx="' + hIdx + '" style="left:' + ((cutMin / totalMin) * 100).toFixed(2) + '%;"></div>';
+      }).join('');
+      wrap.innerHTML = '<div class="split-track" id="splitTrack"><div class="split-seg-wrap">' + segHtml + '</div>' + handlesHtml + '</div>' +
+        '<div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-top:6px;text-align:center;">つまみを左右にスライドして1分単位で自由に配分</div>';
+      bindSplitHandleDrag(totalMin);
+    }
+
+    function bindSplitHandleDrag(totalMin) {
+      var track = document.getElementById('splitTrack');
+      if (!track) return;
+      track.querySelectorAll('.split-handle').forEach(function(handle) {
+        var hIdx = Number(handle.getAttribute('data-hidx'));
+        handle.addEventListener('pointerdown', function(e) {
+          e.preventDefault();
+          handle.setPointerCapture(e.pointerId);
+          handle.classList.add('active');
+          splitDrag = { handle: handle, hIdx: hIdx, pointerId: e.pointerId, track: track, totalMin: totalMin };
+        });
+        handle.addEventListener('pointermove', function(e) {
+          if (!splitDrag || splitDrag.handle !== handle || splitDrag.pointerId !== e.pointerId) return;
+          e.preventDefault();
+          var rect = splitDrag.track.getBoundingClientRect();
+          var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+          var minB = (hIdx === 0) ? 1 : (splitCuts[hIdx - 1] + 1);
+          var maxB = (hIdx === splitCuts.length - 1) ? (splitDrag.totalMin - 1) : (splitCuts[hIdx + 1] - 1);
+          var nextCut = Math.max(minB, Math.min(maxB, Math.round(ratio * splitDrag.totalMin)));
+          if (nextCut !== splitCuts[hIdx]) {
+            splitCuts[hIdx] = nextCut;
+            rebuildSplitSteps(splitDrag.totalMin);
+            var segs = splitDrag.track.querySelectorAll('.split-seg');
+            steps.forEach(function(st, i) {
+              var m = Math.round(st.baseSec / 60);
+              if (segs[i]) { segs[i].style.width = ((m / splitDrag.totalMin) * 100).toFixed(2) + '%'; segs[i].textContent = m + '分'; }
+            });
+            handle.style.left = ((nextCut / splitDrag.totalMin) * 100).toFixed(2) + '%';
+            document.getElementById('splitModeLbl').textContent = steps.map(function(st) { return Math.round(st.baseSec / 60) + '分'; }).join(' ＋ ');
+            updStep();
+            renderClock();
+          }
+        });
+        function endH(e) {
+          if (!splitDrag || splitDrag.handle !== handle) return;
+          try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+          handle.classList.remove('active');
+          splitDrag = null;
+          renderSplitPanel();
+        }
+        handle.addEventListener('pointerup', endH);
+        handle.addEventListener('pointercancel', endH);
+      });
+    }
+
+    // ---- Hard Stop, Full-Screen Lap Pad & White Noise ----
+    function toggleHardStop() {
+      hardStopOn = !hardStopOn;
+      renderV6TimerWidgets();
+      showV6Toast(hardStopOn ? '時間切れ停止ON：00:00でロックします' : '時間切れ停止OFF：超過カウントします');
+    }
+
+    function triggerHardStop() {
+      running = false; hardLocked = true; clearInterval(tick); relWake(); stopAmbientAudio(); beep();
+      padOpen = false;
+      document.getElementById('padOv').classList.remove('show');
+      document.getElementById('lockSub').textContent = (activeTask ? activeTask.materialName : '') + ' が時間切れになりました';
+      document.getElementById('lockSummary').textContent = '実測：' + fmt(totalSec) + ' ／ ラップ：' + laps.length + '件';
+      document.getElementById('lockOv').classList.add('show');
+      renderClock();
+    }
+
+    function finishFromHardStop() {
+      document.getElementById('lockOv').classList.remove('show');
+      hardLocked = false;
+      finishAndSave();
+    }
+
+    function openLapPad() {
+      if (hardLocked) return;
+      padOpen = true;
+      document.getElementById('padOv').classList.add('show');
+      renderV6TimerWidgets();
+    }
+    function closeLapPad(ev) {
+      ev.stopPropagation();
+      padOpen = false;
+      document.getElementById('padOv').classList.remove('show');
+    }
+    function onPadTap(ev) {
+      if (ev.target && ev.target.closest('.pad-exit')) return;
+      recordLap();
+      var ov = document.getElementById('padOv');
+      ov.classList.add('flash');
+      setTimeout(function() { ov.classList.remove('flash'); }, 120);
+      renderV6TimerWidgets();
+    }
+
+    function setNoiseMode(mode) {
+      noiseMode = mode;
+      document.getElementById('nOff').className = 'n-pill' + (mode === 'off' ? ' on' : '');
+      document.getElementById('nRain').className = 'n-pill' + (mode === 'rain' ? ' on' : '');
+      document.getElementById('nCafe').className = 'n-pill' + (mode === 'cafe' ? ' on' : '');
+      syncAmbientAudio();
+    }
+    function updateNoiseVolume(val) {
+      noiseVol = (Number(val) || 0) / 100;
+      if (noiseGain && audioCtx) noiseGain.gain.setTargetAtTime(noiseVol * 0.16, audioCtx.currentTime, 0.05);
+    }
+    function syncAmbientAudio() {
+      stopAmbientAudio();
+      if (!running || noiseMode === 'off') return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        var bufSize = audioCtx.sampleRate * 2;
+        var buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        var data = buf.getChannelData(0);
+        var lastOut = 0;
+        for (var i = 0; i < bufSize; i++) {
+          var white = Math.random() * 2 - 1;
+          lastOut = noiseMode === 'cafe' ? ((lastOut + 0.02 * white) / 1.02) : ((lastOut + 0.08 * white) / 1.08);
+          data[i] = lastOut * (noiseMode === 'cafe' ? 3.2 : 1.6);
+        }
+        noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = buf;
+        noiseNode.loop = true;
+        noiseFilter = audioCtx.createBiquadFilter();
+        noiseFilter.type = 'lowpass';
+        noiseFilter.frequency.value = noiseMode === 'rain' ? 1400 : 520;
+        noiseGain = audioCtx.createGain();
+        noiseGain.gain.value = noiseVol * 0.16;
+        noiseNode.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        noiseNode.start();
+      } catch (e) {}
+    }
+    function stopAmbientAudio() {
+      try { if (noiseNode) { noiseNode.stop(); noiseNode.disconnect(); noiseNode = null; } } catch (e) {}
+    }
+
+    function renderV6TimerWidgets() {
+      if (!splitDrag) renderSplitPanel();
+      var hb = document.getElementById('hardStopBtn');
+      if (hb) hb.className = 'mode-btn' + (hardStopOn ? ' hard-on' : '');
+      var hd = document.getElementById('hardStopDot');
+      if (hd) hd.textContent = hardStopOn ? 'ON' : 'OFF';
+
+      var strip = document.getElementById('trackStrip');
+      var upCard = document.getElementById('upNextCard');
+      if (playlistActive && plRunList.length > 1) {
+        strip.className = 'track-strip show';
+        strip.innerHTML = plRunList.map(function(it, i) {
+          var cls = 'tr-pill' + (i === plRunIdx ? ' on' : '') + (it.isBreak ? ' brk' : '') + (i < plRunIdx ? ' done' : '');
+          return '<span class="' + cls + '">' + (i + 1) + '. ' + esc(it.title) + '</span>';
+        }).join('');
+        var nxt = plRunList[plRunIdx + 1];
+        if (nxt) {
+          upCard.className = 'up-next-card show';
+          document.getElementById('upNextName').textContent = nxt.title + '（' + Math.round(nxt.goalSec / 60) + '分）';
+        } else {
+          upCard.className = 'up-next-card';
+        }
+      } else {
+        if (strip) strip.className = 'track-strip';
+        if (upCard) upCard.className = 'up-next-card';
+      }
+
+      if (padOpen && steps[stepIdx]) {
+        var dEl = document.getElementById('digits');
+        document.getElementById('padTitle').textContent = (activeTask ? activeTask.materialName : '') + (steps.length > 1 ? (' — ' + steps[stepIdx].label) : '');
+        document.getElementById('padDigits').textContent = dEl ? dEl.textContent : '00:00';
+        var last = laps[laps.length - 1];
+        document.getElementById('padLast').textContent = last
+          ? ('直前ラップ：' + last.label + ' ' + fmt(last.splitSec))
+          : 'まだラップはありません';
+      }
+    }
+
+    // ---- Today's Study Receipt ----
+    function buildReceiptData() {
+      var items = [];
+      var taskSum = 0;
+      allTasks.forEach(function(t) {
+        if (t.completed && Number(t.lastActualSec) > 0) {
+          var sec = Math.floor(Number(t.lastActualSec));
+          items.push({ name: t.materialName || t.subject || '学習', sec: sec });
+          taskSum += sec;
+        }
+      });
+      var pendingSec = pendingLogs.reduce(function(acc, p) {
+        return acc + ((!p.date || p.date === currentDate) ? Math.max(0, Math.floor(Number(p.actualSec) || 0)) : 0);
+      }, 0);
+      var total = (serverDailyTotalSec !== null) ? (serverDailyTotalSec + pendingSec) : taskSum;
+      if (total > taskSum) {
+        items.unshift({ name: 'その他・差し替え前ログ', sec: total - taskSum });
+      }
+      var top = items.slice().sort(function(a, b) { return b.sec - a.sec; })[0] || null;
+      return { items: items, total: total, top: top, blocks: Math.floor(total / 3600) };
+    }
+
+    function openReceipt() {
+      var d = buildReceiptData();
+      document.getElementById('rcpDate').textContent = (currentDate || '本日') + ' // 本日の学習記録';
+      document.getElementById('rcpItems').innerHTML = d.items.length
+        ? d.items.map(function(it) {
+            return '<div class="rcp-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(it.name) + '</span><span>' + fmt(it.sec) + '</span></div>';
+          }).join('')
+        : '<div style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">まだ完了した記録がありません</div>';
+      document.getElementById('rcpTotalVal').textContent = fmtDailyTotal(d.total);
+      document.getElementById('rcpStats').innerHTML =
+        '完了件数：' + d.items.length + '件 ／ 1時間ブロック：' + d.blocks + '本<br>' +
+        '最長集中：' + (d.top ? (esc(d.top.name) + ' (' + fmt(d.top.sec) + ')') : 'なし');
+      document.getElementById('rcpOv').classList.add('show');
+    }
+    function closeReceipt() { document.getElementById('rcpOv').classList.remove('show'); }
+    function closeReceiptBg(ev) { if (ev.target.id === 'rcpOv') closeReceipt(); }
+    function copyReceiptText() {
+      var d = buildReceiptData();
+      var txt = '【STUDY RECEIPT ' + (currentDate || '') + '】\n' +
+        d.items.map(function(it) { return '・' + it.name + ' : ' + fmt(it.sec); }).join('\n') +
+        '\n----------------\nTOTAL : ' + fmtDailyTotal(d.total) + ' (' + d.items.length + '件 / ' + d.blocks + 'hブロック)';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() { showV6Toast('レシートをコピーしました'); }).catch(function() { fallbackRcpCopy(txt); });
+      } else { fallbackRcpCopy(txt); }
+    }
+    function fallbackRcpCopy(txt) {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showV6Toast('レシートをコピーしました'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
   </script>
 </body>
 </html>
