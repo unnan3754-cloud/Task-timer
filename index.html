@@ -328,7 +328,7 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.48); }
       50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
     }
-    .ring-svg { width: 232px; height: 232px; transform: rotate(-90deg); display: block; }
+    .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
     #ringArc, #ghostMaskArc { transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease; }
     .ring-center {
       position: absolute; inset: 0; display: flex; flex-direction: column;
@@ -757,7 +757,8 @@
     /* ===== v13 Responsive 2-Column Layouts (iPhone Landscape & iPad Landscape) ===== */
     .home-grid, .tm-grid { display: block; width: 100%; }
     .home-left, .home-right, .tm-col-left, .tm-col-right { min-width: 0; }
-    .tm-col-left, .tm-col-right { display: flex; flex-direction: column; gap: 10px; }
+    .tm-col-left { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .tm-col-right { display: flex; flex-direction: column; gap: 10px; }
 
     /* iPhone Landscape (Fixed Left Timer, Right-Only Independent Scroll) */
     @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
@@ -774,12 +775,15 @@
       body.timer-open { height: 100dvh; max-height: 100dvh; overflow: hidden; }
       .ov.show { height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(8px + env(safe-area-inset-bottom, 0px)); }
       .ov-inner { max-width: 100%; height: 100%; gap: 8px; overflow: hidden; }
-      .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(270px, 44%) 1fr; gap: 14px; align-items: stretch; overflow: hidden; }
-      .tm-col-left { overflow: visible; justify-content: center; min-height: 0; padding-bottom: 10px; }
+      .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(240px, 42%) 1fr; gap: 12px; align-items: stretch; overflow: hidden; }
+      .tm-col-left { overflow: visible; justify-content: center; min-height: 0; margin-bottom: 0; padding: 2px 0 8px; }
       .tm-col-right { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 36px; }
-      .clock-card { padding: 8px 10px; margin-bottom: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-      .ring-box { width: min(252px, 64dvh); height: min(252px, 64dvh); }
-      .digits { font-size: clamp(38px, 12dvh, 56px); }
+      .clock-card { padding: 6px 8px; margin-bottom: 0; flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .ring-box { width: min(210px, 48dvh); height: min(210px, 48dvh); }
+      .digits { font-size: clamp(32px, 10dvh, 46px); }
+      .clock-sub { font-size: 10.5px; }
+      .clock-mode-hint { font-size: 9.5px; }
+      .mode-switch-pill { margin-top: 4px; padding: 2px 10px; font-size: 10.5px; }
       .quote-pill { display: none; }
       .adj-btn { padding: 8px 2px; min-height: 38px; font-size: 12.5px; }
       .cbtn { padding: 10px 8px; min-height: 42px; font-size: 13.5px; }
@@ -801,15 +805,99 @@
       .ov.show { height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; padding: calc(16px + env(safe-area-inset-top, 0px)) 22px calc(12px + env(safe-area-inset-bottom, 0px)); }
       .ov-inner { max-width: 1120px; height: 100%; gap: 12px; overflow: hidden; }
       .tm-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 1fr) 1fr; gap: 20px; align-items: stretch; overflow: hidden; }
-      .tm-col-left { overflow: visible; justify-content: center; min-height: 0; padding-bottom: 12px; }
+      .tm-col-left { overflow: visible; justify-content: center; min-height: 0; margin-bottom: 0; padding: 2px 0 12px; }
       .tm-col-right { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-right: 4px; padding-bottom: 48px; }
       .clock-card { padding: 16px 16px; margin-bottom: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-      .ring-box { width: min(316px, 48dvh); height: min(316px, 48dvh); }
-      .digits { font-size: clamp(46px, 8dvh, 66px); }
+      .ring-box { width: min(356px, 52dvh); height: min(356px, 52dvh); }
+      .digits { font-size: clamp(52px, 8.5dvh, 72px); line-height: 1.04; font-variant-numeric: tabular-nums; }
       .clock-sub { font-size: 14px; }
       .clock-mode-hint { font-size: 12.5px; }
     }
 
+
+    /* === v20: Palette #10 (Royal Blue Start <-> Terracotta Stop) & v20 UI === */
+    .clock-card {
+      background: #f8fafc !important;
+    }
+    .clock-card .digits { color: #1e3a8a; font-variant-numeric: tabular-nums; }
+    .clock-card .clock-sub { color: #1d4ed8; }
+    .clock-card .clock-mode-hint { color: #2563eb; }
+    .clock-card.is-paused {
+      background: #ffedd5 !important;
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .clock-card.is-paused .digits { color: #7c2d12; }
+    .clock-card.is-paused .clock-sub { color: #9a3412; }
+    .clock-card.is-paused .clock-mode-hint { color: #c2410c; }
+    .ov.over .clock-card .digits { color: #dc2626 !important; }
+    .ov.dark-eye .clock-card { background: #1e293b !important; }
+    .ov.dark-eye .clock-card.is-paused { background: #3b1d10 !important; }
+    .ov.dark-eye .clock-card .digits { color: #f8fafc !important; }
+    #pauseBtn {
+      background: #2563eb; color: #ffffff;
+    }
+    #pauseBtn.is-paused-btn {
+      background: #c2410c; color: #ffffff;
+    }
+    .net-sync-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 2.5px solid var(--ink); border-radius: 999px;
+      padding: 5px 10px; font-size: 11px; font-weight: 900;
+      background: #dcfce7; color: #166534; cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+    .net-sync-pill.offline { background: #fee2e2; color: #991b1b; }
+    .net-sync-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block;
+    }
+    .cooldown-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #fef3c7; border: var(--border); border-radius: 16px;
+      padding: 11px 13px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .cooldown-banner.show { display: flex; }
+    .cooldown-txt { font-size: 12px; font-weight: 900; color: #78350f; line-height: 1.35; flex: 1; min-width: 160px; }
+    .cooldown-btn {
+      border: 2.5px solid var(--ink); background: #18181b; color: #ffffff;
+      border-radius: 12px; padding: 7px 12px; font-size: 11.5px; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pl-v20-presets {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    }
+    .pl-pre-btn {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 var(--ink);
+    }
+    .pl-pre-btn.auto { background: #fef08a; }
+    .cause-box {
+      display: none; background: #fffbeb; border: var(--border); border-radius: 16px;
+      padding: 12px; margin-top: 8px; box-shadow: var(--shadow);
+    }
+    .cause-box.show { display: block; }
+    .cause-title { font-size: 12px; font-weight: 900; margin-bottom: 8px; color: var(--ink); }
+    .cause-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .cause-btn {
+      border: 2.5px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 12px; padding: 8px 6px; font-size: 11.5px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 var(--ink); text-align: center;
+    }
+    .cause-btn.ok { grid-column: 1 / -1; background: #dcfce7; color: #166534; }
+    .cause-skip {
+      margin-top: 8px; width: 100%; border: 2px dashed var(--ink); background: transparent;
+      color: var(--muted); border-radius: 10px; padding: 6px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .lap-90-bar {
+      display: none; justify-content: space-between; align-items: center;
+      border: 2px solid var(--ink); border-radius: 10px; background: #f8fafc;
+      padding: 6px 10px; margin-bottom: 8px; font-size: 11.5px; font-weight: 900;
+    }
+    .lap-90-bar.show { display: flex; }
+    .lap-90-bdg { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; }
+    .lap-90-bdg.save { background: #dcfce7; color: #166534; }
+    .lap-90-bdg.over { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body ontouchstart="">
@@ -840,6 +928,7 @@
     <div class="top-tools">
       <button class="pill-btn" onclick="openReceipt()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>レシート</button>
       <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
+      <button type="button" class="net-sync-pill" id="netSyncPill" onclick="onNetPillClick()"><span class="net-sync-dot"></span><span id="netSyncTxt">オンライン同期OK</span></button>
     </div>
 
     <div class="home-grid">
@@ -878,6 +967,15 @@
       </div>
     </section>
 
+    <!-- v20 #23 21:15 Closing Cooldown Banner -->
+    <section class="cooldown-banner" id="closingCooldownBanner">
+      <div class="cooldown-txt">退館15分前（21:15）— 新規演習を切り上げ、当日印つき単語15分再テストへ切替</div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="cooldown-btn" onclick="startClosingRetest()">15分再テスト開始</button>
+        <button type="button" class="pill-btn" style="padding:5px 9px;font-size:11px;" onclick="dismissCooldownBanner()">閉じる</button>
+      </div>
+    </section>
+
     <!-- Offline Pending Queue Banner -->
     <section class="pending-banner" id="pendingBanner">
       <span id="pendingTxt">未送信の記録が 0件あります</span>
@@ -891,6 +989,11 @@
         <span class="pl-eta" id="plEtaChip">キュー空</span>
       </div>
       <div class="pl-hint">下のタスクをタップで追加・解除。行を上下にドラッグして順番を入れ替えられます。</div>
+      <div class="pl-v20-presets">
+        <button type="button" class="pl-pre-btn auto" onclick="autoBuildPlaylist2130()">21:30逆算編成</button>
+        <button type="button" class="pl-pre-btn" onclick="loadCommonTestPreset(1)">共テ1日目</button>
+        <button type="button" class="pl-pre-btn" onclick="loadCommonTestPreset(2)">共テ2日目</button>
+      </div>
       <div class="pl-chips" id="plChips"></div>
       <div class="pl-actions">
         <button type="button" class="pl-start-btn" id="plStartBtn" onclick="startPlaylist()" disabled>▶ 下のタスクをタップして追加</button>
@@ -1012,7 +1115,7 @@
               </mask>
             </defs>
             <circle cx="120" cy="120" r="102" fill="none" stroke="#18181b" stroke-width="18"></circle>
-            <circle cx="120" cy="120" r="102" fill="none" stroke="#e4e4e7" stroke-width="12"></circle>
+            <circle id="ringTrack" cx="120" cy="120" r="102" fill="none" stroke="#dbeafe" stroke-width="12"></circle>
             <circle id="ringArc" cx="120" cy="120" r="102" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-dasharray="640.88" stroke-dashoffset="0"></circle>
             <g id="ringTicks"></g>
             <!-- Inner shrinking dashed ghost ring -->
@@ -1059,6 +1162,17 @@
       </div>
 
       <button class="cbtn cbtn-fin" id="finBtn" onclick="finishAndSave()">完了してシートへ記録 ✓</button>
+      <div class="cause-box" id="causePickerBox">
+        <div class="cause-title">完了時1タップ原因タグ（S1/S2監査へ自動連携）</div>
+        <div class="cause-grid">
+          <button type="button" class="cause-btn ok" onclick="commitFinishAndSave('◎ 問題なし')">◎ 問題なし（時間内完答）</button>
+          <button type="button" class="cause-btn" onclick="commitFinishAndSave('①本質・知識')">① 本質・知識不足</button>
+          <button type="button" class="cause-btn" onclick="commitFinishAndSave('②考え方')">② 考え方・アプローチ</button>
+          <button type="button" class="cause-btn" onclick="commitFinishAndSave('③処理・ミス')">③ 処理・ケアレスミス</button>
+          <button type="button" class="cause-btn" onclick="commitFinishAndSave('④時間不足')">④ 時間配分・スピード</button>
+        </div>
+        <button type="button" class="cause-skip" onclick="commitFinishAndSave('')">タグなしでそのまま記録</button>
+      </div>
 
       <div class="mode-bar">
         <button type="button" class="mode-btn" id="hardStopBtn" onclick="toggleHardStop()">
@@ -1123,6 +1237,7 @@
           <input id="newLapLabelInp" class="inp" type="text" placeholder="問題ラベル追加（例：第6問）" />
           <button class="pill-btn" onclick="addCustomLapLabel()">追加</button>
         </div>
+        <div class="lap-90-bar" id="lap90Bar"></div>
         <div class="lap-list" id="lapList"></div>
       </section>
         </div>
@@ -2364,7 +2479,15 @@
         : Math.max(0, Math.min(1, rem / Math.max(st.baseSec, 1)));
       arc.setAttribute('stroke-dasharray', RING_CIRC.toFixed(2));
       arc.setAttribute('stroke-dashoffset', (RING_CIRC * (1 - ratio)).toFixed(2));
-      var ringCol = isOver || isWarn1 ? '#ef4444' : (isWarn3 ? '#f59e0b' : (isHalf ? '#0284c7' : '#38bdf8'));
+      var ringCol = !running
+        ? '#c2410c'
+        : (isOver || isWarn1 ? '#dc2626' : (isWarn3 ? '#f59e0b' : '#2563eb'));
+      var rTrk = document.getElementById('ringTrack');
+      if (rTrk) rTrk.setAttribute('stroke', !running ? '#fed7aa' : '#dbeafe');
+      var ccEl = document.getElementById('clockCard');
+      if (ccEl) ccEl.classList.toggle('is-paused', !running);
+      var pbEl = document.getElementById('pauseBtn');
+      if (pbEl) pbEl.classList.toggle('is-paused-btn', !running);
       arc.setAttribute('stroke', ringCol);
 
       // #11 Render 5-min tick dots around ring circumference
@@ -2684,6 +2807,8 @@
       var listEl = document.getElementById('lapList');
       listEl.innerHTML = '';
       if (!laps.length) {
+        var b90 = document.getElementById('lap90Bar');
+        if (b90) b90.classList.remove('show');
         listEl.innerHTML = '<div class="lap-foot-hint">「ラップ固定 ＋」を押すと時間が固定され、問題チップやラップ枠のドラッグ／タップで問題だけ入替できます。</div>';
         return;
       }
@@ -2694,6 +2819,19 @@
       var totalGoalForTask = steps.reduce(function(a, s) { return a + s.baseSec; }, 0);
       var denom = Math.max(1, Math.max(lapPool.length, laps.length));
       var avgGoalSec = Math.round(totalGoalForTask / denom);
+      var targetGoals = get90TargetGoalsForTask(activeTask, avgGoalSec);
+      var netDiff90 = 0;
+      laps.forEach(function(lp, idx) {
+        var g = targetGoals[idx] || avgGoalSec;
+        netDiff90 += (lp.splitSec - g);
+      });
+      var bar90 = document.getElementById('lap90Bar');
+      if (bar90) {
+        bar90.classList.add('show');
+        bar90.innerHTML = '<span>9割ライン比 累計</span>' +
+          '<span class="lap-90-bdg ' + (netDiff90 <= 0 ? 'save' : 'over') + '">' +
+          (netDiff90 <= 0 ? ('-' + fmt(-netDiff90) + ' 貯金') : ('+' + fmt(netDiff90) + ' 超過')) + '</span>';
+      }
 
       var orderIdxs = laps.map(function(_, idx) { return idx; });
       if (lapSortMode === 'num') {
@@ -2736,7 +2874,8 @@
         lblBtn.onclick = function(ev) { ev.stopPropagation(); onLapSlotTap(i); };
         bindTouchDrag(lblBtn, { type: 'lap', index: i, label: lp.label });
 
-        var deltaSec = lp.splitSec - avgGoalSec;
+        var rowGoalSec = targetGoals[i] || avgGoalSec;
+        var deltaSec = lp.splitSec - rowGoalSec;
         var deltaCls = deltaSec <= 0 ? 'fast' : 'slow';
         var deltaTxt = (deltaSec <= 0 ? '-' : '+') + fmt(Math.abs(deltaSec));
 
@@ -2794,6 +2933,20 @@
         return;
       }
       document.getElementById('pauseBtn').textContent = '再開 ▶';
+      renderClock();
+      var cp = document.getElementById('causePickerBox');
+      if (cp && !cp.classList.contains('show')) {
+        cp.classList.add('show');
+        try { cp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        return;
+      }
+      commitFinishAndSave('');
+    }
+
+    function commitFinishAndSave(causeTag) {
+      var cp = document.getElementById('causePickerBox');
+      if (cp) cp.classList.remove('show');
+      var causeSuffix = causeTag ? (' [原因:' + causeTag + ']') : '';
       if (totalSec > 0) {
         recordGhostEntry(getGhostKey(activeTask), totalSec);
       }
@@ -2819,7 +2972,7 @@
             var gDiff = totalSec - activeGhostLast;
             summary += ' [前回比:' + (gDiff <= 0 ? '-' : '+') + fmt(Math.abs(gDiff)) + ']';
           }
-          summary += lapSuffix;
+          summary += lapSuffix + causeSuffix;
         }
         return {
           date: currentDate, timeSlot: activeTask.timeSlot, order: activeTask.order, subject: activeTask.subject,
@@ -3163,6 +3316,8 @@
         startTask(tIdx);
         var fb2 = document.getElementById('finBtn');
         if (fb2 && idx < plRunList.length - 1) fb2.textContent = '記録して次のタスクへ ▶';
+      } else if (item.isExamPreset) {
+        launchVirtualTask(item.subject || '共テ実戦', item.title, item.range || '共テ本番時間割', item.goalSec, idx < plRunList.length - 1);
       } else {
         if (idx < plRunList.length - 1) { plRunIdx++; launchPlaylistTrackAt(plRunIdx); }
         else { closeTimer(); }
@@ -3584,6 +3739,206 @@
       document.body.removeChild(ta);
     }
 
+
+    // === v20 Features: #13, #17, #19, #21, #23 ===
+    function get90TargetGoalsForTask(task, fallbackSec) {
+      if (!task) return [];
+      var txt = String((task.subject || '') + ' ' + (task.materialName || '') + ' ' + (task.range || ''));
+      if (/英語R|リーディング/.test(txt)) return [600, 900, 1200, 1500, 600];
+      if (/数学IA|数IA|数1A/.test(txt)) return [1080, 1080, 1020, 1020];
+      if (/数学IIBC|数IIBC|数2BC/.test(txt)) return [900, 900, 780, 780, 840];
+      if (/国語/.test(txt)) return [1320, 1200, 780, 1200, 900];
+      if (/物理/.test(txt)) return [900, 900, 900, 900];
+      if (/化学/.test(txt)) return [720, 720, 720, 720, 720];
+      if (/情報/.test(txt)) return [600, 900, 1020, 1080];
+      return [];
+    }
+
+    function launchVirtualTask(subject, title, rangeTxt, goalSec, hasNextInPl) {
+      unlockAudio();
+      activeTask = {
+        isBreak: false, subject: subject, materialName: title, range: rangeTxt,
+        timeSlot: '【放課後・塾】', order: '', purposeTag: '共テ実戦',
+        steps: [{ label: title, targetSec: goalSec }]
+      };
+      activeTaskKey = '';
+      activeGhostLast = 0; activeGhostBest = 0;
+      steps = [{ label: title, baseSec: goalSec, elapsedSec: 0, alerted: false }];
+      stepIdx = 0; laps = []; lapPool = []; lastLapTotalSec = 0; totalSec = 0;
+      splitPanelOpen = false; splitMode = '1'; splitCuts = []; hardLocked = false;
+      running = true; lastMs = Date.now();
+      var cp = document.getElementById('causePickerBox');
+      if (cp) cp.classList.remove('show');
+      document.getElementById('tSub').textContent = subject + ' | ' + rangeTxt;
+      document.getElementById('tMat').textContent = title;
+      document.getElementById('pauseBtn').textContent = '一時停止';
+      var fb = document.getElementById('finBtn');
+      fb.disabled = false;
+      fb.textContent = hasNextInPl ? '記録して次のタスクへ ▶' : '完了してシートへ記録 ✓';
+      renderLaps(); updStep(); renderClock(); reqWake(); syncAmbientAudio();
+      clearInterval(tick); tick = setInterval(onTick, 250);
+    }
+
+    // #17 Common Test Day 1 / Day 2 Presets
+    function loadCommonTestPreset(day) {
+      var list = day === 1
+        ? [
+            { subject: '地理', title: '地理総合・地理探究（60分）', min: 60, brk: false },
+            { title: '小休憩（10分）', min: 10, brk: true },
+            { subject: '国語', title: '国語（90分）', min: 90, brk: false },
+            { title: '小休憩（10分）', min: 10, brk: true },
+            { subject: '英語R', title: '英語リーディング（80分）', min: 80, brk: false },
+            { subject: '英語L', title: '英語リスニング（30分）', min: 30, brk: false }
+          ]
+        : [
+            { subject: '数学IA', title: '数学I・A（70分）', min: 70, brk: false },
+            { subject: '数学IIBC', title: '数学II・B・C（70分）', min: 70, brk: false },
+            { title: '小休憩（10分）', min: 10, brk: true },
+            { subject: '物理', title: '物理（60分）', min: 60, brk: false },
+            { subject: '化学', title: '化学（60分）', min: 60, brk: false },
+            { subject: '情報I', title: '情報I（60分）', min: 60, brk: false }
+          ];
+      plQueue = list.map(function(it, i) {
+        return {
+          qid: 'CT' + day + '_' + i + '_' + Date.now(),
+          taskKey: null,
+          isBreak: it.brk,
+          isExamPreset: !it.brk,
+          subject: it.subject || '',
+          range: '共テ本番' + day + '日目',
+          title: it.title,
+          goalSec: it.min * 60
+        };
+      });
+      renderPlaylistTray();
+      updateDailyProgress();
+      showV6Toast('共テ' + day + '日目の時間割をプレイリストへ読み込みました');
+    }
+
+    // #19 21:30 Closing Reverse Auto-Playlist Builder (targets 21:15 to leave 15m cooldown)
+    function autoBuildPlaylist2130() {
+      var now = new Date();
+      var curMin = now.getHours() * 60 + now.getMinutes();
+      var targetEndMin = 21 * 60 + 15; // 21:15
+      var budgetMin = (curMin >= 15 * 60 + 30 && curMin < targetEndMin - 10)
+        ? (targetEndMin - curMin)
+        : 85;
+      var cands = (allTasks || []).filter(function(t) {
+        return !t.completed;
+      });
+      if (!cands.length) {
+        showV6Toast('未完了のタスクがありません');
+        return;
+      }
+      var picked = [], usedMin = 0;
+      cands.forEach(function(t) {
+        var m = Math.max(5, Math.round((t.totalTargetSec || 900) / 60));
+        var brkAdd = picked.length > 0 ? 3 : 0;
+        if (usedMin + brkAdd + m <= budgetMin) {
+          if (brkAdd > 0) {
+            picked.push({ qid: 'AB' + Date.now() + '_' + picked.length, taskKey: null, title: '小休憩（3分）', goalSec: 180, isBreak: true });
+            usedMin += 3;
+          }
+          picked.push({
+            qid: 'AT' + Date.now() + '_' + picked.length,
+            taskKey: getTaskStorageKey(t),
+            title: (t.materialName || t.subject) + (t.range ? (' ' + t.range) : ''),
+            goalSec: m * 60,
+            isBreak: false
+          });
+          usedMin += m;
+        }
+      });
+      if (!picked.length) {
+        var first = cands[0];
+        var fm = Math.max(5, Math.round((first.totalTargetSec || 900) / 60));
+        picked.push({
+          qid: 'AT' + Date.now(),
+          taskKey: getTaskStorageKey(first),
+          title: (first.materialName || first.subject),
+          goalSec: Math.min(fm, budgetMin) * 60,
+          isBreak: false
+        });
+        usedMin = Math.min(fm, budgetMin);
+      }
+      plQueue = picked;
+      renderPlaylistTray();
+      updateDailyProgress();
+      renderTasks();
+      showV6Toast('21:15逆算で自動編成しました（計' + usedMin + '分）');
+    }
+
+    // #21 Online/Offline Auto-Retry Pill
+    function updateNetSyncPill() {
+      var pill = document.getElementById('netSyncPill');
+      var txt = document.getElementById('netSyncTxt');
+      if (!pill || !txt) return;
+      var online = (typeof navigator === 'undefined' || navigator.onLine !== false);
+      var qLen = (pendingLogs && pendingLogs.length) ? pendingLogs.length : 0;
+      if (!online) {
+        pill.className = 'net-sync-pill offline';
+        txt.textContent = qLen > 0 ? ('オフライン退避(' + qLen + '件)') : 'オフライン';
+      } else if (qLen > 0) {
+        pill.className = 'net-sync-pill offline';
+        txt.textContent = '未送信(' + qLen + '件)→タップ再送';
+      } else {
+        pill.className = 'net-sync-pill';
+        txt.textContent = 'オンライン同期OK';
+      }
+    }
+    function onNetPillClick() {
+      if (pendingLogs && pendingLogs.length && navigator.onLine !== false) {
+        flushPendingLogs();
+      } else {
+        updateNetSyncPill();
+        showV6Toast(navigator.onLine === false ? 'オフライン中です（記録は端末へ退避されます）' : 'オンライン同期は正常です');
+      }
+    }
+    window.addEventListener('online', function() {
+      updateNetSyncPill();
+      if (pendingLogs && pendingLogs.length) {
+        showV6Toast('オンライン復帰を検知：未送信ログを自動再送します');
+        flushPendingLogs();
+      }
+    });
+    window.addEventListener('offline', function() {
+      updateNetSyncPill();
+      showV6Toast('オフラインを検知：記録は端末へ安全に一時退避されます');
+    });
+
+    // #23 21:15 Closing Cooldown Banner
+    var cooldownDismissedDate = '';
+    function checkClosingCooldownBanner() {
+      var el = document.getElementById('closingCooldownBanner');
+      if (!el) return;
+      var now = new Date();
+      var dKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+      var mins = now.getHours() * 60 + now.getMinutes();
+      var shouldShow = (mins >= 21 * 60 + 15 && mins < 21 * 60 + 30) && (cooldownDismissedDate !== dKey);
+      el.classList.toggle('show', shouldShow);
+    }
+    function dismissCooldownBanner() {
+      var now = new Date();
+      cooldownDismissedDate = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+      var el = document.getElementById('closingCooldownBanner');
+      if (el) el.classList.remove('show');
+    }
+    function startClosingRetest() {
+      playlistActive = false;
+      launchVirtualTask('英単語・古文単語', '当日印つき単語15分再テスト', '鉄壁＋古文単語330', 900, false);
+    }
+
+    // Hook persistPendingLogs so #21 pill always stays in sync
+    if (typeof persistPendingLogs === 'function') {
+      var _origPersistPending = persistPendingLogs;
+      persistPendingLogs = function() {
+        _origPersistPending();
+        updateNetSyncPill();
+      };
+    }
+    updateNetSyncPill();
+    checkClosingCooldownBanner();
+    setInterval(checkClosingCooldownBanner, 30000);
   </script>
 </body>
 </html>
