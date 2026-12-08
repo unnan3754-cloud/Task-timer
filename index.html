@@ -729,6 +729,51 @@
     }
     .v6-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+
+    /* ===== v13 Responsive 2-Column Layouts (iPhone Landscape & iPad Landscape) ===== */
+    .home-grid, .tm-grid { display: block; width: 100%; }
+    .home-left, .home-right, .tm-col-left, .tm-col-right { min-width: 0; }
+    .tm-col-left, .tm-col-right { display: flex; flex-direction: column; gap: 10px; }
+
+    /* iPhone Landscape (Desk Stand 2-Column) */
+    @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+      .app { max-width: 100%; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 36px; }
+      .top { margin-bottom: 8px; }
+      .top-tools { margin-bottom: 8px; }
+      .home-grid { display: grid; grid-template-columns: minmax(260px, 42%) 1fr; gap: 14px; align-items: start; }
+      .home-left { position: sticky; top: 10px; }
+      .dp-card { padding: 11px 13px; margin-bottom: 8px; }
+      .dp-val { font-size: 21px; }
+      .close-banner { padding: 9px 12px; margin-bottom: 8px; }
+      .cb-time { font-size: 17px; }
+
+      .ov { padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+      .ov-inner { max-width: 100%; gap: 8px; }
+      .tm-grid { display: grid; grid-template-columns: minmax(230px, 38%) 1fr; gap: 14px; align-items: start; }
+      .tm-col-left { position: sticky; top: 8px; }
+      .clock-card { padding: 12px 10px; margin-bottom: 0; }
+      .ring-box { width: 196px; height: 196px; }
+      .digits { font-size: 40px; }
+      .quote-pill { display: none; }
+      .adj-btn { padding: 8px 2px; min-height: 38px; font-size: 12.5px; }
+      .cbtn { padding: 10px 8px; min-height: 42px; font-size: 13.5px; }
+    }
+
+    /* iPad Landscape & Wide Tablet (2-Column Command Center) */
+    @media (min-width: 768px) and (min-height: 521px) {
+      .app { max-width: 1120px; padding: calc(18px + env(safe-area-inset-top, 0px)) 22px 48px; }
+      .home-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+      .home-left { position: sticky; top: 16px; }
+
+      .ov { padding: calc(18px + env(safe-area-inset-top, 0px)) 22px calc(60px + env(safe-area-inset-bottom, 0px)); }
+      .ov-inner { max-width: 1120px; gap: 12px; }
+      .tm-grid { display: grid; grid-template-columns: minmax(340px, 1fr) 1fr; gap: 20px; align-items: start; }
+      .tm-col-left { position: sticky; top: 16px; }
+      .clock-card { padding: 20px 16px; }
+      .ring-box { width: 252px; height: 252px; }
+      .digits { font-size: 52px; }
+    }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -761,6 +806,8 @@
       <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
     </div>
 
+    <div class="home-grid">
+      <div class="home-left">
     <section class="dp-card">
       <div class="dp-top-row">
         <div>
@@ -816,6 +863,8 @@
       </div>
     </section>
 
+      </div>
+      <div class="home-right">
     <!-- #1 Slot Tabs with Unfinished Count Badges & All-Done Color -->
     <nav class="tabs" id="slotTabs">
       <button class="tab on" data-slot="ALL" onclick="selectSlot('ALL')">すべて</button>
@@ -872,6 +921,8 @@
 
     <div id="errBox" class="err"></div>
     <div id="taskList"><div style="text-align:center;color:#52525b;padding:30px;font-weight:700;">読込中...</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- #6 Floating Running Task Mini-Bar -->
@@ -912,38 +963,10 @@
         <div class="split-slider-wrap" id="splitSliderWrap" style="display:none;"></div>
       </div>
 
-      <div class="mode-bar">
-        <button type="button" class="mode-btn" id="hardStopBtn" onclick="toggleHardStop()">
-          <span class="mode-left"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></svg>時間切れ停止</span>
-          <span class="mode-dot" id="hardStopDot">OFF</span>
-        </button>
-        <button type="button" class="mode-btn" onclick="openLapPad()">
-          <span class="mode-left"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>ラップパッド</span>
-          <span class="mode-dot">全画面</span>
-        </button>
-      </div>
-
-      <div class="noise-bar">
-        <div class="noise-pills">
-          <svg class="v6-ico" style="margin-right:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
-          <button type="button" class="n-pill on" id="nOff" onclick="setNoiseMode('off')">OFF</button>
-          <button type="button" class="n-pill" id="nRain" onclick="setNoiseMode('rain')">雨音</button>
-          <button type="button" class="n-pill" id="nCafe" onclick="setNoiseMode('cafe')">カフェ</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;">
-          <span>音量</span>
-          <input type="range" id="noiseVol" min="0" max="100" value="35" style="width:74px;" oninput="updateNoiseVolume(this.value)" />
-        </div>
-      </div>
-
-      <!-- #24 Wake Lock Badge + Dark Eye Toggle -->
-      <div class="ov-util-row">
-        <span class="wake-bdg" id="wakeBadge">画面点灯維持：待機</span>
-        <button class="pill-btn" id="darkEyeBtn" style="min-height:34px;padding:5px 12px;font-size:12px;" onclick="toggleDarkEye()">🌙 目休め暗め</button>
-      </div>
-
       <div class="step-chips-bar" id="stepChipsBar" style="display:none;"></div>
 
+      <div class="tm-grid">
+        <div class="tm-col-left">
       <div class="clock-card">
         <div class="ring-box" id="ringBox" onclick="toggleClockDisplayMode()">
           <svg class="ring-svg" viewBox="0 0 240 240">
@@ -979,6 +1002,8 @@
         </div>
       </div>
 
+        </div>
+        <div class="tm-col-right">
       <div class="adj-row">
         <button class="adj-btn" onclick="adj(-60)">-1分</button>
         <button class="adj-btn" onclick="adj(-10)">-10秒</button>
@@ -997,6 +1022,36 @@
       </div>
 
       <button class="cbtn cbtn-fin" id="finBtn" onclick="finishAndSave()">完了してシートへ記録 ✓</button>
+
+      <div class="mode-bar">
+        <button type="button" class="mode-btn" id="hardStopBtn" onclick="toggleHardStop()">
+          <span class="mode-left"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></svg>時間切れ停止</span>
+          <span class="mode-dot" id="hardStopDot">OFF</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="openLapPad()">
+          <span class="mode-left"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>ラップパッド</span>
+          <span class="mode-dot">全画面</span>
+        </button>
+      </div>
+
+      <div class="noise-bar">
+        <div class="noise-pills">
+          <svg class="v6-ico" style="margin-right:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+          <button type="button" class="n-pill on" id="nOff" onclick="setNoiseMode('off')">OFF</button>
+          <button type="button" class="n-pill" id="nRain" onclick="setNoiseMode('rain')">雨音</button>
+          <button type="button" class="n-pill" id="nCafe" onclick="setNoiseMode('cafe')">カフェ</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;">
+          <span>音量</span>
+          <input type="range" id="noiseVol" min="0" max="100" value="35" style="width:74px;" oninput="updateNoiseVolume(this.value)" />
+        </div>
+      </div>
+
+      <!-- #24 Wake Lock Badge + Dark Eye Toggle -->
+      <div class="ov-util-row">
+        <span class="wake-bdg" id="wakeBadge">画面点灯維持：待機</span>
+        <button class="pill-btn" id="darkEyeBtn" style="min-height:34px;padding:5px 12px;font-size:12px;" onclick="toggleDarkEye()">🌙 目休め暗め</button>
+      </div>
 
       <div class="up-next-card" id="upNextCard">
         <div>
@@ -1033,6 +1088,8 @@
         </div>
         <div class="lap-list" id="lapList"></div>
       </section>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1239,6 +1296,7 @@
     window.addEventListener('DOMContentLoaded', function() {
       loadLocalData();
       renderPendingBanner();
+      renderHourBlocks(0);
       if ('serviceWorker' in navigator) {
         var swReloaded = false;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3049,17 +3107,27 @@
     }
 
     function triggerPlAutoBanner() {
-      running = false; clearInterval(tick);
-      plAutoSec = 5;
       var nxt = plRunList[plRunIdx + 1];
-      document.getElementById('autoBanner').classList.add('show');
-      document.getElementById('autoMsg').textContent = plAutoSec + '秒後に「' + nxt.title + '」へ自動で切り替わります...';
+      if (!nxt) return;
+      var banner = document.getElementById('autoBanner');
+      var msgEl = document.getElementById('autoMsg');
       clearInterval(plAutoTimer);
-      plAutoTimer = setInterval(function() {
-        plAutoSec--;
-        if (plAutoSec <= 0) { clearInterval(plAutoTimer); advancePlaylistAfterSave(); }
-        else { document.getElementById('autoMsg').textContent = plAutoSec + '秒後に「' + nxt.title + '」へ自動で切り替わります...'; }
-      }, 1000);
+      if (activeTask && activeTask.isBreak) {
+        // 休憩終了時のみ5秒カウントダウン後に次の学習タスクへ自動切替
+        running = false; clearInterval(tick);
+        plAutoSec = 5;
+        banner.classList.add('show');
+        msgEl.textContent = '休憩終了：' + plAutoSec + '秒後に「' + nxt.title + '」を開始します...';
+        plAutoTimer = setInterval(function() {
+          plAutoSec--;
+          if (plAutoSec <= 0) { clearInterval(plAutoTimer); advancePlaylistAfterSave(); }
+          else { msgEl.textContent = '休憩終了：' + plAutoSec + '秒後に「' + nxt.title + '」を開始します...'; }
+        }, 1000);
+      } else {
+        // 学習タスクはタイマーを止めず超過分(+MM:SS)をそのまま計測し続ける
+        banner.classList.add('show');
+        msgEl.textContent = '目標到達（超過計測中）— 終わったら「' + nxt.title + '」へ進めます';
+      }
     }
 
     function extendPlaylistTrack(sec) {
