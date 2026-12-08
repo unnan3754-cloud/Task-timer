@@ -1056,6 +1056,78 @@
       border-radius: 999px; padding: 5px 6px; font-size: 11.5px; font-weight: 900; cursor: pointer;
     }
     .rcp-tab.on { background: var(--ink); color: var(--white); }
+
+    /* === v25: Plan A Unified Home Dashboard Card + Inline Header Sync Dot === */
+    .v25-sub-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .v25-sync-inline {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 900; color: #166534;
+      background: #dcfce7; border: 1.5px solid var(--ink); border-radius: 999px;
+      padding: 1px 7px; cursor: pointer;
+    }
+    .v25-sync-inline.offline { background: #fee2e2; color: #991b1b; }
+    .dp-card.v25-unified { padding: 12px 13px; }
+    .v25-div { border-top: 1.5px dashed #cbd5e1; margin: 9px 0; }
+    .v25-rival-in { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+    .v25-rival-in .rival-head { margin-bottom: 4px; }
+    .v25-rival-in .rival-title { font-size: 11px; }
+    .v25-rival-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .v25-rival-in .rival-track { height: 9px; margin: 2px 0 0; }
+    .v25-rival-in .rival-meta { font-size: 10px; }
+    .v25-close-in {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      padding: 0 !important; margin: 0 !important; border-radius: 0 !important;
+    }
+    .v25-close-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      cursor: pointer; user-select: none;
+    }
+    .v25-close-left { font-size: 11.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .v25-close-left .cb-time { font-size: 13px; font-weight: 900; }
+    .v25-close-right {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      border: 1.5px solid var(--ink); background: #dcfce7; color: #166534; white-space: nowrap;
+    }
+    .close-banner.warn .v25-close-right { background: #fef08a; color: #713f12; }
+    .close-banner.danger .v25-close-right { background: #fee2e2; color: #991b1b; }
+    .v25-close-detail { display: none; margin-top: 8px; padding-top: 7px; border-top: 1.5px dashed #cbd5e1; }
+    .v25-close-detail.show { display: block; }
+
+    /* === v27: Sleek Glass Lap Pad + 2-Tap Snap Merge (Zero Emojis) === */
+    .pad-ov {
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 100%) !important;
+      justify-content: space-between !important;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(26px, env(safe-area-inset-bottom)) !important;
+    }
+    .pad-ov.armed { background: radial-gradient(circle at 50% 35%, #1d4ed8 0%, #0f172a 100%) !important; }
+    .pad-ov.flash { background: radial-gradient(circle at 50% 35%, #15803d 0%, #052e16 100%) !important; }
+    .pad-top-bar {
+      width: 100%; max-width: 760px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .pad-top-bar .pad-exit {
+      position: static !important; border: 1.5px solid rgba(255,255,255,.22) !important;
+      background: rgba(255,255,255,.08) !important; color: #e2e8f0 !important;
+      padding: 6px 14px !important; font-size: 12px !important; font-weight: 800 !important;
+      backdrop-filter: blur(8px);
+    }
+    .pad-center-wrap { text-align: center; pointer-events: none; }
+    .pad-dock {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.09); border: 1.5px solid rgba(255,255,255,.18);
+      border-radius: 999px; padding: 8px 10px 8px 18px; backdrop-filter: blur(10px);
+    }
+    .pad-dock .pad-last { margin: 0 !important; font-size: 12.5px !important; font-weight: 800 !important; color: #f8fafc !important; }
+    .pad-dock-undo {
+      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.14);
+      color: #f8fafc; border-radius: 999px; padding: 4px 12px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+    .pad-dock-undo:disabled { opacity: .3; cursor: not-allowed; }
+    .lap-sort-btn.merge-on { background: #2563eb !important; color: #ffffff !important; }
+    .lap-slot.merge-pick {
+      background: #dbeafe !important; border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.25);
+    }
   </style>
 </head>
 <body ontouchstart="">
@@ -1073,7 +1145,10 @@
         </div>
         <div>
           <div class="title">タスクタイマー</div>
-          <div class="sub" id="dateLabel">読込中...</div>
+          <div class="v25-sub-row">
+            <div class="sub" id="dateLabel">読込中...</div>
+            <button type="button" class="v25-sync-inline" id="netSyncPill" onclick="onNetPillClick()"><span class="net-sync-dot"></span><span id="netSyncTxt">同期OK</span></button>
+          </div>
         </div>
       </div>
       <div class="top-btns">
@@ -1086,12 +1161,11 @@
     <div class="top-tools">
       <button class="pill-btn" onclick="openReceipt()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>レシート</button>
       <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
-      <button type="button" class="net-sync-pill" id="netSyncPill" onclick="onNetPillClick()"><span class="net-sync-dot"></span><span id="netSyncTxt">オンライン同期OK</span></button>
     </div>
 
     <div class="home-grid">
       <div class="home-left">
-    <section class="dp-card">
+    <section class="dp-card v25-unified">
       <div class="dp-top-row">
         <div>
           <div class="dp-lbl">きょうの進捗</div>
@@ -1103,37 +1177,51 @@
         </div>
       </div>
       <div class="blk-grid" id="blkGrid" aria-label="1時間ブロック進捗"></div>
-    </section>
 
-    <!-- v22 #91 Date-Seeded Random Rival Bot -->
-    <section class="rival-card" id="rivalCard">
-      <div class="rival-head">
-        <span class="rival-title" id="rivalNameLbl">仮想ライバル並走</span>
-        <span class="rival-bdg" id="rivalDiffBdg">計算中</span>
-      </div>
-      <div class="rival-meta"><span>自分</span><span id="rivalMeMin">0分</span></div>
-      <div class="rival-track"><div class="rival-fill-me" id="rivalMeFill" style="width:0%"></div></div>
-      <div class="rival-meta"><span id="rivalBotLbl">ライバル</span><span id="rivalBotMin">0分</span></div>
-      <div class="rival-track"><div class="rival-fill-bot" id="rivalBotFill" style="width:0%"></div></div>
-      <div id="rivalTendencyLbl" style="font-size:10px;font-weight:800;color:var(--muted);margin-top:4px;"></div>
-    </section>
+      <div class="v25-div"></div>
 
-    <!-- Time-Limit Countdown Banner (#2 ETA + ±30m adjust) -->
-    <section class="close-banner ok" id="closeBanner">
-      <div class="cb-top">
-        <span class="cb-lbl" id="cbTitle">マナビス退館（21:30）まで</span>
-        <span class="cb-time" id="cbRemain">計算中...</span>
+      <!-- v25 Compact Integrated Rival Strip -->
+      <div class="rival-card v25-rival-in" id="rivalCard">
+        <div class="rival-head">
+          <span class="rival-title" id="rivalNameLbl">仮想ライバル並走</span>
+          <span class="rival-bdg" id="rivalDiffBdg">計算中</span>
+        </div>
+        <div class="v25-rival-bars">
+          <div>
+            <div class="rival-meta"><span>自分</span><span id="rivalMeMin">0分</span></div>
+            <div class="rival-track"><div class="rival-fill-me" id="rivalMeFill" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="rival-meta"><span id="rivalBotLbl">ライバル</span><span id="rivalBotMin">0分</span></div>
+            <div class="rival-track"><div class="rival-fill-bot" id="rivalBotFill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div id="rivalTendencyLbl" style="display:none;"></div>
       </div>
-      <div class="cb-bar-wrap"><div class="cb-bar" id="cbBar"></div></div>
-      <div class="cb-foot">
-        <span id="cbTodo">残りタスク合計：0h 00m</span>
-        <span id="cbDiff">余裕 ＋0分</span>
-      </div>
-      <div class="cb-eta-row" id="cbEtaRow">
-        <span id="cbEta">完了予定：--:--</span>
-        <div class="cb-adj-grp">
-          <button class="cb-adj-btn" onclick="adjustLimitMin(-30)">退館-30分</button>
-          <button class="cb-adj-btn" onclick="adjustLimitMin(30)">+30分</button>
+
+      <div class="v25-div"></div>
+
+      <!-- v25 Compact Integrated Deadline Strip (tap to expand ±30m adjust) -->
+      <div class="close-banner ok v25-close-in" id="closeBanner">
+        <div class="v25-close-summary" onclick="toggleCloseDetailV25()">
+          <div class="v25-close-left">
+            <span class="cb-lbl" id="cbTitle">マナビス退館（21:30）まで</span>
+            <span class="cb-time" id="cbRemain">計算中...</span>
+          </div>
+          <span class="v25-close-right"><span id="cbDiff">余裕 ＋0分</span> ▾</span>
+        </div>
+        <div class="v25-close-detail" id="cbDetailV25">
+          <div class="cb-bar-wrap"><div class="cb-bar" id="cbBar"></div></div>
+          <div class="cb-foot" style="margin-top:4px;">
+            <span id="cbTodo">残りタスク合計：0h 00m</span>
+            <span id="cbEta">完了予定：--:--</span>
+          </div>
+          <div class="cb-eta-row" id="cbEtaRow" style="margin-top:6px;justify-content:flex-end;">
+            <div class="cb-adj-grp">
+              <button type="button" class="cb-adj-btn" onclick="adjustLimitMin(-30)">退館-30分</button>
+              <button type="button" class="cb-adj-btn" onclick="adjustLimitMin(30)">+30分</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1450,7 +1538,9 @@
       <section class="lap-card">
         <div class="lap-card-head">
           <span>時間固定ラップ × 問題入替対応</span>
-          <div class="lap-head-right">
+          <div class="lap-head-right" style="flex-wrap:wrap;gap:5px;">
+            <button type="button" class="lap-sort-btn" id="lapDragModeBtn" onclick="toggleLapDragMode()">2タップ合成</button>
+            <button type="button" class="lap-sort-btn" id="lapMergeUndoBtn" style="display:none;" onclick="undoLapMerge()">合成戻す</button>
             <button type="button" class="lap-sort-btn" id="lapSortBtn" onclick="toggleLapSort()">記録順 ↻</button>
             <span id="lapCountLbl">0件</span>
           </div>
@@ -1502,11 +1592,18 @@
 
   <!-- Full-Screen Tap Lap Pad -->
   <div class="pad-ov" id="padOv" onclick="onPadTap(event)">
-    <button type="button" class="pad-exit" onclick="closeLapPad(event)">パッド解除 ×</button>
-    <div style="font-size:13px;font-weight:800;opacity:0.75;margin-bottom:8px;" id="padTitle"></div>
-    <div class="pad-digits" id="padDigits">00:00</div>
-    <div class="pad-hint">画面のどこをタップしてもラップ記録</div>
-    <div class="pad-last" id="padLast">まだラップはありません</div>
+    <div class="pad-top-bar">
+      <div style="font-size:12.5px;font-weight:800;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="padTitle"></div>
+      <button type="button" class="pad-exit" onclick="closeLapPad(event)">閉じる ×</button>
+    </div>
+    <div class="pad-center-wrap">
+      <div class="pad-digits" id="padDigits">00:00</div>
+      <div class="pad-hint" id="padHint">2回連打（トン・トン）でラップ記録</div>
+    </div>
+    <div class="pad-dock" onclick="event.stopPropagation()">
+      <div class="pad-last" id="padLast">まだラップはありません</div>
+      <button type="button" class="pad-dock-undo" id="padUndoBtn" onclick="onPadUndo(event)">取消</button>
+    </div>
   </div>
 
   <!-- Hard Stop TIME UP Lock -->
@@ -2704,7 +2801,7 @@
 
       var darkBtn = document.getElementById('darkEyeBtn');
       if (darkBtn) {
-        darkBtn.textContent = darkEyeMode ? '☀ 通常色' : '🌙 目休め暗め';
+        darkBtn.textContent = darkEyeMode ? '通常色' : '目休め暗め';
         darkBtn.className = 'pill-btn' + (darkEyeMode ? ' on' : '');
       }
 
@@ -2994,7 +3091,7 @@
               if (touchDrag.info.type === 'chip') {
                 applyLabelToLap(toIdx, touchDrag.info.label);
               } else if (touchDrag.info.type === 'lap' && touchDrag.info.index !== toIdx) {
-                swapLapLabel(touchDrag.info.index, toIdx);
+                handleLapDrop(touchDrag.info.index, toIdx);
               }
             }
           }
@@ -3102,7 +3199,7 @@
           if (draggingInfo.type === 'chip') {
             applyLabelToLap(i, draggingInfo.label);
           } else if (draggingInfo.type === 'lap' && draggingInfo.index !== i) {
-            swapLapLabel(draggingInfo.index, i);
+            handleLapDrop(draggingInfo.index, i);
           }
           draggingInfo = null;
         };
@@ -3307,7 +3404,7 @@
       b.textContent = soundOn ? '音ON' : '無音';
       b.className = soundOn ? 'pill-btn on' : 'pill-btn';
     }
-    function unlockAudio() { try { var C = window.AudioContext || window.webkitAudioContext; if (C) { if (!audioCtx) audioCtx = new C(); if (audioCtx.state === 'suspended') audioCtx.resume(); } } catch (e) {} }
+    function unlockAudio() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; var C = window.AudioContext || window.webkitAudioContext; if (C) { if (!audioCtx) audioCtx = new C(); if (audioCtx.state === 'suspended') audioCtx.resume(); } } catch (e) {} }
     function beep() {
       if (!soundOn || !audioCtx) return;
       try {
@@ -3786,13 +3883,48 @@
       padOpen = false;
       document.getElementById('padOv').classList.remove('show');
     }
-    function onPadTap(ev) {
-      if (ev.target && ev.target.closest('.pad-exit')) return;
-      recordLap();
+    var padArmedUntil = 0, padLockedUntil = 0, padArmTimer = null;
+    function onPadUndo(ev) {
+      ev.stopPropagation();
+      padArmedUntil = 0; clearTimeout(padArmTimer);
       var ov = document.getElementById('padOv');
-      ov.classList.add('flash');
-      setTimeout(function() { ov.classList.remove('flash'); }, 120);
-      renderV6TimerWidgets();
+      if (ov) ov.classList.remove('armed');
+      var h = document.getElementById('padHint');
+      if (h) h.textContent = '2回連打（トン・トン）でラップ記録';
+      if (laps.length) { undoLastLap(); renderV6TimerWidgets(); showV6Toast('直前のラップを取り消しました'); }
+    }
+    function onPadTap(ev) {
+      if (ev.target && ev.target.closest('.pad-exit, .pad-dock, .pad-dock-undo')) return;
+      var now = Date.now();
+      if (now < padLockedUntil) return;
+      var ov = document.getElementById('padOv');
+      var hint = document.getElementById('padHint');
+      if (now < padArmedUntil) {
+        padArmedUntil = 0;
+        padLockedUntil = now + 800;
+        clearTimeout(padArmTimer);
+        ov.classList.remove('armed');
+        recordLap();
+        ov.classList.add('flash');
+        if (hint) hint.textContent = '記録完了 ✓（次の大問へ）';
+        setTimeout(function() {
+          ov.classList.remove('flash');
+          if (hint && Date.now() >= padArmedUntil) hint.textContent = '2回連打（トン・トン）でラップ記録';
+        }, 700);
+        renderV6TimerWidgets();
+      } else {
+        padArmedUntil = now + 650;
+        ov.classList.add('armed');
+        if (hint) hint.textContent = 'もう1回タップで確定！';
+        clearTimeout(padArmTimer);
+        padArmTimer = setTimeout(function() {
+          if (Date.now() >= padArmedUntil) {
+            padArmedUntil = 0;
+            ov.classList.remove('armed');
+            if (hint) hint.textContent = '2回連打（トン・トン）でラップ記録';
+          }
+        }, 680);
+      }
     }
 
     var noiseBufCache = { rain: null, cafe: null }, noiseActiveType = '';
@@ -4114,14 +4246,14 @@
       var online = (typeof navigator === 'undefined' || navigator.onLine !== false);
       var qLen = (pendingLogs && pendingLogs.length) ? pendingLogs.length : 0;
       if (!online) {
-        pill.className = 'net-sync-pill offline';
+        pill.className = 'v25-sync-inline offline';
         txt.textContent = qLen > 0 ? ('オフライン退避(' + qLen + '件)') : 'オフライン';
       } else if (qLen > 0) {
-        pill.className = 'net-sync-pill offline';
+        pill.className = 'v25-sync-inline offline';
         txt.textContent = '未送信(' + qLen + '件)→タップ再送';
       } else {
-        pill.className = 'net-sync-pill';
-        txt.textContent = 'オンライン同期OK';
+        pill.className = 'v25-sync-inline';
+        txt.textContent = '同期OK';
       }
     }
     function onNetPillClick() {
@@ -4218,47 +4350,65 @@
     var v22AudioOn = false, v22Ctx = null, v22Gains = {};
 
     function v22MakeNoise(ctx, mode) {
-      var sz = ctx.sampleRate * 2, buf = ctx.createBuffer(1, sz, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
+      var sz = ctx.sampleRate * 2, buf = ctx.createBuffer(1, sz, ctx.sampleRate), d = buf.getChannelData(0), last = 0, peak = 0.001;
       for (var i = 0; i < sz; i++) {
         var w = Math.random() * 2 - 1;
-        if (mode === 'rain') { d[i] = (last + 0.045 * w) / 1.045; last = d[i]; d[i] *= 1.8; }
-        else if (mode === 'fire') { d[i] = (last + 0.018 * w) / 1.018 + (Math.random() > 0.9994 ? (Math.random() - 0.5) : 0); last = d[i] * 0.985; }
-        else if (mode === 'train') { d[i] = (last + 0.012 * w) / 1.012 * (0.8 + 0.2 * Math.sin(i / 4200)); last = d[i]; d[i] *= 2.2; }
-        else { d[i] = (last + 0.008 * w) / 1.008; last = d[i]; }
+        if (mode === 'rain') { d[i] = (last + 0.08 * w) / 1.08; last = d[i]; }
+        else if (mode === 'fire') { d[i] = (last + 0.03 * w) / 1.03 + (Math.random() > 0.9990 ? (Math.random() * 1.4 - 0.7) : 0); last = d[i] * 0.985; }
+        else if (mode === 'train') { d[i] = ((last + 0.025 * w) / 1.025) * (0.75 + 0.25 * Math.sin(i / 3800)); last = d[i]; }
+        else { d[i] = (last + 0.04 * w) / 1.04; last = d[i]; }
+        var a = Math.abs(d[i]);
+        if (a > peak) peak = a;
       }
-      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.start();
+      var norm = 0.65 / peak;
+      for (var j = 0; j < sz; j++) d[j] *= norm;
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.start(0);
       return src;
     }
+    var v22Nodes = [];
     function v22StartAudio() {
-      if (v22AudioOn) return;
       try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        v22Ctx = new AC();
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        unlockAudio();
+        v22Ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx = v22Ctx;
+        if (v22Ctx.state === 'suspended') v22Ctx.resume();
+        if (v22AudioOn) return;
+        v22Nodes = [];
         function wire(m, f) {
           var src = v22MakeNoise(v22Ctx, m), fl = v22Ctx.createBiquadFilter(), g = v22Ctx.createGain();
           fl.type = 'lowpass'; fl.frequency.value = f;
+          g.gain.value = 0;
           src.connect(fl); fl.connect(g); g.connect(v22Ctx.destination);
+          v22Nodes.push(src);
           return g;
         }
-        v22Gains.rain = wire('rain', 950);
-        v22Gains.fire = wire('fire', 620);
-        v22Gains.train = wire('train', 290);
-        v22Gains.lib = wire('lib', 400);
+        v22Gains.rain = wire('rain', 1400);
+        v22Gains.fire = wire('fire', 900);
+        v22Gains.train = wire('train', 420);
+        v22Gains.lib = wire('lib', 650);
         var mrg = v22Ctx.createChannelMerger(2), o1 = v22Ctx.createOscillator(), o2 = v22Ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
         o1.frequency.value = 200; o2.frequency.value = 240;
         v22Gains.gamma = v22Ctx.createGain();
+        v22Gains.gamma.gain.value = 0;
         o1.connect(mrg, 0, 0); o2.connect(mrg, 0, 1); mrg.connect(v22Gains.gamma); v22Gains.gamma.connect(v22Ctx.destination);
-        o1.start(); o2.start();
+        o1.start(0); o2.start(0);
+        v22Nodes.push(o1, o2);
         v22AudioOn = true;
       } catch (e) {}
     }
     function v22StopAudio() {
       v22AudioOn = false;
-      try { if (v22Ctx) v22Ctx.close(); } catch (e) {}
-      v22Ctx = null; v22Gains = {};
+      try {
+        v22Nodes.forEach(function(n) { try { n.stop(); n.disconnect(); } catch (e) {} });
+        Object.keys(v22Gains).forEach(function(k) { try { v22Gains[k].disconnect(); } catch (e) {} });
+      } catch (e) {}
+      v22Nodes = []; v22Gains = {};
     }
     function v22ApplyGains(active) {
-      var scales = { rain: 0.30, fire: 0.30, train: 0.30, lib: 0.20, gamma: 0.10 };
+      var scales = { rain: 0.55, fire: 0.55, train: 0.55, lib: 0.42, gamma: 0.22 };
+      if (active && v22Ctx && v22Ctx.state === 'suspended') { try { v22Ctx.resume(); } catch (e) {} }
       ['rain','fire','train','lib','gamma'].forEach(function(k) {
         var cap = k.charAt(0).toUpperCase() + k.slice(1);
         var el = document.getElementById('v22M' + cap);
@@ -4279,17 +4429,18 @@
       });
       if (k === 'off') { v22StopAudio(); return; }
       var map = {
-        rain40: { rain: 50, fire: 0, train: 0, lib: 15, gamma: 30 },
-        fire: { rain: 10, fire: 60, train: 0, lib: 10, gamma: 0 },
-        lib: { rain: 0, fire: 0, train: 0, lib: 55, gamma: 15 },
-        train: { rain: 10, fire: 0, train: 55, lib: 0, gamma: 20 }
+        rain40: { rain: 55, fire: 0, train: 0, lib: 15, gamma: 35 },
+        fire: { rain: 10, fire: 65, train: 0, lib: 10, gamma: 0 },
+        lib: { rain: 0, fire: 0, train: 0, lib: 60, gamma: 20 },
+        train: { rain: 10, fire: 0, train: 65, lib: 0, gamma: 20 }
       }[k];
       if (map) {
         v22MixVals = map;
         try { localStorage.setItem('v22_sound_mix', JSON.stringify(v22MixVals)); } catch (e) {}
       }
-      if (running) { v22StartAudio(); v22ApplyGains(true); }
-      else { v22ApplyGains(false); showV6Toast('計測開始時に音が鳴ります'); }
+      // Play immediately on user tap (required by iOS Safari gesture unlock!)
+      v22StartAudio();
+      v22ApplyGains(true);
     }
     function v22ToggleCustomMix() {
       var d = document.getElementById('v22MixDrawer');
@@ -4305,8 +4456,8 @@
       });
       if (v22SoundPreset === 'off') v22SoundPreset = 'custom';
       try { localStorage.setItem('v22_sound_mix', JSON.stringify(v22MixVals)); } catch (e) {}
-      if (running) { v22StartAudio(); v22ApplyGains(true); }
-      else v22ApplyGains(false);
+      v22StartAudio();
+      v22ApplyGains(true);
     }
 
     // Hook existing ambient audio lifecycle cleanly
@@ -4314,8 +4465,10 @@
       var _origSyncAmbV22 = syncAmbientAudio;
       syncAmbientAudio = function() {
         _origSyncAmbV22();
-        if (running && v22SoundPreset !== 'off') { v22StartAudio(); v22ApplyGains(true); }
-        else if (v22AudioOn) { v22ApplyGains(false); }
+        if (v22SoundPreset !== 'off') {
+          if (running) { v22StartAudio(); v22ApplyGains(true); }
+          else if (v22AudioOn) { v22ApplyGains(false); }
+        }
       };
     }
     if (typeof stopAmbientAudio === 'function') {
@@ -4630,6 +4783,124 @@
     syncTunnelBlurUi();
     renderSeededRivalCard();
     setInterval(renderSeededRivalCard, 30000);
+
+    // === v25 Plan A Helpers ===
+    function toggleCloseDetailV25() {
+      var d = document.getElementById('cbDetailV25');
+      if (d) d.classList.toggle('show');
+    }
+    // Keep rivalBotLbl super compact for 2-col inline bar
+    if (typeof renderSeededRivalCard === 'function') {
+      var _origRivalV25 = renderSeededRivalCard;
+      renderSeededRivalCard = function() {
+        _origRivalV25();
+        var bl = document.getElementById('rivalBotLbl');
+        if (bl) {
+          var m = bl.textContent.match(/目標\s*(\d+分)/);
+          bl.textContent = m ? ('ライバル(' + m[1] + ')') : 'ライバル';
+        }
+      };
+      renderSeededRivalCard();
+    }
+
+    // === v27: Plan 3 — 2-Tap Snap Merge (Zero Conflict with Label Drag Swap) ===
+    var lapDragMode = 'swap'; // 'swap' | 'merge'
+    var mergeFirstIdx = -1;
+    var lapMergeUndoStack = [];
+
+    function toggleLapDragMode() {
+      lapDragMode = (lapDragMode === 'swap') ? 'merge' : 'swap';
+      mergeFirstIdx = -1;
+      selectedChipLabel = ''; selectedLapIdx = -1;
+      var btn = document.getElementById('lapDragModeBtn');
+      if (btn) {
+        btn.textContent = lapDragMode === 'merge' ? '2タップ合成中' : '2タップ合成';
+        btn.classList.toggle('merge-on', lapDragMode === 'merge');
+      }
+      renderLaps();
+      showV6Toast(lapDragMode === 'merge'
+        ? '合体したい2つのラップを順にタップしてください'
+        : '通常の入替モードへ戻しました');
+    }
+
+    function handleLapDrop(fromIdx, toIdx) {
+      if (lapDragMode === 'merge') mergeLapsByPair(fromIdx, toIdx);
+      else swapLapLabel(fromIdx, toIdx);
+    }
+
+    function mergeLapsByPair(a, b) {
+      if (a === b || a < 0 || b < 0 || a >= laps.length || b >= laps.length) return;
+      lapMergeUndoStack.push(JSON.parse(JSON.stringify(laps)));
+      var dstIdx = Math.min(a, b), srcIdx = Math.max(a, b);
+      var dst = laps[dstIdx], src = laps[srcIdx];
+      dst.splitSec = Math.max(0, (dst.splitSec || 0) + (src.splitSec || 0));
+      laps.splice(srcIdx, 1);
+      var acc = 0;
+      laps.forEach(function(lp) { acc += lp.splitSec; lp.totalSec = acc; });
+      mergeFirstIdx = -1; selectedChipLabel = ''; selectedLapIdx = -1;
+      var ub = document.getElementById('lapMergeUndoBtn');
+      if (ub) ub.style.display = 'inline-block';
+      saveCurrentState();
+      renderLaps();
+      showV6Toast('「' + dst.label + '」へ合体しました（計 ' + fmt(dst.splitSec) + '）');
+    }
+
+    function undoLapMerge() {
+      if (!lapMergeUndoStack.length) return;
+      laps = lapMergeUndoStack.pop();
+      mergeFirstIdx = -1;
+      var ub = document.getElementById('lapMergeUndoBtn');
+      if (ub) ub.style.display = lapMergeUndoStack.length ? 'inline-block' : 'none';
+      saveCurrentState();
+      renderLaps();
+      showV6Toast('直前のラップ合体を取り消しました');
+    }
+
+    // Intercept onLapSlotTap when in 2-Tap Merge mode
+    if (typeof onLapSlotTap === 'function') {
+      var _origOnLapTapV27 = onLapSlotTap;
+      onLapSlotTap = function(idx) {
+        if (lapDragMode === 'merge') {
+          if (mergeFirstIdx === -1) {
+            mergeFirstIdx = idx;
+            renderLaps();
+            return;
+          }
+          if (mergeFirstIdx === idx) {
+            mergeFirstIdx = -1;
+            renderLaps();
+            return;
+          }
+          mergeLapsByPair(mergeFirstIdx, idx);
+          return;
+        }
+        _origOnLapTapV27(idx);
+      };
+    }
+
+    // Highlight 1st picked lap & show clear hint in 2-Tap Merge mode + sync Pad Undo button state
+    if (typeof renderLaps === 'function') {
+      var _origRenderLapsV27 = renderLaps;
+      renderLaps = function() {
+        _origRenderLapsV27();
+        var pu = document.getElementById('padUndoBtn');
+        if (pu) pu.disabled = (laps.length === 0);
+        if (lapDragMode === 'merge') {
+          var hb = document.getElementById('swapHintBar');
+          var ht = document.getElementById('swapHintTxt');
+          if (hb && ht) {
+            hb.classList.add('show');
+            ht.textContent = (mergeFirstIdx >= 0 && laps[mergeFirstIdx])
+              ? ('「' + laps[mergeFirstIdx].label + '」を選択中 → 合体する2つ目をタップ')
+              : '合体したい1つ目のラップをタップしてください';
+          }
+          if (mergeFirstIdx >= 0) {
+            var targetRow = document.querySelector('.lap-slot[data-lap-idx="' + mergeFirstIdx + '"]');
+            if (targetRow) targetRow.classList.add('merge-pick');
+          }
+        }
+      };
+    }
   </script>
 </body>
 </html>
