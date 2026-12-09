@@ -2156,6 +2156,7 @@
         <div class="v35-ipad-foot">
           <button type="button" class="v35-ipad-btn on" id="v35IpadThemeBtn" onclick="toggleV35IpadTheme()">低輝度ダーク</button>
           <button type="button" class="v35-ipad-btn" id="v35IpadAsmrBtn" onclick="toggleV35PencilAsmr()">鉛筆ASMR: OFF</button>
+          <button type="button" class="v35-ipad-btn" id="v36IpadSyncBtn" onclick="v36PollLiveSync(true)">今すぐ同期</button>
           <button type="button" class="v35-ipad-btn" onclick="closeV35IpadMonitor()">閉じる</button>
         </div>
       </div>
@@ -6625,6 +6626,212 @@
         v35RenderAllRankViews(dStr, nowMin, myMin, botMin, sit);
       } catch (e) {}
     };
+
+  
+    // ===== v36 GAS 2-DEVICE REAL-TIME SYNC & MISTAKE-DB WEEKLY SCORE INTEGRATION =====
+    var v36Sync = {
+      remotePulse: null,
+      remoteDailySec: null,
+      weeklyStats: null,
+      lastPollMs: 0,
+      pollTimer: null,
+      lastPulseSig: '',
+      lastPulseSentMs: 0
+    };
+
+    try {
+      var cachedW = localStorage.getItem('v36_weekly_stats_cache');
+      if (cachedW) v36Sync.weeklyStats = JSON.parse(cachedW);
+    } catch (e) {}
+
+    function v36StoreWeeklyStats(ws) {
+      if (!ws || typeof ws !== 'object') return;
+      v36Sync.weeklyStats = ws;
+      try { localStorage.setItem('v36_weekly_stats_cache', JSON.stringify(ws)); } catch (e) {}
+    }
+
+    // Hook onLoaded to capture v36WeeklyStats returned by GAS v36
+    if (typeof onLoaded === 'function') {
+      var _v35OnLoaded = onLoaded;
+      onLoaded = function(res) {
+        if (res && res.v36WeeklyStats) v36StoreWeeklyStats(res.v36WeeklyStats);
+        _v35OnLoaded(res);
+      };
+    }
+
+    // Upgrade v35Get7DaySubjects to prefer real server-side 7-day subject totals from GAS when available
+    if (typeof v35Get7DaySubjects === 'function') {
+      var _v35LocalGet7Day = v35Get7DaySubjects;
+      v35Get7DaySubjects = function() {
+        var local = _v35LocalGet7Day();
+        if (v36Sync.weeklyStats && v36Sync.weeklyStats.subjMin7d) {
+          var srv = v36Sync.weeklyStats.subjMin7d;
+          var merged = {};
+          ['数学', '英語', '物理', '化学', '国社'].forEach(function(k) {
+            merged[k] = Math.max(Number(local[k]) || 0, Number(srv[k]) || 0);
+          });
+          return merged;
+        }
+        return local;
+      };
+    }
+
+    // Upgrade v35BuildWeekly100 to incorporate real Mistake-DB clearance rate from Google Sheets
+    if (typeof v35BuildWeekly100 === 'function') {
+      var _v35BaseWeekly100 = v35BuildWeekly100;
+      v35BuildWeekly100 = function(dStr) {
+        var res = _v35BaseWeekly100(dStr);
+        var ws = v36Sync.weeklyStats;
+        if (!ws) return res;
+        var wHrs = Math.max(res.wHrs, Math.round(((ws.totalSec7d || 0) / 3600) * 10) / 10);
+        var dbPct = (typeof ws.dbRatePct === 'number' && !isNaN(ws.dbRatePct)) ? ws.dbRatePct : res.dbPct;
+        var meScore = Math.round((Math.min(60, (wHrs / 70) * 60) + (res.balPct / 100) * 25 + (dbPct / 100) * 15) * 10) / 10;
+        res.wHrs = wHrs;
+        res.dbPct = dbPct;
+        res.meScore = meScore;
+        res.dbMeta = ws;
+        for (var i = 0; i < res.list.length; i++) {
+          if (res.list[i].isMe) {
+            res.list[i].score = meScore;
+            res.list[i].hrs = wHrs;
+            res.list[i].db = dbPct;
+          }
+        }
+        res.list.sort(function(a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.isMe ? -1 : 0;
+        });
+        for (var k = 0; k < res.list.length; k++) res.list[k].rank = k + 1;
+        return res;
+      };
+    }
+
+    // Compute live synced total seconds (local + remote iPhone active timer if ahead)
+    function v36GetSyncedMyMin(localMyMin) {
+      var bestSec = (localMyMin || 0) * 60;
+      if (typeof v36Sync.remoteDailySec === 'number' && v36Sync.remoteDailySec > bestSec) {
+        bestSec = v36Sync.remoteDailySec;
+      }
+      var p = v36Sync.remotePulse;
+      if (p && p.running && p.updatedAtMs) {
+        var extra = Math.max(0, Math.floor((Date.now() - p.updatedAtMs) / 1000));
+        var remoteLive = (typeof p.dailyTotalSec === 'number' ? p.dailyTotalSec : bestSec) + extra;
+        if (remoteLive > bestSec) bestSec = remoteLive;
+      }
+      return Math.round(bestSec / 60);
+    }
+
+    // Send lightweight live_pulse from this device (iPhone) to GAS when timer state changes
+    function v36SendLivePulse(force) {
+      if (typeof gasApiUrl === 'undefined' || !gasApiUrl) return;
+      var isRun = (typeof running !== 'undefined') ? !!running : false;
+      var tName = (typeof activeTask !== 'undefined' && activeTask) ? (activeTask.materialName || activeTask.name || '') : '';
+      var subj = (typeof activeTask !== 'undefined' && activeTask) ? (activeTask.subject || '') : '';
+      var curTotal = (typeof getTodayTotalSec === 'function') ? getTodayTotalSec() : 0;
+      var sig = (isRun ? '1' : '0') + '|' + tName + '|' + subj;
+      var now = Date.now();
+      if (!force && sig === v36Sync.lastPulseSig && (!isRun || (now - v36Sync.lastPulseSentMs) < 55000)) return;
+      v36Sync.lastPulseSig = sig;
+      v36Sync.lastPulseSentMs = now;
+
+      var isIpad = /iPad|Macintosh/i.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1;
+      var payload = {
+        action: 'live_pulse',
+        running: isRun,
+        taskName: tName,
+        subject: subj,
+        startedAtMs: now,
+        elapsedBaseSec: (typeof totalSec !== 'undefined' ? Math.floor(totalSec || 0) : 0),
+        dailyTotalSec: Math.floor(curTotal || 0),
+        device: isIpad ? 'iPad' : 'iPhone'
+      };
+      try {
+        fetch(gasApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow',
+          keepalive: true
+        }).catch(function() {});
+      } catch (e) {}
+    }
+
+    // Poll GAS ?mode=live_sync while iPad Adjacent Desk Monitor is open
+    window.v36PollLiveSync = function(manual) {
+      if (typeof gasApiUrl === 'undefined' || !gasApiUrl) return;
+      var btn = document.getElementById('v36IpadSyncBtn');
+      if (manual && btn) btn.textContent = '同期中...';
+      var sep = gasApiUrl.indexOf('?') === -1 ? '?' : '&';
+      fetch(gasApiUrl + sep + 'mode=live_sync&t=' + Date.now(), { method: 'GET', redirect: 'follow' })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data && data.ok) {
+            v36Sync.lastPollMs = Date.now();
+            if (typeof data.dailyTotalSec === 'number') v36Sync.remoteDailySec = data.dailyTotalSec;
+            if (data.livePulse) v36Sync.remotePulse = data.livePulse;
+            if (data.v36WeeklyStats) v36StoreWeeklyStats(data.v36WeeklyStats);
+            if (typeof renderSeededRivalCard === 'function') renderSeededRivalCard();
+          }
+          if (btn) btn.textContent = '今すぐ同期';
+        })
+        .catch(function() {
+          if (btn) btn.textContent = '今すぐ同期';
+        });
+    };
+
+    // Start/stop 10-second polling when iPad Monitor opens/closes
+    if (typeof openV35IpadMonitor === 'function') {
+      var _v35OpenIpad = openV35IpadMonitor;
+      window.openV35IpadMonitor = function() {
+        _v35OpenIpad();
+        v36PollLiveSync(false);
+        if (v36Sync.pollTimer) clearInterval(v36Sync.pollTimer);
+        v36Sync.pollTimer = setInterval(function() {
+          var ov = document.getElementById('v35IpadMonOv');
+          if (ov && ov.classList.contains('show')) v36PollLiveSync(false);
+          else { clearInterval(v36Sync.pollTimer); v36Sync.pollTimer = null; }
+        }, 10000);
+      };
+    }
+    if (typeof closeV35IpadMonitor === 'function') {
+      var _v35CloseIpad = closeV35IpadMonitor;
+      window.closeV35IpadMonitor = function() {
+        if (v36Sync.pollTimer) { clearInterval(v36Sync.pollTimer); v36Sync.pollTimer = null; }
+        _v35CloseIpad();
+      };
+    }
+
+    // Wrap v35RenderAllRankViews so iPad Monitor shows live iPhone sync pill & Mistake-DB status
+    if (typeof v35RenderAllRankViews === 'function') {
+      var _v35RenderRanks = v35RenderAllRankViews;
+      v35RenderAllRankViews = function(dStr, nowMin, myMin, botMin, sit) {
+        var syncedMyMin = v36GetSyncedMyMin(myMin);
+        _v35RenderRanks(dStr, nowMin, syncedMyMin, botMin, sit);
+        var pill = document.getElementById('v35IpadStatePill');
+        if (pill) {
+          var p = v36Sync.remotePulse;
+          if (p && p.running) {
+            pill.textContent = (p.device || 'iPhone') + '同期 · 計測中' + (p.subject ? (' (' + p.subject + ')') : '');
+            pill.style.background = 'rgba(34,197,94,.24)';
+            pill.style.color = '#86efac';
+          } else if (v36Sync.lastPollMs > 0) {
+            pill.textContent = 'GAS同期済 · 待機中';
+            pill.style.background = 'rgba(148,163,184,.2)';
+            pill.style.color = '#cbd5e1';
+          }
+        }
+        var ws = v36Sync.weeklyStats;
+        if (ws && ws.dbTotal > 0) {
+          var wSub = document.getElementById('v35IpadWScore');
+          if (wSub && wSub.textContent.indexOf('誤答DB') === -1) {
+            wSub.textContent += ' / 誤答DB ' + ws.dbCleared + '/' + ws.dbTotal + '問';
+          }
+        }
+      };
+    }
+
+    // Lightweight 2-second watcher on timer state to push live_pulse automatically
+    setInterval(function() { v36SendLivePulse(false); }, 2000);
 
   </script>
 </body>
