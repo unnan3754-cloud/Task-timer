@@ -1835,11 +1835,7 @@
           <div class="rv-stat-val lead" id="rvStatDiff">+0分</div>
         </div>
       </div>
-      <div class="rv-tt-head">
-        <span id="rvTtTitle">きょうのタイムテーブル</span>
-        <span id="rvTtGoal">勉強計 540分</span>
-      </div>
-      <div class="rv-tt-list" id="rvTtList"></div>
+
     </div>
   </div>
 
@@ -4795,38 +4791,39 @@
       return seedObj.v / 4294967296;
     }
     function buildIndependentRivalSchedule(dStr) {
-      var st = { v: hashDateSeed(dStr + '_stoic_v31') || 12345 };
+      var st = { v: hashDateSeed(dStr + '_stoic_v32') || 12345 };
       var parts = String(dStr || '').split('-');
       var dt = (parts.length === 3)
         ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
         : new Date();
       var day = dt.getDay();
       var isWeekend = (day === 0 || day === 6);
+      var HARD_STOP = 1290; // 21:30 strict cutoff
 
-      // Base timetable including study blocks + lunch & dinner breaks
+      // All study blocks strictly finish by 21:30 (1290) while securing ~9h (weekday) / ~12h (weekend)
       var baseItems = isWeekend
         ? [
-            { s: 420, e: 510, type: 'study' },
-            { s: 520, e: 610, type: 'study' },
-            { s: 620, e: 710, type: 'study' },
-            { s: 710, e: 750, type: 'lunch', subj: '昼ごはん', sub: '弁当・お茶で昼食休憩' },
-            { s: 750, e: 840, type: 'study' },
-            { s: 850, e: 940, type: 'study' },
-            { s: 950, e: 1040, type: 'study' },
-            { s: 1050, e: 1140, type: 'study' },
-            { s: 1140, e: 1180, type: 'dinner', subj: '夜ごはん', sub: '夕食・最終枠前チャージ' },
-            { s: 1180, e: 1270, type: 'study' }
+            { s: 410, e: 500, type: 'study' },
+            { s: 510, e: 600, type: 'study' },
+            { s: 610, e: 700, type: 'study' },
+            { s: 700, e: 740, type: 'lunch', subj: '昼ごはん', sub: '弁当・お茶で昼食休憩' },
+            { s: 740, e: 830, type: 'study' },
+            { s: 840, e: 930, type: 'study' },
+            { s: 940, e: 1030, type: 'study' },
+            { s: 1040, e: 1130, type: 'study' },
+            { s: 1130, e: 1165, type: 'dinner', subj: '夜ごはん', sub: '夕食休憩' },
+            { s: 1165, e: 1265, type: 'study' }
           ]
         : [
-            { s: 370, e: 440, type: 'study' },
-            { s: 450, e: 500, type: 'study' },
-            { s: 725, e: 755, type: 'lunch', subj: '昼ごはん', sub: '弁当・お茶で昼食休憩' },
-            { s: 755, e: 795, type: 'study' },
-            { s: 950, e: 1045, type: 'study' },
-            { s: 1055, e: 1150, type: 'study' },
-            { s: 1150, e: 1170, type: 'dinner', subj: '夜ごはん', sub: '自習室ラウンジで夕食休憩' },
-            { s: 1170, e: 1265, type: 'study' },
-            { s: 1275, e: 1370, type: 'study' }
+            { s: 325, e: 425, type: 'study' },
+            { s: 435, e: 505, type: 'study' },
+            { s: 725, e: 750, type: 'lunch', subj: '昼ごはん', sub: '弁当・お茶で昼食休憩' },
+            { s: 750, e: 795, type: 'study' },
+            { s: 930, e: 1035, type: 'study' },
+            { s: 1045, e: 1140, type: 'study' },
+            { s: 1140, e: 1160, type: 'dinner', subj: '夜ごはん', sub: '自習室ラウンジで夕食休憩' },
+            { s: 1160, e: 1230, type: 'study' },
+            { s: 1235, e: 1290, type: 'study' }
           ];
 
       var subjects = ['数学IA', '数学IIBC', '物理', '化学', '英語R', '英語L', '国語', '地理'];
@@ -4835,33 +4832,34 @@
       baseItems.forEach(function(w) {
         if (w.type !== 'study') {
           var ms = Math.max(prevEnd, w.s);
-          var me = Math.max(ms + 15, w.e);
-          items.push({ start: ms, end: me, dur: me - ms, type: w.type, subj: w.subj, sub: w.sub, toiletAt: -1 });
-          prevEnd = me;
+          var me = Math.min(HARD_STOP, Math.max(ms + 15, w.e));
+          if (me > ms) {
+            items.push({ start: ms, end: me, dur: me - ms, type: w.type, subj: w.subj, sub: w.sub, toiletAt: -1 });
+            prevEnd = me;
+          }
           return;
         }
         var shift = Math.round((v28SeedRand(st) - 0.5) * 6);
-        var durScale = 0.96 + v28SeedRand(st) * 0.09;
-        var sMin = Math.max(prevEnd ? (prevEnd + 5) : 0, w.s + shift);
-        var dur = Math.max(30, Math.round((w.e - w.s) * durScale));
+        var durScale = 0.97 + v28SeedRand(st) * 0.07; // 97% .. 104%
+        var sMin = Math.max(prevEnd ? (prevEnd + 4) : 0, w.s + shift);
+        var rawDur = Math.max(30, Math.round((w.e - w.s) * durScale));
+        var eMin = Math.min(HARD_STOP, sMin + rawDur);
+        if (eMin <= sMin) return;
+        var dur = eMin - sMin;
         var subj = subjects[Math.floor(v28SeedRand(st) * subjects.length)];
-        // Deterministic 4-min toilet away window inside long (>=85m) study blocks (~45% chance)
         var toiletAt = (dur >= 85 && v28SeedRand(st) < 0.45)
-          ? (sMin + 32 + Math.floor(v28SeedRand(st) * 26))
+          ? (sMin + 30 + Math.floor(v28SeedRand(st) * 26))
           : -1;
         items.push({
-          start: sMin, end: sMin + dur, dur: dur, type: 'study',
+          start: sMin, end: eMin, dur: dur, type: 'study',
           subj: subj, sub: V31_MATERIALS[subj] || (subj + ' 問題演習'),
           toiletAt: toiletAt
         });
-        prevEnd = sMin + dur;
+        prevEnd = eMin;
       });
-      var totalGoal = items.reduce(function(a, b) { return a + (b.type === 'study' ? b.dur : 0); }, 0);
       return {
         name: '東北大医・固定ライバル',
-        style: isWeekend ? '休日12h枠' : '平日9h枠',
-        items: items,
-        totalGoal: totalGoal
+        items: items
       };
     }
 
@@ -5039,7 +5037,6 @@
       var botMin = 0;
       var state = 'break';
       var activeItem = null;
-      var nextItem = null;
 
       plan.items.forEach(function(it) {
         if (it.type === 'study') {
@@ -5051,60 +5048,56 @@
           if (it.type === 'study') {
             state = (it.toiletAt > 0 && nowMin >= it.toiletAt && nowMin < it.toiletAt + 4) ? 'toilet' : 'study';
           } else {
-            state = it.type; // 'lunch' | 'dinner'
+            state = it.type;
           }
-        } else if (nowMin < it.start && !nextItem) {
-          nextItem = it;
         }
       });
       if (plan.items.length && nowMin < plan.items[0].start) state = 'wait';
-      if (plan.items.length && nowMin >= plan.items[plan.items.length - 1].end) state = 'done';
+      if (nowMin >= 1290 || (plan.items.length && nowMin >= plan.items[plan.items.length - 1].end)) state = 'done';
 
-      var label = '小休憩中', pill = 'インターバル休憩', detail = '給水・ストレッチ中';
+      var label = '小休憩中', pill = 'インターバル休憩', detail = '肩ストレッチ・給水中';
       var elapsed = 0, dur = 10;
       if (state === 'study' && activeItem) {
         elapsed = nowMin - activeItem.start;
         dur = activeItem.dur;
         label = activeItem.subj + ' 演習中';
         pill = 'LIVE 演習中';
-        detail = activeItem.sub + '（' + v31FmtHm(activeItem.start) + ' - ' + v31FmtHm(activeItem.end) + '）';
+        detail = activeItem.sub;
       } else if (state === 'toilet' && activeItem) {
         elapsed = Math.max(0, nowMin - activeItem.toiletAt);
         dur = 4;
         label = 'トイレ離席中';
         pill = '席を外しています';
-        detail = activeItem.subj + 'の教材を開いたまま一時離席中（まもなく着席）';
+        detail = activeItem.subj + 'の教材を開いたまま一時離席中';
       } else if ((state === 'lunch' || state === 'dinner') && activeItem) {
         elapsed = nowMin - activeItem.start;
         dur = activeItem.dur;
         label = activeItem.subj + '中';
         pill = state === 'lunch' ? '昼食休憩' : '夕食休憩';
-        detail = activeItem.sub + (nextItem ? ('（次は ' + v31FmtHm(nextItem.start) + ' ' + nextItem.subj + '）') : '');
+        detail = activeItem.sub;
       } else if (state === 'break') {
-        var waitM = nextItem ? Math.max(1, nextItem.start - nowMin) : 0;
         label = '小休憩中';
         pill = 'インターバル休憩';
-        detail = nextItem ? ('肩ストレッチ・給水中（' + waitM + '分後に ' + nextItem.subj + ' 開始）') : '小休憩中';
+        detail = '肩ストレッチ・給水中（まもなく再開）';
         elapsed = 5; dur = 10;
-      } else if (state === 'wait' && plan.items.length) {
-        var first = plan.items[0];
+      } else if (state === 'wait') {
         label = '開始前・着席準備';
         pill = 'まもなく始動';
-        detail = v31FmtHm(first.start) + ' の第1枠（' + first.subj + '）に向けて準備中';
+        detail = '教材を机に出して始動準備中';
         elapsed = 0; dur = 10;
       } else {
-        label = '本日終了（完走）';
-        pill = 'ノルマ達成';
-        detail = 'きょうの目標 ' + (plan.totalGoal / 60).toFixed(1) + '時間 をすべて完走済み';
+        label = '21:30 退館・本日終了';
+        pill = '退館済み';
+        detail = '21:30 で本日の演習を終了して撤収済み';
         elapsed = 10; dur = 10;
       }
 
       var mySec = (typeof getTodayTotalSec === 'function') ? getTodayTotalSec() : (serverDailyTotalSec || 0);
       var myMin = Math.round(mySec / 60);
-      var maxM = Math.max(plan.totalGoal, myMin, botMin, 60);
+      // Scale bars dynamically against current leader so daily total cap is never leaked
+      var maxM = Math.max(myMin, botMin, 60) * 1.15;
       var diff = myMin - botMin;
 
-      // Update SVG only when state or sky changes so CSS motions stay smooth
       var svgKey = state + '|' + skyMode;
       if (v31LastSvgKey !== svgKey) {
         v31LastSvgKey = svgKey;
@@ -5120,15 +5113,14 @@
       var subEl = document.getElementById('rivalLiveSub');
       if (subEl) subEl.textContent = detail;
       document.getElementById('rivalMeMin').textContent = myMin + '分';
-      document.getElementById('rivalBotLbl').textContent = 'ライバル(' + plan.style + ')';
+      document.getElementById('rivalBotLbl').textContent = 'ライバル';
       document.getElementById('rivalBotMin').textContent = botMin + '分';
-      document.getElementById('rivalMeFill').style.width = Math.round((myMin / maxM) * 100) + '%';
-      document.getElementById('rivalBotFill').style.width = Math.round((botMin / maxM) * 100) + '%';
+      document.getElementById('rivalMeFill').style.width = Math.min(100, Math.round((myMin / maxM) * 100)) + '%';
+      document.getElementById('rivalBotFill').style.width = Math.min(100, Math.round((botMin / maxM) * 100)) + '%';
       var bdg = document.getElementById('rivalDiffBdg');
       bdg.textContent = diff >= 0 ? ('+' + diff + '分 リード') : (diff + '分 ビハインド');
       bdg.className = 'rival-bdg' + (diff < 0 ? ' behind' : '');
 
-      // Update Activity Monitor Sheet content
       var sp = document.getElementById('rvStatusPill');
       if (sp) {
         sp.className = 'rv-status-pill ' + state;
@@ -5138,33 +5130,13 @@
         document.getElementById('rvHeroDetail').textContent = detail;
         var pct = dur > 0 ? Math.min(100, Math.round((elapsed / dur) * 100)) : 0;
         document.getElementById('rvBlkFill').style.width = pct + '%';
-        document.getElementById('rvBlkLeft').textContent = state === 'done' ? '全枠完了' : ('経過 ' + elapsed + '分');
-        document.getElementById('rvBlkRight').textContent = state === 'done' ? (botMin + '分 達成') : ('残り ' + Math.max(0, dur - elapsed) + '分');
+        document.getElementById('rvBlkLeft').textContent = state === 'done' ? '21:30 退館' : ('この枠 ' + elapsed + '分経過');
+        document.getElementById('rvBlkRight').textContent = state === 'done' ? '本日終了' : (state === 'study' ? '演習継続中' : '');
         document.getElementById('rvStatMe').textContent = myMin + '分';
         document.getElementById('rvStatBot').textContent = botMin + '分';
         var sd = document.getElementById('rvStatDiff');
         sd.textContent = (diff >= 0 ? '+' : '') + diff + '分';
         sd.className = 'rv-stat-val ' + (diff >= 0 ? 'lead' : 'behind');
-        document.getElementById('rvTtTitle').textContent = 'きょうのタイムテーブル（' + plan.style + '）';
-        document.getElementById('rvTtGoal').textContent = '勉強計 ' + plan.totalGoal + '分';
-        var tt = document.getElementById('rvTtList');
-        if (tt) {
-          var markedNext = false;
-          tt.innerHTML = plan.items.map(function(it) {
-            var isPast = nowMin >= it.end;
-            var isNow = nowMin >= it.start && nowMin < it.end;
-            var isNext = !isPast && !isNow && !markedNext;
-            if (isNext) markedNext = true;
-            var cls = 'rv-tt-row' + (isNow ? ' active' : (isPast ? ' past' : '')) + (it.type !== 'study' ? ' meal' : '');
-            var tagCls = isNow ? 'now' : (isPast ? 'done' : (isNext ? 'next' : ''));
-            var tagTxt = isNow ? '進行中' : (isPast ? '済' : (isNext ? '次' : '予定'));
-            return '<div class="' + cls + '">'
-              + '<div class="rv-tt-time">' + v31FmtHm(it.start) + ' - ' + v31FmtHm(it.end) + '</div>'
-              + '<div><div class="rv-tt-subj">' + it.subj + '（' + it.dur + '分）</div>'
-              + '<div class="rv-tt-sub">' + it.sub + '</div></div>'
-              + '<span class="rv-tt-tag ' + tagCls + '">' + tagTxt + '</span></div>';
-          }).join('');
-        }
       }
     }
 
