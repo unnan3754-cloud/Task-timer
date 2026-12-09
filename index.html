@@ -4548,108 +4548,81 @@
       for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
       return Math.abs(h);
     }
-    function learnUserSlotWeights() {
-      // Learn morning (<12:00), day (12:00-16:00), after (16:00-21:30) distribution from completed tasks
-      var w = { m: 15, d: 30, a: 55 };
-      try {
-        var saved = JSON.parse(localStorage.getItem('v23_slot_weights') || 'null');
-        if (saved && saved.m + saved.d + saved.a > 0) w = saved;
-        if (Array.isArray(allTasks) && allTasks.length) {
-          var sm = 0, sd = 0, sa = 0;
-          allTasks.forEach(function(t) {
-            var sec = t.actualSec || t.loggedSec || 0;
-            if (sec <= 0) return;
-            var sl = String(t.timeSlot || '');
-            if (sl.indexOf('朝') !== -1) sm += sec;
-            else if (sl.indexOf('日中') !== -1) sd += sec;
-            else sa += sec;
-          });
-          var tot = sm + sd + sa;
-          if (tot >= 1800) {
-            // Smoothly blend today's real distribution into stored weights (30% weight)
-            var nm = Math.round((sm / tot) * 100), nd = Math.round((sd / tot) * 100), na = Math.max(10, 100 - nm - nd);
-            w = {
-              m: Math.round(w.m * 0.7 + nm * 0.3),
-              d: Math.round(w.d * 0.7 + nd * 0.3),
-              a: Math.round(w.a * 0.7 + na * 0.3)
-            };
-            localStorage.setItem('v23_slot_weights', JSON.stringify(w));
-          }
-        }
-      } catch (e) {}
-      var sum = Math.max(1, w.m + w.d + w.a);
-      return { m: w.m / sum, d: w.d / sum, a: w.a / sum };
+    // #91 v29: Fixed Stoic Rival (Weekday ~9h / Weekend ~12h, zero rubber-banding, no skipped blocks)
+    function v28SeedRand(seedObj) {
+      seedObj.v = (Math.imul(seedObj.v, 1664525) + 1013904223) >>> 0;
+      return seedObj.v / 4294967296;
     }
+    function buildIndependentRivalSchedule(dStr) {
+      var st = { v: hashDateSeed(dStr + '_stoic_v29') || 12345 };
+      var parts = String(dStr || '').split('-');
+      var dt = (parts.length === 3)
+        ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+        : new Date();
+      var day = dt.getDay();
+      var isWeekend = (day === 0 || day === 6);
 
-    function getUserRecentAvgMin(todayKey, myMin) {
-      var hist = {};
-      try { hist = JSON.parse(localStorage.getItem('v22_daily_hist') || '{}'); } catch (e) {}
-      var vals = [];
-      Object.keys(hist).sort().slice(-7).forEach(function(k) {
-        if (k !== todayKey && hist[k] && hist[k].sec >= 1800) {
-          vals.push(Math.round(hist[k].sec / 60));
-        }
+      // Weekday: 7 blocks totaling 540 min (9h); Weekend: 8 x 90m blocks totaling 720 min (12h)
+      var baseWindows = isWeekend
+        ? [[420, 510], [520, 610], [620, 710], [750, 840], [850, 940], [950, 1040], [1050, 1140], [1180, 1270]]
+        : [[370, 440], [450, 500], [755, 795], [950, 1045], [1055, 1150], [1170, 1265], [1275, 1370]];
+
+      var subjects = ['数学IA', '数学IIBC', '物理', '化学', '英語R', '英語L', '国語', '地理'];
+      var blocks = [];
+      var prevEnd = 0;
+      baseWindows.forEach(function(w) {
+        var shift = Math.round((v28SeedRand(st) - 0.5) * 6); // -3 .. +3 min
+        var durScale = 0.96 + v28SeedRand(st) * 0.09;       // 96% .. 105% tight stoic consistency
+        var sMin = Math.max(prevEnd ? (prevEnd + 5) : 0, w[0] + shift);
+        var dur = Math.max(30, Math.round((w[1] - w[0]) * durScale));
+        var subj = subjects[Math.floor(v28SeedRand(st) * subjects.length)];
+        blocks.push({ start: sMin, end: sMin + dur, dur: dur, subj: subj });
+        prevEnd = sMin + dur;
       });
-      if (!vals.length) return Math.max(180, myMin);
-      var sum = vals.reduce(function(a, b) { return a + b; }, 0);
-      return Math.round(sum / vals.length);
+      var totalGoal = blocks.reduce(function(a, b) { return a + b.dur; }, 0);
+      return {
+        name: '東北大医・固定ライバル',
+        style: isWeekend ? '休日12h枠' : '平日9h枠',
+        blocks: blocks,
+        totalGoal: totalGoal
+      };
     }
 
     function renderSeededRivalCard() {
       var el = document.getElementById('rivalCard');
       if (!el) return;
       var dStr = currentDate || (new Date().toISOString().slice(0, 10));
-      var seed = hashDateSeed(dStr);
-      var names = ['仙台のA判定受験生', '東北大志望ペースメーカー', '秋田推薦ライバル', '共テ9割トレーサー'];
-      var rName = names[seed % names.length];
+      var plan = buildIndependentRivalSchedule(dStr);
+
+      var now = new Date();
+      var nowMin = now.getHours() * 60 + now.getMinutes();
+      var botMin = 0;
+      var liveStatus = '休憩中';
+      plan.blocks.forEach(function(b) {
+        if (nowMin >= b.end) {
+          botMin += b.dur;
+        } else if (nowMin > b.start) {
+          botMin += (nowMin - b.start);
+          liveStatus = b.subj + ' 演習中';
+        }
+      });
+      if (plan.blocks.length && nowMin < plan.blocks[0].start) liveStatus = '開始前';
+      if (plan.blocks.length && nowMin >= plan.blocks[plan.blocks.length - 1].end) liveStatus = '本日終了';
 
       var mySec = (typeof getTodayTotalSec === 'function') ? getTodayTotalSec() : (serverDailyTotalSec || 0);
       var myMin = Math.round(mySec / 60);
-
-      // Adaptive target: always edges slightly ahead of user's 7-day average (+4% to +10%, ~+10..30m)
-      var userAvg = getUserRecentAvgMin(dStr, myMin);
-      var boostPct = 1.04 + ((seed >> 4) % 7) * 0.01; // 1.04 .. 1.10
-      var rGoal = Math.max(userAvg + 10, Math.round(userAvg * boostPct));
-
-      // Follow user's learned 3-slot rhythm (07:25-08:40 morning, 08:40-16:00 day, 16:00-21:30 after)
-      var sw = learnUserSlotWeights();
-      var now = new Date();
-      var mins = now.getHours() * 60 + now.getMinutes();
-      var pSlot = 0;
-      if (mins <= 445) pSlot = 0;
-      else if (mins <= 520) pSlot = sw.m * ((mins - 445) / 75);
-      else if (mins <= 960) pSlot = sw.m + sw.d * ((mins - 520) / 440);
-      else if (mins <= 1290) pSlot = sw.m + sw.d + sw.a * ((mins - 960) / 330);
-      else pSlot = 1;
-
-      // Subtle daily random wave (+/- 4%) so pace feels organic
-      var wave = Math.sin(pSlot * 6.28 + (seed % 5)) * 0.04;
-      var baseBotMin = Math.round(rGoal * Math.max(0, Math.min(1, pSlot + wave)));
-
-      // Gentle progressive edge: if user is pushing hard today, rival steps up slightly (+5..12m) up to +20% cap
-      var edgeNudge = 5 + ((seed >> 7) % 8); // 5..12 min
-      var capMin = Math.round(rGoal * 1.20);
-      var botMin = baseBotMin;
-      if (myMin > 0 && myMin >= baseBotMin && myMin < capMin - edgeNudge) {
-        botMin = Math.min(capMin, myMin + edgeNudge);
-      }
-
-      var maxM = Math.max(rGoal, myMin, botMin, 60);
+      var maxM = Math.max(plan.totalGoal, myMin, botMin, 60);
       var diff = myMin - botMin;
 
-      document.getElementById('rivalNameLbl').textContent = rName + '（学習適応型）';
+      document.getElementById('rivalNameLbl').textContent = plan.name + '（' + liveStatus + '）';
       document.getElementById('rivalMeMin').textContent = myMin + '分';
-      document.getElementById('rivalBotLbl').textContent = 'ライバル（目標 ' + rGoal + '分 / あなた平均+' + Math.round((boostPct - 1) * 100) + '%）';
+      document.getElementById('rivalBotLbl').textContent = 'ライバル(' + plan.style + ')';
       document.getElementById('rivalBotMin').textContent = botMin + '分';
       document.getElementById('rivalMeFill').style.width = Math.round((myMin / maxM) * 100) + '%';
       document.getElementById('rivalBotFill').style.width = Math.round((botMin / maxM) * 100) + '%';
       var bdg = document.getElementById('rivalDiffBdg');
-      bdg.textContent = diff >= 0 ? ('+' + diff + '分 リード！') : ('あと ' + (-diff) + '分 で逆転');
+      bdg.textContent = diff >= 0 ? ('+' + diff + '分 リード') : (diff + '分 ビハインド');
       bdg.className = 'rival-bdg' + (diff < 0 ? ' behind' : '');
-      var tl = document.getElementById('rivalTendencyLbl');
-      if (tl) {
-        tl.textContent = '傾向学習：朝' + Math.round(sw.m * 100) + '%・日中' + Math.round(sw.d * 100) + '%・放課後' + Math.round(sw.a * 100) + '% ／ 直近平均 ' + userAvg + '分';
-      }
     }
 
     // #45 Weekly Long Receipt + Daily History Persistence + PNG Export
@@ -4789,19 +4762,7 @@
       var d = document.getElementById('cbDetailV25');
       if (d) d.classList.toggle('show');
     }
-    // Keep rivalBotLbl super compact for 2-col inline bar
-    if (typeof renderSeededRivalCard === 'function') {
-      var _origRivalV25 = renderSeededRivalCard;
-      renderSeededRivalCard = function() {
-        _origRivalV25();
-        var bl = document.getElementById('rivalBotLbl');
-        if (bl) {
-          var m = bl.textContent.match(/目標\s*(\d+分)/);
-          bl.textContent = m ? ('ライバル(' + m[1] + ')') : 'ライバル';
-        }
-      };
-      renderSeededRivalCard();
-    }
+    renderSeededRivalCard();
 
     // === v27: Plan 3 — 2-Tap Snap Merge (Zero Conflict with Label Drag Swap) ===
     var lapDragMode = 'swap'; // 'swap' | 'merge'
