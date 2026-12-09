@@ -491,7 +491,7 @@
     .brand .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-btns { display: flex; flex-wrap: nowrap; gap: 5px; flex-shrink: 0; }
     .top-btns .pill-btn { padding: 6px 9px; font-size: 11.5px; min-height: 36px; border-radius: 12px; }
-    .top-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .top-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .top-tools .pill-btn { width: 100%; min-height: 40px; padding: 8px 10px; font-size: 13px; border-radius: 14px; }
     .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; }
     .pill-btn.dark-on { background: var(--ink); color: var(--white); }
@@ -1505,6 +1505,96 @@
       padding: 8px 10px; font-family: inherit; font-size: 13px; margin: 8px 0; resize: vertical;
     }
 
+  
+    /* ===== v37 Power Nap Timer & #5 Pause Reason Bar ===== */
+    .v37-nap-ov {
+      position: fixed; inset: 0; z-index: 9920; background: rgba(2,6,23,.82);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .v37-nap-ov.show { display: flex; }
+    .v37-nap-card {
+      width: 100%; max-width: 400px; background: #0b1120; color: #f8fafc;
+      border: 2.5px solid #334155; border-radius: 20px; padding: 18px; text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,.5);
+    }
+    .v37-nap-card.flash { animation: v37NapFlash 0.6s ease-in-out 4; }
+    @keyframes v37NapFlash {
+      0%, 100% { background: #0b1120; color: #f8fafc; }
+      50% { background: #fef08a; color: #0f172a; }
+    }
+    .v37-nap-clock { font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; margin: 8px 0 4px; letter-spacing: 0.02em; }
+    .v37-nap-meta { font-size: 11px; font-weight: 700; color: #94a3b8; margin-bottom: 12px; }
+    .v37-nap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 10px; }
+    .v37-nap-pill {
+      appearance: none; border: 1.5px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07);
+      color: #e2e8f0; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .v37-nap-pill.on { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    .v37-nap-act {
+      appearance: none; border: 1.5px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1);
+      color: #fff; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+    }
+    .v37-nap-act.primary { background: #2563eb; border-color: #60a5fa; }
+
+    /* Pause Reason #5 Floating Bar */
+    .v37-pause-bar {
+      position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      z-index: 9700; width: calc(100% - 28px); max-width: 440px;
+      background: #fff; color: #0f172a; border: 2.5px solid #0f172a; border-radius: 14px;
+      box-shadow: 5px 5px 0 #0f172a; padding: 10px 12px; display: none; flex-direction: column; gap: 7px;
+    }
+    .v37-pause-bar.show { display: flex; }
+    .v37-rsn-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .v37-rsn-btn {
+      flex: 1 1 auto; appearance: none; border: 1.5px solid #0f172a; background: #f8fafc; color: #0f172a;
+      font-size: 11px; font-weight: 800; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+    }
+    .v37-rsn-btn.on { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+
+  
+    /* ===== v37 Plan 2: 2-Column Top (Progress + Mint Deadline) & Compact Rival Strip ===== */
+    .dp-card.v25-unified { padding: 10px 11px !important; }
+    .v37-p2-top {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 8px; align-items: stretch;
+    }
+    .v37-p2-left {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0;
+    }
+    .v37-p2-nums {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap;
+    }
+    .v37-p2-nums .dp-val { font-size: 15px !important; line-height: 1.15 !important; }
+    .v37-p2-nums #dpTotal { color: #2563eb; font-variant-numeric: tabular-nums; }
+    .v37-p2-left .blk-grid { margin-top: 0 !important; gap: 4px !important; }
+    .v37-p2-left .blk-cell, .v37-p2-left .blk-seg { height: 9px !important; min-height: 9px !important; border-width: 1.5px !important; }
+    .v37-p2-top .close-banner.v25-close-in {
+      margin: 0 !important; padding: 6px 8px !important; border-radius: 12px !important;
+      display: flex; flex-direction: column; justify-content: center; cursor: pointer;
+    }
+    .v37-p2-top .v25-close-summary {
+      flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; padding: 0 !important;
+    }
+    .v37-p2-top .v25-close-left { gap: 1px !important; }
+    .v37-p2-top .cb-lbl { font-size: 9px !important; line-height: 1.2 !important; }
+    .v37-p2-top .cb-time { font-size: 14px !important; line-height: 1.15 !important; font-weight: 900 !important; }
+    .v37-p2-top .v25-close-right {
+      font-size: 9.5px !important; padding: 1px 6px !important; margin-top: 2px; align-self: flex-start;
+    }
+    .v25-div { margin: 8px 0 !important; }
+    .rival-card.v25-rival-in .av-mini-wrap { width: 42px !important; height: 42px !important; }
+    .rival-card.v25-rival-in .rival-head { gap: 5px !important; align-items: center !important; }
+    .rival-card.v25-rival-in .rival-title {
+      font-size: 11.5px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rival-card.v25-rival-in .rival-bdg {
+      white-space: nowrap !important; flex-shrink: 0 !important;
+      font-size: 10px !important; padding: 2px 7px !important;
+    }
+    .rival-card.v25-rival-in .rival-live-sub { margin: 2px 0 3px !important; font-size: 10px !important; }
+    .rival-card.v25-rival-in .rival-track { height: 6px !important; }
+    .v35-rank-row { margin-top: 5px !important; padding-top: 5px !important; }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -1538,26 +1628,51 @@
     <div class="top-tools">
       <button class="pill-btn" onclick="openReceipt()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>レシート</button>
       <button class="pill-btn" id="plToggleBtn" onclick="togglePlaylistMode()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>プレイリスト</button>
+      <button class="pill-btn" id="v37NapTopBtn" onclick="openV37NapModal()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>仮眠</button>
     </div>
 
     <div class="home-grid">
       <div class="home-left">
     <section class="dp-card v25-unified">
-      <div class="dp-top-row">
-        <div>
-          <div class="dp-lbl">きょうの進捗</div>
-          <div class="dp-val" id="dpCount">0 / 0 完了</div>
+      <!-- v37 Plan 2 Top Row: Left Progress + Right Compact Mint Deadline -->
+      <div class="v37-p2-top">
+        <div class="v37-p2-left">
+          <div class="v37-p2-nums">
+            <div class="dp-val" id="dpCount">0 / 0 完了</div>
+            <div class="dp-val" id="dpTotal">00:00</div>
+          </div>
+          <div class="blk-grid" id="blkGrid" aria-label="1時間ブロック進捗"></div>
+          <div class="dp-lbl" style="font-size:9.5px;">きょうの進捗 · 累計計測</div>
         </div>
-        <div class="dp-right">
-          <div class="dp-lbl">累計計測</div>
-          <div class="dp-val" id="dpTotal">00:00</div>
+        <div class="close-banner ok v25-close-in" id="closeBanner" onclick="toggleCloseDetailV25()">
+          <div class="v25-close-summary">
+            <div class="v25-close-left">
+              <span class="cb-lbl" id="cbTitle">マナビス退館（21:30）まで</span>
+              <span class="cb-time" id="cbRemain">計算中...</span>
+            </div>
+            <span class="v25-close-right"><span id="cbDiff">余裕 ＋0分</span> ▾</span>
+          </div>
         </div>
       </div>
-      <div class="blk-grid" id="blkGrid" aria-label="1時間ブロック進捗"></div>
+
+      <!-- Expandable Deadline Detail (opens cleanly full-width when mint box is tapped) -->
+      <div class="v25-close-detail" id="cbDetailV25" style="margin-top:6px;">
+        <div class="cb-bar-wrap"><div class="cb-bar" id="cbBar"></div></div>
+        <div class="cb-foot" style="margin-top:4px;">
+          <span id="cbTodo">残りタスク合計：0h 00m</span>
+          <span id="cbEta">完了予定：--:--</span>
+        </div>
+        <div class="cb-eta-row" id="cbEtaRow" style="margin-top:6px;justify-content:flex-end;">
+          <div class="cb-adj-grp">
+            <button type="button" class="cb-adj-btn" onclick="adjustLimitMin(-30)">退館-30分</button>
+            <button type="button" class="cb-adj-btn" onclick="adjustLimitMin(30)">+30分</button>
+          </div>
+        </div>
+      </div>
 
       <div class="v25-div"></div>
 
-      <!-- v31 Integrated Realistic Rival Avatar Strip (tap to open Activity Monitor) -->
+      <!-- v37 Slim Rival Strip (tap to open Activity Monitor) -->
       <div class="rival-card v25-rival-in" id="rivalCard">
         <div class="v31-rival-strip" role="button" tabindex="0" onclick="openRivalMonitor()">
           <div class="av-mini-wrap" id="avMiniWrap">
@@ -1593,32 +1708,6 @@
           <button type="button" class="v35-ipad-launch" onclick="event.stopPropagation();openV35IpadMonitor()">隣席モニター</button>
         </div>
         <div id="rivalTendencyLbl" style="display:none;"></div>
-      </div>
-
-      <div class="v25-div"></div>
-
-      <!-- v25 Compact Integrated Deadline Strip (tap to expand ±30m adjust) -->
-      <div class="close-banner ok v25-close-in" id="closeBanner">
-        <div class="v25-close-summary" onclick="toggleCloseDetailV25()">
-          <div class="v25-close-left">
-            <span class="cb-lbl" id="cbTitle">マナビス退館（21:30）まで</span>
-            <span class="cb-time" id="cbRemain">計算中...</span>
-          </div>
-          <span class="v25-close-right"><span id="cbDiff">余裕 ＋0分</span> ▾</span>
-        </div>
-        <div class="v25-close-detail" id="cbDetailV25">
-          <div class="cb-bar-wrap"><div class="cb-bar" id="cbBar"></div></div>
-          <div class="cb-foot" style="margin-top:4px;">
-            <span id="cbTodo">残りタスク合計：0h 00m</span>
-            <span id="cbEta">完了予定：--:--</span>
-          </div>
-          <div class="cb-eta-row" id="cbEtaRow" style="margin-top:6px;justify-content:flex-end;">
-            <div class="cb-adj-grp">
-              <button type="button" class="cb-adj-btn" onclick="adjustLimitMin(-30)">退館-30分</button>
-              <button type="button" class="cb-adj-btn" onclick="adjustLimitMin(30)">+30分</button>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2160,6 +2249,54 @@
           <button type="button" class="v35-ipad-btn" onclick="closeV35IpadMonitor()">閉じる</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- v37 Power Nap Timer Modal -->
+  <div class="v37-nap-ov" id="v37NapOv" onclick="if(event.target===this)closeV37NapModal()">
+    <div class="v37-nap-card" id="v37NapCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:900;letter-spacing:.03em;">パワーナップ 仮眠タイマー</span>
+        <button type="button" class="v37-nap-pill" onclick="closeV37NapModal()">閉じる</button>
+      </div>
+      <div class="v37-nap-row" id="v37NapPresets">
+        <button type="button" class="v37-nap-pill" data-nm="10" onclick="setV37NapMin(10)">10分</button>
+        <button type="button" class="v37-nap-pill on" data-nm="15" onclick="setV37NapMin(15)">15分</button>
+        <button type="button" class="v37-nap-pill" data-nm="20" onclick="setV37NapMin(20)">20分</button>
+        <button type="button" class="v37-nap-pill" data-nm="25" onclick="setV37NapMin(25)">25分</button>
+      </div>
+      <div class="v37-nap-clock" id="v37NapClock">15:00</div>
+      <div class="v37-nap-meta" id="v37NapMeta">待機中 · 勉強時間とは別枠で記録</div>
+      <div class="v37-nap-row" id="v37NapBgmRow">
+        <button type="button" class="v37-nap-pill on" data-nb="rainlofi47" onclick="setV37NapBgm('rainlofi47')">雨ローファイ</button>
+        <button type="button" class="v37-nap-pill" data-nb="nordic43" onclick="setV37NapBgm('nordic43')">北欧パッド</button>
+        <button type="button" class="v37-nap-pill" data-nb="lofi41" onclick="setV37NapBgm('lofi41')">ローファイ</button>
+        <button type="button" class="v37-nap-pill" data-nb="off" onclick="setV37NapBgm('off')">無音</button>
+      </div>
+      <div class="v37-nap-row">
+        <button type="button" class="v37-nap-pill on" id="v37WakeSoundBtn" onclick="setV37WakeMode('sound')">起床: やさしい音</button>
+        <button type="button" class="v37-nap-pill" id="v37WakeSilentBtn" onclick="setV37WakeMode('silent')">起床: 無音フラッシュ</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:6px;">
+        <button type="button" class="v37-nap-act primary" id="v37NapStartBtn" onclick="toggleV37NapRun()">仮眠スタート</button>
+        <button type="button" class="v37-nap-act" onclick="testV37WakeAlert()">起床テスト</button>
+        <button type="button" class="v37-nap-act" onclick="resetV37Nap()">リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v37 #5 Pause Reason 1-Tap Bar -->
+  <div class="v37-pause-bar" id="v37PauseBar">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:11px;font-weight:900;color:#c2410c;">一時停止中 · 離席理由を1タップ (再開時に自動記録)</span>
+      <span style="font-size:10px;font-weight:800;color:#64748b;" id="v37PauseSumMini">本日離席 0分</span>
+    </div>
+    <div class="v37-rsn-row" id="v37PauseRsnRow">
+      <button type="button" class="v37-rsn-btn on" data-rsn="トイレ" onclick="pickV37PauseReason('トイレ')">トイレ</button>
+      <button type="button" class="v37-rsn-btn" data-rsn="質問" onclick="pickV37PauseReason('質問')">質問</button>
+      <button type="button" class="v37-rsn-btn" data-rsn="水分" onclick="pickV37PauseReason('水分')">水分</button>
+      <button type="button" class="v37-rsn-btn" data-rsn="仮眠" onclick="pickV37PauseReason('仮眠');openV37NapModal()">仮眠へ</button>
+      <button type="button" class="v37-rsn-btn" data-rsn="その他" onclick="pickV37PauseReason('その他')">その他</button>
     </div>
   </div>
 
@@ -6832,6 +6969,272 @@
 
     // Lightweight 2-second watcher on timer state to push live_pulse automatically
     setInterval(function() { v36SendLivePulse(false); }, 2000);
+
+  
+    // ===== v37 POWER NAP TIMER (WITH BGM), #5 PAUSE REASON LOG, #40 ROOM LIFETIME GROWTH =====
+    var v37 = {
+      napMin: 15,
+      napSecLeft: 15 * 60,
+      napRunning: false,
+      napTimer: null,
+      napBgm: 'rainlofi47',
+      wakeMode: 'sound',
+      napCtx: null,
+      napNodes: [],
+      napInt: null,
+      napGain: null,
+      pauseStartedMs: 0,
+      pauseReason: 'トイレ'
+    };
+
+    function v37TodayKey() {
+      return (typeof currentDate !== 'undefined' && currentDate) ? currentDate : (new Date().toISOString().slice(0, 10));
+    }
+
+    // --- #40 Lifetime Hours & Room Permanent Growth ---
+    function v37GetLifetimeHours() {
+      var totalSec = 0;
+      try {
+        var hist = JSON.parse(localStorage.getItem('v22_daily_hist') || '{}');
+        Object.keys(hist).forEach(function(k) { totalSec += (hist[k] && hist[k].sec) ? Number(hist[k].sec) : 0; });
+      } catch (e) {}
+      if (typeof v36Sync !== 'undefined' && v36Sync.weeklyStats && v36Sync.weeklyStats.totalSec7d) {
+        totalSec = Math.max(totalSec, Number(v36Sync.weeklyStats.totalSec7d) || 0);
+      }
+      var curSec = (typeof getTodayTotalSec === 'function') ? getTodayTotalSec() : 0;
+      totalSec = Math.max(totalSec, curSec || 0);
+      return Math.round((totalSec / 3600) * 10) / 10;
+    }
+
+    if (typeof renderV35RoomSvg === 'function') {
+      var _v35OrigRoomSvg = renderV35RoomSvg;
+      renderV35RoomSvg = function(sit, wx, isMini) {
+        var svg = _v35OrigRoomSvg(sit, wx, isMini);
+        if (isMini) return svg;
+        var lh = v37GetLifetimeHours();
+        var extras = '';
+        if (lh >= 30) extras += '<path d="M120 116 L120 128 L123 125 L126 128 L126 116 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="0.8"/>';
+        if (lh >= 100) {
+          var nb = Math.min(6, 2 + Math.floor((lh - 100) / 80));
+          for (var i = 0; i < nb; i++) {
+            var ny = 104 - i * 4.2;
+            extras += '<rect x="192" y="' + ny + '" width="22" height="3.8" rx="0.8" fill="' + (i % 2 === 0 ? '#2563eb' : '#1e293b') + '" stroke="#0f172a" stroke-width="0.7"/>';
+          }
+        }
+        if (lh >= 200) {
+          extras += '<g transform="translate(218,92)"><rect x="0" y="9" width="11" height="8" rx="1.5" fill="#c2410c" stroke="#0f172a" stroke-width="0.9"/><ellipse cx="5.5" cy="7" rx="5" ry="4" fill="#16a34a" stroke="#0f172a" stroke-width="0.8"/><ellipse cx="3" cy="5.5" rx="3" ry="2.5" fill="#22c55e" stroke="#0f172a" stroke-width="0.6"/></g>';
+        }
+        if (lh >= 300) {
+          var lbl = lh >= 500 ? '500h' : '300h';
+          extras += '<rect x="52" y="12" width="26" height="12" rx="3" fill="#facc15" stroke="#0f172a" stroke-width="1"/><text x="65" y="20.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0f172a">' + lbl + '</text>';
+        }
+        return extras ? svg.replace('</svg>', extras + '</svg>') : svg;
+      };
+    }
+
+    // --- Power Nap Timer with BGM (#47 / #43 / #41) ---
+    function v37GetNapTodayMin() {
+      try {
+        var h = JSON.parse(localStorage.getItem('v37_nap_hist') || '{}');
+        return Number(h[v37TodayKey()] || 0);
+      } catch (e) { return 0; }
+    }
+    function v37AddNapMin(m) {
+      try {
+        var h = JSON.parse(localStorage.getItem('v37_nap_hist') || '{}');
+        var k = v37TodayKey();
+        h[k] = (Number(h[k] || 0)) + m;
+        localStorage.setItem('v37_nap_hist', JSON.stringify(h));
+      } catch (e) {}
+    }
+
+    function v37EnsureNapAudio() {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!v37.napCtx) v37.napCtx = new Ctx();
+      if (v37.napCtx.state === 'suspended') v37.napCtx.resume();
+      return v37.napCtx;
+    }
+
+    function v37StopNapBgm() {
+      if (v37.napInt) { clearInterval(v37.napInt); v37.napInt = null; }
+      v37.napNodes.forEach(function(n) { try { if (n.stop) n.stop(); if (n.disconnect) n.disconnect(); } catch (e) {} });
+      v37.napNodes = [];
+      if (v37.napGain) { try { v37.napGain.disconnect(); } catch (e) {} v37.napGain = null; }
+    }
+
+    function v37StartNapBgm() {
+      v37StopNapBgm();
+      if (v37.napBgm === 'off') return;
+      try {
+        var ctx = v37EnsureNapAudio();
+        var comp = ctx.createDynamicsCompressor();
+        var master = ctx.createGain();
+        master.gain.setValueAtTime(0.001, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 1.2);
+        master.connect(comp); comp.connect(ctx.destination);
+        v37.napGain = master; v37.napNodes.push(comp);
+        if (v37.napBgm === 'rainlofi47') {
+          var len = Math.floor(ctx.sampleRate * 1.5);
+          var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var ch = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * 0.24;
+          var r = ctx.createBufferSource(); r.buffer = buf; r.loop = true;
+          var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 950;
+          var rg = ctx.createGain(); rg.gain.value = 0.25;
+          r.connect(lp); lp.connect(rg); rg.connect(master); r.start();
+          v37.napNodes.push(r, lp, rg);
+        }
+        var chords = v37.napBgm === 'nordic43'
+          ? [[220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392]]
+          : [[196, 246.94, 293.66, 369.99], [164.81, 196, 246.94, 329.63], [146.83, 185, 220, 293.66]];
+        var idx = 0;
+        var playC = function() {
+          if (!v37.napGain || !v37.napCtx) return;
+          var now = v37.napCtx.currentTime, notes = chords[idx % chords.length]; idx++;
+          notes.forEach(function(f) {
+            var o = v37.napCtx.createOscillator(), g = v37.napCtx.createGain();
+            o.type = v37.napBgm === 'nordic43' ? 'sine' : 'triangle';
+            o.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(v37.napBgm === 'nordic43' ? 0.14 : 0.09, now + 1.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+            o.connect(g); g.connect(v37.napGain); o.start(now); o.stop(now + 3.9);
+          });
+        };
+        playC();
+        v37.napInt = setInterval(playC, 3400);
+      } catch (e) {}
+    }
+
+    function v37RenderNapUi() {
+      var m = Math.floor(v37.napSecLeft / 60), s = v37.napSecLeft % 60;
+      var cl = document.getElementById('v37NapClock');
+      if (cl) cl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      var wakeDt = new Date(Date.now() + v37.napSecLeft * 1000);
+      var wh = ('0' + wakeDt.getHours()).slice(-2) + ':' + ('0' + wakeDt.getMinutes()).slice(-2);
+      var meta = document.getElementById('v37NapMeta');
+      if (meta) meta.textContent = (v37.napRunning ? ('仮眠中 · ' + wh + ' 起床予定') : ('待機中 · 予定 ' + wh)) + ' / 本日の仮眠合計 ' + v37GetNapTodayMin() + '分';
+      var sb = document.getElementById('v37NapStartBtn');
+      if (sb) sb.textContent = v37.napRunning ? '仮眠を中断' : '仮眠スタート';
+    }
+
+    window.openV37NapModal = function() {
+      var ov = document.getElementById('v37NapOv');
+      if (ov) { ov.classList.add('show'); v37RenderNapUi(); }
+    };
+    window.closeV37NapModal = function() {
+      var ov = document.getElementById('v37NapOv');
+      if (ov) ov.classList.remove('show');
+    };
+    window.setV37NapMin = function(m) {
+      if (v37.napRunning) return;
+      v37.napMin = m; v37.napSecLeft = m * 60;
+      document.querySelectorAll('#v37NapPresets .v37-nap-pill').forEach(function(b) {
+        b.classList.toggle('on', Number(b.getAttribute('data-nm')) === m);
+      });
+      v37RenderNapUi();
+    };
+    window.setV37NapBgm = function(id) {
+      v37.napBgm = id;
+      document.querySelectorAll('#v37NapBgmRow .v37-nap-pill').forEach(function(b) {
+        b.classList.toggle('on', b.getAttribute('data-nb') === id);
+      });
+      if (v37.napRunning) v37StartNapBgm();
+    };
+    window.setV37WakeMode = function(mode) {
+      v37.wakeMode = mode;
+      var sBtn = document.getElementById('v37WakeSoundBtn'), slBtn = document.getElementById('v37WakeSilentBtn');
+      if (sBtn) sBtn.classList.toggle('on', mode === 'sound');
+      if (slBtn) slBtn.classList.toggle('on', mode === 'silent');
+    };
+    window.testV37WakeAlert = function() {
+      v37StopNapBgm();
+      var card = document.getElementById('v37NapCard');
+      if (card) { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
+      if (v37.wakeMode === 'sound') {
+        try {
+          var ctx = v37EnsureNapAudio(), now = ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f, now + idx * 0.22);
+            g.gain.setValueAtTime(0.001, now + idx * 0.22);
+            g.gain.linearRampToValueAtTime(0.14, now + idx * 0.22 + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 1.1);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + idx * 0.22); o.stop(now + idx * 0.22 + 1.15);
+          });
+        } catch (e) {}
+      }
+    };
+    window.toggleV37NapRun = function() {
+      if (v37.napRunning) {
+        clearInterval(v37.napTimer); v37.napTimer = null; v37.napRunning = false;
+        v37StopNapBgm(); v37RenderNapUi(); return;
+      }
+      v37.napRunning = true;
+      v37StartNapBgm();
+      v37.napTimer = setInterval(function() {
+        v37.napSecLeft--;
+        if (v37.napSecLeft === 30 && v37.napGain && v37.napCtx) {
+          try { v37.napGain.gain.linearRampToValueAtTime(0.001, v37.napCtx.currentTime + 28); } catch (e) {}
+        }
+        if (v37.napSecLeft <= 0) {
+          clearInterval(v37.napTimer); v37.napTimer = null; v37.napRunning = false;
+          v37.napSecLeft = 0; v37AddNapMin(v37.napMin);
+          v37RenderNapUi(); testV37WakeAlert();
+        } else {
+          v37RenderNapUi();
+        }
+      }, 1000);
+      v37RenderNapUi();
+    };
+    window.resetV37Nap = function() {
+      clearInterval(v37.napTimer); v37.napTimer = null; v37.napRunning = false;
+      v37.napSecLeft = v37.napMin * 60;
+      v37StopNapBgm(); v37RenderNapUi();
+    };
+
+    // --- #5 Pause Reason 1-Tap Logger ---
+    function v37GetPauseTodayMin() {
+      try {
+        var h = JSON.parse(localStorage.getItem('v37_pause_hist') || '{}');
+        var arr = h[v37TodayKey()] || [];
+        return Math.round(arr.reduce(function(a, x) { return a + (x.sec || 0); }, 0) / 60);
+      } catch (e) { return 0; }
+    }
+    window.pickV37PauseReason = function(rsn) {
+      v37.pauseReason = rsn;
+      document.querySelectorAll('#v37PauseRsnRow .v37-rsn-btn').forEach(function(b) {
+        b.classList.toggle('on', b.getAttribute('data-rsn') === rsn);
+      });
+    };
+    if (typeof togglePause === 'function') {
+      var _v36TogglePause = togglePause;
+      togglePause = function() {
+        _v36TogglePause();
+        var bar = document.getElementById('v37PauseBar');
+        if (!bar) return;
+        if (typeof running !== 'undefined' && !running) {
+          v37.pauseStartedMs = Date.now();
+          var mini = document.getElementById('v37PauseSumMini');
+          if (mini) mini.textContent = '本日離席 ' + v37GetPauseTodayMin() + '分';
+          bar.classList.add('show');
+        } else {
+          if (v37.pauseStartedMs > 0) {
+            var sec = Math.max(10, Math.round((Date.now() - v37.pauseStartedMs) / 1000));
+            try {
+              var h = JSON.parse(localStorage.getItem('v37_pause_hist') || '{}');
+              var k = v37TodayKey();
+              if (!h[k]) h[k] = [];
+              h[k].push({ at: Date.now(), reason: v37.pauseReason, sec: sec });
+              localStorage.setItem('v37_pause_hist', JSON.stringify(h));
+            } catch (e) {}
+            v37.pauseStartedMs = 0;
+          }
+          bar.classList.remove('show');
+        }
+      };
+    }
 
   </script>
 </body>
