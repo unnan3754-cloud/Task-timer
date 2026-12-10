@@ -971,6 +971,18 @@
     }
     .v22-snd-chip.on { background: #2563eb; color: #ffffff; }
     .v22-snd-chip.off-on { background: var(--ink); color: #ffffff; }
+    .v41-bgm-vol-row {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 4px 8px; background: var(--white); border: 2px solid var(--ink);
+      border-radius: 10px; font-size: 11px; font-weight: 900;
+    }
+    .v41-bgm-vol-row input[type="range"] { flex: 1; accent-color: #2563eb; height: 6px; cursor: pointer; }
+    .v41-bgm-vol-val { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+    .v41-mix-toggle {
+      border: 1.5px solid var(--ink); background: #fefce8; color: var(--ink);
+      border-radius: 7px; padding: 3px 7px; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .v41-mix-toggle.on { background: #2563eb; color: #ffffff; }
     .v22-mix-drawer {
       display: none; border-top: 2px dashed #cbd5e1; padding-top: 6px; width: 100%;
     }
@@ -1595,6 +1607,631 @@
     .rival-card.v25-rival-in .rival-track { height: 6px !important; }
     .v35-rank-row { margin-top: 5px !important; padding-top: 5px !important; }
 
+  
+    /* ===== v39 Background Timer & Rival Screen Study Timer ===== */
+    .mini-float.is-running {
+      background: #dbeafe; border-color: #1e40af; color: #0f172a;
+    }
+    .mini-float.is-running .mini-float-sub { color: #1d4ed8; opacity: 1; }
+    .mini-float.is-running .mini-float-cta { background: #2563eb; color: #ffffff; border-color: #0f172a; }
+    .mini-float-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mini-float-pause {
+      appearance: none; border: 2px solid var(--ink); background: #ffffff; color: var(--ink);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink); cursor: pointer;
+    }
+    .v39-rv-timer {
+      background: #fefce8; border: 2.5px solid #0f172a; border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 10px; box-shadow: 3px 3px 0 #0f172a;
+    }
+    .v39-rv-timer.is-running { background: #eff6ff; border-color: #1d4ed8; }
+    .v39-rv-timer.is-paused { background: #fff7ed; border-color: #c2410c; }
+    .v39-rv-head {
+      display: flex; align-items: center; gap: 7px; margin-bottom: 7px; min-width: 0;
+    }
+    .v39-rv-pill {
+      flex-shrink: 0; font-size: 10px; font-weight: 900; padding: 2px 8px;
+      border-radius: 999px; border: 1.5px solid #0f172a; background: #e2e8f0; color: #0f172a;
+    }
+    .v39-rv-timer.is-running .v39-rv-pill { background: #2563eb; color: #fff; border-color: #1e3a8a; }
+    .v39-rv-timer.is-paused .v39-rv-pill { background: #c2410c; color: #fff; border-color: #7c2d12; }
+    .v39-rv-tname {
+      font-size: 12px; font-weight: 900; color: #0f172a;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
+    }
+    .v39-rv-active {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .v39-rv-time-grp { display: flex; align-items: baseline; gap: 8px; }
+    .v39-rv-clock {
+      font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; color: #0f172a; line-height: 1;
+    }
+    .v39-rv-timer.is-running .v39-rv-clock { color: #1d4ed8; }
+    .v39-rv-timer.is-paused .v39-rv-clock { color: #c2410c; }
+    .v39-rv-sub { font-size: 11px; font-weight: 800; color: #475569; font-variant-numeric: tabular-nums; }
+    .v39-rv-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .v39-rv-idle { display: flex; gap: 6px; align-items: center; }
+    .v39-sel {
+      flex: 1; min-width: 0; border: 2px solid #0f172a; border-radius: 9px;
+      background: #fff; color: #0f172a; font-size: 12px; font-weight: 800;
+      padding: 6px 8px; font-family: inherit;
+    }
+    .v39-btn {
+      appearance: none; border: 2px solid #0f172a; border-radius: 9px;
+      background: #fff; color: #0f172a; font-size: 11px; font-weight: 900;
+      padding: 6px 9px; cursor: pointer; white-space: nowrap;
+    }
+    .v39-btn.primary { background: #2563eb; color: #fff; border-color: #0f172a; }
+    .v39-btn.done { background: #dcfce7; color: #14532d; }
+    .v39-ipad-timer-card.is-running { border-color: rgba(96,165,250,.65); background: rgba(37,99,235,.16); }
+    .v35-ipad-ov.light .v39-ipad-timer-card.is-running { border-color: #1d4ed8; background: #eff6ff; }
+    .v39-ipad-st { font-weight: 900; }
+    .v39-ipad-timer-card.is-running .v39-ipad-st { color: #60a5fa; }
+    .v35-ipad-ov.light .v39-ipad-timer-card.is-running .v39-ipad-st { color: #1d4ed8; }
+    .v39-ipad-sel {
+      flex: 1; min-width: 0; border: 1.5px solid rgba(255,255,255,.25); border-radius: 8px;
+      background: rgba(15,23,42,.85); color: #f8fafc; font-size: 11px; font-weight: 800;
+      padding: 6px 8px; font-family: inherit;
+    }
+    .v35-ipad-ov.light .v39-ipad-sel {
+      border-color: #0f172a; background: #fff; color: #0f172a;
+    }
+
+
+    /* ===== v40 Circular Floating Timer & Pull-Down Gesture ===== */
+    .mini-float {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      right: 18px;
+      left: auto;
+      transform: none;
+      width: 84px;
+      height: 84px;
+      max-width: none;
+      padding: 0;
+      border-radius: 50%;
+      background: #fff7ed;
+      border: 3px solid #0f172a;
+      box-shadow: 0 5px 0 #0f172a, 0 10px 22px rgba(15,23,42,.22);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      cursor: pointer;
+    }
+    .mini-float.show { display: flex; }
+    .mini-float:active, .mini-float.is-pressed {
+      transform: translateY(4px) scale(0.96);
+      box-shadow: 0 1px 0 #0f172a !important;
+    }
+    .mini-float.is-running {
+      background: #eff6ff;
+      border-color: #0f172a;
+    }
+    .mf-ring {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform: rotate(-90deg); pointer-events: none;
+    }
+    .mf-ring-bg { stroke: #fed7aa; }
+    .mf-ring-fg { stroke: #ea580c; transition: stroke-dashoffset .3s linear, stroke .2s; }
+    .mini-float.is-running .mf-ring-bg { stroke: #bfdbfe; }
+    .mini-float.is-running .mf-ring-fg { stroke: #2563eb; }
+    .mf-inner {
+      position: relative; z-index: 2; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      width: 66px; line-height: 1.1; pointer-events: none;
+    }
+    .mini-float-sub { font-size: 9px; font-weight: 900; letter-spacing: .02em; color: #c2410c; margin-bottom: 2px; opacity: 1; }
+    .mini-float.is-running .mini-float-sub { color: #1d4ed8; }
+    .mini-float-main { font-size: 16.5px; font-weight: 900; font-variant-numeric: tabular-nums; color: #0f172a; letter-spacing: -0.02em; }
+    .mf-subj { font-size: 9px; font-weight: 800; color: #475569; margin-top: 2px; max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-float-pause {
+      position: absolute; top: -6px; left: -6px; z-index: 3; width: 28px; height: 28px; padding: 0;
+      border-radius: 50%; border: 2.5px solid #0f172a; background: #ffffff; color: #0f172a;
+      font-size: 10px; font-weight: 900; box-shadow: 0 2px 0 #0f172a;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mini-float.is-running .mini-float-pause { background: #2563eb; color: #ffffff; }
+    .ov { transform-origin: bottom right; will-change: transform, opacity, border-radius; }
+    .ov.v39-snapping { transition: transform .26s cubic-bezier(.22, 1, .36, 1), opacity .24s ease, border-radius .24s ease; }
+    .ov.v39-shrinking {
+      transition: transform .26s cubic-bezier(.4, 0, .2, 1), opacity .22s ease, border-radius .22s ease;
+      transform: translate3d(38%, 38%, 0) scale(0.14) !important;
+      border-radius: 50% !important; opacity: 0 !important; pointer-events: none;
+    }
+    .v39-swipe-down-zone {
+      margin: -6px auto 2px; width: 100%; max-width: 280px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 14px;
+      border-radius: 999px; background: rgba(15, 23, 42, .06); border: 1.5px solid rgba(15, 23, 42, .14);
+      cursor: grab; user-select: none; touch-action: none; z-index: 15;
+    }
+    .v39-swipe-down-zone:active { cursor: grabbing; background: rgba(37, 99, 235, .14); border-color: #2563eb; }
+    .ov.dark-eye .v39-swipe-down-zone { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); color: #cbd5e1; }
+    .v39-swipe-bar { width: 44px; height: 4px; border-radius: 999px; background: #0f172a; opacity: .45; }
+    .ov.dark-eye .v39-swipe-bar { background: #e2e8f0; }
+    .v39-swipe-lbl { font-size: 11px; font-weight: 900; color: #334155; letter-spacing: .02em; }
+    .ov.dark-eye .v39-swipe-lbl { color: #cbd5e1; }
+    @keyframes mfPopIn {
+      0% { transform: scale(0.45); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .mini-float.v39-pop { animation: mfPopIn .3s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+
+    /* ===== v42 Visual Craft, Micro-Interactions & Spring Motion ===== */
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-attachment: fixed;
+    }
+
+    /* Optical typography & crisp tabular figures */
+    .title, .dp-val, .cb-time, .card-mat, .ov-mat, .digits {
+      letter-spacing: -0.02em;
+    }
+    .dp-val, .cb-time, .digits, .mini-float-main, .v37-nap-clock, .v41-bgm-vol-val, .tab-bdg {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactile Neo-Brutalist surface lamination (subtle top inner highlight) */
+    .dp-card, .card, .clock-card, .close-banner, .lap-card, .v37-nap-card {
+      box-shadow: var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.78);
+    }
+    .ov.dark-eye .clock-card, .ov.dark-eye .lap-card {
+      box-shadow: 0 5px 0 #020617, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .brand-logo {
+      box-shadow: 0 2.5px 0 var(--ink), inset 0 1px 0 rgba(255,255,255,0.85);
+      transition: transform 0.35s cubic-bezier(.22, 1.4, .36, 1);
+    }
+    .brand-logo:active { transform: rotate(-14deg) scale(0.94); }
+
+    /* Springy tactile button physics */
+    button, .pressable, .v22-snd-chip, .v37-nap-pill, .v41-mix-toggle {
+      transition:
+        transform 0.14s cubic-bezier(.22, 1.35, .36, 1),
+        box-shadow 0.14s cubic-bezier(.22, 1.35, .36, 1),
+        background-color 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease,
+        filter 0.12s ease;
+    }
+    .v22-snd-chip:active, .v37-nap-pill:active, .v41-mix-toggle:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 0 var(--ink) !important;
+    }
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 0 var(--ink), inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+      }
+      .pill-btn:hover, .tab:hover, .go-wide:hover, .cbtn:hover, .v22-snd-chip:hover, .add-trigger:hover {
+        filter: brightness(0.98);
+      }
+      .brand-logo:hover { transform: rotate(10deg) scale(1.05); }
+    }
+
+    /* Smooth card transitions & staggered entrance */
+    .card {
+      transition: transform 0.22s cubic-bezier(.22, 1, .36, 1), box-shadow 0.22s cubic-bezier(.22, 1, .36, 1), opacity 0.22s ease;
+      animation: v42CardIn 0.32s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .card:nth-child(2) { animation-delay: 28ms; }
+    .card:nth-child(3) { animation-delay: 56ms; }
+    .card:nth-child(4) { animation-delay: 84ms; }
+    .card:nth-child(5) { animation-delay: 112ms; }
+    .card:nth-child(n+6) { animation-delay: 135ms; }
+    @keyframes v42CardIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.986); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Progress bar polish & gentle sheen */
+    .blk-fill, .cb-bar {
+      transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .blk-fill::after, .cb-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+
+    /* Tab & pill active snap */
+    .tab {
+      position: relative;
+      transition: transform 0.14s cubic-bezier(.22, 1.35, .36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.14s ease;
+    }
+    .tab.on {
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
+    }
+
+    /* Active BGM chip live indicator dot */
+    .v22-snd-chip.on {
+      position: relative;
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 2px 0 var(--ink), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .v22-snd-chip.on::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #bef264;
+      margin-right: 4px;
+      vertical-align: middle;
+      box-shadow: 0 0 0 0 rgba(190, 242, 100, 0.75);
+      animation: v42BgmDot 1.6s ease-out infinite;
+    }
+    @keyframes v42BgmDot {
+      0% { box-shadow: 0 0 0 0 rgba(190, 242, 100, 0.75); }
+      70% { box-shadow: 0 0 0 5px rgba(190, 242, 100, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(190, 242, 100, 0); }
+    }
+
+    /* Timer overlay reveal & smooth background state transitions */
+    .ov {
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+    .ov.show:not(.v39-shrinking) {
+      animation: v42OvReveal 0.26s cubic-bezier(.22, 1, .36, 1);
+    }
+    @keyframes v42OvReveal {
+      0% { opacity: 0.45; transform: scale(0.975); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Living timer ring & calm breathing halo when running */
+    .ring-box {
+      transition: transform 0.16s cubic-bezier(.22, 1.35, .36, 1), box-shadow 0.3s ease;
+    }
+    .ring-box.v42-live {
+      box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.14), 0 8px 20px rgba(37, 99, 235, 0.12);
+      animation: v42RingHalo 2.6s ease-in-out infinite;
+    }
+    .ov.dark-eye .ring-box.v42-live {
+      box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.16), 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+    @keyframes v42RingHalo {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12), 0 6px 16px rgba(37, 99, 235, 0.10); }
+      50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.20), 0 10px 24px rgba(37, 99, 235, 0.18); }
+    }
+
+    /* Circular floating timer living aura when running */
+    .mini-float.is-running {
+      animation: v42FloatPulse 2.4s ease-in-out infinite;
+    }
+    .mini-float.is-running.v39-pop {
+      animation: mfPopIn .3s cubic-bezier(.22, 1, .36, 1) forwards, v42FloatPulse 2.4s ease-in-out 0.32s infinite;
+    }
+    @keyframes v42FloatPulse {
+      0%, 100% { box-shadow: 0 5px 0 #0f172a, 0 10px 22px rgba(37, 99, 235, 0.22), 0 0 0 0 rgba(59, 130, 246, 0.32); }
+      50% { box-shadow: 0 5px 0 #0f172a, 0 12px 26px rgba(37, 99, 235, 0.30), 0 0 0 7px rgba(59, 130, 246, 0); }
+    }
+
+    /* Smooth modal, drawer & pause bar entrances */
+    .v37-nap-ov.show .v37-nap-card,
+    .modal.show .modal-card,
+    .sheet.show .sheet-card {
+      animation: v42ModalPop 0.26s cubic-bezier(.22, 1.15, .36, 1) both;
+    }
+    @keyframes v42ModalPop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .v37-pause-bar.show {
+      animation: v42SlideUp 0.24s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .v22-mix-drawer.show {
+      animation: v42SlideUp 0.2s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes v42SlideUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Refined swipe-down bar hint */
+    .v39-swipe-down-zone {
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .v39-swipe-bar {
+      transition: width 0.2s cubic-bezier(.22, 1, .36, 1), opacity 0.2s ease;
+    }
+    .v39-swipe-down-zone:active .v39-swipe-bar {
+      width: 58px;
+      opacity: 0.85;
+    }
+
+    /* Respect OS reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+
+    /* ===== v43 Craft, Dark-Eye Consistency, Draggable Float & Celebration ===== */
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.24); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.42); }
+
+    :focus-visible {
+      outline: 2.5px solid #2563eb;
+      outline-offset: 2px;
+    }
+    .inp {
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .inp:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Add-task drawer smooth drop-in */
+    .add-box.show {
+      animation: v43DropIn 0.26s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes v43DropIn {
+      0% { opacity: 0; transform: translateY(-8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* In-progress task button subtle breathing emphasis */
+    .go-wide.wip {
+      box-shadow: var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+      animation: v43WipGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes v43WipGlow {
+      0%, 100% { box-shadow: 0 5px 0 #18181b, 0 0 0 0 rgba(251, 146, 60, 0.35); }
+      50% { box-shadow: 0 5px 0 #18181b, 0 0 0 6px rgba(251, 146, 60, 0); }
+    }
+
+    /* Live BGM Badge in Timer Header */
+    .v43-badge-grp {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .v43-bgm-badge {
+      display: none; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      border: 2px solid var(--ink); background: #dbeafe; color: #1e3a8a;
+      font-size: 11px; font-weight: 900; line-height: 1.3;
+    }
+    .v43-bgm-badge.show { display: inline-flex; animation: v42SlideUp 0.2s ease both; }
+    .v43-bgm-badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #2563eb; animation: v42BgmDot 1.6s ease-out infinite;
+    }
+
+    /* Full Dark-Eye Mode Consistency across all Timer & BGM Controls */
+    .ov.dark-eye .v22-snd-chip {
+      background: #1e293b; color: #e2e8f0; border-color: #475569;
+      box-shadow: 0 2px 0 #020617;
+    }
+    .ov.dark-eye .v22-snd-chip.off-on {
+      background: #334155; color: #f8fafc; border-color: #64748b;
+    }
+    .ov.dark-eye .v22-snd-chip.on {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff; border-color: #93c5fd;
+    }
+    .ov.dark-eye .v41-bgm-vol-row {
+      background: #1e293b; color: #e2e8f0; border-color: #475569;
+    }
+    .ov.dark-eye .v41-mix-toggle {
+      background: #0f172a; color: #e2e8f0; border-color: #64748b;
+    }
+    .ov.dark-eye .v41-mix-toggle.on {
+      background: #2563eb; color: #ffffff; border-color: #93c5fd;
+    }
+    .ov.dark-eye .v22-mix-drawer {
+      background: #1e293b; color: #e2e8f0; border-color: #475569;
+    }
+    .ov.dark-eye .mode-btn {
+      background: #1e293b; color: #f1f5f9; border-color: #475569;
+      box-shadow: 0 3px 0 #020617;
+    }
+    .ov.dark-eye .pill-btn {
+      background: #1e293b; color: #f1f5f9; border-color: #475569;
+      box-shadow: 0 2px 0 #020617;
+    }
+    .ov.dark-eye .pill-btn.on {
+      background: #eab308; color: #0f172a; border-color: #fde047;
+    }
+    .ov.dark-eye .v43-bgm-badge {
+      background: #1e3a8a; color: #dbeafe; border-color: #60a5fa;
+    }
+    .ov.dark-eye .v43-bgm-badge::before { background: #93c5fd; }
+
+    /* Draggable Circular Floating Timer smooth snap */
+    .mini-float {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .mini-float.v43-dragging {
+      transition: none !important;
+      transform: scale(1.06) !important;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.34), 0 3px 0 #0f172a !important;
+      cursor: grabbing;
+    }
+    .mini-float.v43-snapping {
+      transition: left 0.32s cubic-bezier(.22, 1.25, .36, 1), top 0.32s cubic-bezier(.22, 1.25, .36, 1), transform 0.2s ease !important;
+    }
+
+    /* Zero-emoji Neo-Brutalist Celebration Confetti */
+    .v43-confetti-dot {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      border: 1.5px solid #0f172a;
+      border-radius: 3px;
+      will-change: transform, opacity;
+    }
+
+
+    /* ===== v44 Fluid Animations, Spring Tab Glide, Ripple, Lap Feedback & UX ===== */
+    /* 1. Sliding Spring Tab Indicator (#slotTabs) */
+    #slotTabs {
+      position: relative;
+    }
+    #slotTabs .v44-tab-slider {
+      position: absolute;
+      top: 0; left: 0;
+      border-radius: 16px;
+      background: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(.22, 1.18, .36, 1), width 0.32s cubic-bezier(.22, 1.18, .36, 1), height 0.24s ease;
+      will-change: transform, width;
+    }
+    #slotTabs.v44-has-slider .tab {
+      position: relative;
+      z-index: 1;
+    }
+    #slotTabs.v44-has-slider .tab.on {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      color: var(--white);
+    }
+
+    /* 2. Smooth SVG Progress Ring Sweep & Lap Flash */
+    #ringArc, #ghostMaskArc {
+      transition: stroke-dashoffset 0.52s cubic-bezier(.22, 1, .36, 1), stroke 0.35s ease;
+    }
+    .ring-box.v44-lap-flash {
+      animation: v44LapFlash 0.48s cubic-bezier(.22, 1, .36, 1) !important;
+    }
+    @keyframes v44LapFlash {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85); }
+      35% { transform: scale(1.035); box-shadow: 0 0 0 12px rgba(250, 204, 21, 0.28); }
+      100% { transform: scale(1); box-shadow: 0 0 0 18px rgba(250, 204, 21, 0); }
+    }
+
+    /* 3. Digit Micro-Flip / Bump on Mode Toggle or Time Adjust */
+    .digits.v44-bump {
+      animation: v44DigitBump 0.26s cubic-bezier(.22, 1.3, .36, 1);
+    }
+    @keyframes v44DigitBump {
+      0% { transform: scale(0.92) translateY(3px); opacity: 0.72; }
+      65% { transform: scale(1.05) translateY(-1px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* 4. New Lap Row Spring Slide-In */
+    .lap-list > *:first-child {
+      animation: v44LapRowIn 0.28s cubic-bezier(.22, 1.15, .36, 1) both;
+    }
+    @keyframes v44LapRowIn {
+      0% { opacity: 0; transform: translateX(-10px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* 5. Tactile Press Ripple */
+    .v44-ripple-host { position: relative; overflow: hidden; }
+    .v44-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.14);
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      animation: v44RippleGo 0.42s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .ov.dark-eye .v44-ripple, .v22-snd-chip.on .v44-ripple, .tab.on .v44-ripple {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    @keyframes v44RippleGo {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.75; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+
+    /* 6. Non-Blocking Spring Floating Toast (Top-Center, Safe-Area Aware) */
+    .v44-toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translate3d(-50%, -18px, 0) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9500;
+      background: #0f172a;
+      color: #fefce8;
+      border: 2.5px solid #fefce8;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.28s cubic-bezier(.22, 1.25, .36, 1), opacity 0.22s ease;
+    }
+    .v44-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    /* 7. Bottom-Left Scroll-to-Top Pill (Never collides with bottom-right miniFloat) */
+    .v44-top-btn {
+      position: fixed;
+      left: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: 75;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink), 0 8px 16px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.85);
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(.22, 1.25, .36, 1), box-shadow 0.14s ease;
+    }
+    .v44-top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .v44-top-btn:active {
+      transform: translateY(2px) scale(0.93);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    /* 8. Subtle Micro-Lift on Mode & Quick-Adjust Pills */
+    .m-in-adj, .mode-switch-pill, .ghost-pill, .quote-pill {
+      transition: transform 0.14s cubic-bezier(.22, 1.35, .36, 1), box-shadow 0.14s ease, background-color 0.18s ease;
+    }
+    .m-in-adj:active, .mode-switch-pill:active, .ghost-pill:active, .quote-pill:active {
+      transform: translateY(2px) scale(0.96);
+    }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -1809,12 +2446,17 @@
   </div>
 
   <!-- #6 Floating Running Task Mini-Bar -->
-  <div class="mini-float pressable" id="miniFloat" onclick="resumeFloatingTask()">
-    <div>
-      <div class="mini-float-sub">計測中断中（タップで即復帰）</div>
-      <div class="mini-float-main" id="miniFloatTxt">▶ タスク再開</div>
+  <div class="mini-float pressable" id="miniFloat" onclick="resumeFloatingTask()" aria-label="バックグラウンドタイマーを開く">
+    <svg class="mf-ring" viewBox="0 0 84 84" aria-hidden="true">
+      <circle class="mf-ring-bg" cx="42" cy="42" r="36" fill="none" stroke-width="5"></circle>
+      <circle class="mf-ring-fg" id="mfRingArc" cx="42" cy="42" r="36" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="226.19" stroke-dashoffset="0"></circle>
+    </svg>
+    <div class="mf-inner">
+      <div class="mini-float-sub" id="miniFloatSub">計測中</div>
+      <div class="mini-float-main" id="miniFloatTxt">00:00</div>
+      <div class="mf-subj" id="miniFloatCta">再開</div>
     </div>
-    <span class="mini-float-cta">再開 ▶</span>
+    <button type="button" class="mini-float-pause" id="miniFloatPauseBtn" style="display:none;" onclick="event.stopPropagation();v39RivalTogglePause()" aria-label="一時停止または再開">❚❚</button>
   </div>
 
   <!-- Floating Touch Drag Ghost -->
@@ -1823,9 +2465,13 @@
   <!-- Fullscreen Timer -->
   <section class="ov" id="ov">
     <div class="ov-inner">
+      <div class="v39-swipe-down-zone" id="v39SwipeDownZone" role="button" tabindex="0" aria-label="下にスワイプして丸いタイマーへ縮小">
+        <div class="v39-swipe-bar"></div>
+        <div class="v39-swipe-lbl" id="v39SwipeLbl">下にスライドして丸く縮小 ⌄</div>
+      </div>
       <div class="ov-top-row">
         <div class="ov-left-grp">
-          <button class="pill-btn" onclick="closeTimer()">閉じる</button>
+          <button class="pill-btn" onclick="minimizeTimer(true)">閉じる</button>
           <button class="pill-btn" id="splitToggleBtn" onclick="toggleSplitPanel()"><svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="12" y1="4" x2="12" y2="20"/></svg>分割</button>
         </div>
         <div class="ov-center-meta">
@@ -1950,14 +2596,20 @@
       <div class="noise-bar">
         <div class="v22-snd-grid">
           <button type="button" class="v22-snd-chip off-on" id="v22SndOff" onclick="v22SelectSoundPreset('off')">OFF</button>
-          <button type="button" class="v22-snd-chip" id="v22SndLofi41" onclick="v22SelectSoundPreset('lofi41')">ローファイ</button>
-          <button type="button" class="v22-snd-chip" id="v22SndNordic43" onclick="v22SelectSoundPreset('nordic43')">北欧パッド</button>
-          <button type="button" class="v22-snd-chip" id="v22SndRainlofi47" onclick="v22SelectSoundPreset('rainlofi47')">雨ローファイ</button>
-          <button type="button" class="v22-snd-chip" id="v22SndRain40" onclick="v22SelectSoundPreset('rain40')">雨＋40Hz</button>
-          <button type="button" class="v22-snd-chip" id="v22SndFire" onclick="v22SelectSoundPreset('fire')">焚き火</button>
-          <button type="button" class="v22-snd-chip" id="v22SndLib" onclick="v22SelectSoundPreset('lib')">図書館</button>
-          <button type="button" class="v22-snd-chip" id="v22SndTrain" onclick="v22SelectSoundPreset('train')">新幹線</button>
-          <button type="button" class="v22-snd-chip" id="v22SndCustom" onclick="v22ToggleCustomMix()">詳細 ▾</button>
+          <button type="button" class="v22-snd-chip" id="v22SndK02" onclick="v22SelectSoundPreset('k02')">星屑スパークル</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm01" onclick="v22SelectSoundPreset('bgm01')">フェルトピアノ</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm09" onclick="v22SelectSoundPreset('bgm09')">弦楽カルテット</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm27" onclick="v22SelectSoundPreset('bgm27')">ガラスのハープ</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm38" onclick="v22SelectSoundPreset('bgm38')">暖炉＋チェロ</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm39" onclick="v22SelectSoundPreset('bgm39')">夜桜ピアノ</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm42" onclick="v22SelectSoundPreset('bgm42')">10Hz北欧パッド</button>
+          <button type="button" class="v22-snd-chip" id="v22SndBgm43" onclick="v22SelectSoundPreset('bgm43')">6Hz記憶定着</button>
+        </div>
+        <div class="v41-bgm-vol-row">
+          <span>BGM音量</span>
+          <input type="range" id="v41BgmVolRange" min="0" max="100" value="75" oninput="v41SetBgmVolume(this.value)">
+          <span class="v41-bgm-vol-val" id="v41BgmVolVal">75%</span>
+          <button type="button" class="v41-mix-toggle" id="v22SndCustom" onclick="v22ToggleCustomMix()">詳細 ▾</button>
         </div>
         <div class="v22-mix-drawer" id="v22MixDrawer">
           <div class="v22-mix-row"><span>雨音</span><input type="range" id="v22MRain" min="0" max="100" value="45" oninput="v22OnMixSlider()"><span id="v22VRain">45%</span></div>
@@ -1970,7 +2622,7 @@
 
       <!-- #24 Wake Lock + Dark Eye + v22 #66 Tunnel Blur + #96 Sci Calc -->
       <div class="ov-util-row" style="flex-wrap:wrap;gap:6px;">
-        <span class="wake-bdg" id="wakeBadge">画面点灯維持：待機</span>
+        <div class="v43-badge-grp"><span class="wake-bdg" id="wakeBadge">画面点灯維持：待機</span><span class="v43-bgm-badge" id="v43BgmBadge"></span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="pill-btn" id="tunnelBlurBtn" style="min-height:32px;padding:4px 10px;font-size:11.5px;" onclick="toggleTunnelBlur()">集中ブラー: OFF</button>
           <button type="button" class="pill-btn" id="sciCalcBtn" style="min-height:32px;padding:4px 10px;font-size:11.5px;" onclick="toggleSciCalc()">電卓</button>
@@ -2139,6 +2791,28 @@
         <div style="font-size:10px;font-weight:700;color:#64748b;margin:6px 0 8px;">
           部屋タップ: 本棚の赤本 (#8 理系7日累計) / 机のノート (#10 現科目弱点メモ)
         </div>
+        <!-- v39 Own Study Timer inside Rival Monitor -->
+        <div class="v39-rv-timer" id="v39RvTimerBox">
+          <div class="v39-rv-head">
+            <span class="v39-rv-pill" id="v39RvStatus">待機中</span>
+            <span class="v39-rv-tname" id="v39RvTaskName">ライバル画面からそのまま計測できます</span>
+          </div>
+          <div class="v39-rv-active" id="v39RvActiveRow" style="display:none;">
+            <div class="v39-rv-time-grp">
+              <span class="v39-rv-clock" id="v39RvClock">00:00</span>
+              <span class="v39-rv-sub" id="v39RvElapsed">経過 00:00</span>
+            </div>
+            <div class="v39-rv-btns">
+              <button type="button" class="v39-btn primary" id="v39RvPauseBtn" onclick="v39RivalTogglePause()">一時停止</button>
+              <button type="button" class="v39-btn" onclick="v39OpenFullTimerFromRival()">タイマー画面</button>
+              <button type="button" class="v39-btn done" onclick="v39FinishFromRival()">完了記録</button>
+            </div>
+          </div>
+          <div class="v39-rv-idle" id="v39RvIdleRow">
+            <select class="v39-sel" id="v39RvTaskSel"></select>
+            <button type="button" class="v39-btn primary" onclick="v39StartFromRival('rv')">計測スタート ▶</button>
+          </div>
+        </div>
         <div class="rv-h2h">
           <div class="rv-stat">
             <div class="rv-stat-lbl">自分の累計</div>
@@ -2227,6 +2901,25 @@
           <div class="v35-ipad-clock" id="v35IpadClock">--:--</div>
           <div style="font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(37,99,235,.22);color:#93c5fd;" id="v35IpadStatePill">演習中</div>
         </div>
+        <div class="v35-ipad-card v39-ipad-timer-card" id="v39IpadTimerCard">
+          <div class="v35-ipad-k"><span>自分の勉強タイマー</span><span class="v39-ipad-st" id="v39IpadTimerSt">待機中</span></div>
+          <div id="v39IpadActiveArea" style="display:none;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+              <div class="v35-ipad-v" id="v39IpadTimerClock">00:00</div>
+              <div class="v35-ipad-s" id="v39IpadTimerElap" style="margin-top:0;">経過 00:00</div>
+            </div>
+            <div class="v35-ipad-s" id="v39IpadTimerTask" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px;">--</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="v35-ipad-btn on" id="v39IpadPauseBtn" style="padding:5px 8px;" onclick="v39RivalTogglePause()">一時停止</button>
+              <button type="button" class="v35-ipad-btn" style="padding:5px 8px;" onclick="v39OpenFullTimerFromRival()">タイマー画面</button>
+              <button type="button" class="v35-ipad-btn" style="padding:5px 8px;" onclick="v39FinishFromRival()">完了記録</button>
+            </div>
+          </div>
+          <div id="v39IpadIdleArea" style="display:flex;gap:6px;align-items:center;margin-top:4px;">
+            <select class="v39-ipad-sel" id="v39IpadTaskSel"></select>
+            <button type="button" class="v35-ipad-btn on" style="flex:0 0 auto;padding:6px 10px;" onclick="v39StartFromRival('ipad')">計測 ▶</button>
+          </div>
+        </div>
         <div class="v35-ipad-card">
           <div class="v35-ipad-k"><span>隣の席 · 東北大医ライバル</span><span id="v35IpadSubj">--</span></div>
           <div class="v35-ipad-v" id="v35IpadGap">+0分</div>
@@ -2268,9 +2961,9 @@
       <div class="v37-nap-clock" id="v37NapClock">15:00</div>
       <div class="v37-nap-meta" id="v37NapMeta">待機中 · 勉強時間とは別枠で記録</div>
       <div class="v37-nap-row" id="v37NapBgmRow">
-        <button type="button" class="v37-nap-pill on" data-nb="rainlofi47" onclick="setV37NapBgm('rainlofi47')">雨ローファイ</button>
+        <button type="button" class="v37-nap-pill on" data-nb="rainlofi47" onclick="setV37NapBgm('rainlofi47')">6Hzシータ和音</button>
         <button type="button" class="v37-nap-pill" data-nb="nordic43" onclick="setV37NapBgm('nordic43')">北欧パッド</button>
-        <button type="button" class="v37-nap-pill" data-nb="lofi41" onclick="setV37NapBgm('lofi41')">ローファイ</button>
+        <button type="button" class="v37-nap-pill" data-nb="lofi41" onclick="setV37NapBgm('lofi41')">フェルト和音</button>
         <button type="button" class="v37-nap-pill" data-nb="off" onclick="setV37NapBgm('off')">無音</button>
       </div>
       <div class="v37-nap-row">
@@ -2287,16 +2980,17 @@
 
   <!-- v37 #5 Pause Reason 1-Tap Bar -->
   <div class="v37-pause-bar" id="v37PauseBar">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span style="font-size:11px;font-weight:900;color:#c2410c;">一時停止中 · 離席理由を1タップ (再開時に自動記録)</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <span style="font-size:11px;font-weight:900;color:#c2410c;">1分以上停止中 · 離席理由 (任意)</span>
       <span style="font-size:10px;font-weight:800;color:#64748b;" id="v37PauseSumMini">本日離席 0分</span>
     </div>
     <div class="v37-rsn-row" id="v37PauseRsnRow">
-      <button type="button" class="v37-rsn-btn on" data-rsn="トイレ" onclick="pickV37PauseReason('トイレ')">トイレ</button>
+      <button type="button" class="v37-rsn-btn" data-rsn="トイレ" onclick="pickV37PauseReason('トイレ')">トイレ</button>
       <button type="button" class="v37-rsn-btn" data-rsn="質問" onclick="pickV37PauseReason('質問')">質問</button>
       <button type="button" class="v37-rsn-btn" data-rsn="水分" onclick="pickV37PauseReason('水分')">水分</button>
       <button type="button" class="v37-rsn-btn" data-rsn="仮眠" onclick="pickV37PauseReason('仮眠');openV37NapModal()">仮眠へ</button>
       <button type="button" class="v37-rsn-btn" data-rsn="その他" onclick="pickV37PauseReason('その他')">その他</button>
+      <button type="button" class="v37-rsn-btn" data-rsn="none" onclick="dismissV40PauseAsDesk()">離席じゃない</button>
     </div>
   </div>
 
@@ -3505,10 +4199,12 @@
       var isWarn1 = rem > 0 && rem <= 60;
       var isWarn3 = rem > 60 && rem <= 180 && st.baseSec > 180;
       var isHalf = rem > 180 && rem <= st.baseSec * 0.5 && st.baseSec >= 300;
-      var wasOpen = document.body.classList.contains('timer-open');
-      document.body.classList.add('timer-open');
-      if (!wasOpen) { try { window.scrollTo(0, 0); } catch (e) {} }
-      ov.className = 'ov show' + (darkEyeMode ? ' dark-eye' : '') + (isOver ? ' over' : (isWarn1 ? ' warn' : ''));
+      if (!window.timerOverlayMinimized) {
+        var wasOpen = document.body.classList.contains('timer-open');
+        document.body.classList.add('timer-open');
+        if (!wasOpen) { try { window.scrollTo(0, 0); } catch (e) {} }
+        ov.className = 'ov show' + (darkEyeMode ? ' dark-eye' : '') + (isOver ? ' over' : (isWarn1 ? ' warn' : ''));
+      }
 
       var darkBtn = document.getElementById('darkEyeBtn');
       if (darkBtn) {
@@ -4641,7 +5337,7 @@
 
     function setNoiseMode(mode) {
       noiseMode = mode;
-      if (typeof v22SelectSoundPreset === 'function') v22SelectSoundPreset(mode === 'rain' ? 'rain40' : (mode === 'cafe' ? 'lib' : 'off'));
+      if (typeof v22SelectSoundPreset === 'function') v22SelectSoundPreset(mode === 'rain' ? 'k02' : (mode === 'cafe' ? 'bgm01' : 'off'));
       syncAmbientAudio();
     }
     function updateNoiseVolume(val) {
@@ -5128,11 +5824,87 @@
         }
       });
     }
-    function v33IsMusicPreset(k) {
-      return k === 'lofi41' || k === 'nordic43' || k === 'rainlofi47';
+    // v41: Zero-Hiss Realistic 8-Track Study BGM Engine (#01, #09, #27, #38, #39, #42, #43 + K02 Sparkle Loop)
+    var v41ReverbIR = null;
+    var v41BgmMasterGain = null;
+    var v41BgmVol = 0.75;
+    try {
+      var savedV41Vol = Number(localStorage.getItem('v41_bgm_vol'));
+      if (!isNaN(savedV41Vol) && savedV41Vol >= 0 && savedV41Vol <= 100) v41BgmVol = savedV41Vol / 100;
+    } catch (e) {}
+
+    var V41_CHORDS = {
+      cmaj9:   [[48,55,59,62,64],[45,52,55,59,60],[41,48,52,55,57],[43,50,53,57,59]],
+      debussy: [[49,56,61,64,68],[47,54,59,63,66],[44,51,56,59,63],[42,49,54,57,61]],
+      heroic:  [[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62]],
+      miyako:  [[45,52,53,57,64],[40,47,48,52,59],[41,48,52,57,60],[45,52,53,57,64]],
+      nordic:  [[45,52,57,60,67],[41,48,53,57,64],[48,55,60,64,67],[43,50,55,59,62]],
+      calm60:  [[48,55,60,62,64],[43,50,55,59,62],[45,52,57,60,64],[41,48,53,57,60]],
+      sparkle: [[47,54,59,63,66],[49,56,61,65,68],[46,53,58,61,65],[51,58,63,66,70]]
+    };
+
+    var V41_TRACKS = {
+      k02:   { bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78, 73, 75, 73, 78, 73, 80, 73] },
+      bgm01: { bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
+      bgm09: { bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
+      bgm27: { bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
+      bgm38: { bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
+      bgm39: { bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
+      bgm42: { bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
+      bgm43: { bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' }
+    };
+
+    function v41MidiToHz(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
     }
+
+    function v41GetReverbIR(audioCtx, sec) {
+      if (v41ReverbIR && v41ReverbIR.sampleRate === audioCtx.sampleRate) return v41ReverbIR;
+      var sr = audioCtx.sampleRate;
+      var len = Math.floor(sr * (sec || 2.6));
+      var buf = audioCtx.createBuffer(2, len, sr);
+      for (var ch = 0; ch < 2; ch++) {
+        var d = buf.getChannelData(ch);
+        var lp1 = 0, lp2 = 0;
+        for (var i = 0; i < len; i++) {
+          var t = i / len;
+          var env = Math.pow(1 - t, 3.0);
+          var raw = (Math.random() * 2 - 1) * env;
+          lp1 += 0.08 * (raw - lp1);
+          lp2 += 0.058 * (lp1 - lp2);
+          d[i] = lp2 * 2.3;
+        }
+      }
+      v41ReverbIR = buf;
+      return buf;
+    }
+
+    function v41SetBgmVolume(pct) {
+      var v = Math.max(0, Math.min(100, Number(pct) || 0));
+      v41BgmVol = v / 100;
+      var vl = document.getElementById('v41BgmVolVal');
+      if (vl) vl.textContent = v + '%';
+      try { localStorage.setItem('v41_bgm_vol', String(v)); } catch (e) {}
+      if (v41BgmMasterGain && v22Ctx) {
+        try { v41BgmMasterGain.gain.setTargetAtTime(v41BgmVol * 1.45, v22Ctx.currentTime, 0.03); } catch (e) {}
+      }
+    }
+
+    (function initV41VolUi() {
+      var pct = Math.round(v41BgmVol * 100);
+      var r = document.getElementById('v41BgmVolRange');
+      var vl = document.getElementById('v41BgmVolVal');
+      if (r) r.value = pct;
+      if (vl) vl.textContent = pct + '%';
+    })();
+
+    function v33IsMusicPreset(k) {
+      return !!V41_TRACKS[k];
+    }
+
     function v33StopBgm() {
       v33BgmActive = null;
+      v41BgmMasterGain = null;
       v33BgmTimers.forEach(function(t) { clearInterval(t); clearTimeout(t); });
       v33BgmTimers = [];
       v33BgmNodes.forEach(function(n) {
@@ -5141,27 +5913,11 @@
       });
       v33BgmNodes = [];
     }
-    function v33GetPinkBuf(ctx) {
-      if (v33PinkBuf && v33PinkBuf.sampleRate === ctx.sampleRate) return v33PinkBuf;
-      var len = Math.floor(ctx.sampleRate * 1.5);
-      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      var d = buf.getChannelData(0);
-      var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0, pMax=0.001;
-      for (var i = 0; i < len; i++) {
-        var wh = Math.random() * 2 - 1;
-        b0 = 0.99886*b0 + wh*0.0555179; b1 = 0.99332*b1 + wh*0.0750759;
-        b2 = 0.96900*b2 + wh*0.1538520; b3 = 0.86650*b3 + wh*0.3104856;
-        b4 = 0.55000*b4 + wh*0.5329522; b5 = -0.7616*b5 - wh*0.0168980;
-        d[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + wh*0.5362;
-        b6 = wh * 0.115926;
-        if (Math.abs(d[i]) > pMax) pMax = Math.abs(d[i]);
-      }
-      for (var j = 0; j < len; j++) d[j] = (d[j] / pMax) * 0.72;
-      v33PinkBuf = buf;
-      return buf;
-    }
+
     function v33StartBgm(kind) {
       try {
+        var tr = V41_TRACKS[kind];
+        if (!tr) return;
         if (v33BgmActive === kind && v33BgmTimers.length) return;
         v33StopBgm();
         v33UnlockIosRoute();
@@ -5169,75 +5925,218 @@
         v22Ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         audioCtx = v22Ctx;
         v34AttachResumeHooks(v22Ctx);
+
         var launch = function() {
           if (v22SoundPreset !== kind) return;
           v33BgmActive = kind;
-          var comp = v22Ctx.createDynamicsCompressor();
-          comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4;
-          var bus = v22Ctx.createGain();
-          bus.gain.value = 1.9;
-          bus.connect(comp); comp.connect(v22Ctx.destination);
-          v33BgmNodes.push(bus, comp);
+          var c = v22Ctx;
 
-          function playNote(freq, dur, gainVal, type, fltFreq) {
+          var warmLP = c.createBiquadFilter();
+          warmLP.type = 'lowpass';
+          warmLP.frequency.value = kind === 'k02' ? 4600 : 3600;
+          warmLP.Q.value = 0.5;
+
+          var dryGain = c.createGain();
+          dryGain.gain.value = kind === 'k02' ? 0.68 : 0.74;
+          var wetGain = c.createGain();
+          wetGain.gain.value = kind === 'k02' ? 0.54 : 0.42;
+
+          var conv = c.createConvolver();
+          conv.buffer = v41GetReverbIR(c, 2.6);
+
+          var comp = c.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.knee.value = 22;
+          comp.ratio.value = 3.2;
+
+          var master = c.createGain();
+          master.gain.value = v41BgmVol * 1.45;
+          v41BgmMasterGain = master;
+
+          warmLP.connect(dryGain);
+          warmLP.connect(conv);
+          conv.connect(wetGain);
+          dryGain.connect(comp);
+          wetGain.connect(comp);
+          comp.connect(master);
+          master.connect(c.destination);
+          v33BgmNodes.push(warmLP, dryGain, wetGain, conv, comp, master);
+
+          function connectOut(out, midi) {
+            if (typeof midi === 'number' && c.createStereoPanner) {
+              var pan = c.createStereoPanner();
+              pan.pan.value = Math.max(-0.52, Math.min(0.52, (midi - 60) / 34));
+              out.connect(pan);
+              pan.connect(warmLP);
+            } else {
+              out.connect(warmLP);
+            }
+          }
+
+          function playVoiceNote(voice, midi, dur, vel, startTime) {
             if (!v22Ctx || v33BgmActive !== kind) return;
-            var now = v22Ctx.currentTime;
-            var osc = v22Ctx.createOscillator();
-            osc.type = type || 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            var flt = v22Ctx.createBiquadFilter();
+            var now = startTime || c.currentTime;
+            var hz = v41MidiToHz(midi);
+            var out = c.createGain();
+            var flt = c.createBiquadFilter();
             flt.type = 'lowpass';
-            flt.frequency.setValueAtTime(fltFreq || 1200, now);
-            var g = v22Ctx.createGain();
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(gainVal, now + 0.025);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            osc.connect(flt); flt.connect(g); g.connect(bus);
-            osc.start(now); osc.stop(now + dur + 0.06);
-          }
-          function addBed(lpFreq, gainVal) {
-            var src = v22Ctx.createBufferSource();
-            src.buffer = v33GetPinkBuf(v22Ctx);
-            src.loop = true;
-            var flt = v22Ctx.createBiquadFilter();
-            flt.type = 'lowpass'; flt.frequency.value = lpFreq;
-            var g = v22Ctx.createGain();
-            g.gain.value = gainVal;
-            src.connect(flt); flt.connect(g); g.connect(bus);
-            src.start(0);
-            v33BgmNodes.push(src, flt, g);
+            flt.connect(out);
+            connectOut(out, (voice === 'felt' || voice === 'crystal' || voice === 'harp') ? midi : null);
+            var g = Math.max(0.01, vel);
+
+            if (voice === 'felt' || voice === 'crystal') {
+              var o1 = c.createOscillator(), o2 = c.createOscillator(), o3 = c.createOscillator();
+              var g2 = c.createGain(), g3 = c.createGain();
+              o1.type = 'triangle'; o1.frequency.setValueAtTime(hz, now);
+              o2.type = 'sine'; o2.frequency.setValueAtTime(hz * 2, now); o2.detune.value = 1.6;
+              o3.type = 'sine'; o3.frequency.setValueAtTime(hz * 3, now); o3.detune.value = -1.4;
+              g2.gain.value = voice === 'felt' ? 0.22 : 0.36;
+              g3.gain.value = voice === 'felt' ? 0.06 : 0.18;
+
+              flt.frequency.setValueAtTime(voice === 'felt' ? 1400 : 3800, now);
+              flt.frequency.exponentialRampToValueAtTime(voice === 'felt' ? 420 : 950, now + Math.min(dur, 2.0));
+
+              out.gain.setValueAtTime(0.0001, now);
+              out.gain.linearRampToValueAtTime(g * 0.28, now + (voice === 'felt' ? 0.018 : 0.011));
+              out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.75);
+
+              o1.connect(flt); o2.connect(g2); g2.connect(flt); o3.connect(g3); g3.connect(flt);
+              [o1, o2, o3].forEach(function(o) { o.start(now); o.stop(now + dur + 0.8); });
+            } else if (voice === 'harp') {
+              var h1 = c.createOscillator(), h2 = c.createOscillator(), hg2 = c.createGain();
+              h1.type = 'triangle'; h1.frequency.setValueAtTime(hz, now);
+              h2.type = 'sine'; h2.frequency.setValueAtTime(hz * 2, now);
+              hg2.gain.value = 0.3;
+              flt.frequency.setValueAtTime(1950, now);
+              flt.frequency.exponentialRampToValueAtTime(480, now + Math.min(dur, 1.1));
+              out.gain.setValueAtTime(0.0001, now);
+              out.gain.linearRampToValueAtTime(g * 0.24, now + 0.008);
+              out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.45);
+              h1.connect(flt); h2.connect(hg2); hg2.connect(flt);
+              h1.start(now); h2.start(now);
+              h1.stop(now + dur + 0.5); h2.stop(now + dur + 0.5);
+            } else {
+              // strings, cello, pad
+              var s1 = c.createOscillator(), s2 = c.createOscillator(), sg2 = c.createGain();
+              s1.type = 'triangle';
+              s2.type = (voice === 'strings' || voice === 'cello') ? 'sawtooth' : 'triangle';
+              s1.frequency.setValueAtTime(hz, now);
+              s2.frequency.setValueAtTime(hz, now);
+              s2.detune.value = 7;
+              sg2.gain.value = (voice === 'strings' || voice === 'cello') ? 0.22 : 0.5;
+              var cutoff = voice === 'cello' ? 680 : 950;
+              flt.frequency.setValueAtTime(cutoff * 0.65, now);
+              flt.frequency.linearRampToValueAtTime(cutoff, now + Math.min(1.4, dur * 0.5));
+              flt.frequency.linearRampToValueAtTime(cutoff * 0.6, now + dur + 0.8);
+              out.gain.setValueAtTime(0.0001, now);
+              out.gain.linearRampToValueAtTime(g * 0.16, now + Math.min(1.1, dur * 0.4));
+              out.gain.setValueAtTime(g * 0.15, now + Math.max(0.2, dur - 0.3));
+              out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 1.2);
+              s1.connect(flt); s2.connect(sg2); sg2.connect(flt);
+              s1.start(now); s2.start(now);
+              s1.stop(now + dur + 1.3); s2.stop(now + dur + 1.3);
+            }
           }
 
-          var step = 0;
-          if (kind === 'lofi41') {
-            addBed(700, 0.065);
-            var ch41 = [[261.6,329.6,392.0,493.9],[220.0,261.6,329.6,392.0],[174.6,220.0,261.6,329.6],[196.0,246.9,293.7,349.2]];
-            var run41 = function() {
-              ch41[step++ % ch41.length].forEach(function(f, i) {
-                v33BgmTimers.push(setTimeout(function() { playNote(f, 2.35, 0.095, 'triangle', 1100); }, i * 45));
-              });
-            };
-            run41();
-            v33BgmTimers.push(setInterval(run41, 2400));
-          } else if (kind === 'nordic43') {
-            var pads43 = [[196.0,293.7,392.0,493.9],[164.8,246.9,329.6,392.0],[174.6,261.6,349.2,440.0]];
-            var run43 = function() {
-              pads43[step++ % pads43.length].forEach(function(f) { playNote(f, 4.2, 0.08, 'sine', 850); });
-            };
-            run43();
-            v33BgmTimers.push(setInterval(run43, 3800));
-          } else if (kind === 'rainlofi47') {
-            addBed(950, 0.08);
-            var ch47 = [[261.6,329.6,392.0,493.9],[220.0,261.6,329.6,392.0],[174.6,220.0,261.6,329.6],[196.0,246.9,293.7,349.2]];
-            var run47 = function() {
-              ch47[step++ % ch47.length].forEach(function(f, i) {
-                v33BgmTimers.push(setTimeout(function() { playNote(f, 2.9, 0.105, 'sine', 1050); }, i * 55));
-              });
-            };
-            run47();
-            v33BgmTimers.push(setInterval(run47, 2800));
+          function playWoodPop(now) {
+            if (!v22Ctx || v33BgmActive !== kind) return;
+            var o = c.createOscillator(), g = c.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(280 + Math.random() * 340, now);
+            o.frequency.exponentialRampToValueAtTime(90, now + 0.018);
+            g.gain.setValueAtTime(0.045, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+            o.connect(g); g.connect(warmLP);
+            o.start(now); o.stop(now + 0.03);
           }
+
+          // Pure sine binaural bed (10Hz alpha / 6Hz theta, zero hiss)
+          if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
+            var diff = tr.tex === 'alpha10' ? 10 : 6;
+            var carrier = 144;
+            var merger = c.createChannelMerger(2);
+            var oL = c.createOscillator(), oR = c.createOscillator();
+            var gL = c.createGain(), gR = c.createGain();
+            oL.type = 'sine'; oR.type = 'sine';
+            oL.frequency.value = carrier;
+            oR.frequency.value = carrier + diff;
+            gL.gain.value = 0.032; gR.gain.value = 0.032;
+            oL.connect(gL); gL.connect(merger, 0, 0);
+            oR.connect(gR); gR.connect(merger, 0, 1);
+            merger.connect(warmLP);
+            oL.start(); oR.start();
+            v33BgmNodes.push(oL, oR, gL, gR, merger);
+          }
+
+          var prog = V41_CHORDS[tr.prog] || V41_CHORDS.cmaj9;
+          var stepMs = Math.round((60000 / tr.bpm) / 2);
+          var beatSec = stepMs / 1000;
+          var step = 0;
+
+          var tick = function() {
+            if (!v22Ctx || v33BgmActive !== kind) return;
+            if (v22Ctx.state !== 'running') { try { v22Ctx.resume(); } catch (e) {} }
+            var rubato = kind === 'k02' ? (Math.random() * 0.014) : 0;
+            var now = c.currentTime + 0.02 + rubato;
+            var barIdx = Math.floor(step / 8) % prog.length;
+            var beat = step % 8;
+            var chord = prog[barIdx];
+
+            if (tr.pat === 'sparkle') {
+              // K02: Pure shimmering upper ostinato repetition + warm shifting left-hand chords
+              var ostiNote = tr.osti[step % tr.osti.length];
+              var dyn = (beat % 2 === 0 ? 0.56 : 0.40) * (0.9 + Math.random() * 0.14);
+              playVoiceNote('crystal', ostiNote, beatSec * 1.9, dyn, now);
+              if (beat === 0) {
+                playVoiceNote('crystal', chord[0], beatSec * 6.5, 0.72, now);
+                playVoiceNote('crystal', chord[1], beatSec * 5.8, 0.52, now + 0.03);
+                playVoiceNote('crystal', chord[2], beatSec * 5.2, 0.45, now + 0.06);
+              } else if (beat === 4) {
+                playVoiceNote('crystal', chord[3], beatSec * 3.5, 0.44, now);
+              }
+            } else {
+              if (beat === 0 && tr.pad !== 'none') {
+                var padVoice = tr.pad === 'cello' ? 'cello' : (tr.pad === 'strings' ? 'strings' : 'pad');
+                playVoiceNote(padVoice, chord[0] - (tr.pad === 'cello' ? 12 : 0), beatSec * 7.8, 0.55, now);
+                playVoiceNote(padVoice, chord[2], beatSec * 7.8, 0.35, now);
+              }
+              if (tr.pat === 'sustain') {
+                if (beat === 0) {
+                  chord.slice(0, 4).forEach(function(m, i) {
+                    playVoiceNote(tr.voice, m, beatSec * 7.6, 0.55 - i * 0.06, now + i * 0.05);
+                  });
+                }
+              } else if (tr.pat === 'arpMid') {
+                var midIdx = [0, 2, 4, 3, 1, 3, 4, 2][beat];
+                playVoiceNote(tr.voice, chord[midIdx], beatSec * 2.1, 0.56, now);
+              } else if (tr.pat === 'dream') {
+                if (beat === 0) {
+                  playVoiceNote(tr.voice, chord[0], beatSec * 5.2, 0.68, now);
+                  playVoiceNote(tr.voice, chord[2], beatSec * 4.8, 0.48, now + 0.04);
+                } else if (beat === 2 || beat === 5) {
+                  var pick = chord[beat === 2 ? 3 : 4];
+                  playVoiceNote(tr.voice, pick + (Math.random() < 0.4 ? 12 : 0), beatSec * 3.4, 0.52, now);
+                }
+              } else {
+                // arpSlow
+                if (beat === 0 || beat === 2 || beat === 4 || beat === 6) {
+                  var slowIdx = [0, 2, 3, 4][beat / 2];
+                  playVoiceNote(tr.voice, chord[slowIdx], beatSec * 3.2, 0.58, now);
+                } else if (beat === 5 && Math.random() < 0.5) {
+                  playVoiceNote(tr.voice, chord[4] + 12, beatSec * 2.4, 0.42, now);
+                }
+              }
+              if (tr.tex === 'crackle' && Math.random() < 0.55) {
+                playWoodPop(now + Math.random() * 0.25);
+              }
+            }
+            step++;
+          };
+
+          tick();
+          v33BgmTimers.push(setInterval(tick, stepMs));
         };
+
         if (v22Ctx.state !== 'running') {
           v22Ctx.resume().then(launch).catch(launch);
         } else {
@@ -5273,7 +6172,7 @@
     }
     function v22SelectSoundPreset(k) {
       v22SoundPreset = k;
-      ['Off','Lofi41','Nordic43','Rainlofi47','Rain40','Fire','Lib','Train'].forEach(function(nm) {
+      ['Off','K02','Bgm01','Bgm09','Bgm27','Bgm38','Bgm39','Bgm42','Bgm43'].forEach(function(nm) {
         var b = document.getElementById('v22Snd' + nm);
         if (b) b.className = 'v22-snd-chip' + (nm.toLowerCase() === k ? (k === 'off' ? ' off-on' : ' on') : '');
       });
@@ -7032,7 +7931,10 @@
       };
     }
 
-    // --- Power Nap Timer with BGM (#47 / #43 / #41) ---
+    // --- v38 Sleep-Resilient Power Nap Timer (Timestamp-Diff + iOS Silent-Switch Route + Auto-Resume) ---
+    v37.napEndMs = 0;
+    v37.napFading = false;
+
     function v37GetNapTodayMin() {
       try {
         var h = JSON.parse(localStorage.getItem('v37_nap_hist') || '{}');
@@ -7047,11 +7949,36 @@
         localStorage.setItem('v37_nap_hist', JSON.stringify(h));
       } catch (e) {}
     }
+    function v38SaveNapState() {
+      try {
+        if (v37.napRunning && v37.napEndMs > 0) {
+          localStorage.setItem('v38_nap_active', JSON.stringify({
+            endMs: v37.napEndMs, napMin: v37.napMin, bgm: v37.napBgm, wakeMode: v37.wakeMode
+          }));
+        } else {
+          localStorage.removeItem('v38_nap_active');
+        }
+      } catch (e) {}
+    }
 
     function v37EnsureNapAudio() {
+      // Reuse v34 looped silent WAV route so iPhone plays even with Silent Switch ON
+      if (typeof v33UnlockIosRoute === 'function') {
+        try { v33UnlockIosRoute(); } catch (e) {}
+      }
       var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!v37.napCtx) v37.napCtx = new Ctx();
-      if (v37.napCtx.state === 'suspended') v37.napCtx.resume();
+      if (!v37.napCtx) {
+        v37.napCtx = new Ctx();
+        v37.napCtx.onstatechange = function() {
+          if (v37.napRunning && v37.napBgm !== 'off' && v37.napCtx && (v37.napCtx.state === 'suspended' || v37.napCtx.state === 'interrupted')) {
+            if (typeof v33UnlockIosRoute === 'function') { try { v33UnlockIosRoute(); } catch (e) {} }
+            try { v37.napCtx.resume(); } catch (e) {}
+          }
+        };
+      }
+      if (v37.napCtx.state !== 'running') {
+        try { v37.napCtx.resume(); } catch (e) {}
+      }
       return v37.napCtx;
     }
 
@@ -7060,6 +7987,10 @@
       v37.napNodes.forEach(function(n) { try { if (n.stop) n.stop(); if (n.disconnect) n.disconnect(); } catch (e) {} });
       v37.napNodes = [];
       if (v37.napGain) { try { v37.napGain.disconnect(); } catch (e) {} v37.napGain = null; }
+      // Release silent WAV loop if main study timer is not actively playing audio
+      if (typeof v33IosEl !== 'undefined' && v33IosEl && (typeof running === 'undefined' || !running)) {
+        try { v33IosEl.pause(); } catch (e) {}
+      }
     }
 
     function v37StartNapBgm() {
@@ -7070,19 +8001,28 @@
         var comp = ctx.createDynamicsCompressor();
         var master = ctx.createGain();
         master.gain.setValueAtTime(0.001, ctx.currentTime);
-        master.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 1.2);
+        master.gain.linearRampToValueAtTime(0.32, ctx.currentTime + 1.2);
         master.connect(comp); comp.connect(ctx.destination);
         v37.napGain = master; v37.napNodes.push(comp);
+        var napLP = ctx.createBiquadFilter();
+        napLP.type = 'lowpass';
+        napLP.frequency.value = 1150;
+        napLP.Q.value = 0.5;
+        napLP.connect(master);
+        v37.napNodes.push(napLP);
         if (v37.napBgm === 'rainlofi47') {
-          var len = Math.floor(ctx.sampleRate * 1.5);
-          var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-          var ch = buf.getChannelData(0);
-          for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * 0.24;
-          var r = ctx.createBufferSource(); r.buffer = buf; r.loop = true;
-          var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 950;
-          var rg = ctx.createGain(); rg.gain.value = 0.25;
-          r.connect(lp); lp.connect(rg); rg.connect(master); r.start();
-          v37.napNodes.push(r, lp, rg);
+          // Pure-sine 6Hz theta binaural bed (zero white-noise hiss)
+          var merger = ctx.createChannelMerger(2);
+          var oL = ctx.createOscillator(), oR = ctx.createOscillator();
+          var gL = ctx.createGain(), gR = ctx.createGain();
+          oL.type = 'sine'; oR.type = 'sine';
+          oL.frequency.value = 144; oR.frequency.value = 150;
+          gL.gain.value = 0.04; gR.gain.value = 0.04;
+          oL.connect(gL); gL.connect(merger, 0, 0);
+          oR.connect(gR); gR.connect(merger, 0, 1);
+          merger.connect(napLP);
+          oL.start(); oR.start();
+          v37.napNodes.push(oL, oR, gL, gR, merger);
         }
         var chords = v37.napBgm === 'nordic43'
           ? [[220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392]]
@@ -7090,6 +8030,7 @@
         var idx = 0;
         var playC = function() {
           if (!v37.napGain || !v37.napCtx) return;
+          if (v37.napCtx.state !== 'running') { try { v37.napCtx.resume(); } catch (e) {} }
           var now = v37.napCtx.currentTime, notes = chords[idx % chords.length]; idx++;
           notes.forEach(function(f) {
             var o = v37.napCtx.createOscillator(), g = v37.napCtx.createGain();
@@ -7098,7 +8039,7 @@
             g.gain.setValueAtTime(0.001, now);
             g.gain.linearRampToValueAtTime(v37.napBgm === 'nordic43' ? 0.14 : 0.09, now + 1.1);
             g.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
-            o.connect(g); g.connect(v37.napGain); o.start(now); o.stop(now + 3.9);
+            o.connect(g); g.connect(napLP); o.start(now); o.stop(now + 3.9);
           });
         };
         playC();
@@ -7110,7 +8051,8 @@
       var m = Math.floor(v37.napSecLeft / 60), s = v37.napSecLeft % 60;
       var cl = document.getElementById('v37NapClock');
       if (cl) cl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-      var wakeDt = new Date(Date.now() + v37.napSecLeft * 1000);
+      var targetMs = (v37.napRunning && v37.napEndMs > 0) ? v37.napEndMs : (Date.now() + v37.napSecLeft * 1000);
+      var wakeDt = new Date(targetMs);
       var wh = ('0' + wakeDt.getHours()).slice(-2) + ':' + ('0' + wakeDt.getMinutes()).slice(-2);
       var meta = document.getElementById('v37NapMeta');
       if (meta) meta.textContent = (v37.napRunning ? ('仮眠中 · ' + wh + ' 起床予定') : ('待機中 · 予定 ' + wh)) + ' / 本日の仮眠合計 ' + v37GetNapTodayMin() + '分';
@@ -7118,9 +8060,31 @@
       if (sb) sb.textContent = v37.napRunning ? '仮眠を中断' : '仮眠スタート';
     }
 
+    function v38SyncNapTick() {
+      if (!v37.napRunning || !v37.napEndMs) return;
+      var remMs = v37.napEndMs - Date.now();
+      var remSec = Math.max(0, Math.ceil(remMs / 1000));
+      v37.napSecLeft = remSec;
+      if (remSec <= 30 && remSec > 0 && !v37.napFading && v37.napGain && v37.napCtx) {
+        v37.napFading = true;
+        try { v37.napGain.gain.linearRampToValueAtTime(0.001, v37.napCtx.currentTime + Math.max(2, remSec - 1)); } catch (e) {}
+      }
+      if (remSec <= 0) {
+        clearInterval(v37.napTimer); v37.napTimer = null;
+        v37.napRunning = false; v37.napEndMs = 0; v37.napFading = false;
+        v38SaveNapState();
+        v37AddNapMin(v37.napMin);
+        if (typeof relWake === 'function' && (typeof running === 'undefined' || !running)) { try { relWake(); } catch (e) {} }
+        v37RenderNapUi();
+        testV37WakeAlert();
+      } else {
+        v37RenderNapUi();
+      }
+    }
+
     window.openV37NapModal = function() {
       var ov = document.getElementById('v37NapOv');
-      if (ov) { ov.classList.add('show'); v37RenderNapUi(); }
+      if (ov) { ov.classList.add('show'); v38SyncNapTick(); v37RenderNapUi(); }
     };
     window.closeV37NapModal = function() {
       var ov = document.getElementById('v37NapOv');
@@ -7139,13 +8103,14 @@
       document.querySelectorAll('#v37NapBgmRow .v37-nap-pill').forEach(function(b) {
         b.classList.toggle('on', b.getAttribute('data-nb') === id);
       });
-      if (v37.napRunning) v37StartNapBgm();
+      if (v37.napRunning) { v37.napFading = false; v37StartNapBgm(); v38SaveNapState(); }
     };
     window.setV37WakeMode = function(mode) {
       v37.wakeMode = mode;
       var sBtn = document.getElementById('v37WakeSoundBtn'), slBtn = document.getElementById('v37WakeSilentBtn');
       if (sBtn) sBtn.classList.toggle('on', mode === 'sound');
       if (slBtn) slBtn.classList.toggle('on', mode === 'silent');
+      v38SaveNapState();
     };
     window.testV37WakeAlert = function() {
       v37StopNapBgm();
@@ -7158,7 +8123,7 @@
             var o = ctx.createOscillator(), g = ctx.createGain();
             o.type = 'sine'; o.frequency.setValueAtTime(f, now + idx * 0.22);
             g.gain.setValueAtTime(0.001, now + idx * 0.22);
-            g.gain.linearRampToValueAtTime(0.14, now + idx * 0.22 + 0.08);
+            g.gain.linearRampToValueAtTime(0.18, now + idx * 0.22 + 0.08);
             g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 1.1);
             o.connect(g); g.connect(ctx.destination);
             o.start(now + idx * 0.22); o.stop(now + idx * 0.22 + 1.15);
@@ -7168,31 +8133,64 @@
     };
     window.toggleV37NapRun = function() {
       if (v37.napRunning) {
-        clearInterval(v37.napTimer); v37.napTimer = null; v37.napRunning = false;
-        v37StopNapBgm(); v37RenderNapUi(); return;
+        clearInterval(v37.napTimer); v37.napTimer = null;
+        v37.napRunning = false; v37.napEndMs = 0; v37.napFading = false;
+        v38SaveNapState();
+        v37StopNapBgm();
+        if (typeof relWake === 'function' && (typeof running === 'undefined' || !running)) { try { relWake(); } catch (e) {} }
+        v37RenderNapUi(); return;
       }
+      if (v37.napSecLeft <= 0) v37.napSecLeft = v37.napMin * 60;
       v37.napRunning = true;
+      v37.napFading = false;
+      v37.napEndMs = Date.now() + v37.napSecLeft * 1000;
+      v38SaveNapState();
+      if (typeof reqWake === 'function') { try { reqWake(); } catch (e) {} }
+      // Synchronously unlock iOS silent-switch audio route on tap
+      if (typeof v33UnlockIosRoute === 'function') { try { v33UnlockIosRoute(); } catch (e) {} }
       v37StartNapBgm();
-      v37.napTimer = setInterval(function() {
-        v37.napSecLeft--;
-        if (v37.napSecLeft === 30 && v37.napGain && v37.napCtx) {
-          try { v37.napGain.gain.linearRampToValueAtTime(0.001, v37.napCtx.currentTime + 28); } catch (e) {}
-        }
-        if (v37.napSecLeft <= 0) {
-          clearInterval(v37.napTimer); v37.napTimer = null; v37.napRunning = false;
-          v37.napSecLeft = 0; v37AddNapMin(v37.napMin);
-          v37RenderNapUi(); testV37WakeAlert();
-        } else {
-          v37RenderNapUi();
-        }
-      }, 1000);
+      if (v37.napTimer) clearInterval(v37.napTimer);
+      v37.napTimer = setInterval(v38SyncNapTick, 500);
       v37RenderNapUi();
     };
     window.resetV37Nap = function() {
-      clearInterval(v37.napTimer); v37.napTimer = null; v37.napRunning = false;
+      clearInterval(v37.napTimer); v37.napTimer = null;
+      v37.napRunning = false; v37.napEndMs = 0; v37.napFading = false;
       v37.napSecLeft = v37.napMin * 60;
-      v37StopNapBgm(); v37RenderNapUi();
+      v38SaveNapState();
+      v37StopNapBgm();
+      if (typeof relWake === 'function' && (typeof running === 'undefined' || !running)) { try { relWake(); } catch (e) {} }
+      v37RenderNapUi();
     };
+
+    // Auto-resume Nap Timer & BGM immediately on screen wake / app return (zero drift)
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden && v37.napRunning) {
+        v38SyncNapTick();
+        if (v37.napRunning) {
+          if (typeof reqWake === 'function') { try { reqWake(); } catch (e) {} }
+          if (v37.napBgm !== 'off') {
+            if (typeof v33UnlockIosRoute === 'function') { try { v33UnlockIosRoute(); } catch (e) {} }
+            try { if (v37.napCtx && v37.napCtx.state !== 'running') v37.napCtx.resume(); } catch (e) {}
+          }
+        }
+      }
+    });
+    window.addEventListener('pageshow', function() { if (v37.napRunning) v38SyncNapTick(); });
+
+    // Restore an active nap if iOS reloaded the PWA tab mid-nap
+    try {
+      var savedNap = JSON.parse(localStorage.getItem('v38_nap_active') || 'null');
+      if (savedNap && savedNap.endMs) {
+        v37.napMin = savedNap.napMin || 15;
+        v37.napBgm = savedNap.bgm || 'rainlofi47';
+        v37.wakeMode = savedNap.wakeMode || 'sound';
+        v37.napEndMs = Number(savedNap.endMs);
+        v37.napRunning = true;
+        v37.napTimer = setInterval(v38SyncNapTick, 500);
+        v38SyncNapTick();
+      }
+    } catch (e) {}
 
     // --- #5 Pause Reason 1-Tap Logger ---
     function v37GetPauseTodayMin() {
@@ -7208,33 +8206,887 @@
         b.classList.toggle('on', b.getAttribute('data-rsn') === rsn);
       });
     };
+    var v40PauseGraceTimer = null;
+    var v40PauseDismissed = false;
+    var V40_AWAY_GRACE_SEC = 60; // 60秒未満の一時停止は離席扱いしない
+
+    window.dismissV40PauseAsDesk = function() {
+      v40PauseDismissed = true;
+      v37.pauseStartedMs = 0;
+      if (v40PauseGraceTimer) { clearTimeout(v40PauseGraceTimer); v40PauseGraceTimer = null; }
+      var bar = document.getElementById('v37PauseBar');
+      if (bar) bar.classList.remove('show');
+    };
+
     if (typeof togglePause === 'function') {
       var _v36TogglePause = togglePause;
       togglePause = function() {
         _v36TogglePause();
         var bar = document.getElementById('v37PauseBar');
         if (!bar) return;
+        if (v40PauseGraceTimer) { clearTimeout(v40PauseGraceTimer); v40PauseGraceTimer = null; }
         if (typeof running !== 'undefined' && !running) {
           v37.pauseStartedMs = Date.now();
-          var mini = document.getElementById('v37PauseSumMini');
-          if (mini) mini.textContent = '本日離席 ' + v37GetPauseTodayMin() + '分';
-          bar.classList.add('show');
+          v40PauseDismissed = false;
+          v37.pauseReason = '';
+          document.querySelectorAll('#v37PauseRsnRow .v37-rsn-btn').forEach(function(b) {
+            b.classList.remove('on');
+          });
+          bar.classList.remove('show');
+          // 60秒以上停止が続き、かつタイマー画面が開いている場合のみ離席バーを表示
+          v40PauseGraceTimer = setTimeout(function() {
+            if (typeof running !== 'undefined' && !running && !v40PauseDismissed && !window.timerOverlayMinimized) {
+              var mini = document.getElementById('v37PauseSumMini');
+              if (mini) mini.textContent = '本日離席 ' + v37GetPauseTodayMin() + '分';
+              bar.classList.add('show');
+            }
+          }, V40_AWAY_GRACE_SEC * 1000);
         } else {
-          if (v37.pauseStartedMs > 0) {
-            var sec = Math.max(10, Math.round((Date.now() - v37.pauseStartedMs) / 1000));
-            try {
-              var h = JSON.parse(localStorage.getItem('v37_pause_hist') || '{}');
-              var k = v37TodayKey();
-              if (!h[k]) h[k] = [];
-              h[k].push({ at: Date.now(), reason: v37.pauseReason, sec: sec });
-              localStorage.setItem('v37_pause_hist', JSON.stringify(h));
-            } catch (e) {}
+          if (v37.pauseStartedMs > 0 && !v40PauseDismissed) {
+            var sec = Math.round((Date.now() - v37.pauseStartedMs) / 1000);
+            if (sec >= V40_AWAY_GRACE_SEC) {
+              try {
+                var h = JSON.parse(localStorage.getItem('v37_pause_hist') || '{}');
+                var k = v37TodayKey();
+                if (!h[k]) h[k] = [];
+                h[k].push({ at: Date.now(), reason: v37.pauseReason || '一時離席', sec: sec });
+                localStorage.setItem('v37_pause_hist', JSON.stringify(h));
+              } catch (e) {}
+            }
             v37.pauseStartedMs = 0;
           }
+          v40PauseDismissed = false;
           bar.classList.remove('show');
         }
       };
     }
+
+
+    // ===== v39 BACKGROUND TIMER MINIMIZE & RIVAL SCREEN LIVE STUDY TIMER =====
+    window.timerOverlayMinimized = false;
+    window.v39StartSilentBg = false;
+    var v39LastRivalSyncMin = -1;
+
+    // Live Today Total including active ticking task
+    window.getTodayTotalSec = function() {
+      var fallbackActual = 0;
+      if (Array.isArray(allTasks)) {
+        allTasks.forEach(function(t) {
+          if (t.completed) fallbackActual += Number(t.lastActualSec) || 0;
+        });
+      }
+      var base = fallbackActual;
+      if (typeof serverDailyTotalSec !== 'undefined' && serverDailyTotalSec !== null) {
+        var pendingTodaySec = (Array.isArray(pendingLogs) ? pendingLogs : []).reduce(function(acc, p) {
+          return acc + ((!p.date || p.date === currentDate) ? Math.max(0, Math.floor(Number(p.actualSec) || 0)) : 0);
+        }, 0);
+        base = serverDailyTotalSec + pendingTodaySec;
+      }
+      var activeAdd = (typeof activeTask !== 'undefined' && activeTask && !activeTask.isBreak && !activeTask.completed && typeof totalSec === 'number' && totalSec > 0)
+        ? Math.floor(totalSec) : 0;
+      return base + activeAdd;
+    };
+
+    // Upgrade updateDailyProgress to include live ticking active task
+    if (typeof updateDailyProgress === 'function') {
+      var _v38UpdateDailyProgress = updateDailyProgress;
+      updateDailyProgress = function() {
+        var total = allTasks.length, doneCount = 0;
+        allTasks.forEach(function(t) { if (t.completed) doneCount++; });
+        var totalActual = getTodayTotalSec();
+        var cEl = document.getElementById('dpCount');
+        var tEl = document.getElementById('dpTotal');
+        if (cEl) cEl.textContent = doneCount + ' / ' + total + ' 完了';
+        if (tEl) tEl.textContent = fmtDailyTotal(totalActual);
+        if (typeof renderHourBlocks === 'function') renderHourBlocks(totalActual);
+      };
+    }
+
+    // Minimize timer overlay while keeping measurement, WakeLock, and BGM running in background
+    window.minimizeTimer = function() {
+      if (activeTask && !activeTask.isBreak && totalSec > 0) saveCurrentState();
+      window.timerOverlayMinimized = true;
+      if (typeof mDrawerTab !== 'undefined') mDrawerTab = '';
+      document.body.classList.remove('m-tab-lap', 'm-tab-tools', 'timer-open');
+      var tl = document.getElementById('mTabLap'); if (tl) tl.classList.remove('on');
+      var tt = document.getElementById('mTabTools'); if (tt) tt.classList.remove('on');
+      padOpen = false;
+      var padOv = document.getElementById('padOv'); if (padOv) padOv.classList.remove('show');
+      var ab = document.getElementById('autoBanner'); if (ab) ab.classList.remove('show');
+      var ov = document.getElementById('ov'); if (ov) ov.className = 'ov';
+      updateDailyProgress();
+      renderTasks();
+      renderFloatingBar();
+      v39RenderRivalTimerWidgets();
+      if (typeof renderSeededRivalCard === 'function') renderSeededRivalCard();
+    };
+
+    window.reopenRunningTimer = function() {
+      if (!activeTask) return;
+      window.timerOverlayMinimized = false;
+      renderClock();
+      renderFloatingBar();
+    };
+
+    // Wrap closeTimer (called when finishing/completing task) to reset minimized flag & activeTask
+    if (typeof closeTimer === 'function') {
+      var _v38CloseTimer = closeTimer;
+      closeTimer = function() {
+        window.timerOverlayMinimized = false;
+        _v38CloseTimer();
+        activeTask = null;
+        activeTaskKey = '';
+        totalSec = 0;
+        renderFloatingBar();
+        v39RenderRivalTimerWidgets();
+        if (typeof renderSeededRivalCard === 'function') renderSeededRivalCard();
+      };
+    }
+
+    // Wrap startTask so switching tasks saves prior active task and respects v39StartSilentBg
+    if (typeof startTask === 'function') {
+      var _v38StartTask = startTask;
+      startTask = function(idx) {
+        if (activeTask && !activeTask.isBreak && totalSec > 0) saveCurrentState();
+        window.timerOverlayMinimized = !!window.v39StartSilentBg;
+        _v38StartTask(idx);
+        if (window.timerOverlayMinimized) {
+          document.body.classList.remove('timer-open');
+          var ov = document.getElementById('ov'); if (ov) ov.className = 'ov';
+        }
+        renderFloatingBar();
+        v39RenderRivalTimerWidgets();
+      };
+    }
+
+    // Upgrade renderFloatingBar to show live background ticking timer
+    if (typeof renderFloatingBar === 'function') {
+      var _v38RenderFloatingBar = renderFloatingBar;
+      renderFloatingBar = function() {
+        var bar = document.getElementById('miniFloat');
+        if (!bar) return;
+        var ovOpen = document.getElementById('ov').classList.contains('show');
+        if (ovOpen) { bar.classList.remove('show'); return; }
+
+        var subEl = document.getElementById('miniFloatSub');
+        var txtEl = document.getElementById('miniFloatTxt');
+        var ctaEl = document.getElementById('miniFloatCta');
+        var pBtn = document.getElementById('miniFloatPauseBtn');
+
+        var arcEl = document.getElementById('mfRingArc');
+        var mfCirc = 226.19;
+        if (activeTask && window.timerOverlayMinimized && steps && steps[stepIdx]) {
+          var st = steps[stepIdx];
+          var rem = st.baseSec - st.elapsedSec;
+          var clockTxt = rem >= 0 ? fmt(rem) : ('+' + fmt(-rem));
+          var ratio = rem >= 0
+            ? Math.max(0, Math.min(1, rem / Math.max(st.baseSec, 1)))
+            : Math.min(1, Math.abs(rem) / 300);
+          bar.classList.toggle('is-running', !!running);
+          if (arcEl) arcEl.setAttribute('stroke-dashoffset', (mfCirc * (1 - ratio)).toFixed(2));
+          if (subEl) subEl.textContent = running ? '● 計測中' : '一時停止';
+          if (txtEl) txtEl.textContent = clockTxt;
+          if (ctaEl) ctaEl.textContent = activeTask.subject || activeTask.materialName || '開く';
+          if (pBtn) {
+            pBtn.style.display = 'flex';
+            pBtn.textContent = running ? '❚❚' : '▶';
+          }
+          bar.classList.add('show');
+          return;
+        }
+
+        bar.classList.remove('is-running');
+        if (arcEl) arcEl.setAttribute('stroke-dashoffset', '0');
+        if (subEl) subEl.textContent = '中断中';
+        if (ctaEl) ctaEl.textContent = '再開 ▶';
+        if (pBtn) pBtn.style.display = 'none';
+        _v38RenderFloatingBar();
+      };
+    }
+
+    // Upgrade resumeFloatingTask to reopen minimized running timer without resetting
+    if (typeof resumeFloatingTask === 'function') {
+      var _v38ResumeFloating = resumeFloatingTask;
+      resumeFloatingTask = function() {
+        if (activeTask && window.timerOverlayMinimized) {
+          reopenRunningTimer();
+          return;
+        }
+        _v38ResumeFloating();
+      };
+    }
+
+    // Populate task selectors on Rival Monitor & iPad Adjacent Desk Monitor
+    window.v39PopulateTaskSelects = function() {
+      var opts = [];
+      if (Array.isArray(allTasks)) {
+        allTasks.forEach(function(t, idx) {
+          if (!t.completed) {
+            var lbl = (t.subject ? '[' + t.subject + '] ' : '') + (t.materialName || 'タスク');
+            opts.push({ val: String(idx), label: lbl });
+          }
+        });
+      }
+      opts.push({ val: '__free__', label: 'フリー計測 (自習 · 30分)' });
+
+      ['v39RvTaskSel', 'v39IpadTaskSel'].forEach(function(id) {
+        var sel = document.getElementById(id);
+        if (!sel) return;
+        var prev = sel.value;
+        var htmlOpts = opts.map(function(o) {
+          return '<option value="' + esc(o.val) + '">' + esc(o.label) + '</option>';
+        }).join('');
+        if (sel.innerHTML !== htmlOpts) {
+          sel.innerHTML = htmlOpts;
+          if (prev && opts.some(function(o) { return o.val === prev; })) sel.value = prev;
+        }
+      });
+    };
+
+    // Render Own Study Timer inside Rival Monitor (#rvOv) & iPad Monitor (#v35IpadMonOv)
+    window.v39RenderRivalTimerWidgets = function() {
+      v39PopulateTaskSelects();
+      var hasActive = !!(activeTask && steps && steps[stepIdx]);
+      var st = hasActive ? steps[stepIdx] : null;
+      var rem = st ? (st.baseSec - st.elapsedSec) : 0;
+      var clockStr = hasActive ? (rem >= 0 ? fmt(rem) : ('+' + fmt(-rem))) : '00:00';
+      var elapStr = '経過 ' + fmt(hasActive ? totalSec : 0);
+      var tName = hasActive ? ((activeTask.subject ? '[' + activeTask.subject + '] ' : '') + (activeTask.materialName || '')) : 'ライバル画面からそのまま計測できます';
+
+      // 1. Rival Monitor Sheet (#rvOv)
+      var rvBox = document.getElementById('v39RvTimerBox');
+      if (rvBox) {
+        rvBox.classList.toggle('is-running', hasActive && !!running);
+        rvBox.classList.toggle('is-paused', hasActive && !running);
+        var rvSt = document.getElementById('v39RvStatus');
+        if (rvSt) rvSt.textContent = hasActive ? (running ? '計測中' : '一時停止') : '待機中';
+        var rvNm = document.getElementById('v39RvTaskName');
+        if (rvNm) rvNm.textContent = tName;
+        var rvAct = document.getElementById('v39RvActiveRow');
+        var rvIdl = document.getElementById('v39RvIdleRow');
+        if (rvAct) rvAct.style.display = hasActive ? 'flex' : 'none';
+        if (rvIdl) rvIdl.style.display = hasActive ? 'none' : 'flex';
+        if (hasActive) {
+          var rvClk = document.getElementById('v39RvClock');
+          if (rvClk) rvClk.textContent = clockStr;
+          var rvEl = document.getElementById('v39RvElapsed');
+          if (rvEl) rvEl.textContent = elapStr;
+          var rvPb = document.getElementById('v39RvPauseBtn');
+          if (rvPb) rvPb.textContent = running ? '一時停止' : '再開 ▶';
+        }
+      }
+
+      // 2. iPad Adjacent Desk Monitor (#v35IpadMonOv)
+      var ipCard = document.getElementById('v39IpadTimerCard');
+      if (ipCard) {
+        ipCard.classList.toggle('is-running', hasActive && !!running);
+        var ipSt = document.getElementById('v39IpadTimerSt');
+        if (ipSt) ipSt.textContent = hasActive ? (running ? '● 計測中' : '一時停止') : '待機中';
+        var ipAct = document.getElementById('v39IpadActiveArea');
+        var ipIdl = document.getElementById('v39IpadIdleArea');
+        if (ipAct) ipAct.style.display = hasActive ? 'block' : 'none';
+        if (ipIdl) ipIdl.style.display = hasActive ? 'none' : 'flex';
+        if (hasActive) {
+          var ipClk = document.getElementById('v39IpadTimerClock');
+          if (ipClk) ipClk.textContent = clockStr;
+          var ipEl = document.getElementById('v39IpadTimerElap');
+          if (ipEl) ipEl.textContent = elapStr;
+          var ipTn = document.getElementById('v39IpadTimerTask');
+          if (ipTn) ipTn.textContent = tName;
+          var ipPb = document.getElementById('v39IpadPauseBtn');
+          if (ipPb) {
+            ipPb.textContent = running ? '一時停止' : '再開 ▶';
+            ipPb.classList.toggle('on', !!running);
+          }
+        }
+      }
+    };
+
+    window.v39StartFromRival = function(src) {
+      var sel = document.getElementById(src === 'ipad' ? 'v39IpadTaskSel' : 'v39RvTaskSel');
+      var val = sel ? sel.value : '__free__';
+      var idx = -1;
+      if (val === '__free__' || val === '' || isNaN(Number(val)) || !allTasks[Number(val)]) {
+        var newTask = {
+          id: 'C-' + Date.now(),
+          date: currentDate || (new Date().toISOString().slice(0, 10)),
+          timeSlot: '放課後',
+          order: 'C' + (customTasks.length + 1),
+          subject: '自習',
+          materialName: 'フリー計測 (ライバル並走)',
+          range: '自由設定 30分',
+          instruction: '【自由追加】フリー計測',
+          purposeTag: '【自由追加】',
+          steps: [{ label: '目標', targetSec: 1800 }],
+          completed: false,
+          lastActualSec: 0,
+          isCustom: true
+        };
+        customTasks.unshift(newTask);
+        persistCustomTasks();
+        rebuildAllTasks();
+        idx = 0;
+      } else {
+        idx = Number(val);
+      }
+      if (typeof unlockAudio === 'function') unlockAudio();
+      window.v39StartSilentBg = true;
+      startTask(idx);
+      window.v39StartSilentBg = false;
+      v39RenderRivalTimerWidgets();
+      if (typeof renderSeededRivalCard === 'function') renderSeededRivalCard();
+    };
+
+    window.v39RivalTogglePause = function() {
+      if (!activeTask) return;
+      togglePause();
+      renderFloatingBar();
+      v39RenderRivalTimerWidgets();
+    };
+
+    window.v39OpenFullTimerFromRival = function() {
+      if (typeof closeRivalMonitor === 'function') closeRivalMonitor();
+      if (typeof closeV35IpadMonitor === 'function') closeV35IpadMonitor();
+      reopenRunningTimer();
+    };
+
+    window.v39FinishFromRival = function() {
+      if (!activeTask) return;
+      if (typeof closeRivalMonitor === 'function') closeRivalMonitor();
+      if (typeof closeV35IpadMonitor === 'function') closeV35IpadMonitor();
+      reopenRunningTimer();
+      if (typeof finishAndSave === 'function') finishAndSave();
+    };
+
+    // Hook renderClock so every tick updates floating bar, daily progress, and rival timer widgets
+    if (typeof renderClock === 'function') {
+      var _v38RenderClock = renderClock;
+      renderClock = function() {
+        _v38RenderClock();
+        updateDailyProgress();
+        if (window.timerOverlayMinimized) renderFloatingBar();
+        v39RenderRivalTimerWidgets();
+        var curMin = Math.floor(getTodayTotalSec() / 60);
+        if (curMin !== v39LastRivalSyncMin) {
+          v39LastRivalSyncMin = curMin;
+          if (typeof renderSeededRivalCard === 'function') renderSeededRivalCard();
+        }
+      };
+    }
+
+    // Hook openRivalMonitor & openV35IpadMonitor to refresh task selector & live timer state
+    if (typeof openRivalMonitor === 'function') {
+      var _v38OpenRv = openRivalMonitor;
+      openRivalMonitor = function() {
+        _v38OpenRv();
+        v39RenderRivalTimerWidgets();
+      };
+    }
+    if (typeof openV35IpadMonitor === 'function') {
+      var _v38OpenIpad = openV35IpadMonitor;
+      openV35IpadMonitor = function() {
+        _v38OpenIpad();
+        v39RenderRivalTimerWidgets();
+      };
+    }
+    if (typeof rebuildAllTasks === 'function') {
+      var _v38Rebuild = rebuildAllTasks;
+      rebuildAllTasks = function() {
+        _v38Rebuild();
+        v39PopulateTaskSelects();
+      };
+    }
+
+
+    // ===== v40 Pull-Down Gesture to Shrink Timer into Circular Bubble =====
+    (function() {
+      var _origMin = window.minimizeTimer;
+      window.minimizeTimer = function(animated) {
+        var ov = document.getElementById('ov');
+        var bar = document.getElementById('miniFloat');
+        var pb = document.getElementById('v37PauseBar');
+        if (pb) pb.classList.remove('show');
+        if (animated && ov && ov.classList.contains('show')) {
+          ov.classList.remove('v39-snapping');
+          ov.classList.add('v39-shrinking');
+          setTimeout(function() {
+            ov.classList.remove('v39-shrinking');
+            ov.style.transform = '';
+            ov.style.opacity = '';
+            ov.style.borderRadius = '';
+            _origMin();
+            if (bar) {
+              bar.classList.remove('v39-pop');
+              void bar.offsetWidth;
+              bar.classList.add('v39-pop');
+            }
+          }, 230);
+        } else {
+          if (ov) {
+            ov.classList.remove('v39-snapping', 'v39-shrinking');
+            ov.style.transform = '';
+            ov.style.opacity = '';
+            ov.style.borderRadius = '';
+          }
+          _origMin();
+          if (bar) {
+            bar.classList.remove('v39-pop');
+            void bar.offsetWidth;
+            bar.classList.add('v39-pop');
+          }
+        }
+      };
+
+      var drag = { active: false, fromZone: false, startX: 0, startY: 0, lastY: 0, startT: 0 };
+      function getPt(e) {
+        if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        if (e.changedTouches && e.changedTouches.length) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+        return { x: e.clientX, y: e.clientY };
+      }
+      function onStart(e, fromZone) {
+        var ov = document.getElementById('ov');
+        if (!ov || !ov.classList.contains('show')) return;
+        if (!fromZone && ov.scrollTop > 8) return;
+        var pt = getPt(e);
+        drag = { active: true, fromZone: fromZone, startX: pt.x, startY: pt.y, lastY: pt.y, startT: Date.now() };
+        ov.classList.remove('v39-snapping', 'v39-shrinking');
+      }
+      function onMove(e) {
+        if (!drag.active) return;
+        var ov = document.getElementById('ov');
+        if (!ov) return;
+        var pt = getPt(e);
+        var dx = pt.x - drag.startX;
+        var dy = pt.y - drag.startY;
+        drag.lastY = pt.y;
+        if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+          if (e.cancelable) e.preventDefault();
+          var prog = Math.min(1, dy / 170);
+          var sc = 1 - prog * 0.16;
+          var ty = dy * 0.55;
+          var rad = Math.round(prog * 34);
+          ov.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+          ov.style.borderRadius = rad + 'px';
+          ov.style.opacity = (1 - prog * 0.25).toFixed(3);
+          var lbl = document.getElementById('v39SwipeLbl');
+          if (lbl) lbl.textContent = prog >= 0.45 ? '離すと丸いタイマーになります ⌄' : '下にスライドして丸く縮小 ⌄';
+        }
+      }
+      function onEnd() {
+        if (!drag.active) return;
+        var ov = document.getElementById('ov');
+        var dy = drag.lastY - drag.startY;
+        var dt = Math.max(1, Date.now() - drag.startT);
+        var vel = dy / dt;
+        var shouldMin = (dy >= 72) || (dy >= 35 && vel > 0.45);
+        var wasTapOnZone = drag.fromZone && Math.abs(dy) < 10 && dt < 300;
+        drag.active = false;
+        var lbl = document.getElementById('v39SwipeLbl');
+        if (lbl) lbl.textContent = '下にスライドして丸く縮小 ⌄';
+        if (shouldMin || wasTapOnZone) {
+          minimizeTimer(true);
+        } else if (ov) {
+          ov.classList.add('v39-snapping');
+          ov.style.transform = '';
+          ov.style.opacity = '';
+          ov.style.borderRadius = '';
+          setTimeout(function() { ov.classList.remove('v39-snapping'); }, 270);
+        }
+      }
+      window.addEventListener('DOMContentLoaded', function() {
+        var ov = document.getElementById('ov');
+        var zone = document.getElementById('v39SwipeDownZone');
+        if (zone) {
+          zone.addEventListener('touchstart', function(e) { onStart(e, true); }, { passive: true });
+          zone.addEventListener('mousedown', function(e) { onStart(e, true); });
+        }
+        if (ov) {
+          ov.addEventListener('touchstart', function(e) {
+            if (e.target && e.target.closest('#v39SwipeDownZone')) return;
+            onStart(e, false);
+          }, { passive: true });
+          ov.addEventListener('touchmove', onMove, { passive: false });
+          ov.addEventListener('touchend', onEnd);
+          ov.addEventListener('touchcancel', onEnd);
+        }
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+      });
+    })();
+
+
+    // ===== v42 Motion & Tactile Polish Hooks =====
+    (function initV42Polish() {
+      function v42Haptic(ms) {
+        try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms || 8); } catch (e) {}
+      }
+      function v42SyncRingHalo() {
+        var rb = document.querySelector('#ov .ring-box');
+        if (rb) rb.classList.toggle('v42-live', typeof running !== 'undefined' && !!running);
+      }
+      if (typeof renderClock === 'function') {
+        var _origRenderClockV42 = renderClock;
+        renderClock = function() {
+          _origRenderClockV42.apply(this, arguments);
+          v42SyncRingHalo();
+        };
+      }
+      if (typeof v22SelectSoundPreset === 'function') {
+        var _origSelSndV42 = v22SelectSoundPreset;
+        v22SelectSoundPreset = function() {
+          v42Haptic(7);
+          return _origSelSndV42.apply(this, arguments);
+        };
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target && e.target.closest ? e.target.closest('.cbtn, .go-wide, .mini-float-pause, .v37-nap-act') : null;
+        if (t) v42Haptic(9);
+      }, { passive: true });
+      v42SyncRingHalo();
+    })();
+
+
+    // ===== v43 Interactive Polish: Live BGM Pill, Draggable Edge-Snap Float & Completion Confetti =====
+    (function initV43Upgrades() {
+      var V43_BGM_NAMES = {
+        k02: '星屑スパークル',
+        bgm01: 'フェルトピアノ',
+        bgm09: '弦楽カルテット',
+        bgm27: 'ガラスのハープ',
+        bgm38: '暖炉＋チェロ',
+        bgm39: '夜桜ピアノ',
+        bgm42: '10Hz北欧パッド',
+        bgm43: '6Hz記憶定着'
+      };
+
+      function v43UpdateBgmBadge(k) {
+        var el = document.getElementById('v43BgmBadge');
+        if (!el) return;
+        var nm = V43_BGM_NAMES[k];
+        if (nm) {
+          el.textContent = 'BGM: ' + nm;
+          el.classList.add('show');
+        } else {
+          el.textContent = '';
+          el.classList.remove('show');
+        }
+      }
+
+      if (typeof v22SelectSoundPreset === 'function') {
+        var _origSelV43 = v22SelectSoundPreset;
+        v22SelectSoundPreset = function(k) {
+          var res = _origSelV43.apply(this, arguments);
+          v43UpdateBgmBadge(k);
+          return res;
+        };
+      }
+
+      // Geometric Neo-Brutalist Confetti Burst on Task Completion (zero emojis, GPU-only)
+      window.v43FireConfetti = function() {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var colors = ['#fde047', '#4ade80', '#38bdf8', '#fb923c', '#f472b6', '#fefce8'];
+          var cx = window.innerWidth * 0.5;
+          var cy = Math.min(window.innerHeight * 0.42, 320);
+          for (var i = 0; i < 20; i++) {
+            var dot = document.createElement('span');
+            dot.className = 'v43-confetti-dot';
+            var sz = 7 + Math.floor(Math.random() * 6);
+            dot.style.width = sz + 'px';
+            dot.style.height = (Math.random() < 0.45 ? sz : Math.round(sz * 0.6)) + 'px';
+            dot.style.background = colors[i % colors.length];
+            dot.style.left = cx + 'px';
+            dot.style.top = cy + 'px';
+            if (Math.random() < 0.35) dot.style.borderRadius = '50%';
+            document.body.appendChild(dot);
+
+            var angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.35;
+            var dist = 70 + Math.random() * 120;
+            var dx = Math.cos(angle) * dist;
+            var dy = Math.sin(angle) * dist - 45;
+            var rot = (Math.random() - 0.5) * 420;
+            (function(el, tx, ty, tr) {
+              requestAnimationFrame(function() {
+                el.style.transition = 'transform 0.85s cubic-bezier(.16, 1, .3, 1), opacity 0.85s ease-out';
+                el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + tr.toFixed(0) + 'deg) scale(0.75)';
+                el.style.opacity = '0';
+              });
+              setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+            })(dot, dx, dy, rot);
+          }
+        } catch (e) {}
+      };
+
+      if (typeof finishAndSave === 'function') {
+        var _origFinV43 = finishAndSave;
+        finishAndSave = function() {
+          window.v43FireConfetti();
+          return _origFinV43.apply(this, arguments);
+        };
+      }
+      if (typeof finishFromHardStop === 'function') {
+        var _origFinHsV43 = finishFromHardStop;
+        finishFromHardStop = function() {
+          window.v43FireConfetti();
+          return _origFinHsV43.apply(this, arguments);
+        };
+      }
+
+      // Draggable + Magnetic Edge-Snap for Circular Floating Timer (#miniFloat)
+      var mf = document.getElementById('miniFloat');
+      if (mf) {
+        var drag = { active: false, moved: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+        var suppressClickUntil = 0;
+
+        function getPt(e) {
+          if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          if (e.changedTouches && e.changedTouches[0]) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+          return { x: e.clientX, y: e.clientY };
+        }
+
+        function onStart(e) {
+          if (e.target && e.target.closest && e.target.closest('.mini-float-pause')) return;
+          var pt = getPt(e);
+          var rect = mf.getBoundingClientRect();
+          drag.active = true;
+          drag.moved = false;
+          drag.sx = pt.x;
+          drag.sy = pt.y;
+          drag.ox = rect.left;
+          drag.oy = rect.top;
+        }
+
+        function onMove(e) {
+          if (!drag.active) return;
+          var pt = getPt(e);
+          var dx = pt.x - drag.sx;
+          var dy = pt.y - drag.sy;
+          if (!drag.moved && Math.hypot(dx, dy) < 8) return;
+          drag.moved = true;
+          if (e.cancelable) e.preventDefault();
+          mf.classList.remove('v43-snapping');
+          mf.classList.add('v43-dragging');
+          var w = mf.offsetWidth || 84, h = mf.offsetHeight || 84;
+          var nx = Math.max(8, Math.min(window.innerWidth - w - 8, drag.ox + dx));
+          var ny = Math.max(54, Math.min(window.innerHeight - h - 16, drag.oy + dy));
+          mf.style.left = nx + 'px';
+          mf.style.top = ny + 'px';
+          mf.style.right = 'auto';
+          mf.style.bottom = 'auto';
+        }
+
+        function onEnd() {
+          if (!drag.active) return;
+          drag.active = false;
+          if (!drag.moved) return;
+          suppressClickUntil = Date.now() + 260;
+          mf.classList.remove('v43-dragging');
+          mf.classList.add('v43-snapping');
+          var rect = mf.getBoundingClientRect();
+          var w = mf.offsetWidth || 84, h = mf.offsetHeight || 84;
+          var snapLeft = (rect.left + w / 2) < (window.innerWidth / 2) ? 14 : (window.innerWidth - w - 14);
+          var snapTop = Math.max(60, Math.min(window.innerHeight - h - 20, rect.top));
+          mf.style.left = snapLeft + 'px';
+          mf.style.top = snapTop + 'px';
+          setTimeout(function() { mf.classList.remove('v43-snapping'); }, 350);
+        }
+
+        mf.addEventListener('touchstart', onStart, { passive: true });
+        window.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onEnd, { passive: true });
+        mf.addEventListener('mousedown', onStart);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+
+        // Prevent accidental expand click right after dragging
+        mf.addEventListener('click', function(e) {
+          if (Date.now() < suppressClickUntil) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true);
+      }
+    })();
+
+
+    // ===== v44 Motion & UX Suite: Sliding Tab Indicator, Tap Ripples, Spring Toast, Scroll-to-Top, iPad Shortcuts =====
+    (function initV44UxSuite() {
+      // 1. Floating Spring Toast
+      var toastEl = document.createElement('div');
+      toastEl.className = 'v44-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+      var toastTimer = null;
+      window.v44Toast = function(msg, ms) {
+        if (!msg) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { toastEl.classList.remove('show'); }, ms || 1550);
+      };
+
+      // 2. Sliding Spring Tab Indicator on #slotTabs
+      var slotNav = document.getElementById('slotTabs');
+      var slider = null;
+      function v44SyncTabSlider() {
+        if (!slotNav) return;
+        var activeTab = slotNav.querySelector('.tab.on');
+        if (!activeTab) return;
+        if (!slider) {
+          slider = document.createElement('div');
+          slider.className = 'v44-tab-slider';
+          slotNav.insertBefore(slider, slotNav.firstChild);
+          slotNav.classList.add('v44-has-slider');
+        }
+        slider.style.width = activeTab.offsetWidth + 'px';
+        slider.style.height = activeTab.offsetHeight + 'px';
+        slider.style.transform = 'translate3d(' + activeTab.offsetLeft + 'px,' + activeTab.offsetTop + 'px,0)';
+      }
+      if (typeof selectSlot === 'function') {
+        var _origSelectSlotV44 = selectSlot;
+        selectSlot = function() {
+          var r = _origSelectSlotV44.apply(this, arguments);
+          requestAnimationFrame(v44SyncTabSlider);
+          return r;
+        };
+      }
+      if (typeof render === 'function') {
+        var _origRenderV44 = render;
+        render = function() {
+          var r = _origRenderV44.apply(this, arguments);
+          requestAnimationFrame(v44SyncTabSlider);
+          return r;
+        };
+      }
+      window.addEventListener('resize', function() { requestAnimationFrame(v44SyncTabSlider); }, { passive: true });
+      setTimeout(v44SyncTabSlider, 60);
+
+      // 3. Tactile Radial Ripple on Key Interactive Controls
+      document.addEventListener('pointerdown', function(e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.go-wide, .cbtn, .v22-snd-chip, .pill-btn, .add-trigger, .done-acc-btn, .mode-btn') : null;
+        if (!btn || btn.disabled) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        btn.classList.add('v44-ripple-host');
+        var rect = btn.getBoundingClientRect();
+        var r = document.createElement('span');
+        r.className = 'v44-ripple';
+        var sz = Math.max(rect.width, rect.height) * 0.55;
+        r.style.width = sz + 'px';
+        r.style.height = sz + 'px';
+        r.style.left = (e.clientX - rect.left) + 'px';
+        r.style.top = (e.clientY - rect.top) + 'px';
+        btn.appendChild(r);
+        setTimeout(function() { if (r.parentNode) r.parentNode.removeChild(r); }, 460);
+      }, { passive: true });
+
+      // 4. Micro-Bump on Digits + Ring Lap Flash + Action Toasts
+      function v44BumpDigits() {
+        var d = document.getElementById('digits');
+        if (!d) return;
+        d.classList.remove('v44-bump');
+        void d.offsetWidth;
+        d.classList.add('v44-bump');
+      }
+      if (typeof toggleClockDisplayMode === 'function') {
+        var _origToggleClkV44 = toggleClockDisplayMode;
+        toggleClockDisplayMode = function() {
+          var r = _origToggleClkV44.apply(this, arguments);
+          v44BumpDigits();
+          return r;
+        };
+      }
+      if (typeof adj === 'function') {
+        var _origAdjV44 = adj;
+        adj = function(sec) {
+          var r = _origAdjV44.apply(this, arguments);
+          v44BumpDigits();
+          var s = Number(sec) || 0;
+          if (s !== 0) {
+            var lbl = (s > 0 ? '+' : '') + (Math.abs(s) >= 60 ? (s / 60) + '分' : s + '秒');
+            window.v44Toast('残り時間 ' + lbl, 1100);
+          }
+          return r;
+        };
+      }
+      if (typeof addLap === 'function') {
+        var _origAddLapV44 = addLap;
+        addLap = function() {
+          var r = _origAddLapV44.apply(this, arguments);
+          var rb = document.querySelector('#ov .ring-box');
+          if (rb) {
+            rb.classList.remove('v44-lap-flash');
+            void rb.offsetWidth;
+            rb.classList.add('v44-lap-flash');
+            setTimeout(function() { rb.classList.remove('v44-lap-flash'); }, 520);
+          }
+          window.v44Toast('ラップを記録しました', 1250);
+          return r;
+        };
+      }
+      if (typeof v22SelectSoundPreset === 'function') {
+        var V44_BGM_LABELS = {
+          off: 'BGM: OFF',
+          k02: 'BGM: 星屑スパークル',
+          bgm01: 'BGM: フェルトピアノ',
+          bgm09: 'BGM: 弦楽カルテット',
+          bgm27: 'BGM: ガラスのハープ',
+          bgm38: 'BGM: 暖炉＋チェロ',
+          bgm39: 'BGM: 夜桜ピアノ',
+          bgm42: 'BGM: 10Hz北欧パッド',
+          bgm43: 'BGM: 6Hz記憶定着'
+        };
+        var _origSndV44 = v22SelectSoundPreset;
+        v22SelectSoundPreset = function(k) {
+          var r = _origSndV44.apply(this, arguments);
+          if (V44_BGM_LABELS[k]) window.v44Toast(V44_BGM_LABELS[k], 1350);
+          return r;
+        };
+      }
+      if (typeof minimizeTimer === 'function') {
+        var _origMinV44 = minimizeTimer;
+        minimizeTimer = function(keepRun) {
+          var r = _origMinV44.apply(this, arguments);
+          if (keepRun) window.v44Toast('丸型タイマーへ縮小 · 計測継続中', 1500);
+          return r;
+        };
+      }
+
+      // 5. Bottom-Left Scroll-to-Top Pill (Home Screen Only)
+      var topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'v44-top-btn';
+      topBtn.setAttribute('aria-label', 'ページ上部へ戻る');
+      topBtn.textContent = '↑';
+      topBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.body.appendChild(topBtn);
+      function v44SyncTopBtn() {
+        var ovOpen = document.getElementById('ov') && document.getElementById('ov').classList.contains('show');
+        var show = !ovOpen && (window.scrollY || document.documentElement.scrollTop || 0) > 360;
+        topBtn.classList.toggle('show', show);
+      }
+      window.addEventListener('scroll', v44SyncTopBtn, { passive: true });
+
+      // 6. iPad / Desktop Keyboard Shortcuts while Timer Overlay is Open
+      document.addEventListener('keydown', function(e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+        var ov = document.getElementById('ov');
+        if (!ov || !ov.classList.contains('show')) return;
+        if (e.code === 'Space' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          if (typeof toggleRun === 'function') toggleRun();
+        } else if ((e.key === 'l' || e.key === 'L') && !e.metaKey && !e.ctrlKey) {
+          if (typeof addLap === 'function') addLap();
+        } else if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey) {
+          if (typeof minimizeTimer === 'function') minimizeTimer(true);
+        } else if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey) {
+          if (typeof toggleDarkEye === 'function') toggleDarkEye();
+        }
+      });
+    })();
 
   </script>
 </body>
