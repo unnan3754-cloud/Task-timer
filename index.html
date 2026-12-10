@@ -2828,6 +2828,382 @@
       border-color: #4ade80;
     }
 
+  
+    /* ===== v53 Single Timeline (Smooth FLIP Drag + Settings Switch + Task2 Carryover) ===== */
+    .v53-set-box {
+      background: #fefce8;
+      border: 2px solid #0f172a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .v53-set-lbl {
+      font-size: 12px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 7px;
+    }
+    .v53-set-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.4;
+      margin-top: 7px;
+    }
+    .v53-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .v53-seg-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      box-shadow: 2px 2px 0 #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .v53-seg-btn.on {
+      background: #0f172a;
+      color: #fde047;
+      box-shadow: none;
+    }
+    .v53-set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+    .v53-pill-grp { display: flex; gap: 5px; flex-wrap: wrap; }
+    .v53-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .v53-pill.on { background: #0f172a; color: #fde047; }
+    body.dark-eye .v53-pill { background: #0f172a; color: #e2e8f0; border-color: #64748b; }
+    body.dark-eye .v53-pill.on { background: #fde047; color: #0f172a; border-color: #fde047; }
+
+    /* Clean decluttering when Timeline mode is active */
+    body.v53-mode-timeline #taskList,
+    body.v53-mode-timeline #slotTabs { display: none !important; }
+
+    .v53-mode-chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #fde047;
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      box-shadow: 2px 2px 0 #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v53-mode-chip:active { transform: translate(1px, 1px); box-shadow: none; }
+    body.dark-eye .v53-mode-chip { background: #facc15; color: #0f172a; border-color: #fde047; }
+
+    /* Timeline Surface: natural page scroll on mobile, clean flex scroll on desktop/iPad */
+    .v53-tl-wrap {
+      display: none;
+      margin-top: 10px;
+      background: #fefce8;
+      border: 2.5px solid #0f172a;
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 #0f172a;
+      padding: 0 14px 28px;
+      position: relative;
+    }
+    body.v53-mode-timeline .v53-tl-wrap { display: block; }
+    @media (min-width: 900px) {
+      .v53-tl-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+    body.dark-eye .v53-tl-wrap {
+      background: #1e293b;
+      border-color: #64748b;
+      box-shadow: 4px 4px 0 #020617;
+      color: #f8fafc;
+    }
+
+    /* Sticky Summary Header inside Timeline */
+    .v53-tl-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      background: #fefce8;
+      padding: 14px 0 10px;
+      border-bottom: 1.5px solid rgba(15, 23, 42, .1);
+      margin-bottom: 12px;
+    }
+    body.dark-eye .v53-tl-sticky { background: #1e293b; border-bottom-color: rgba(148, 163, 184, .2); }
+
+    .v53-tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .v53-tl-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    body.dark-eye .v53-tl-title { color: #f8fafc; }
+
+    .v53-tl-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    body.dark-eye .v53-tl-summary { background: #0f172a; border-color: #475569; color: #e2e8f0; }
+
+    .v53-tl-hint {
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin: 7px 0 0;
+    }
+    body.dark-eye .v53-tl-hint { color: #94a3b8; }
+
+    /* Vertical Time Axis */
+    .v53-tl-axis {
+      position: relative;
+      padding-left: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      user-select: none;
+    }
+    .v53-tl-axis::before {
+      content: "";
+      position: absolute;
+      left: 47px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: #0f172a;
+    }
+    body.dark-eye .v53-tl-axis::before { background: #64748b; }
+
+    .v53-tl-block {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f172a;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: grab;
+      touch-action: pan-y;
+      transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, opacity .12s ease;
+    }
+    .v53-tl-block:active { cursor: grabbing; }
+    body.dark-eye .v53-tl-block { background: #0f172a; border-color: #64748b; box-shadow: 3px 3px 0 #020617; }
+
+    .v53-tl-block.over {
+      background: #fff1f2;
+      border-style: dashed;
+      box-shadow: none;
+    }
+    body.dark-eye .v53-tl-block.over { background: #3b1320; border-color: #fb7185; }
+
+    .v53-tl-block.v53-is-placeholder {
+      opacity: .35;
+      background: #fef9c3 !important;
+      border: 2px dashed #0f172a !important;
+      box-shadow: none !important;
+    }
+
+    .v53-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      margin: 0 !important;
+      background: #fef9c3 !important;
+      border: 2.5px solid #0f172a !important;
+      border-radius: 14px;
+      box-shadow: 8px 12px 0 rgba(15, 23, 42, .82) !important;
+      transform: scale(1.02) rotate(0.5deg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      box-sizing: border-box;
+      will-change: top, left;
+    }
+    .v53-drag-ghost .v53-time-lbl,
+    .v53-drag-ghost::before { display: none !important; }
+    body.dark-eye .v53-drag-ghost { background: #422006 !important; border-color: #fde047 !important; color: #f8fafc; }
+
+    .v53-time-lbl {
+      position: absolute;
+      left: -60px;
+      top: 12px;
+      width: 38px;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+    }
+    body.dark-eye .v53-time-lbl { color: #cbd5e1; }
+
+    .v53-tl-block::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #4ade80;
+      border: 2px solid #0f172a;
+    }
+    .v53-tl-block.over::before { background: #fb7185; }
+
+    /* Generous Tactile Drag Handle (0ms instant drag on touch) */
+    .v53-grip {
+      width: 30px;
+      height: 38px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1.5px solid #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+    .v53-grip:active { cursor: grabbing; background: #fde047; }
+    .v53-grip span {
+      display: block;
+      width: 12px;
+      height: 2px;
+      border-radius: 2px;
+      background: #0f172a;
+    }
+    body.dark-eye .v53-grip { background: #1e293b; border-color: #64748b; }
+    body.dark-eye .v53-grip span { background: #e2e8f0; }
+
+    .v53-b-info { flex: 1 1 150px; min-width: 0; }
+    .v53-b-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    body.dark-eye .v53-b-title { color: #f8fafc; }
+    .v53-b-sub {
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .v53-tl-block.over .v53-b-sub { color: #9f1239; }
+    body.dark-eye .v53-tl-block.over .v53-b-sub { color: #fda4af; }
+
+    .v53-b-acts {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .v53-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
+      box-shadow: 1.5px 1.5px 0 #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v53-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+    .v53-btn.go { background: #fde047; }
+    .v53-btn.mint { background: #dcfce7; color: #166534; border-color: #15803d; }
+
+    .v53-cutoff-line {
+      position: relative;
+      margin: 2px 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 900;
+      align-self: flex-start;
+    }
+
+    /* Task2 Carryover Queue Shelf (Pattern 2: Zero Conflict) */
+    .v53-carry-shelf {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 2px dashed #64748b;
+    }
+    .v53-carry-shelf.show { display: block; }
+    body.dark-eye .v53-carry-shelf { background: #0f172a; border-color: #475569; }
+    .v53-carry-head {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #334155;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    body.dark-eye .v53-carry-head { color: #cbd5e1; }
+    .v53-carry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 12px;
+      font-weight: 800;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .v53-carry-row:last-child { border-bottom: none; }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -3313,9 +3689,29 @@
   <div class="api-modal-bg" id="apiModalBg">
     <div class="api-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="font-size:16px;">シート連携（GAS URL設定）</strong>
+        <strong style="font-size:16px;">表示・連携設定</strong>
         <button type="button" class="del-btn" style="background:#fff;color:#18181b;" onclick="closeApiModal()">閉じる</button>
       </div>
+      
+      <div class="v53-set-box">
+        <div class="v53-set-lbl">ホーム表示モード</div>
+        <div class="v53-seg" id="v53SetModeSeg">
+          <button type="button" class="v53-seg-btn on" data-mode="timeline">1本タイムライン</button>
+          <button type="button" class="v53-seg-btn" data-mode="cards">カード一覧（従来）</button>
+        </div>
+        <div class="v53-set-sub">現在時刻から終了ラインまでの着地位置を1本の時間軸で表示し、ドラッグで順序を入れ替えられます。</div>
+        <div class="v53-set-row">
+          <span class="v53-set-lbl" style="margin:0;">終了ライン時刻</span>
+          <div class="v53-pill-grp" id="v53SetEndPills">
+            <button type="button" class="v53-pill" data-end="1260">21:00</button>
+            <button type="button" class="v53-pill on" data-end="1290">21:30</button>
+            <button type="button" class="v53-pill" data-end="1320">22:00</button>
+            <button type="button" class="v53-pill" data-end="1350">22:30</button>
+          </div>
+        </div>
+      </div>
+      <div class="v53-set-lbl" style="margin-top:14px;">シート連携（GAS URL）</div>
+
       <div style="font-size:12px;font-weight:700;color:#52525b;margin-bottom:8px;">
         GASのデプロイURL（<code>https://script.google.com/macros/s/.../exec</code>）を1度貼り付けると、このスマホに記憶されてシートと自動同期します。
       </div>
@@ -10196,5 +10592,618 @@
     };
 
   </script>
+
+  <script>
+    (function() {
+      // ===== v53 Single Timeline + Native FLIP Drag-and-Drop + Settings Switch + Task2 Carryover Flag =====
+      var LS_MODE_KEY = 'v53_home_view_mode';
+      var LS_END_KEY = 'v53_timeline_end_min';
+      var viewMode = 'timeline';
+      var endLineMin = 1290; // 21:30 default
+      var v53Drag = null;
+      var v53AutoScrollRaf = null;
+
+      try {
+        var sm = localStorage.getItem(LS_MODE_KEY);
+        if (sm === 'cards' || sm === 'timeline') viewMode = sm;
+        var se = Number(localStorage.getItem(LS_END_KEY));
+        if (se >= 1200 && se <= 1410) endLineMin = se;
+      } catch (e) {}
+
+      function v53Esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function v53FmtHM(totalMin) {
+        var h = Math.floor(totalMin / 60) % 24;
+        var m = totalMin % 60;
+        return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+      }
+      function v53GetNowMin() {
+        if (typeof window.V53_MOCK_NOW_MIN === 'number') return window.V53_MOCK_NOW_MIN;
+        var d = new Date();
+        return d.getHours() * 60 + d.getMinutes();
+      }
+      function v53DateKey() {
+        if (typeof currentDate !== 'undefined' && currentDate) return String(currentDate);
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function v53TaskIdKey(t) {
+        return String((t && (t.id || (t.subject + '|' + t.materialName))) || '');
+      }
+      function v53TaskMin(t) {
+        if (!t) return 15;
+        if (t.steps && t.steps.length > 1) {
+          var s = t.steps.reduce(function(acc, x) { return acc + (x.recorded ? 0 : (x.targetSec || 0)); }, 0);
+          if (s > 0) return Math.max(1, Math.round(s / 60));
+        }
+        if (Number(t.minutes) > 0) return Math.max(1, Math.round(Number(t.minutes)));
+        if (t.steps && t.steps.length === 1 && t.steps[0].targetSec > 0) {
+          return Math.max(1, Math.round(t.steps[0].targetSec / 60));
+        }
+        return 20;
+      }
+
+      // Persist Carryover Set & Custom Order per date
+      function v53LoadCarryMap() {
+        try { return JSON.parse(localStorage.getItem('v53_carry_' + v53DateKey()) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function v53SaveCarryMap(map) {
+        try { localStorage.setItem('v53_carry_' + v53DateKey(), JSON.stringify(map)); } catch (e) {}
+      }
+      function v53LoadOrderList() {
+        try { return JSON.parse(localStorage.getItem('v53_order_' + v53DateKey()) || '[]') || []; } catch (e) { return []; }
+      }
+      function v53SaveOrderList() {
+        if (typeof allTasks === 'undefined') return;
+        try {
+          var keys = allTasks.map(v53TaskIdKey);
+          localStorage.setItem('v53_order_' + v53DateKey(), JSON.stringify(keys));
+        } catch (e) {}
+      }
+      function v53ApplySavedOrder() {
+        if (typeof allTasks === 'undefined' || allTasks.length < 2) return;
+        var saved = v53LoadOrderList();
+        if (!saved.length) return;
+        var rank = {};
+        saved.forEach(function(k, i) { rank[k] = i; });
+        allTasks.sort(function(a, b) {
+          var ra = rank.hasOwnProperty(v53TaskIdKey(a)) ? rank[v53TaskIdKey(a)] : 9999;
+          var rb = rank.hasOwnProperty(v53TaskIdKey(b)) ? rank[v53TaskIdKey(b)] : 9999;
+          return ra - rb;
+        });
+      }
+
+      // Pattern 2 GAS Sync: send carryover_flag (non-blocking, zero conflict with Task2)
+      function v53SyncCarryoverToGas(t, flag) {
+        try {
+          var url = (typeof getApiUrl === 'function' ? getApiUrl() : '') || localStorage.getItem('gas_api_url') || '';
+          if (!url || url.indexOf('https://') !== 0) return;
+          fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({
+              action: 'carryover_flag',
+              date: v53DateKey(),
+              subject: t.subject || '',
+              materialName: t.materialName || '',
+              range: t.range || '',
+              minutes: v53TaskMin(t),
+              flag: !!flag
+            })
+          }).catch(function() {});
+        } catch (e) {}
+      }
+
+      // 1) Mount Timeline Container right before #taskList
+      var taskListEl = document.getElementById('taskList');
+      var tlWrap = document.createElement('section');
+      tlWrap.id = 'v53TimelineWrap';
+      tlWrap.className = 'v53-tl-wrap';
+      tlWrap.innerHTML =
+        '<div class="v53-tl-sticky">' +
+          '<div class="v53-tl-head">' +
+            '<span class="v53-tl-title" id="v53TlHeadTitle">1本タイムライン</span>' +
+            '<button type="button" class="v53-btn" id="v53OpenEndCfgBtn">終了時刻を変更</button>' +
+          '</div>' +
+          '<div class="v53-tl-summary" id="v53TlSummary"></div>' +
+          '<p class="v53-tl-hint">カードのどこを掴んでも上下ドラッグで並べ替え可（スマホは少し長押し／左ハンドル即ドラッグ）。通常スワイプで下にスクロールできます。</p>' +
+        '</div>' +
+        '<div class="v53-tl-axis" id="v53TlAxis"></div>' +
+        '<div class="v53-carry-shelf" id="v53CarryShelf"></div>';
+
+      if (taskListEl && taskListEl.parentNode) {
+        taskListEl.parentNode.insertBefore(tlWrap, taskListEl);
+      }
+
+      document.getElementById('v53OpenEndCfgBtn').addEventListener('click', function() {
+        if (typeof openApiModal === 'function') openApiModal();
+      });
+
+      // 2) Add compact header quick-mode switch button (synced with Settings modal)
+      var apiBtn = document.getElementById('apiCfgBtn');
+      if (apiBtn && apiBtn.parentNode && !document.getElementById('v53QuickModeBtn')) {
+        var qBtn = document.createElement('button');
+        qBtn.type = 'button';
+        qBtn.id = 'v53QuickModeBtn';
+        qBtn.className = 'v53-mode-chip';
+        qBtn.textContent = 'タイムライン';
+        qBtn.addEventListener('click', function() {
+          v53SetMode(viewMode === 'timeline' ? 'cards' : 'timeline');
+        });
+        apiBtn.parentNode.insertBefore(qBtn, apiBtn);
+      }
+
+      function v53SyncSettingsUI() {
+        document.body.classList.toggle('v53-mode-timeline', viewMode === 'timeline');
+        document.querySelectorAll('#v53SetModeSeg .v53-seg-btn').forEach(function(b) {
+          b.classList.toggle('on', b.getAttribute('data-mode') === viewMode);
+        });
+        document.querySelectorAll('#v53SetEndPills .v53-pill').forEach(function(b) {
+          b.classList.toggle('on', Number(b.getAttribute('data-end')) === endLineMin);
+        });
+        var qBtn = document.getElementById('v53QuickModeBtn');
+        if (qBtn) qBtn.textContent = viewMode === 'timeline' ? 'タイムライン' : 'カード一覧';
+        var ht = document.getElementById('v53TlHeadTitle');
+        if (ht) ht.textContent = '1本タイムライン（現在 ' + v53FmtHM(v53GetNowMin()) + ' → ' + v53FmtHM(endLineMin) + ' 着地）';
+      }
+
+      function v53SetMode(mode) {
+        viewMode = mode;
+        try { localStorage.setItem(LS_MODE_KEY, mode); } catch (e) {}
+        v53SyncSettingsUI();
+        if (mode === 'timeline') v53RenderTimeline();
+        if (typeof window.v44Toast === 'function') {
+          window.v44Toast(mode === 'timeline' ? '1本タイムライン表示へ切替' : '従来のカード一覧表示へ切替', 1300);
+        }
+      }
+
+      var modeSeg = document.getElementById('v53SetModeSeg');
+      if (modeSeg) {
+        modeSeg.addEventListener('click', function(ev) {
+          var b = ev.target.closest('button[data-mode]');
+          if (b) v53SetMode(b.getAttribute('data-mode'));
+        });
+      }
+      var endPills = document.getElementById('v53SetEndPills');
+      if (endPills) {
+        endPills.addEventListener('click', function(ev) {
+          var b = ev.target.closest('button[data-end]');
+          if (!b) return;
+          endLineMin = Number(b.getAttribute('data-end'));
+          try { localStorage.setItem(LS_END_KEY, String(endLineMin)); } catch (e) {}
+          v53SyncSettingsUI();
+          v53RenderTimeline();
+        });
+      }
+
+      // 3) Render Timeline & Task2 Carryover Shelf
+      function v53RenderTimeline() {
+        var axis = document.getElementById('v53TlAxis');
+        var sumEl = document.getElementById('v53TlSummary');
+        var shelf = document.getElementById('v53CarryShelf');
+        if (!axis || typeof allTasks === 'undefined') return;
+
+        v53SyncSettingsUI();
+        var carryMap = v53LoadCarryMap();
+        var nowMin = v53GetNowMin();
+
+        var activeEntries = [];
+        var carriedEntries = [];
+        allTasks.forEach(function(t, idx) {
+          if (!t || t.completed) return;
+          var key = v53TaskIdKey(t);
+          if (carryMap[key]) carriedEntries.push({ t: t, allIdx: idx, mins: v53TaskMin(t), key: key });
+          else activeEntries.push({ t: t, allIdx: idx, mins: v53TaskMin(t), key: key });
+        });
+
+        var cursor = nowMin;
+        var fitCount = 0, fitMin = 0, overCount = 0, overMin = 0;
+        var cutoffInserted = false;
+        var html = '';
+
+        activeEntries.forEach(function(ent, pos) {
+          var start = cursor;
+          var end = cursor + ent.mins;
+          var isOver = end > endLineMin;
+          if (!isOver) { fitCount++; fitMin += ent.mins; }
+          else {
+            overCount++; overMin += ent.mins;
+            if (!cutoffInserted) {
+              cutoffInserted = true;
+              html += '<div class="v53-cutoff-line">' + v53FmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）</div>';
+            }
+          }
+          var hPx = Math.max(58, Math.min(108, Math.round(ent.mins * 1.8)));
+          html +=
+            '<div class="v53-tl-block ' + (isOver ? 'over' : 'fit') + '" data-pos="' + pos + '" data-allidx="' + ent.allIdx + '" style="min-height:' + hPx + 'px;">' +
+              '<span class="v53-time-lbl">' + v53FmtHM(start) + '</span>' +
+              '<div class="v53-grip" title="上下にドラッグして並べ替え"><span></span><span></span><span></span></div>' +
+              '<div class="v53-b-info">' +
+                '<div class="v53-b-title">' + v53Esc(ent.t.subject) + '｜' + v53Esc(ent.t.materialName) + '</div>' +
+                '<div class="v53-b-sub">' + v53FmtHM(start) + '–' + v53FmtHM(end) + '（' + ent.mins + '分）' + (isOver ? ' · 終了ライン超過' : ' · 時間内に着地OK') + '</div>' +
+              '</div>' +
+              '<div class="v53-b-acts">' +
+                '<button type="button" class="v53-btn go" data-tlgo="' + ent.allIdx + '">開始 ▶</button>' +
+                '<button type="button" class="v53-btn" data-tlcarry="' + ent.allIdx + '">明日希望 →</button>' +
+              '</div>' +
+            '</div>';
+          cursor = end;
+        });
+
+        if (!activeEntries.length) {
+          html = '<div style="padding:14px;background:#dcfce7;border:2px solid #15803d;border-radius:14px;font-size:12.5px;font-weight:900;color:#166534;">今日の進行中タスクはすべて完了または明日希望へ引き継ぎ済みです。</div>';
+        } else if (!cutoffInserted) {
+          html += '<div class="v53-cutoff-line">' + v53FmtHM(endLineMin) + ' 終了ライン（すべて時間内に着地OK · 余白 ' + (endLineMin - cursor) + '分）</div>';
+        }
+
+        axis.innerHTML = html;
+
+        if (sumEl) {
+          sumEl.innerHTML =
+            '<span>' + v53FmtHM(endLineMin) + 'までに収まる：<strong>' + fitCount + '件（' + fitMin + '分）</strong> ／ 溢れ：<strong>' + overCount + '件（' + overMin + '分）</strong></span>' +
+            (overCount > 0
+              ? '<button type="button" class="v53-btn go" id="v53FlushCarryBtn">溢れを明日希望へ →</button>'
+              : '<span class="v53-btn mint" style="cursor:default;box-shadow:none;">無理なく着地OK</span>');
+          var fl = document.getElementById('v53FlushCarryBtn');
+          if (fl) {
+            fl.addEventListener('click', function() {
+              var cm = v53LoadCarryMap();
+              var cur = nowMin;
+              var movedCnt = 0;
+              activeEntries.forEach(function(ent) {
+                if (cur + ent.mins <= endLineMin) { cur += ent.mins; }
+                else {
+                  cm[ent.key] = true;
+                  v53SyncCarryoverToGas(ent.t, true);
+                  movedCnt++;
+                }
+              });
+              v53SaveCarryMap(cm);
+              v53RenderTimeline();
+              if (typeof window.v44Toast === 'function') window.v44Toast('溢れた' + movedCnt + '件に「明日へ繰り越し希望」を送信しました（Task2連動）', 1800);
+            });
+          }
+        }
+
+        axis.querySelectorAll('button[data-tlgo]').forEach(function(btn) {
+          btn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            var idx = Number(btn.getAttribute('data-tlgo'));
+            if (typeof startTask === 'function') startTask(idx);
+          });
+        });
+
+        axis.querySelectorAll('button[data-tlcarry]').forEach(function(btn) {
+          btn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            var idx = Number(btn.getAttribute('data-tlcarry'));
+            var t = allTasks[idx];
+            if (!t) return;
+            var cm = v53LoadCarryMap();
+            cm[v53TaskIdKey(t)] = true;
+            v53SaveCarryMap(cm);
+            v53SyncCarryoverToGas(t, true);
+            v53RenderTimeline();
+            if (typeof window.v44Toast === 'function') window.v44Toast('「' + t.materialName + '」をTask2の繰り越し希望キューへ送りました', 1600);
+          });
+        });
+
+        v53BindDragHandlers(axis);
+
+        if (shelf) {
+          if (!carriedEntries.length) {
+            shelf.classList.remove('show');
+            shelf.innerHTML = '';
+          } else {
+            shelf.classList.add('show');
+            shelf.innerHTML =
+              '<div class="v53-carry-head"><span>明日へ繰り越し希望（' + carriedEntries.length + '件 · Task2が明日の計画へ衝突なく統合）</span></div>' +
+              carriedEntries.map(function(ent) {
+                return '<div class="v53-carry-row"><span>' + v53Esc(ent.t.subject) + '｜' + v53Esc(ent.t.materialName) + '（' + ent.mins + '分）</span>' +
+                  '<button type="button" class="v53-btn mint" data-tlundo="' + ent.allIdx + '">今日に戻す</button></div>';
+              }).join('');
+            shelf.querySelectorAll('button[data-tlundo]').forEach(function(btn) {
+              btn.addEventListener('click', function() {
+                var idx = Number(btn.getAttribute('data-tlundo'));
+                var t = allTasks[idx];
+                if (!t) return;
+                var cm = v53LoadCarryMap();
+                delete cm[v53TaskIdKey(t)];
+                v53SaveCarryMap(cm);
+                v53SyncCarryoverToGas(t, false);
+                v53RenderTimeline();
+                if (typeof window.v44Toast === 'function') window.v44Toast('繰り越し希望を取り消して今日に戻しました', 1400);
+              });
+            });
+          }
+        }
+      }
+
+      // 4) Native-Feel FLIP Ghost + Placeholder Drag Reorder
+      function v53UpdateTimesInPlace(axis) {
+        if (!axis || typeof allTasks === 'undefined') return;
+        var blocks = Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block'));
+        var oldLine = axis.querySelector('.v53-cutoff-line');
+        if (oldLine) oldLine.remove();
+
+        var cursor = v53GetNowMin();
+        var fitCount = 0, fitMin = 0, overCount = 0, overMin = 0;
+        var cutoffInserted = false;
+
+        blocks.forEach(function(blk, pos) {
+          blk.setAttribute('data-pos', String(pos));
+          var t = allTasks[Number(blk.getAttribute('data-allidx'))];
+          var mins = v53TaskMin(t);
+          var start = cursor;
+          var end = cursor + mins;
+          var isOver = end > endLineMin;
+
+          if (!isOver) { fitCount++; fitMin += mins; }
+          else {
+            overCount++; overMin += mins;
+            if (!cutoffInserted) {
+              cutoffInserted = true;
+              var line = document.createElement('div');
+              line.className = 'v53-cutoff-line';
+              line.textContent = v53FmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）';
+              axis.insertBefore(line, blk);
+            }
+          }
+
+          blk.classList.toggle('over', isOver);
+          blk.classList.toggle('fit', !isOver);
+          var tLbl = blk.querySelector('.v53-time-lbl');
+          if (tLbl) tLbl.textContent = v53FmtHM(start);
+          var subEl = blk.querySelector('.v53-b-sub');
+          if (subEl) subEl.textContent = v53FmtHM(start) + '–' + v53FmtHM(end) + '（' + mins + '分）' + (isOver ? ' · 終了ライン超過' : ' · 時間内に着地OK');
+          cursor = end;
+        });
+
+        if (!cutoffInserted && blocks.length) {
+          var okLine = document.createElement('div');
+          okLine.className = 'v53-cutoff-line';
+          okLine.textContent = v53FmtHM(endLineMin) + ' 終了ライン（すべて時間内に着地OK · 余白 ' + (endLineMin - cursor) + '分）';
+          axis.appendChild(okLine);
+        }
+
+        var sumEl = document.getElementById('v53TlSummary');
+        if (sumEl) {
+          var sp = sumEl.querySelector('span');
+          if (sp) sp.innerHTML = v53FmtHM(endLineMin) + 'までに収まる：<strong>' + fitCount + '件（' + fitMin + '分）</strong> ／ 溢れ：<strong>' + overCount + '件（' + overMin + '分）</strong>';
+        }
+      }
+
+      function v53EvaluateDropTarget() {
+        if (!v53Drag || !v53Drag.active) return;
+        var axis = v53Drag.axis;
+        var ph = v53Drag.placeholder;
+        var pointerY = v53Drag.lastY;
+        var siblings = Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block')).filter(function(el) { return el !== ph; });
+
+        var targetBefore = null;
+        for (var i = 0; i < siblings.length; i++) {
+          var r = siblings[i].getBoundingClientRect();
+          if (pointerY < r.top + r.height / 2) {
+            targetBefore = siblings[i];
+            break;
+          }
+        }
+
+        // Record FLIP 'First' positions before DOM move
+        var firstTops = new Map();
+        siblings.forEach(function(el) { firstTops.set(el, el.getBoundingClientRect().top); });
+
+        var changed = false;
+        if (targetBefore) {
+          if (ph.nextElementSibling !== targetBefore) {
+            axis.insertBefore(ph, targetBefore);
+            changed = true;
+          }
+        } else {
+          var lastBlk = siblings[siblings.length - 1];
+          if (lastBlk && lastBlk.nextElementSibling !== ph) {
+            axis.appendChild(ph);
+            changed = true;
+          }
+        }
+
+        if (changed) {
+          v53Drag.reordered = true;
+          v53UpdateTimesInPlace(axis);
+          // Apply FLIP 'Invert -> Play' smooth glide on moved siblings
+          siblings.forEach(function(el) {
+            var dy = firstTops.get(el) - el.getBoundingClientRect().top;
+            if (Math.abs(dy) > 1) {
+              el.style.transition = 'none';
+              el.style.transform = 'translate3d(0,' + dy + 'px,0)';
+              requestAnimationFrame(function() {
+                el.style.transition = 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1)';
+                el.style.transform = '';
+              });
+            }
+          });
+        }
+      }
+
+      function v53AutoScrollStep() {
+        if (!v53Drag || !v53Drag.active) { v53AutoScrollRaf = null; return; }
+        var y = v53Drag.lastY;
+        var wrap = document.getElementById('v53TimelineWrap');
+        var scrolled = false;
+        if (wrap && wrap.scrollHeight > wrap.clientHeight + 4) {
+          var wr = wrap.getBoundingClientRect();
+          var edgeW = 74;
+          if (y < wr.top + edgeW) {
+            wrap.scrollTop -= Math.ceil(((wr.top + edgeW - y) / edgeW) * 13);
+            scrolled = true;
+          } else if (y > wr.bottom - edgeW) {
+            wrap.scrollTop += Math.ceil(((y - (wr.bottom - edgeW)) / edgeW) * 13);
+            scrolled = true;
+          }
+        }
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var edge = 80;
+        if (y < edge) {
+          window.scrollBy(0, -Math.ceil(((edge - y) / edge) * 13));
+          scrolled = true;
+        } else if (y > vh - edge) {
+          window.scrollBy(0, Math.ceil(((y - (vh - edge)) / edge) * 13));
+          scrolled = true;
+        }
+        if (scrolled) v53EvaluateDropTarget();
+        v53AutoScrollRaf = requestAnimationFrame(v53AutoScrollStep);
+      }
+
+      function v53StartActiveDrag() {
+        if (!v53Drag || v53Drag.active) return;
+        v53Drag.active = true;
+        var blk = v53Drag.placeholder;
+        var rect = blk.getBoundingClientRect();
+        v53Drag.offsetY = v53Drag.lastY - rect.top;
+
+        var ghost = blk.cloneNode(true);
+        ghost.className = 'v53-drag-ghost';
+        ghost.style.width = rect.width + 'px';
+        ghost.style.left = rect.left + 'px';
+        ghost.style.top = (v53Drag.lastY - v53Drag.offsetY) + 'px';
+        document.body.appendChild(ghost);
+        v53Drag.ghost = ghost;
+
+        blk.classList.add('v53-is-placeholder');
+        document.body.style.userSelect = 'none';
+        if (!v53AutoScrollRaf) v53AutoScrollRaf = requestAnimationFrame(v53AutoScrollStep);
+      }
+
+      function v53OnPointerMove(ev) {
+        if (!v53Drag) return;
+        v53Drag.lastY = ev.clientY;
+
+        if (!v53Drag.active) {
+          var dist = Math.hypot(ev.clientX - v53Drag.startX, ev.clientY - v53Drag.startY);
+          if (v53Drag.isTouch && !v53Drag.fromGrip) {
+            if (dist > 8) { v53CancelDrag(false); return; }
+            return;
+          }
+          if (dist >= 4) v53StartActiveDrag();
+          else return;
+        }
+
+        if (ev.cancelable) ev.preventDefault();
+        if (v53Drag.ghost) v53Drag.ghost.style.top = (ev.clientY - v53Drag.offsetY) + 'px';
+        v53EvaluateDropTarget();
+      }
+
+      function v53CommitDomOrder(axis) {
+        if (!axis || typeof allTasks === 'undefined') return;
+        var carryMap = v53LoadCarryMap();
+        var domIdxs = Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block')).map(function(el) {
+          return Number(el.getAttribute('data-allidx'));
+        });
+        var activeSlots = [];
+        allTasks.forEach(function(t, idx) {
+          if (t && !t.completed && !carryMap[v53TaskIdKey(t)]) activeSlots.push(idx);
+        });
+        if (domIdxs.length !== activeSlots.length) return;
+        var reordered = domIdxs.map(function(i) { return allTasks[i]; });
+        activeSlots.forEach(function(slotIdx, k) { allTasks[slotIdx] = reordered[k]; });
+        v53SaveOrderList();
+      }
+
+      function v53CancelDrag(commit) {
+        if (!v53Drag) return;
+        var d = v53Drag;
+        v53Drag = null;
+        if (d.holdTimer) clearTimeout(d.holdTimer);
+        if (v53AutoScrollRaf) { cancelAnimationFrame(v53AutoScrollRaf); v53AutoScrollRaf = null; }
+        window.removeEventListener('pointermove', v53OnPointerMove);
+        window.removeEventListener('pointerup', v53OnPointerUp);
+        window.removeEventListener('pointercancel', v53OnPointerUp);
+        document.body.style.userSelect = '';
+
+        if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+        if (d.placeholder) d.placeholder.classList.remove('v53-is-placeholder');
+
+        if (commit && d.active && d.reordered) {
+          v53CommitDomOrder(d.axis);
+          if (typeof renderTasks === 'function') renderTasks();
+          v53RenderTimeline();
+          if (typeof window.v44Toast === 'function') window.v44Toast('並び順を保存しました（終了ラインを再計算）', 1300);
+        }
+      }
+
+      function v53OnPointerUp() { v53CancelDrag(true); }
+
+      function v53BindDragHandlers(axis) {
+        Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block')).forEach(function(block) {
+          block.addEventListener('pointerdown', function(ev) {
+            if (ev.target.closest('button')) return;
+            if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+
+            var fromGrip = !!ev.target.closest('.v53-grip');
+            var isTouch = ev.pointerType === 'touch' || ev.pointerType === 'pen';
+
+            v53Drag = {
+              axis: axis,
+              placeholder: block,
+              ghost: null,
+              startX: ev.clientX,
+              startY: ev.clientY,
+              lastY: ev.clientY,
+              offsetY: 0,
+              fromGrip: fromGrip,
+              isTouch: isTouch,
+              active: false,
+              reordered: false,
+              holdTimer: null
+            };
+
+            if (fromGrip) {
+              if (ev.cancelable) ev.preventDefault();
+              v53StartActiveDrag();
+            } else if (isTouch) {
+              v53Drag.holdTimer = setTimeout(function() {
+                if (v53Drag && !v53Drag.active) v53StartActiveDrag();
+              }, 180);
+            }
+
+            window.addEventListener('pointermove', v53OnPointerMove, { passive: false });
+            window.addEventListener('pointerup', v53OnPointerUp);
+            window.addEventListener('pointercancel', v53OnPointerUp);
+          });
+        });
+      }
+
+      // Hook onLoaded & renderTasks so saved drag order & timeline stay 100% synced
+      if (typeof onLoaded === 'function') {
+        var _origLoaded53 = onLoaded;
+        onLoaded = function() {
+          var r = _origLoaded53.apply(this, arguments);
+          v53ApplySavedOrder();
+          if (viewMode === 'timeline') v53RenderTimeline();
+          return r;
+        };
+      }
+      if (typeof renderTasks === 'function') {
+        var _origRT53 = renderTasks;
+        renderTasks = function() {
+          var r = _origRT53.apply(this, arguments);
+          if (viewMode === 'timeline') v53RenderTimeline();
+          return r;
+        };
+      }
+
+      // Auto-refresh live clock on timeline every 30s
+      setInterval(function() {
+        if (viewMode === 'timeline' && !v53Drag) v53RenderTimeline();
+      }, 30000);
+
+      v53SyncSettingsUI();
+      v53ApplySavedOrder();
+      v53RenderTimeline();
+    })();
+  </script>
+
 </body>
 </html>
