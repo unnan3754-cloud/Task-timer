@@ -3764,6 +3764,12 @@
             <button type="button" class="v54-pill" data-end="1350">22:30</button>
           </div>
         </div>
+        <div class="v54-set-row">
+          <span class="v54-set-lbl" style="margin:0;">ロック画面タイマー操作（BGM連動）</span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;cursor:pointer;">
+            <input type="checkbox" id="v59LockCtrlChk" checked> 有効（他音楽アプリ優先時はOFF）
+          </label>
+        </div>
       </div>
       <div class="v54-set-lbl" style="margin-top:14px;">シート連携（GAS URL）</div>
 
@@ -11449,6 +11455,413 @@
           v56ShowHealPill(false);
           return _origClose56.apply(this, arguments);
         };
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      // ===== v59 OfflineAudioContext Background BGM (Zero iOS Slowdown) + Lock-Screen MediaSession Timer Control =====
+      var LS_LOCK_CTRL_KEY = 'v59_lock_screen_ctrl';
+      var v59LockCtrlEnabled = true;
+      try {
+        var sv = localStorage.getItem(LS_LOCK_CTRL_KEY);
+        if (sv === '0') v59LockCtrlEnabled = false;
+      } catch (e) {}
+
+      var v59WavCache = {}; // kind -> blobUrl
+      var v59AudioEl = null;
+      var v59ActiveKind = null;
+      var v59RenderGen = 0;
+
+      var V59_TRACK_NAMES = {
+        k02: '星屑スパークル',
+        bgm01: 'フェルトピアノ',
+        bgm09: '弦楽カルテット',
+        bgm27: 'ガラスのハープ',
+        bgm38: '暖炉＋チェロ',
+        bgm39: '夜桜ピアノ',
+        bgm42: '10Hz北欧パッド',
+        bgm43: '6Hz記憶定着'
+      };
+
+      function v59EnsureAudioEl() {
+        if (v59AudioEl) return v59AudioEl;
+        var el = document.createElement('audio');
+        el.id = 'v59BgmAudio';
+        el.loop = true;
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.preload = 'auto';
+        el.volume = Math.max(0, Math.min(1, (typeof v41BgmVol === 'number' ? v41BgmVol : 0.75)));
+        document.body.appendChild(el);
+        v59AudioEl = el;
+        return el;
+      }
+
+      // Encode stereo AudioBuffer into 16-bit PCM WAV Blob URL
+      function v59BufferToWavUrl(buf) {
+        var numCh = Math.min(2, buf.numberOfChannels);
+        var sr = buf.sampleRate;
+        var len = buf.length;
+        var dataBytes = len * numCh * 2;
+        var ab = new ArrayBuffer(44 + dataBytes);
+        var dv = new DataView(ab);
+        function writeStr(off, s) { for (var i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); }
+        writeStr(0, 'RIFF');
+        dv.setUint32(4, 36 + dataBytes, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true);
+        dv.setUint16(22, numCh, true);
+        dv.setUint32(24, sr, true);
+        dv.setUint32(28, sr * numCh * 2, true);
+        dv.setUint16(32, numCh * 2, true);
+        dv.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        dv.setUint32(40, dataBytes, true);
+
+        var ch0 = buf.getChannelData(0);
+        var ch1 = numCh > 1 ? buf.getChannelData(1) : ch0;
+        var off = 44;
+        for (var i = 0; i < len; i++) {
+          var s0 = Math.max(-1, Math.min(1, ch0[i]));
+          dv.setInt16(off, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true);
+          off += 2;
+          if (numCh > 1) {
+            var s1 = Math.max(-1, Math.min(1, ch1[i]));
+            dv.setInt16(off, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true);
+            off += 2;
+          }
+        }
+        var blob = new Blob([ab], { type: 'audio/wav' });
+        return URL.createObjectURL(blob);
+      }
+
+      // Seamless OfflineAudioContext Pre-Renderer for all 8 V41_TRACKS
+      function v59RenderTrackWav(kind) {
+        if (v59WavCache[kind]) return Promise.resolve(v59WavCache[kind]);
+        var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OAC || typeof V41_TRACKS === 'undefined' || !V41_TRACKS[kind]) {
+          return Promise.reject(new Error('OfflineAudioContext unavailable'));
+        }
+
+        var tr = V41_TRACKS[kind];
+        var chords = (typeof V41_CHORDS !== 'undefined' && V41_CHORDS[tr.prog]) || [[48,55,59,62,64],[45,52,55,59,60],[41,48,52,55,57],[43,50,53,57,59]];
+        var sr = 22050;
+        var beatSec = 60 / (tr.bpm || 64);
+        var barSec = beatSec * 4;
+        var totalBars = 8; // 2 full 4-bar chord cycles (~22-35s seamless loop)
+        var loopSec = barSec * totalBars;
+        var tailSec = 1.2; // extra reverb tail folded into start for seamless zero-click loop
+        var ctx = new OAC(2, Math.ceil((loopSec + tailSec) * sr), sr);
+
+        // Master warm chain
+        var master = ctx.createGain();
+        master.gain.value = 0.85;
+        var warmLP = ctx.createBiquadFilter();
+        warmLP.type = 'lowpass';
+        warmLP.frequency.value = (tr.voice === 'crystal' || tr.voice === 'harp') ? 4200 : 2400;
+        warmLP.Q.value = 0.6;
+
+        // Smooth reverb IR
+        var irLen = Math.floor(sr * 1.9);
+        var irBuf = ctx.createBuffer(2, irLen, sr);
+        for (var ch = 0; ch < 2; ch++) {
+          var d = irBuf.getChannelData(ch);
+          var lp = 0;
+          for (var i = 0; i < irLen; i++) {
+            var env = Math.pow(1 - i / irLen, 3.1);
+            var raw = (Math.random() * 2 - 1) * env;
+            lp += 0.09 * (raw - lp);
+            d[i] = lp * 1.9;
+          }
+        }
+        var rev = ctx.createConvolver();
+        rev.buffer = irBuf;
+        var wet = ctx.createGain();
+        wet.gain.value = 0.34;
+        var dry = ctx.createGain();
+        dry.gain.value = 0.78;
+
+        warmLP.connect(dry);
+        warmLP.connect(rev);
+        rev.connect(wet);
+        dry.connect(master);
+        wet.connect(master);
+        master.connect(ctx.destination);
+
+        function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+        function playVoice(midi, startT, dur, amp, voiceType) {
+          var freq = midiHz(midi);
+          var osc1 = ctx.createOscillator();
+          var osc2 = ctx.createOscillator();
+          var g = ctx.createGain();
+
+          if (voiceType === 'felt' || voiceType === 'crystal' || voiceType === 'harp') {
+            osc1.type = 'triangle';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, startT);
+            osc2.frequency.setValueAtTime(freq * (voiceType === 'crystal' ? 2 : 1.002), startT);
+            var atk = voiceType === 'harp' ? 0.008 : 0.018;
+            g.gain.setValueAtTime(0.0001, startT);
+            g.gain.linearRampToValueAtTime(amp, startT + atk);
+            g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+          } else {
+            // strings / cello / pad
+            osc1.type = 'sine';
+            osc2.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, startT);
+            osc2.frequency.setValueAtTime(freq * 1.003, startT);
+            g.gain.setValueAtTime(0.0001, startT);
+            g.gain.linearRampToValueAtTime(amp, startT + Math.min(0.65, dur * 0.35));
+            g.gain.setValueAtTime(amp * 0.85, startT + dur * 0.72);
+            g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+          }
+
+          var g2 = ctx.createGain();
+          g2.gain.value = voiceType === 'crystal' ? 0.25 : 0.42;
+          osc1.connect(g);
+          osc2.connect(g2);
+          g2.connect(g);
+          g.connect(warmLP);
+
+          osc1.start(startT);
+          osc2.start(startT);
+          osc1.stop(startT + dur + 0.05);
+          osc2.stop(startT + dur + 0.05);
+        }
+
+        // Schedule all 8 bars cleanly into the OfflineAudioContext
+        for (var bar = 0; bar < totalBars; bar++) {
+          var chord = chords[bar % chords.length];
+          var barT = bar * barSec;
+
+          // Lush warm pad bed
+          if (tr.pad && tr.pad !== 'none') {
+            chord.slice(0, 3).forEach(function(m) {
+              playVoice(m, barT, barSec * 1.08, 0.055, 'pad');
+            });
+          } else {
+            // Gentle root bass support
+            playVoice(chord[0], barT, barSec * 0.96, 0.085, tr.voice);
+          }
+
+          if (tr.pat === 'sparkle' && tr.osti) {
+            var eighth = beatSec / 2;
+            for (var s = 0; s < 8; s++) {
+              playVoice(tr.osti[s % tr.osti.length], barT + s * eighth, eighth * 1.9, 0.095, 'crystal');
+            }
+            playVoice(chord[2] + 12, barT + beatSec * 2, beatSec * 2.2, 0.07, 'felt');
+          } else if (tr.pat === 'arpSlow' || tr.pat === 'arpMid' || tr.pat === 'dream') {
+            var stepsPerBar = tr.pat === 'arpMid' ? 8 : 4;
+            var stepDur = barSec / stepsPerBar;
+            for (var k = 0; k < stepsPerBar; k++) {
+              var note = chord[k % chord.length] + (k >= chord.length ? 12 : 0);
+              playVoice(note, barT + k * stepDur, stepDur * 2.1, 0.105, tr.voice);
+            }
+          } else {
+            // sustain strings/cello/pad
+            chord.forEach(function(m, idx) {
+              playVoice(m + (idx >= 3 ? 12 : 0), barT + idx * 0.06, barSec * 1.05, 0.065, tr.voice);
+            });
+          }
+        }
+
+        // Gentle alpha10 / theta6 harmonic pulse bed if requested
+        if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
+          var diff = tr.tex === 'alpha10' ? 10 : 6;
+          var bL = ctx.createOscillator(), bR = ctx.createOscillator();
+          var bg = ctx.createGain();
+          bg.gain.value = 0.022;
+          bL.type = 'sine'; bR.type = 'sine';
+          bL.frequency.value = 180;
+          bR.frequency.value = 180 + diff;
+          bL.connect(bg); bR.connect(bg); bg.connect(master);
+          bL.start(0); bR.start(0);
+          bL.stop(loopSec); bR.stop(loopSec);
+        }
+
+        return ctx.startRendering().then(function(rendered) {
+          // Fold reverb tail back into loop start for seamless zero-click infinite looping
+          var loopSamples = Math.floor(loopSec * sr);
+          var outBuf = ctx.createBuffer(2, loopSamples, sr);
+          var tailSamples = Math.min(rendered.length - loopSamples, Math.floor(tailSec * sr));
+          for (var c = 0; c < 2; c++) {
+            var src = rendered.getChannelData(c);
+            var dst = outBuf.getChannelData(c);
+            for (var i = 0; i < loopSamples; i++) dst[i] = src[i];
+            for (var j = 0; j < tailSamples; j++) {
+              dst[j] = Math.max(-1, Math.min(1, dst[j] + src[loopSamples + j]));
+            }
+          }
+          var url = v59BufferToWavUrl(outBuf);
+          v59WavCache[kind] = url;
+          return url;
+        });
+      }
+
+      // ===== MediaSession Lock-Screen & Control Center Integration =====
+      function v59UpdateMediaSession() {
+        if (!v59LockCtrlEnabled || !('mediaSession' in navigator)) return;
+        try {
+          var taskTitle = (typeof activeTask !== 'undefined' && activeTask)
+            ? ((activeTask.subject ? activeTask.subject + '｜' : '') + (activeTask.materialName || '勉強タイマー'))
+            : 'Task Timer';
+          var trackName = V59_TRACK_NAMES[v59ActiveKind] || '集中BGM';
+          var targetMin = (typeof activeTask !== 'undefined' && activeTask && activeTask.minutes) ? ('目標 ' + activeTask.minutes + '分 · ') : '';
+
+          if (typeof MediaMetadata !== 'undefined') {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: taskTitle,
+              artist: targetMin + trackName,
+              album: 'Task Timer PWA',
+              artwork: [
+                { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+                { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+              ]
+            });
+          }
+          navigator.mediaSession.playbackState = (typeof running !== 'undefined' && running) ? 'playing' : 'paused';
+
+          navigator.mediaSession.setActionHandler('play', function() {
+            if (v59AudioEl && v59ActiveKind) {
+              v59AudioEl.play().catch(function() {});
+            }
+            if (typeof activeTask !== 'undefined' && activeTask && typeof running !== 'undefined' && !running && typeof togglePause === 'function') {
+              togglePause();
+            }
+            v59UpdateMediaSession();
+          });
+          navigator.mediaSession.setActionHandler('pause', function() {
+            if (v59AudioEl && !v59AudioEl.paused) {
+              try { v59AudioEl.pause(); } catch (e) {}
+            }
+            if (typeof activeTask !== 'undefined' && activeTask && typeof running !== 'undefined' && running && typeof togglePause === 'function') {
+              togglePause();
+            }
+            v59UpdateMediaSession();
+          });
+          navigator.mediaSession.setActionHandler('nexttrack', function() {
+            if (typeof activeTask !== 'undefined' && activeTask && typeof running !== 'undefined' && running && typeof recordLap === 'function') {
+              recordLap();
+            }
+          });
+        } catch (e) {}
+      }
+
+      function v59ClearMediaSession() {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          navigator.mediaSession.playbackState = 'none';
+          navigator.mediaSession.setActionHandler('play', null);
+          navigator.mediaSession.setActionHandler('pause', null);
+          navigator.mediaSession.setActionHandler('nexttrack', null);
+        } catch (e) {}
+      }
+
+      // Override v33StartBgm / v33StopBgm / v41SetBgmVolume cleanly
+      var _origStartBgm59 = window.v33StartBgm;
+      var _origStopBgm59 = window.v33StopBgm;
+      var _origSetVol59 = window.v41SetBgmVolume;
+
+      window.v33StopBgm = function() {
+        v59RenderGen++;
+        v59ActiveKind = null;
+        if (v59AudioEl) {
+          try { v59AudioEl.pause(); } catch (e) {}
+        }
+        v59ClearMediaSession();
+        if (typeof _origStopBgm59 === 'function') _origStopBgm59.apply(this, arguments);
+      };
+
+      window.v33StartBgm = function(kind) {
+        if (!kind || typeof V41_TRACKS === 'undefined' || !V41_TRACKS[kind]) return;
+        // Stop any prior WebAudio or HTML5 BGM cleanly
+        if (typeof _origStopBgm59 === 'function') _origStopBgm59();
+        var myGen = ++v59RenderGen;
+        v59ActiveKind = kind;
+        v33BgmActive = kind;
+
+        var el = v59EnsureAudioEl();
+        el.volume = Math.max(0, Math.min(1, (typeof v41BgmVol === 'number' ? v41BgmVol : 0.75)));
+
+        // Synchronously prime audio element inside user gesture so iOS unlocks background playback immediately
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+        v59RenderTrackWav(kind).then(function(blobUrl) {
+          if (myGen !== v59RenderGen || v22SoundPreset !== kind) return;
+          if (el.src !== blobUrl) el.src = blobUrl;
+          el.loop = true;
+          var pr = el.play();
+          if (pr && pr.then) {
+            pr.then(function() {
+              v59UpdateMediaSession();
+            }).catch(function() {
+              // Fallback to live WebAudio if autoplay blocked
+              if (typeof _origStartBgm59 === 'function') _origStartBgm59(kind);
+            });
+          } else {
+            v59UpdateMediaSession();
+          }
+        }).catch(function() {
+          if (myGen !== v59RenderGen) return;
+          if (typeof _origStartBgm59 === 'function') _origStartBgm59(kind);
+        });
+      };
+
+      window.v41SetBgmVolume = function(pct) {
+        if (typeof _origSetVol59 === 'function') _origSetVol59.apply(this, arguments);
+        if (v59AudioEl) {
+          v59AudioEl.volume = Math.max(0, Math.min(1, (Number(pct) || 0) / 100));
+        }
+      };
+
+      // Sync timer pause/resume & task switches with MediaSession + HTML5 Audio
+      if (typeof togglePause === 'function') {
+        var _origTP59 = togglePause;
+        togglePause = function() {
+          var r = _origTP59.apply(this, arguments);
+          if (v59AudioEl && v59ActiveKind) {
+            if (running) v59AudioEl.play().catch(function() {});
+            else try { v59AudioEl.pause(); } catch (e) {}
+          }
+          v59UpdateMediaSession();
+          return r;
+        };
+      }
+      if (typeof startTask === 'function') {
+        var _origST59 = startTask;
+        startTask = function() {
+          var r = _origST59.apply(this, arguments);
+          setTimeout(v59UpdateMediaSession, 120);
+          return r;
+        };
+      }
+      if (typeof v49StopAllAudio === 'function') {
+        var _origS49_59 = v49StopAllAudio;
+        v49StopAllAudio = function() {
+          v59RenderGen++;
+          v59ActiveKind = null;
+          if (v59AudioEl) { try { v59AudioEl.pause(); } catch (e) {} }
+          v59ClearMediaSession();
+          return _origS49_59.apply(this, arguments);
+        };
+      }
+
+      // Wire Settings Checkbox
+      var chk = document.getElementById('v59LockCtrlChk');
+      if (chk) {
+        chk.checked = v59LockCtrlEnabled;
+        chk.addEventListener('change', function(ev) {
+          v59LockCtrlEnabled = !!ev.target.checked;
+          try { localStorage.setItem(LS_LOCK_CTRL_KEY, v59LockCtrlEnabled ? '1' : '0'); } catch (e) {}
+          if (v59LockCtrlEnabled && v59ActiveKind) v59UpdateMediaSession();
+          else v59ClearMediaSession();
+        });
       }
     })();
   </script>
