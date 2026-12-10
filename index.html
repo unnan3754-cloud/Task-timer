@@ -2232,6 +2232,294 @@
       transform: translateY(2px) scale(0.96);
     }
 
+
+    /* ===== v45 Luxury Harmony: Cream Neo-Brutalism x Weighted Deceleration & Tactile Craft ===== */
+    :root {
+      --lux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --lux-tactile: cubic-bezier(0.22, 1.24, 0.36, 1);
+    }
+
+    /* Subtle atmospheric depth over signature sky-blue dot canvas */
+    html, body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.07), transparent 44%),
+        radial-gradient(circle at 88% 10%, rgba(180, 130, 58, 0.07), transparent 40%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+    }
+
+    /* Dual-layer Neo-Brutalist + Luxury Ambient Elevation (keeps crisp ink border & bottom shadow) */
+    .dp-card, .card, .clock-card, .close-banner, .lap-card, .v37-nap-card {
+      box-shadow:
+        var(--shadow),
+        0 14px 30px -14px rgba(15, 23, 42, 0.18),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
+    }
+    .card {
+      transition:
+        transform 0.34s var(--lux-ease),
+        box-shadow 0.34s var(--lux-ease),
+        opacity 0.28s ease;
+      animation: v45CardRise 0.44s var(--lux-ease) both;
+    }
+    @keyframes v45CardRise {
+      0% { opacity: 0; transform: translateY(12px) scale(0.986); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-2.5px);
+        box-shadow:
+          0 7px 0 var(--ink),
+          0 20px 36px -14px rgba(15, 23, 42, 0.22),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
+      }
+    }
+
+    /* Weighted luxury easing for Sliding Tab Bar, Progress Arcs & Edge-Snap Orb */
+    #slotTabs .v44-tab-slider {
+      transition:
+        transform 0.42s var(--lux-ease),
+        width 0.42s var(--lux-ease),
+        height 0.28s ease;
+      box-shadow: 0 3px 0 #0f172a, 0 8px 18px -6px rgba(15, 23, 42, 0.35);
+    }
+    #ringArc, #ghostMaskArc, .mf-ring-fg {
+      transition: stroke-dashoffset 0.58s var(--lux-ease), stroke 0.35s ease;
+    }
+    .mini-float {
+      box-shadow:
+        0 5px 0 #0f172a,
+        0 16px 34px -8px rgba(15, 23, 42, 0.28),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+    }
+    .mini-float.v43-snapping {
+      transition:
+        left 0.42s var(--lux-ease),
+        top 0.42s var(--lux-ease),
+        transform 0.26s var(--lux-ease) !important;
+    }
+
+    /* Silk light sheen sweeping across 1h progress blocks */
+    .blk-fill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.46) 50%, transparent 78%);
+      transform: translateX(-130%);
+      animation: v45SilkSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes v45SilkSweep {
+      0%, 58% { transform: translateX(-130%); }
+      100% { transform: translateX(145%); }
+    }
+
+    /* Live 4-bar Silk BGM Equalizer inside .v41-bgm-vol-row */
+    .v45-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 16px;
+      opacity: 0.28;
+      transition: opacity 0.3s ease;
+      flex-shrink: 0;
+    }
+    .v45-eq.playing { opacity: 1; }
+    .v45-eq span {
+      width: 2.5px;
+      height: 3.5px;
+      border-radius: 2px;
+      background: #2563eb;
+    }
+    .ov.dark-eye .v45-eq span { background: #60a5fa; }
+    .v45-eq.playing span:nth-child(1) { animation: v45Eq 0.92s ease-in-out infinite; }
+    .v45-eq.playing span:nth-child(2) { animation: v45Eq 0.72s ease-in-out 0.16s infinite; }
+    .v45-eq.playing span:nth-child(3) { animation: v45Eq 1.04s ease-in-out 0.30s infinite; }
+    .v45-eq.playing span:nth-child(4) { animation: v45Eq 0.80s ease-in-out 0.08s infinite; }
+    @keyframes v45Eq {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    /* Frosted Glass Backdrop on Modals & Pause Bar */
+    .v37-nap-ov, .modal, .sheet {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .v37-nap-ov.show .v37-nap-card,
+    .modal.show .modal-card,
+    .sheet.show .sheet-card {
+      animation: v45ModalReveal 0.38s var(--lux-ease) both;
+    }
+    @keyframes v45ModalReveal {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Luxury Obsidian Polish for Dark-Eye Mode */
+    .ov.dark-eye {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(96, 165, 250, 0.10), transparent 45%),
+        radial-gradient(circle at 82% 12%, rgba(226, 190, 132, 0.07), transparent 40%);
+    }
+    .ov.dark-eye .ov-sub { color: #e2be84; }
+    .ov.dark-eye .clock-card, .ov.dark-eye .lap-card {
+      background: #131d31;
+      border-color: #334155;
+      box-shadow: 0 5px 0 #020617, 0 18px 38px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Refined Toast Deceleration */
+    .v44-toast {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.36s var(--lux-ease), opacity 0.26s ease;
+    }
+
+
+    /* ===== v46 Mock-Faithful Luxury Cream Neo-Brutalist Overhaul ===== */
+    /* Rounded-square luxury watch emblem */
+    .brand-logo {
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: var(--cream);
+      box-shadow: 0 3px 0 var(--ink), 0 10px 22px -8px rgba(15, 23, 42, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Refined pill header buttons */
+    .pill-btn {
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink), 0 8px 18px -8px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.22s var(--lux-tactile), box-shadow 0.22s var(--lux-ease), background-color 0.22s ease;
+    }
+
+    /* Unified Liquid Cream Segmented Control (#slotTabs) matching the Luxury Mock */
+    #slotTabs {
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 5px;
+      gap: 4px;
+      box-shadow: 0 4px 0 var(--ink), 0 14px 28px -14px rgba(15, 23, 42, 0.18), inset 0 2px 5px rgba(15, 23, 42, 0.05);
+    }
+    #slotTabs .tab {
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 13px;
+      padding: 10px 4px;
+      color: #334155;
+      transition: color 0.24s ease, transform 0.18s var(--lux-tactile);
+    }
+    #slotTabs .tab:active { transform: scale(0.96); }
+    #slotTabs .tab.on { color: #ffffff !important; }
+    #slotTabs .tab-bdg {
+      background: rgba(15, 23, 42, 0.10);
+      color: var(--ink);
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+    #slotTabs .tab.on .tab-bdg {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    #slotTabs .v44-tab-slider {
+      border: 0;
+      border-radius: 13px;
+      background: var(--ink);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.36);
+      transition: transform 0.42s var(--lux-ease), width 0.42s var(--lux-ease), height 0.28s ease;
+    }
+
+    /* Sleek 1-Hour Silk-Emerald Progress Blocks */
+    .blk-cell {
+      height: 15px;
+      border: 2px solid var(--ink);
+      background: #f8f5dc;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .blk-fill {
+      background: linear-gradient(90deg, #22c55e 0%, #4ade80 65%, #86efac 100%);
+      border-radius: 999px;
+    }
+
+    /* Task Cards: Crisp 2.5px border, inset rounded color accent bar, luxury shadow */
+    .card {
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 17px 18px 17px 24px;
+      box-shadow: 0 4px 0 var(--ink), 0 16px 32px -14px rgba(15, 23, 42, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+    }
+    .card .subj-bar {
+      top: 12px;
+      bottom: 12px;
+      width: 5px;
+      border-right: none;
+      border-radius: 0 5px 5px 0;
+    }
+    .dp-card, .close-banner, .add-box, .clock-card, .lap-card, .v37-nap-card {
+      border-width: 2.5px;
+      box-shadow: 0 4px 0 var(--ink), 0 16px 32px -14px rgba(15, 23, 42, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.90);
+    }
+
+    /* Tactile Mock-Style Primary Task CTA (.go-wide) */
+    .go-wide {
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      padding: 15px 16px;
+      min-height: 54px;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 3.5px 0 var(--ink), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s var(--lux-tactile), box-shadow 0.18s var(--lux-tactile), filter 0.15s ease;
+    }
+    .go-wide:active, .go-wide.is-pressed {
+      transform: translateY(3.5px) scale(0.985);
+      box-shadow: 0 0 0 var(--ink) !important;
+    }
+
+    /* Precision Timer Controls & Luxury Dial Framing */
+    .clock-card {
+      border-radius: 26px;
+    }
+    .cbtn {
+      border-width: 2.5px;
+      border-radius: 15px;
+      box-shadow: 0 3.5px 0 var(--ink), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s var(--lux-tactile), box-shadow 0.18s var(--lux-tactile), background-color 0.22s ease;
+    }
+    .cbtn:active, .cbtn.is-pressed {
+      transform: translateY(3.5px) scale(0.98);
+      box-shadow: 0 0 0 var(--ink) !important;
+    }
+
+    /* Luxury Floating Circular Orb Polish */
+    .mini-float {
+      width: 86px;
+      height: 86px;
+      border: 2.5px solid #0f172a;
+      box-shadow: 0 5px 0 #0f172a, 0 18px 36px -8px rgba(15, 23, 42, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.90);
+    }
+    .mini-float-pause {
+      border-width: 2px;
+      box-shadow: 0 2.5px 0 #0f172a, 0 6px 12px rgba(15, 23, 42, 0.20);
+      transition: transform 0.18s var(--lux-tactile);
+    }
+    .mini-float-pause:active { transform: scale(0.88); }
+
+    /* Obsidian Dark-Eye Harmony for Watch Dial & Cards */
+    .ov.dark-eye .clock-card, .ov.dark-eye .lap-card {
+      border-color: #334155;
+      box-shadow: 0 4px 0 #020617, 0 18px 38px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .ov.dark-eye #v46WatchDial line { stroke: #cbd5e1; }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -2511,6 +2799,7 @@
             <circle cx="120" cy="120" r="102" fill="none" stroke="#18181b" stroke-width="18"></circle>
             <circle id="ringTrack" cx="120" cy="120" r="102" fill="none" stroke="#dbeafe" stroke-width="12"></circle>
             <circle id="ringArc" cx="120" cy="120" r="102" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-dasharray="640.88" stroke-dashoffset="0"></circle>
+            <g id="v46WatchDial"></g>
             <g id="ringTicks"></g>
             <!-- Inner shrinking dashed ghost ring -->
             <circle id="ghostTrack" cx="120" cy="120" r="84" fill="none" stroke="#e9d5ff" stroke-width="5" stroke-dasharray="6 6" opacity="0.55" style="display:none;"></circle>
@@ -2606,6 +2895,7 @@
           <button type="button" class="v22-snd-chip" id="v22SndBgm43" onclick="v22SelectSoundPreset('bgm43')">6Hz記憶定着</button>
         </div>
         <div class="v41-bgm-vol-row">
+          <span class="v45-eq" id="v45BgmEq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span>BGM音量</span>
           <input type="range" id="v41BgmVolRange" min="0" max="100" value="75" oninput="v41SetBgmVolume(this.value)">
           <span class="v41-bgm-vol-val" id="v41BgmVolVal">75%</span>
@@ -8637,39 +8927,62 @@
         }
       };
 
-      var drag = { active: false, fromZone: false, startX: 0, startY: 0, lastY: 0, startT: 0 };
+      var drag = { active: false, fromZone: false, wasAtTop: false, engaged: false, startX: 0, startY: 0, lastY: 0, startT: 0 };
       function getPt(e) {
         if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
         if (e.changedTouches && e.changedTouches.length) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
         return { x: e.clientX, y: e.clientY };
       }
+      function getRealScrollY(ov) {
+        return Math.max(
+          window.scrollY || 0,
+          document.documentElement ? (document.documentElement.scrollTop || 0) : 0,
+          document.body ? (document.body.scrollTop || 0) : 0,
+          ov ? (ov.scrollTop || 0) : 0
+        );
+      }
       function onStart(e, fromZone) {
         var ov = document.getElementById('ov');
         if (!ov || !ov.classList.contains('show')) return;
-        if (!fromZone && ov.scrollTop > 8) return;
+        // Ignore sliders, inputs, and buttons (except the top swipe handle itself)
+        if (!fromZone && e.target && e.target.closest && e.target.closest('input, textarea, select, button')) return;
+        var scY = getRealScrollY(ov);
+        // Must already be scrolled to the very top before pulling down!
+        if (!fromZone && scY > 2) return;
         var pt = getPt(e);
-        drag = { active: true, fromZone: fromZone, startX: pt.x, startY: pt.y, lastY: pt.y, startT: Date.now() };
+        drag = { active: true, fromZone: fromZone, wasAtTop: scY <= 2, engaged: false, startX: pt.x, startY: pt.y, lastY: pt.y, startT: Date.now() };
         ov.classList.remove('v39-snapping', 'v39-shrinking');
       }
       function onMove(e) {
         if (!drag.active) return;
         var ov = document.getElementById('ov');
         if (!ov) return;
+        // If page scrolled away from top, abort pull-down immediately so normal scrolling is never hijacked
+        if (!drag.wasAtTop || getRealScrollY(ov) > 2) {
+          drag.active = false;
+          ov.style.transform = '';
+          ov.style.borderRadius = '';
+          ov.style.opacity = '';
+          return;
+        }
         var pt = getPt(e);
         var dx = pt.x - drag.startX;
         var dy = pt.y - drag.startY;
         drag.lastY = pt.y;
-        if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+        // Require a clear deliberate vertical pull (> 24px deadzone) before engaging shrink preview
+        if (dy > 24 && Math.abs(dy) > Math.abs(dx) * 1.45) {
+          drag.engaged = true;
           if (e.cancelable) e.preventDefault();
-          var prog = Math.min(1, dy / 170);
-          var sc = 1 - prog * 0.16;
-          var ty = dy * 0.55;
-          var rad = Math.round(prog * 34);
+          var effDy = dy - 24;
+          var prog = Math.min(1, effDy / 150);
+          var sc = 1 - prog * 0.14;
+          var ty = effDy * 0.48;
+          var rad = Math.round(prog * 32);
           ov.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
           ov.style.borderRadius = rad + 'px';
-          ov.style.opacity = (1 - prog * 0.25).toFixed(3);
+          ov.style.opacity = (1 - prog * 0.22).toFixed(3);
           var lbl = document.getElementById('v39SwipeLbl');
-          if (lbl) lbl.textContent = prog >= 0.45 ? '離すと丸いタイマーになります ⌄' : '下にスライドして丸く縮小 ⌄';
+          if (lbl) lbl.textContent = dy >= 125 ? '離すと丸いタイマーになります ⌄' : 'さらに下に引いて丸く縮小 ⌄';
         }
       }
       function onEnd() {
@@ -8678,8 +8991,8 @@
         var dy = drag.lastY - drag.startY;
         var dt = Math.max(1, Date.now() - drag.startT);
         var vel = dy / dt;
-        var shouldMin = (dy >= 72) || (dy >= 35 && vel > 0.45);
-        var wasTapOnZone = drag.fromZone && Math.abs(dy) < 10 && dt < 300;
+        var shouldMin = drag.engaged && drag.wasAtTop && ((dy >= 125) || (dy >= 92 && vel > 0.85));
+        var wasTapOnZone = drag.fromZone && Math.abs(dy) < 10 && dt < 280;
         drag.active = false;
         var lbl = document.getElementById('v39SwipeLbl');
         if (lbl) lbl.textContent = '下にスライドして丸く縮小 ⌄';
@@ -9086,6 +9399,65 @@
           if (typeof toggleDarkEye === 'function') toggleDarkEye();
         }
       });
+    })();
+
+
+    // ===== v45 Luxury Equalizer Sync =====
+    (function initV45LuxurySync() {
+      function v45SyncEq() {
+        var eq = document.getElementById('v45BgmEq');
+        if (!eq) return;
+        var active = (typeof v33BgmActive !== 'undefined' && !!v33BgmActive) || (typeof v22AudioOn !== 'undefined' && !!v22AudioOn);
+        eq.classList.toggle('playing', active);
+      }
+      if (typeof v22SelectSoundPreset === 'function') {
+        var _origSelV45 = v22SelectSoundPreset;
+        v22SelectSoundPreset = function(k) {
+          var r = _origSelV45.apply(this, arguments);
+          setTimeout(v45SyncEq, 30);
+          return r;
+        };
+      }
+      if (typeof v33StopBgm === 'function') {
+        var _origStopV45 = v33StopBgm;
+        v33StopBgm = function() {
+          var r = _origStopV45.apply(this, arguments);
+          v45SyncEq();
+          return r;
+        };
+      }
+      if (typeof v33StartBgm === 'function') {
+        var _origStartV45 = v33StartBgm;
+        v33StartBgm = function() {
+          var r = _origStartV45.apply(this, arguments);
+          setTimeout(v45SyncEq, 40);
+          return r;
+        };
+      }
+      v45SyncEq();
+    })();
+
+
+    // ===== v46 60-Tick Luxury Chronometer Watch Dial =====
+    (function initV46WatchDial() {
+      var g = document.getElementById('v46WatchDial');
+      if (!g || g.childNodes.length) return;
+      for (var i = 0; i < 60; i++) {
+        var major = (i % 5 === 0);
+        var ang = (i * 6) * Math.PI / 180;
+        var r1 = major ? 112.5 : 114.2;
+        var r2 = major ? 118.8 : 118.2;
+        var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        ln.setAttribute('x1', (120 + r1 * Math.cos(ang)).toFixed(1));
+        ln.setAttribute('y1', (120 + r1 * Math.sin(ang)).toFixed(1));
+        ln.setAttribute('x2', (120 + r2 * Math.cos(ang)).toFixed(1));
+        ln.setAttribute('y2', (120 + r2 * Math.sin(ang)).toFixed(1));
+        ln.setAttribute('stroke', '#0f172a');
+        ln.setAttribute('stroke-width', major ? '1.8' : '1.0');
+        ln.setAttribute('stroke-linecap', 'round');
+        ln.setAttribute('opacity', major ? '0.42' : '0.18');
+        g.appendChild(ln);
+      }
     })();
 
   </script>
