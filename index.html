@@ -1832,7 +1832,15 @@
     }
 
     /* Progress bar polish & gentle sheen */
-    .blk-fill, .cb-bar {
+    .blk-fill {
+      transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow: hidden;
+    }
+    .cb-bar {
       transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
       position: relative;
       overflow: hidden;
@@ -2415,25 +2423,30 @@
       box-shadow: none !important;
       border-radius: 13px;
       padding: 10px 4px;
-      color: #334155;
+      color: #64748b !important;
+      font-weight: 800;
       transition: color 0.24s ease, transform 0.18s var(--lux-tactile);
     }
     #slotTabs .tab:active { transform: scale(0.96); }
-    #slotTabs .tab.on { color: #ffffff !important; }
+    #slotTabs .tab.on {
+      color: #0f172a !important;
+      font-weight: 900;
+    }
     #slotTabs .tab-bdg {
-      background: rgba(15, 23, 42, 0.10);
-      color: var(--ink);
+      background: rgba(15, 23, 42, 0.08);
+      color: #475569;
       transition: background-color 0.24s ease, color 0.24s ease;
     }
     #slotTabs .tab.on .tab-bdg {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      background: #fde047;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
     }
     #slotTabs .v44-tab-slider {
-      border: 0;
+      border: 2.5px solid #0f172a;
       border-radius: 13px;
-      background: var(--ink);
-      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.36);
+      background: #ffffff;
+      box-shadow: 0 2.5px 0 #0f172a, 0 6px 14px -4px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       transition: transform 0.42s var(--lux-ease), width 0.42s var(--lux-ease), height 0.28s ease;
     }
 
@@ -2519,6 +2532,78 @@
       box-shadow: 0 4px 0 #020617, 0 18px 38px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .ov.dark-eye #v46WatchDial line { stroke: #cbd5e1; }
+
+  
+    /* ===== v49 Global 1-Tap Audio Stop Pill ===== */
+    .v49-audio-pill {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate3d(-50%, -20px, 0) scale(0.94);
+      z-index: 9500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fefce8;
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.34), 3px 3px 0 #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .v49-audio-pill.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+    .v49-audio-pill:active {
+      transform: translate3d(-50%, 1px, 0) scale(0.96);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+    .v49-audio-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .v49-audio-eq i {
+      display: block;
+      width: 2.5px;
+      border-radius: 2px;
+      background: #0f172a;
+      animation: v49EqPulse 0.9s ease-in-out infinite alternate;
+    }
+    .v49-audio-eq i:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .v49-audio-eq i:nth-child(2) { height: 11px; animation-delay: 0.22s; }
+    .v49-audio-eq i:nth-child(3) { height: 7px; animation-delay: 0.44s; }
+    @keyframes v49EqPulse {
+      from { transform: scaleY(0.35); }
+      to { transform: scaleY(1); }
+    }
+    .v49-audio-stop-tag {
+      background: #0f172a;
+      color: #fde047;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    body.dark-eye .v49-audio-pill {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #64748b;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55), 3px 3px 0 #020617;
+    }
+    body.dark-eye .v49-audio-eq i { background: #fde047; }
+    body.dark-eye .v49-audio-stop-tag { background: #fde047; color: #0f172a; }
 
   </style>
 </head>
@@ -5058,6 +5143,15 @@
     function closeTimer() {
       if (activeTask && !activeTask.isBreak && totalSec > 0) saveCurrentState();
       running = false; clearInterval(tick); clearInterval(plAutoTimer); relWake(); stopAmbientAudio();
+      if (typeof v22SoundPreset !== 'undefined' && v22SoundPreset !== 'off') {
+        v22SoundPreset = 'off';
+        ['Off','K02','Bgm01','Bgm09','Bgm27','Bgm38','Bgm39','Bgm42','Bgm43'].forEach(function(nm) {
+          var b = document.getElementById('v22Snd' + nm);
+          if (b) b.className = 'v22-snd-chip' + (nm === 'Off' ? ' off-on' : '');
+        });
+        var bgmBadge = document.getElementById('v43BgmBadge');
+        if (bgmBadge) { bgmBadge.textContent = ''; bgmBadge.classList.remove('show'); }
+      }
       playlistActive = false; padOpen = false; hardLocked = false; splitPanelOpen = false;
       document.getElementById('padOv').classList.remove('show');
       document.getElementById('lockOv').classList.remove('show');
@@ -6102,13 +6196,15 @@
       if (!c || v34StateHooked) return;
       v34StateHooked = true;
       c.onstatechange = function() {
-        if ((c.state === 'suspended' || c.state === 'interrupted') && v22SoundPreset !== 'off' && running) {
+        var playing = !!v33BgmActive || !!v22AudioOn;
+        if ((c.state === 'suspended' || c.state === 'interrupted') && v22SoundPreset !== 'off' && running && playing) {
           v33UnlockIosRoute();
           try { c.resume(); } catch (e) {}
         }
       };
       document.addEventListener('visibilitychange', function() {
-        if (!document.hidden && v22SoundPreset !== 'off' && running) {
+        var playing = !!v33BgmActive || !!v22AudioOn;
+        if (!document.hidden && v22SoundPreset !== 'off' && running && playing) {
           v33UnlockIosRoute();
           try { if (v22Ctx && v22Ctx.state !== 'running') v22Ctx.resume(); } catch (e) {}
         }
@@ -6192,7 +6288,10 @@
       return !!V41_TRACKS[k];
     }
 
+    var v49BgmLaunchGen = 0;
+
     function v33StopBgm() {
+      v49BgmLaunchGen++;
       v33BgmActive = null;
       v41BgmMasterGain = null;
       v33BgmTimers.forEach(function(t) { clearInterval(t); clearTimeout(t); });
@@ -6202,6 +6301,8 @@
         try { if (n.disconnect) n.disconnect(); } catch (e) {}
       });
       v33BgmNodes = [];
+      var napPlaying = (typeof v37 !== 'undefined' && v37.napRunning && v37.napBgm !== 'off' && !!v37.napGain);
+      if (!napPlaying && !v22AudioOn) v34ReleaseIosRoute();
     }
 
     function v33StartBgm(kind) {
@@ -6210,6 +6311,7 @@
         if (!tr) return;
         if (v33BgmActive === kind && v33BgmTimers.length) return;
         v33StopBgm();
+        var myGen = ++v49BgmLaunchGen;
         v33UnlockIosRoute();
         unlockAudio();
         v22Ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -6217,7 +6319,7 @@
         v34AttachResumeHooks(v22Ctx);
 
         var launch = function() {
-          if (v22SoundPreset !== kind) return;
+          if (myGen !== v49BgmLaunchGen || v22SoundPreset !== kind) return;
           v33BgmActive = kind;
           var c = v22Ctx;
 
@@ -6364,7 +6466,7 @@
           var step = 0;
 
           var tick = function() {
-            if (!v22Ctx || v33BgmActive !== kind) return;
+            if (!v22Ctx || myGen !== v49BgmLaunchGen || v33BgmActive !== kind) return;
             if (v22Ctx.state !== 'running') { try { v22Ctx.resume(); } catch (e) {} }
             var rubato = kind === 'k02' ? (Math.random() * 0.014) : 0;
             var now = c.currentTime + 0.02 + rubato;
@@ -6461,6 +6563,9 @@
       });
     }
     function v22SelectSoundPreset(k) {
+      if (k !== 'off' && v22SoundPreset === k && v33BgmActive === k) {
+        k = 'off';
+      }
       v22SoundPreset = k;
       ['Off','K02','Bgm01','Bgm09','Bgm27','Bgm38','Bgm39','Bgm42','Bgm43'].forEach(function(nm) {
         var b = document.getElementById('v22Snd' + nm);
@@ -8459,7 +8564,7 @@
         v38SyncNapTick();
         if (v37.napRunning) {
           if (typeof reqWake === 'function') { try { reqWake(); } catch (e) {} }
-          if (v37.napBgm !== 'off') {
+          if (v37.napBgm !== 'off' && v37.napGain) {
             if (typeof v33UnlockIosRoute === 'function') { try { v33UnlockIosRoute(); } catch (e) {} }
             try { if (v37.napCtx && v37.napCtx.state !== 'running') v37.napCtx.resume(); } catch (e) {}
           }
@@ -9239,36 +9344,54 @@
         toastTimer = setTimeout(function() { toastEl.classList.remove('show'); }, ms || 1550);
       };
 
-      // 2. Sliding Spring Tab Indicator on #slotTabs
+      // 2. Sliding Spring Tab Indicator on #slotTabs (survives innerHTML re-renders & glides from previous tab)
       var slotNav = document.getElementById('slotTabs');
       var slider = null;
-      function v44SyncTabSlider() {
+      var lastRect = null;
+      function v44SyncTabSlider(animateFromLast) {
+        slotNav = document.getElementById('slotTabs');
         if (!slotNav) return;
         var activeTab = slotNav.querySelector('.tab.on');
         if (!activeTab) return;
-        if (!slider) {
-          slider = document.createElement('div');
-          slider.className = 'v44-tab-slider';
+        var needReinsert = !slider || !slotNav.contains(slider);
+        if (needReinsert) {
+          if (!slider) {
+            slider = document.createElement('div');
+            slider.className = 'v44-tab-slider';
+          }
+          if (animateFromLast && lastRect) {
+            slider.style.transition = 'none';
+            slider.style.width = lastRect.w + 'px';
+            slider.style.height = lastRect.h + 'px';
+            slider.style.transform = 'translate3d(' + lastRect.x + 'px,' + lastRect.y + 'px,0)';
+          }
           slotNav.insertBefore(slider, slotNav.firstChild);
           slotNav.classList.add('v44-has-slider');
+          if (animateFromLast && lastRect) {
+            void slider.offsetWidth;
+            slider.style.transition = '';
+          }
         }
-        slider.style.width = activeTab.offsetWidth + 'px';
-        slider.style.height = activeTab.offsetHeight + 'px';
-        slider.style.transform = 'translate3d(' + activeTab.offsetLeft + 'px,' + activeTab.offsetTop + 'px,0)';
+        var nx = activeTab.offsetLeft, ny = activeTab.offsetTop;
+        var nw = activeTab.offsetWidth, nh = activeTab.offsetHeight;
+        slider.style.width = nw + 'px';
+        slider.style.height = nh + 'px';
+        slider.style.transform = 'translate3d(' + nx + 'px,' + ny + 'px,0)';
+        lastRect = { x: nx, y: ny, w: nw, h: nh };
+      }
+      if (typeof renderSlotTabs === 'function') {
+        var _origRenderSlotTabsV44 = renderSlotTabs;
+        renderSlotTabs = function() {
+          var r = _origRenderSlotTabsV44.apply(this, arguments);
+          v44SyncTabSlider(true);
+          return r;
+        };
       }
       if (typeof selectSlot === 'function') {
         var _origSelectSlotV44 = selectSlot;
         selectSlot = function() {
           var r = _origSelectSlotV44.apply(this, arguments);
-          requestAnimationFrame(v44SyncTabSlider);
-          return r;
-        };
-      }
-      if (typeof render === 'function') {
-        var _origRenderV44 = render;
-        render = function() {
-          var r = _origRenderV44.apply(this, arguments);
-          requestAnimationFrame(v44SyncTabSlider);
+          v44SyncTabSlider(true);
           return r;
         };
       }
@@ -9458,6 +9581,97 @@
         ln.setAttribute('opacity', major ? '0.42' : '0.18');
         g.appendChild(ln);
       }
+    })();
+
+  
+
+    // ===== v49 Global Audio Guard & 1-Tap Stop Pill =====
+    (function initV49AudioGuard() {
+      var pill = document.createElement('button');
+      pill.type = 'button';
+      pill.id = 'v49AudioStopPill';
+      pill.className = 'v49-audio-pill';
+      pill.setAttribute('aria-label', '再生中のBGM・音声をすべて停止');
+      pill.innerHTML = '<span class="v49-audio-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="v49AudioPillText">BGM再生中</span><span class="v49-audio-stop-tag">停止</span>';
+      document.body.appendChild(pill);
+
+      function v49GetActiveAudioLabel() {
+        var studyOn = (typeof v33BgmActive !== 'undefined' && !!v33BgmActive) || (typeof v22AudioOn !== 'undefined' && !!v22AudioOn);
+        var napOn = (typeof v37 !== 'undefined' && !!v37.napGain);
+        var asmrOn = (typeof v35State !== 'undefined' && !!v35State.asmrOn);
+        var ovOpen = !!(document.getElementById('ov') && document.getElementById('ov').classList.contains('show'));
+        if (napOn) return '仮眠BGM再生中';
+        if (asmrOn) return '鉛筆ASMR再生中';
+        if (studyOn && !ovOpen) return 'BGM再生中';
+        return '';
+      }
+
+      window.v49SyncAudioPill = function() {
+        var label = v49GetActiveAudioLabel();
+        var txt = document.getElementById('v49AudioPillText');
+        if (label) {
+          if (txt) txt.textContent = label;
+          pill.classList.add('show');
+        } else {
+          pill.classList.remove('show');
+        }
+        var eq = document.getElementById('v45BgmEq');
+        if (eq) {
+          var anyMain = (typeof v33BgmActive !== 'undefined' && !!v33BgmActive) || (typeof v22AudioOn !== 'undefined' && !!v22AudioOn);
+          eq.classList.toggle('playing', anyMain);
+        }
+      };
+
+      window.v49StopAllAudio = function() {
+        try {
+          if (typeof v49BgmLaunchGen !== 'undefined') v49BgmLaunchGen++;
+          if (typeof v22SoundPreset !== 'undefined') v22SoundPreset = 'off';
+          ['Off','K02','Bgm01','Bgm09','Bgm27','Bgm38','Bgm39','Bgm42','Bgm43'].forEach(function(nm) {
+            var b = document.getElementById('v22Snd' + nm);
+            if (b) b.className = 'v22-snd-chip' + (nm === 'Off' ? ' off-on' : '');
+          });
+          var bgmBadge = document.getElementById('v43BgmBadge');
+          if (bgmBadge) { bgmBadge.textContent = ''; bgmBadge.classList.remove('show'); }
+          if (typeof noiseMode !== 'undefined') noiseMode = 'off';
+          if (typeof stopAmbientAudio === 'function') stopAmbientAudio();
+          if (typeof v22StopAudio === 'function') v22StopAudio();
+          if (typeof v37StopNapBgm === 'function') {
+            v37StopNapBgm();
+            if (typeof v37 !== 'undefined') {
+              v37.napBgm = 'off';
+              document.querySelectorAll('#v37NapBgmRow .v37-nap-pill').forEach(function(b) {
+                b.classList.toggle('on', b.getAttribute('data-nb') === 'off');
+              });
+              if (v37.napRunning && typeof v38SaveNapState === 'function') v38SaveNapState();
+            }
+          }
+          if (typeof v35State !== 'undefined' && v35State.asmrOn && typeof toggleV35PencilAsmr === 'function') {
+            toggleV35PencilAsmr();
+          }
+          if (typeof v34ReleaseIosRoute === 'function') v34ReleaseIosRoute();
+        } catch (e) {}
+        window.v49SyncAudioPill();
+        if (typeof window.v44Toast === 'function') window.v44Toast('すべてのBGM・音声を停止しました', 1400);
+      };
+
+      pill.addEventListener('click', function() {
+        window.v49StopAllAudio();
+      });
+
+      ['v22SelectSoundPreset','v33StartBgm','v33StopBgm','v37StartNapBgm','v37StopNapBgm','toggleV35PencilAsmr','closeTimer','minimizeTimer','reopenRunningTimer','togglePause'].forEach(function(fnName) {
+        if (typeof window[fnName] === 'function') {
+          var _orig = window[fnName];
+          window[fnName] = function() {
+            var res = _orig.apply(this, arguments);
+            setTimeout(window.v49SyncAudioPill, 60);
+            return res;
+          };
+        }
+      });
+
+      // Lightweight state watcher so async resume / nap restore always reflects accurately
+      setInterval(window.v49SyncAudioPill, 1200);
+      window.v49SyncAudioPill();
     })();
 
   </script>
