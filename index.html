@@ -3148,15 +3148,15 @@
     .v54-carry-row:last-child { border-bottom: none; }
 
   
-    /* ===== v55 iPhone Landscape Timer Anti-Clipping Fix ===== */
+    /* ===== v58 iPhone Landscape Timer: Full-Size Ring + Zero Clipping ===== */
     @media (orientation: landscape) and (max-height: 540px) and (min-width: 520px) {
       .ov.show {
         height: 100dvh !important;
         max-height: 100dvh !important;
         padding:
-          calc(6px + env(safe-area-inset-top, 0px))
+          calc(4px + env(safe-area-inset-top, 0px))
           calc(14px + env(safe-area-inset-right, 0px))
-          calc(6px + env(safe-area-inset-bottom, 0px))
+          calc(4px + env(safe-area-inset-bottom, 0px))
           calc(14px + env(safe-area-inset-left, 0px)) !important;
         overflow: hidden !important;
       }
@@ -3165,9 +3165,13 @@
         gap: 4px !important;
         overflow: hidden !important;
       }
-      .ov-top {
+      /* Hide redundant pull bar & quote in tight landscape so full height goes to the big timer ring */
+      .v39-swipe-down-zone,
+      .quote-pill,
+      .clock-mode-hint { display: none !important; }
+      .ov-top-row {
         margin-bottom: 2px !important;
-        padding: 2px 0 !important;
+        padding: 0 !important;
         min-height: 0 !important;
         flex-shrink: 0 !important;
       }
@@ -3182,21 +3186,21 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
         display: grid !important;
-        grid-template-columns: minmax(210px, 40%) 1fr !important;
-        gap: 10px !important;
+        grid-template-columns: minmax(250px, 44%) 1fr !important;
+        gap: 12px !important;
         align-items: stretch !important;
         overflow: hidden !important;
       }
       .tm-col-left {
         display: flex !important;
         flex-direction: column !important;
-        justify-content: flex-start !important;
+        justify-content: safe center !important;
         align-items: center !important;
         min-height: 0 !important;
         height: 100% !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
-        padding: 2px 2px 14px !important;
+        padding: 2px 2px 6px !important;
         gap: 4px !important;
         margin-bottom: 0 !important;
       }
@@ -3205,7 +3209,7 @@
         height: 100% !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
-        padding: 2px 4px 20px 0 !important;
+        padding: 2px 4px 18px 0 !important;
       }
       .clock-card {
         width: 100% !important;
@@ -3213,20 +3217,20 @@
         margin-bottom: 0 !important;
         flex: 0 0 auto !important;
       }
+      /* Keep ring & digits LARGE and bold while fitting safely inside 100dvh */
       .ring-box {
-        width: min(168px, 42dvh) !important;
-        height: min(168px, 42dvh) !important;
+        width: min(232px, 64dvh) !important;
+        height: min(232px, 64dvh) !important;
         margin: 0 auto !important;
       }
       .digits {
-        font-size: clamp(26px, 8.2dvh, 40px) !important;
-        line-height: 1.05 !important;
+        font-size: clamp(36px, 12dvh, 52px) !important;
+        line-height: 1.04 !important;
       }
-      .clock-sub { font-size: 10px !important; margin-top: 2px !important; }
-      .clock-mode-hint { display: none !important; }
-      .mode-switch-pill { margin-top: 3px !important; padding: 2px 9px !important; font-size: 10px !important; }
-      .adj-row { margin-top: 4px !important; gap: 4px !important; }
-      .adj-btn { padding: 4px 7px !important; font-size: 10.5px !important; }
+      .clock-sub { font-size: 11px !important; margin-top: 2px !important; }
+      .mode-switch-pill { margin-top: 4px !important; padding: 2px 10px !important; font-size: 10.5px !important; }
+      .adj-row { margin-top: 4px !important; gap: 5px !important; }
+      .adj-btn { padding: 4px 8px !important; font-size: 11px !important; }
       .step-chips-bar { margin-bottom: 4px !important; gap: 4px !important; }
       .ctrl-row { gap: 6px !important; margin-bottom: 6px !important; }
       .cbtn { padding: 9px 10px !important; font-size: 12.5px !important; }
