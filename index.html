@@ -7991,8 +7991,12 @@
 
     function v35BuildDaily100(dStr, nowMin, myMin, botMin) {
       var seedBase = (typeof hashDateSeed === 'function') ? hashDateSeed(dStr + '_v35_cohort') : 20261209;
-      var prog = Math.max(0.03, Math.min(1, (nowMin - 320) / (1290 - 320)));
-      var types = ['朝型・国立医志望', '放課後型・現役生', 'バランス型・地方医', '夜スパート型', 'ストイック型'];
+      var dtObj = new Date(String(dStr || '').replace(/-/g, '/') + ' 12:00:00');
+      var dow = isNaN(dtObj.getTime()) ? (new Date()).getDay() : dtObj.getDay();
+      var isWeekend = (dow === 0 || dow === 6);
+      var topTypes = ['浪人・東北大医志望', '浪人・旧帝医トップ', '浪人・ストイック型', '高卒・国公立医'];
+      var midTypes = ['現役・国立医志望', '現役・放課後スパート', '現役・朝型バランス', '現役・地方医志望'];
+      var lowTypes = ['現役・追い上げ中', '現役・部活引退組', '現役・夜集中型'];
       var list = [
         { id: 'me', name: 'あなた', min: myMin, isMe: true, isRival: false },
         { id: 'rv', name: '東北大医・固定ライバル', min: botMin, isMe: false, isRival: true }
@@ -8001,10 +8005,33 @@
         var r1 = Math.abs(Math.sin((seedBase + i * 17) * 12.9898) * 43758.5453) % 1;
         var r2 = Math.abs(Math.sin((seedBase + i * 31) * 78.233) * 43758.5453) % 1;
         var r3 = Math.abs(Math.sin((seedBase + i * 53) * 39.425) * 43758.5453) % 1;
-        var fullDay = 330 + Math.round(r1 * 270 + (r2 - 0.5) * 40);
-        var exp = 0.72 + r3 * 0.65;
-        var cur = nowMin <= 360 ? Math.round(r1 * 28) : Math.round(fullDay * Math.pow(prog, exp));
-        list.push({ id: 'p' + i, name: '受験生 #' + ('0' + i).slice(-2) + ' (' + types[i % types.length] + ')', min: cur, isMe: false, isRival: false });
+        var cur = 0;
+        var typeLbl = '';
+        if (i <= 30) {
+          // 上位30人: 浪人・国立医トップ層（平日も9.0〜11.5時間の高い壁）
+          var fullTop = 540 + Math.round(r1 * 150 + (r2 - 0.5) * 20);
+          var progTop = Math.max(0.02, Math.min(1, (nowMin - 330) / (1290 - 330)));
+          var expTop = 0.85 + r3 * 0.35;
+          cur = nowMin <= 360 ? Math.round(r1 * 25) : Math.round(fullTop * Math.pow(progTop, expTop));
+          typeLbl = topTypes[i % topTypes.length];
+        } else if (isWeekend) {
+          var fullWk = (i <= 70 ? 440 : 300) + Math.round(r1 * (i <= 70 ? 150 : 140) + (r2 - 0.5) * 24);
+          var progWk = Math.max(0.02, Math.min(1, (nowMin - 360) / (1290 - 360)));
+          var expWk = 0.85 + r3 * 0.45;
+          cur = nowMin <= 390 ? Math.round(r1 * 20) : Math.round(fullWk * Math.pow(progWk, expWk));
+          typeLbl = i <= 70 ? midTypes[i % midTypes.length] : lowTypes[i % lowTypes.length];
+        } else {
+          // 平日・現役生層: 朝(6:00-8:30)＋学校スキマ(8:30-15:30)＋放課後マナビス帯スパート(15:30-21:30)
+          var morn = (i <= 70 ? 25 : 10) + Math.round(r1 * (i <= 70 ? 45 : 28));
+          var school = (i <= 70 ? 45 : 20) + Math.round(r2 * (i <= 70 ? 70 : 45));
+          var after = (i <= 70 ? 220 : 140) + Math.round(r3 * (i <= 70 ? 105 : 85));
+          var pM = Math.max(0, Math.min(1, (nowMin - 360) / (510 - 360)));
+          var pS = Math.max(0, Math.min(1, (nowMin - 510) / (930 - 510)));
+          var pA = Math.max(0, Math.min(1, (nowMin - 930) / (1290 - 930)));
+          cur = Math.round(morn * pM + school * pS + after * Math.pow(pA, 0.95));
+          typeLbl = i <= 70 ? midTypes[i % midTypes.length] : lowTypes[i % lowTypes.length];
+        }
+        list.push({ id: 'p' + i, name: '受験生 #' + ('0' + i).slice(-2) + ' (' + typeLbl + ')', min: cur, isMe: false, isRival: false });
       }
       list.sort(function(a, b) {
         if (b.min !== a.min) return b.min - a.min;
@@ -8039,9 +8066,12 @@
         var r1 = Math.abs(Math.sin((seedBase + i * 19) * 12.9898) * 43758.5453) % 1;
         var r2 = Math.abs(Math.sin((seedBase + i * 41) * 78.233) * 43758.5453) % 1;
         var r3 = Math.abs(Math.sin((seedBase + i * 67) * 39.425) * 43758.5453) % 1;
-        var h = 38 + r1 * 32, b = 55 + r2 * 42, d = 40 + r3 * 55;
+        var h = i <= 30 ? (58 + r1 * 18) : (i <= 70 ? (40 + r1 * 18) : (26 + r1 * 14));
+        var b = i <= 30 ? (78 + r2 * 20) : (55 + r2 * 40);
+        var d = i <= 30 ? (68 + r3 * 28) : (40 + r3 * 50);
         var sc = Math.round((Math.min(60, (h / 70) * 60) + (b / 100) * 25 + (d / 100) * 15) * 10) / 10;
-        list.push({ id: 'w' + i, name: '受験生 #' + ('0' + i).slice(-2) + ' (' + types[i % types.length] + ')', score: sc, hrs: Math.round(h * 10) / 10, db: Math.round(d), isMe: false, isRival: false });
+        var wType = i <= 30 ? '浪人・国立医上位' : types[i % types.length];
+        list.push({ id: 'w' + i, name: '受験生 #' + ('0' + i).slice(-2) + ' (' + wType + ')', score: sc, hrs: Math.round(h * 10) / 10, db: Math.round(d), isMe: false, isRival: false });
       }
       list.sort(function(a, b) {
         if (b.score !== a.score) return b.score - a.score;
