@@ -1732,13 +1732,18 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .mini-float.is-running .mini-float-pause { background: #2563eb; color: #ffffff; }
-    .ov { transform-origin: bottom right; will-change: transform, opacity, border-radius; }
-    .ov.v39-snapping { transition: transform .26s cubic-bezier(.22, 1, .36, 1), opacity .24s ease, border-radius .24s ease; }
+    .ov { transform-origin: 86% 88%; will-change: transform, opacity; }
+    .ov.v39-snapping { transition: transform .18s cubic-bezier(.22, 1, .36, 1), opacity .16s ease; }
     .ov.v39-shrinking {
-      transition: transform .26s cubic-bezier(.4, 0, .2, 1), opacity .22s ease, border-radius .22s ease;
-      transform: translate3d(38%, 38%, 0) scale(0.14) !important;
-      border-radius: 50% !important; opacity: 0 !important; pointer-events: none;
+      transition: transform .15s cubic-bezier(.22, 1, .36, 1), opacity .13s ease;
+      transform: translate3d(26%, 32%, 0) scale(0.22) !important;
+      opacity: 0 !important; pointer-events: none;
     }
+    @keyframes v57OvExpand {
+      0% { transform: translate3d(14%, 18%, 0) scale(0.86); opacity: 0; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+    .ov.v57-expanding { animation: v57OvExpand .17s cubic-bezier(.22, 1, .36, 1) forwards; }
     .v39-swipe-down-zone {
       margin: -6px auto 2px; width: 100%; max-width: 280px;
       display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 14px;
@@ -1756,7 +1761,7 @@
       70% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .mini-float.v39-pop { animation: mfPopIn .3s cubic-bezier(.22, 1, .36, 1) forwards; }
+    .mini-float.v39-pop { animation: mfPopIn .17s cubic-bezier(.22, 1, .36, 1) forwards; }
 
 
     /* ===== v42 Visual Craft, Micro-Interactions & Spring Motion ===== */
@@ -2829,33 +2834,17 @@
     }
 
   
-    /* ===== v53 Single Timeline (Smooth FLIP Drag + Settings Switch + Task2 Carryover) ===== */
-    .v53-set-box {
+    /* ===== v54 Single Timeline — Native-Feel Mobile & Desktop UX ===== */
+    .v54-set-box {
       background: #fefce8;
       border: 2px solid #0f172a;
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
     }
-    .v53-set-lbl {
-      font-size: 12px;
-      font-weight: 900;
-      color: #0f172a;
-      margin-bottom: 7px;
-    }
-    .v53-set-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: #475569;
-      line-height: 1.4;
-      margin-top: 7px;
-    }
-    .v53-seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .v53-seg-btn {
+    .v54-set-lbl { font-size: 12px; font-weight: 900; color: #0f172a; margin-bottom: 7px; }
+    .v54-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .v54-seg-btn {
       padding: 9px 10px;
       border-radius: 11px;
       background: #ffffff;
@@ -2866,154 +2855,113 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .v53-seg-btn.on {
-      background: #0f172a;
-      color: #fde047;
-      box-shadow: none;
+    .v54-seg-btn.on { background: #0f172a; color: #fde047; box-shadow: none; }
+    .v54-set-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed #cbd5e1;
     }
-    .v53-set-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1.5px dashed #cbd5e1;
+    .v54-pill-grp { display: flex; gap: 5px; flex-wrap: wrap; }
+    .v54-pill {
+      padding: 4px 9px; border-radius: 999px; background: #ffffff; color: #0f172a;
+      border: 1.5px solid #0f172a; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .v53-pill-grp { display: flex; gap: 5px; flex-wrap: wrap; }
-    .v53-pill {
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #0f172a;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .v53-pill.on { background: #0f172a; color: #fde047; }
-    body.dark-eye .v53-pill { background: #0f172a; color: #e2e8f0; border-color: #64748b; }
-    body.dark-eye .v53-pill.on { background: #fde047; color: #0f172a; border-color: #fde047; }
+    .v54-pill.on { background: #0f172a; color: #fde047; }
 
-    /* Clean decluttering when Timeline mode is active */
-    body.v53-mode-timeline #taskList,
-    body.v53-mode-timeline #slotTabs { display: none !important; }
+    body.v54-mode-timeline #taskList,
+    body.v54-mode-timeline #slotTabs { display: none !important; }
 
-    .v53-mode-chip {
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: #fde047;
-      color: #0f172a;
-      border: 2px solid #0f172a;
-      box-shadow: 2px 2px 0 #0f172a;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
+    .v54-mode-chip {
+      padding: 6px 10px; border-radius: 10px; background: #fde047; color: #0f172a;
+      border: 2px solid #0f172a; box-shadow: 2px 2px 0 #0f172a;
+      font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
     }
-    .v53-mode-chip:active { transform: translate(1px, 1px); box-shadow: none; }
-    body.dark-eye .v53-mode-chip { background: #facc15; color: #0f172a; border-color: #fde047; }
+    .v54-mode-chip:active { transform: translate(1px, 1px); box-shadow: none; }
 
-    /* Timeline Surface: natural page scroll on mobile, clean flex scroll on desktop/iPad */
-    .v53-tl-wrap {
+    .v54-tl-wrap {
       display: none;
-      margin-top: 10px;
+      margin-top: 8px;
       background: #fefce8;
       border: 2.5px solid #0f172a;
       border-radius: 20px;
       box-shadow: 4px 4px 0 #0f172a;
-      padding: 0 14px 28px;
+      padding: 0 12px 24px;
       position: relative;
     }
-    body.v53-mode-timeline .v53-tl-wrap { display: block; }
+    body.v54-mode-timeline .v54-tl-wrap { display: block; }
     @media (min-width: 900px) {
-      .v53-tl-wrap {
+      .v54-tl-wrap {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
     }
-    body.dark-eye .v53-tl-wrap {
-      background: #1e293b;
-      border-color: #64748b;
-      box-shadow: 4px 4px 0 #020617;
-      color: #f8fafc;
-    }
+    body.dark-eye .v54-tl-wrap { background: #1e293b; border-color: #64748b; box-shadow: 4px 4px 0 #020617; color: #f8fafc; }
 
-    /* Sticky Summary Header inside Timeline */
-    .v53-tl-sticky {
+    /* Ultra-Compact Single Sticky Header (maximizes visible tasks!) */
+    .v54-tl-sticky {
       position: sticky;
       top: 0;
-      z-index: 12;
+      z-index: 15;
       background: #fefce8;
-      padding: 14px 0 10px;
-      border-bottom: 1.5px solid rgba(15, 23, 42, .1);
-      margin-bottom: 12px;
-    }
-    body.dark-eye .v53-tl-sticky { background: #1e293b; border-bottom-color: rgba(148, 163, 184, .2); }
-
-    .v53-tl-head {
+      padding: 10px 0 9px;
+      border-bottom: 2px solid rgba(15, 23, 42, .12);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
     }
-    .v53-tl-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #0f172a;
-    }
-    body.dark-eye .v53-tl-title { color: #f8fafc; }
+    body.dark-eye .v54-tl-sticky { background: #1e293b; border-bottom-color: rgba(148, 163, 184, .22); }
 
-    .v53-tl-summary {
+    .v54-tl-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 9px 12px;
-      border-radius: 13px;
-      background: #ffffff;
-      border: 2px solid #0f172a;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
       color: #0f172a;
     }
-    body.dark-eye .v53-tl-summary { background: #0f172a; border-color: #475569; color: #e2e8f0; }
-
-    .v53-tl-hint {
+    body.dark-eye .v54-tl-meta { color: #f8fafc; }
+    .v54-stat-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #15803d;
       font-size: 11px;
-      font-weight: 800;
-      color: #475569;
-      margin: 7px 0 0;
+      font-weight: 900;
     }
-    body.dark-eye .v53-tl-hint { color: #94a3b8; }
+    .v54-stat-badge.over {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-color: #e11d48;
+    }
+    .v54-head-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    /* Vertical Time Axis */
-    .v53-tl-axis {
+    /* Vertical Axis */
+    .v54-tl-axis {
       position: relative;
-      padding-left: 60px;
+      padding-left: 56px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      user-select: none;
+      gap: 8px;
     }
-    .v53-tl-axis::before {
+    .v54-tl-axis::before {
       content: "";
       position: absolute;
-      left: 47px;
+      left: 44px;
       top: 8px;
       bottom: 8px;
       width: 2.5px;
       background: #0f172a;
     }
-    body.dark-eye .v53-tl-axis::before { background: #64748b; }
+    body.dark-eye .v54-tl-axis::before { background: #64748b; }
 
-    .v53-tl-block {
+    /* Normal Mode Card: 100% native scrolling, zero accidental drag! */
+    .v54-tl-block {
       position: relative;
       background: #ffffff;
       border: 2px solid #0f172a;
@@ -3022,29 +2970,36 @@
       padding: 10px 11px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      cursor: grab;
-      touch-action: pan-y;
-      transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, opacity .12s ease;
+      gap: 9px;
+      transition: background .15s ease, border-color .15s ease, opacity .12s ease;
     }
-    .v53-tl-block:active { cursor: grabbing; }
-    body.dark-eye .v53-tl-block { background: #0f172a; border-color: #64748b; box-shadow: 3px 3px 0 #020617; }
-
-    .v53-tl-block.over {
+    body.dark-eye .v54-tl-block { background: #0f172a; border-color: #64748b; box-shadow: 3px 3px 0 #020617; }
+    .v54-tl-block.over {
       background: #fff1f2;
       border-style: dashed;
       box-shadow: none;
     }
-    body.dark-eye .v53-tl-block.over { background: #3b1320; border-color: #fb7185; }
+    body.dark-eye .v54-tl-block.over { background: #3b1320; border-color: #fb7185; }
 
-    .v53-tl-block.v53-is-placeholder {
-      opacity: .35;
-      background: #fef9c3 !important;
+    /* Reorder Mode: whole card is instant 0ms drag surface + 1-tap ↑↓ */
+    .v54-tl-wrap.is-reordering .v54-tl-block {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #fffbeb;
+    }
+    .v54-tl-wrap.is-reordering .v54-tl-block.over { background: #ffe4e6; }
+    .v54-tl-wrap.is-reordering .v54-tl-block:active { cursor: grabbing; }
+
+    .v54-tl-block.v54-is-placeholder {
+      opacity: .28;
+      background: #fde047 !important;
       border: 2px dashed #0f172a !important;
       box-shadow: none !important;
     }
 
-    .v53-drag-ghost {
+    .v54-drag-ghost {
       position: fixed;
       z-index: 9999;
       pointer-events: none;
@@ -3052,36 +3007,38 @@
       background: #fef9c3 !important;
       border: 2.5px solid #0f172a !important;
       border-radius: 14px;
-      box-shadow: 8px 12px 0 rgba(15, 23, 42, .82) !important;
-      transform: scale(1.02) rotate(0.5deg);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, .26), 4px 6px 0 #0f172a !important;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       padding: 10px 11px;
       box-sizing: border-box;
-      will-change: top, left;
+      will-change: transform;
+      transform-origin: center center;
     }
-    .v53-drag-ghost .v53-time-lbl,
-    .v53-drag-ghost::before { display: none !important; }
-    body.dark-eye .v53-drag-ghost { background: #422006 !important; border-color: #fde047 !important; color: #f8fafc; }
+    .v54-drag-ghost.is-settling {
+      transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 190ms ease;
+      box-shadow: 3px 3px 0 #0f172a !important;
+    }
+    .v54-drag-ghost .v54-time-lbl,
+    .v54-drag-ghost::before { display: none !important; }
 
-    .v53-time-lbl {
+    .v54-time-lbl {
       position: absolute;
-      left: -60px;
+      left: -56px;
       top: 12px;
-      width: 38px;
+      width: 36px;
       text-align: right;
       font-size: 11px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #0f172a;
     }
-    body.dark-eye .v53-time-lbl { color: #cbd5e1; }
-
-    .v53-tl-block::before {
+    body.dark-eye .v54-time-lbl { color: #cbd5e1; }
+    .v54-tl-block::before {
       content: "";
       position: absolute;
-      left: -18px;
+      left: -17px;
       top: 15px;
       width: 10px;
       height: 10px;
@@ -3089,61 +3046,48 @@
       background: #4ade80;
       border: 2px solid #0f172a;
     }
-    .v53-tl-block.over::before { background: #fb7185; }
+    .v54-tl-block.over::before { background: #fb7185; }
 
-    /* Generous Tactile Drag Handle (0ms instant drag on touch) */
-    .v53-grip {
-      width: 30px;
-      height: 38px;
-      border-radius: 9px;
-      background: #f1f5f9;
-      border: 1.5px solid #0f172a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* Sleek borderless 6-dot tactile grip (shown cleanly only in Reorder Mode) */
+    .v54-grip {
+      display: none;
+      width: 18px;
+      height: 28px;
+      grid-template-columns: repeat(2, 4px);
+      grid-template-rows: repeat(3, 4px);
+      gap: 3.5px;
+      align-content: center;
       justify-content: center;
-      gap: 3px;
       flex-shrink: 0;
       cursor: grab;
       touch-action: none;
+      user-select: none;
+      opacity: .6;
+      transition: opacity .15s ease, transform .15s ease;
     }
-    .v53-grip:active { cursor: grabbing; background: #fde047; }
-    .v53-grip span {
+    .v54-tl-wrap.is-reordering .v54-grip { display: grid; }
+    .v54-grip span {
       display: block;
-      width: 12px;
-      height: 2px;
-      border-radius: 2px;
-      background: #0f172a;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #64748b;
     }
-    body.dark-eye .v53-grip { background: #1e293b; border-color: #64748b; }
-    body.dark-eye .v53-grip span { background: #e2e8f0; }
+    .v54-tl-wrap.is-reordering .v54-tl-block:active .v54-grip { opacity: 1; transform: scale(1.08); }
+    .v54-drag-ghost .v54-grip { display: grid; opacity: 1; }
+    .v54-drag-ghost .v54-grip span { background: #0f172a; }
+    body.dark-eye .v54-grip span { background: #94a3b8; }
 
-    .v53-b-info { flex: 1 1 150px; min-width: 0; }
-    .v53-b-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.3;
-    }
-    body.dark-eye .v53-b-title { color: #f8fafc; }
-    .v53-b-sub {
-      font-size: 11px;
-      font-weight: 800;
-      color: #475569;
-      margin-top: 2px;
-    }
-    .v53-tl-block.over .v53-b-sub { color: #9f1239; }
-    body.dark-eye .v53-tl-block.over .v53-b-sub { color: #fda4af; }
+    .v54-b-info { flex: 1 1 130px; min-width: 0; }
+    .v54-b-title { font-size: 13px; font-weight: 900; color: #0f172a; line-height: 1.3; }
+    body.dark-eye .v54-b-title { color: #f8fafc; }
+    .v54-b-sub { font-size: 11px; font-weight: 800; color: #475569; margin-top: 2px; }
+    .v54-tl-block.over .v54-b-sub { color: #9f1239; }
 
-    .v53-b-acts {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .v53-btn {
-      padding: 6px 10px;
-      border-radius: 9px;
+    .v54-b-acts { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+    .v54-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
       background: #ffffff;
       color: #0f172a;
       border: 1.5px solid #0f172a;
@@ -3153,11 +3097,29 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .v53-btn:active { transform: translate(1px, 1px); box-shadow: none; }
-    .v53-btn.go { background: #fde047; }
-    .v53-btn.mint { background: #dcfce7; color: #166534; border-color: #15803d; }
+    .v54-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+    .v54-btn.go { background: #fde047; }
+    .v54-btn.dark { background: #0f172a; color: #fde047; }
+    .v54-btn.mint { background: #dcfce7; color: #166534; border-color: #15803d; }
+    .v54-nudge-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
+      box-shadow: 1.5px 1.5px 0 #0f172a;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .v54-nudge-btn:disabled { opacity: .3; box-shadow: none; cursor: default; }
+    .v54-nudge-btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: none; }
 
-    .v53-cutoff-line {
+    .v54-cutoff-line {
       position: relative;
       margin: 2px 0;
       padding: 5px 11px;
@@ -3169,40 +3131,130 @@
       align-self: flex-start;
     }
 
-    /* Task2 Carryover Queue Shelf (Pattern 2: Zero Conflict) */
-    .v53-carry-shelf {
+    .v54-carry-shelf {
       display: none;
-      margin-top: 14px;
-      padding: 12px 13px;
+      margin-top: 12px;
+      padding: 11px 12px;
       border-radius: 14px;
       background: #f8fafc;
       border: 2px dashed #64748b;
     }
-    .v53-carry-shelf.show { display: block; }
-    body.dark-eye .v53-carry-shelf { background: #0f172a; border-color: #475569; }
-    .v53-carry-head {
-      font-size: 11.5px;
+    .v54-carry-shelf.show { display: block; }
+    body.dark-eye .v54-carry-shelf { background: #0f172a; border-color: #475569; }
+    .v54-carry-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 0; font-size: 12px; font-weight: 800; border-bottom: 1px dashed #cbd5e1;
+    }
+    .v54-carry-row:last-child { border-bottom: none; }
+
+  
+    /* ===== v55 iPhone Landscape Timer Anti-Clipping Fix ===== */
+    @media (orientation: landscape) and (max-height: 540px) and (min-width: 520px) {
+      .ov.show {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        padding:
+          calc(6px + env(safe-area-inset-top, 0px))
+          calc(14px + env(safe-area-inset-right, 0px))
+          calc(6px + env(safe-area-inset-bottom, 0px))
+          calc(14px + env(safe-area-inset-left, 0px)) !important;
+        overflow: hidden !important;
+      }
+      .ov-inner {
+        height: 100% !important;
+        gap: 4px !important;
+        overflow: hidden !important;
+      }
+      .ov-top {
+        margin-bottom: 2px !important;
+        padding: 2px 0 !important;
+        min-height: 0 !important;
+        flex-shrink: 0 !important;
+      }
+      .ov-mat {
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .tm-grid {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        display: grid !important;
+        grid-template-columns: minmax(210px, 40%) 1fr !important;
+        gap: 10px !important;
+        align-items: stretch !important;
+        overflow: hidden !important;
+      }
+      .tm-col-left {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 2px 2px 14px !important;
+        gap: 4px !important;
+        margin-bottom: 0 !important;
+      }
+      .tm-col-right {
+        min-height: 0 !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 2px 4px 20px 0 !important;
+      }
+      .clock-card {
+        width: 100% !important;
+        padding: 6px 8px !important;
+        margin-bottom: 0 !important;
+        flex: 0 0 auto !important;
+      }
+      .ring-box {
+        width: min(168px, 42dvh) !important;
+        height: min(168px, 42dvh) !important;
+        margin: 0 auto !important;
+      }
+      .digits {
+        font-size: clamp(26px, 8.2dvh, 40px) !important;
+        line-height: 1.05 !important;
+      }
+      .clock-sub { font-size: 10px !important; margin-top: 2px !important; }
+      .clock-mode-hint { display: none !important; }
+      .mode-switch-pill { margin-top: 3px !important; padding: 2px 9px !important; font-size: 10px !important; }
+      .adj-row { margin-top: 4px !important; gap: 4px !important; }
+      .adj-btn { padding: 4px 7px !important; font-size: 10.5px !important; }
+      .step-chips-bar { margin-bottom: 4px !important; gap: 4px !important; }
+      .ctrl-row { gap: 6px !important; margin-bottom: 6px !important; }
+      .cbtn { padding: 9px 10px !important; font-size: 12.5px !important; }
+      .v51-step-fin-btn { padding: 8px 10px !important; font-size: 12px !important; margin-bottom: 6px !important; }
+    }
+
+  
+    /* ===== v56 iOS Audio Interruption Auto-Recovery Pill ===== */
+    #v56AudioHealPill {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 9995;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #fde047;
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      font-size: 12.5px;
       font-weight: 900;
-      color: #334155;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    body.dark-eye .v53-carry-head { color: #cbd5e1; }
-    .v53-carry-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 0;
-      font-size: 12px;
-      font-weight: 800;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-    .v53-carry-row:last-child { border-bottom: none; }
+    #v56AudioHealPill.show { display: inline-flex; align-items: center; gap: 6px; }
+    #v56AudioHealPill:active { transform: translateX(-50%) translateY(1px); box-shadow: none; }
 
   </style>
 </head>
@@ -3693,24 +3745,23 @@
         <button type="button" class="del-btn" style="background:#fff;color:#18181b;" onclick="closeApiModal()">閉じる</button>
       </div>
       
-      <div class="v53-set-box">
-        <div class="v53-set-lbl">ホーム表示モード</div>
-        <div class="v53-seg" id="v53SetModeSeg">
-          <button type="button" class="v53-seg-btn on" data-mode="timeline">1本タイムライン</button>
-          <button type="button" class="v53-seg-btn" data-mode="cards">カード一覧（従来）</button>
+      <div class="v54-set-box">
+        <div class="v54-set-lbl">ホーム表示モード</div>
+        <div class="v54-seg" id="v54SetModeSeg">
+          <button type="button" class="v54-seg-btn on" data-mode="timeline">1本タイムライン</button>
+          <button type="button" class="v54-seg-btn" data-mode="cards">カード一覧（従来）</button>
         </div>
-        <div class="v53-set-sub">現在時刻から終了ラインまでの着地位置を1本の時間軸で表示し、ドラッグで順序を入れ替えられます。</div>
-        <div class="v53-set-row">
-          <span class="v53-set-lbl" style="margin:0;">終了ライン時刻</span>
-          <div class="v53-pill-grp" id="v53SetEndPills">
-            <button type="button" class="v53-pill" data-end="1260">21:00</button>
-            <button type="button" class="v53-pill on" data-end="1290">21:30</button>
-            <button type="button" class="v53-pill" data-end="1320">22:00</button>
-            <button type="button" class="v53-pill" data-end="1350">22:30</button>
+        <div class="v54-set-row">
+          <span class="v54-set-lbl" style="margin:0;">終了ライン時刻</span>
+          <div class="v54-pill-grp" id="v54SetEndPills">
+            <button type="button" class="v54-pill" data-end="1260">21:00</button>
+            <button type="button" class="v54-pill on" data-end="1290">21:30</button>
+            <button type="button" class="v54-pill" data-end="1320">22:00</button>
+            <button type="button" class="v54-pill" data-end="1350">22:30</button>
           </div>
         </div>
       </div>
-      <div class="v53-set-lbl" style="margin-top:14px;">シート連携（GAS URL）</div>
+      <div class="v54-set-lbl" style="margin-top:14px;">シート連携（GAS URL）</div>
 
       <div style="font-size:12px;font-weight:700;color:#52525b;margin-bottom:8px;">
         GASのデプロイURL（<code>https://script.google.com/macros/s/.../exec</code>）を1度貼り付けると、このスマホに記憶されてシートと自動同期します。
@@ -9704,26 +9755,25 @@
         var pb = document.getElementById('v37PauseBar');
         if (pb) pb.classList.remove('show');
         if (animated && ov && ov.classList.contains('show')) {
-          ov.classList.remove('v39-snapping');
+          ov.classList.remove('v39-snapping', 'v57-expanding');
           ov.classList.add('v39-shrinking');
+          // Overlap mini-bubble pop at 95ms so transition feels instantaneous (170ms total)
           setTimeout(function() {
             ov.classList.remove('v39-shrinking');
             ov.style.transform = '';
             ov.style.opacity = '';
-            ov.style.borderRadius = '';
             _origMin();
             if (bar) {
               bar.classList.remove('v39-pop');
               void bar.offsetWidth;
               bar.classList.add('v39-pop');
             }
-          }, 230);
+          }, 105);
         } else {
           if (ov) {
-            ov.classList.remove('v39-snapping', 'v39-shrinking');
+            ov.classList.remove('v39-snapping', 'v39-shrinking', 'v57-expanding');
             ov.style.transform = '';
             ov.style.opacity = '';
-            ov.style.borderRadius = '';
           }
           _origMin();
           if (bar) {
@@ -9733,6 +9783,22 @@
           }
         }
       };
+      if (typeof window.restoreTimer === 'function') {
+        var _origRestoreV57 = window.restoreTimer;
+        window.restoreTimer = function() {
+          var r = _origRestoreV57.apply(this, arguments);
+          var ov = document.getElementById('ov');
+          if (ov) {
+            ov.classList.remove('v39-shrinking', 'v39-snapping', 'v57-expanding');
+            ov.style.transform = '';
+            ov.style.opacity = '';
+            void ov.offsetWidth;
+            ov.classList.add('v57-expanding');
+            setTimeout(function() { ov.classList.remove('v57-expanding'); }, 190);
+          }
+          return r;
+        };
+      }
 
       var drag = { active: false, fromZone: false, wasAtTop: false, engaged: false, startX: 0, startY: 0, lastY: 0, startT: 0 };
       function getPt(e) {
@@ -9776,20 +9842,18 @@
         var dx = pt.x - drag.startX;
         var dy = pt.y - drag.startY;
         drag.lastY = pt.y;
-        // Require a clear deliberate vertical pull (> 24px deadzone) before engaging shrink preview
-        if (dy > 24 && Math.abs(dy) > Math.abs(dx) * 1.45) {
+        // Crisp responsive pull-down (10px deadzone, GPU-only transform+opacity, zero border-radius thrash)
+        if (dy > 10 && Math.abs(dy) > Math.abs(dx) * 1.25) {
           drag.engaged = true;
           if (e.cancelable) e.preventDefault();
-          var effDy = dy - 24;
-          var prog = Math.min(1, effDy / 150);
-          var sc = 1 - prog * 0.14;
-          var ty = effDy * 0.48;
-          var rad = Math.round(prog * 32);
+          var effDy = dy - 10;
+          var prog = Math.min(1, effDy / 95);
+          var sc = 1 - prog * 0.12;
+          var ty = effDy * 0.78;
           ov.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
-          ov.style.borderRadius = rad + 'px';
-          ov.style.opacity = (1 - prog * 0.22).toFixed(3);
+          ov.style.opacity = (1 - prog * 0.18).toFixed(3);
           var lbl = document.getElementById('v39SwipeLbl');
-          if (lbl) lbl.textContent = dy >= 125 ? '離すと丸いタイマーになります ⌄' : 'さらに下に引いて丸く縮小 ⌄';
+          if (lbl) lbl.textContent = dy >= 72 ? '離すと丸いタイマーへ縮小 ⌄' : '下にスライドして丸く縮小 ⌄';
         }
       }
       function onEnd() {
@@ -9798,7 +9862,7 @@
         var dy = drag.lastY - drag.startY;
         var dt = Math.max(1, Date.now() - drag.startT);
         var vel = dy / dt;
-        var shouldMin = drag.engaged && drag.wasAtTop && ((dy >= 125) || (dy >= 92 && vel > 0.85));
+        var shouldMin = drag.engaged && drag.wasAtTop && ((dy >= 72) || (dy >= 46 && vel > 0.55));
         var wasTapOnZone = drag.fromZone && Math.abs(dy) < 10 && dt < 280;
         drag.active = false;
         var lbl = document.getElementById('v39SwipeLbl');
@@ -10595,13 +10659,14 @@
 
   <script>
     (function() {
-      // ===== v53 Single Timeline + Native FLIP Drag-and-Drop + Settings Switch + Task2 Carryover Flag =====
-      var LS_MODE_KEY = 'v53_home_view_mode';
-      var LS_END_KEY = 'v53_timeline_end_min';
+      // ===== v54 Single Timeline — Zero-Friction Reorder Mode + True iOS Touch Drag + 1-Tap ↑↓ + Task2 Carryover =====
+      var LS_MODE_KEY = 'v54_home_view_mode';
+      var LS_END_KEY = 'v54_timeline_end_min';
       var viewMode = 'timeline';
-      var endLineMin = 1290; // 21:30 default
-      var v53Drag = null;
-      var v53AutoScrollRaf = null;
+      var endLineMin = 1290; // 21:30
+      var reorderMode = false;
+      var dragState = null;
+      var autoScrollRaf = null;
 
       try {
         var sm = localStorage.getItem(LS_MODE_KEY);
@@ -10610,72 +10675,62 @@
         if (se >= 1200 && se <= 1410) endLineMin = se;
       } catch (e) {}
 
-      function v53Esc(s) {
+      function esc(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
-      function v53FmtHM(totalMin) {
-        var h = Math.floor(totalMin / 60) % 24;
-        var m = totalMin % 60;
-        return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+      function fmtHM(m) {
+        var h = Math.floor(m / 60) % 24, r = m % 60;
+        return (h < 10 ? '0' : '') + h + ':' + (r < 10 ? '0' : '') + r;
       }
-      function v53GetNowMin() {
-        if (typeof window.V53_MOCK_NOW_MIN === 'number') return window.V53_MOCK_NOW_MIN;
+      function getNowMin() {
+        if (typeof window.V54_MOCK_NOW_MIN === 'number') return window.V54_MOCK_NOW_MIN;
         var d = new Date();
         return d.getHours() * 60 + d.getMinutes();
       }
-      function v53DateKey() {
+      function dateKey() {
         if (typeof currentDate !== 'undefined' && currentDate) return String(currentDate);
         var d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
-      function v53TaskIdKey(t) {
+      function taskKey(t) {
         return String((t && (t.id || (t.subject + '|' + t.materialName))) || '');
       }
-      function v53TaskMin(t) {
+      function taskMin(t) {
         if (!t) return 15;
         if (t.steps && t.steps.length > 1) {
           var s = t.steps.reduce(function(acc, x) { return acc + (x.recorded ? 0 : (x.targetSec || 0)); }, 0);
           if (s > 0) return Math.max(1, Math.round(s / 60));
         }
         if (Number(t.minutes) > 0) return Math.max(1, Math.round(Number(t.minutes)));
-        if (t.steps && t.steps.length === 1 && t.steps[0].targetSec > 0) {
-          return Math.max(1, Math.round(t.steps[0].targetSec / 60));
-        }
+        if (t.steps && t.steps.length === 1 && t.steps[0].targetSec > 0) return Math.max(1, Math.round(t.steps[0].targetSec / 60));
         return 20;
       }
 
-      // Persist Carryover Set & Custom Order per date
-      function v53LoadCarryMap() {
-        try { return JSON.parse(localStorage.getItem('v53_carry_' + v53DateKey()) || '{}') || {}; } catch (e) { return {}; }
+      function loadCarryMap() {
+        try { return JSON.parse(localStorage.getItem('v54_carry_' + dateKey()) || '{}') || {}; } catch (e) { return {}; }
       }
-      function v53SaveCarryMap(map) {
-        try { localStorage.setItem('v53_carry_' + v53DateKey(), JSON.stringify(map)); } catch (e) {}
+      function saveCarryMap(map) {
+        try { localStorage.setItem('v54_carry_' + dateKey(), JSON.stringify(map)); } catch (e) {}
       }
-      function v53LoadOrderList() {
-        try { return JSON.parse(localStorage.getItem('v53_order_' + v53DateKey()) || '[]') || []; } catch (e) { return []; }
-      }
-      function v53SaveOrderList() {
+      function saveOrderList() {
         if (typeof allTasks === 'undefined') return;
-        try {
-          var keys = allTasks.map(v53TaskIdKey);
-          localStorage.setItem('v53_order_' + v53DateKey(), JSON.stringify(keys));
-        } catch (e) {}
+        try { localStorage.setItem('v54_order_' + dateKey(), JSON.stringify(allTasks.map(taskKey))); } catch (e) {}
       }
-      function v53ApplySavedOrder() {
+      function applySavedOrder() {
         if (typeof allTasks === 'undefined' || allTasks.length < 2) return;
-        var saved = v53LoadOrderList();
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem('v54_order_' + dateKey()) || '[]') || []; } catch (e) {}
         if (!saved.length) return;
         var rank = {};
         saved.forEach(function(k, i) { rank[k] = i; });
         allTasks.sort(function(a, b) {
-          var ra = rank.hasOwnProperty(v53TaskIdKey(a)) ? rank[v53TaskIdKey(a)] : 9999;
-          var rb = rank.hasOwnProperty(v53TaskIdKey(b)) ? rank[v53TaskIdKey(b)] : 9999;
+          var ra = rank.hasOwnProperty(taskKey(a)) ? rank[taskKey(a)] : 9999;
+          var rb = rank.hasOwnProperty(taskKey(b)) ? rank[taskKey(b)] : 9999;
           return ra - rb;
         });
       }
 
-      // Pattern 2 GAS Sync: send carryover_flag (non-blocking, zero conflict with Task2)
-      function v53SyncCarryoverToGas(t, flag) {
+      function syncCarryToGas(t, flag) {
         try {
           var url = (typeof getApiUrl === 'function' ? getApiUrl() : '') || localStorage.getItem('gas_api_url') || '';
           if (!url || url.indexOf('https://') !== 0) return;
@@ -10685,341 +10740,353 @@
             headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify({
               action: 'carryover_flag',
-              date: v53DateKey(),
+              date: dateKey(),
               subject: t.subject || '',
               materialName: t.materialName || '',
               range: t.range || '',
-              minutes: v53TaskMin(t),
+              minutes: taskMin(t),
               flag: !!flag
             })
           }).catch(function() {});
         } catch (e) {}
       }
 
-      // 1) Mount Timeline Container right before #taskList
+      // Mount Timeline Container
       var taskListEl = document.getElementById('taskList');
       var tlWrap = document.createElement('section');
-      tlWrap.id = 'v53TimelineWrap';
-      tlWrap.className = 'v53-tl-wrap';
+      tlWrap.id = 'v54TimelineWrap';
+      tlWrap.className = 'v54-tl-wrap';
       tlWrap.innerHTML =
-        '<div class="v53-tl-sticky">' +
-          '<div class="v53-tl-head">' +
-            '<span class="v53-tl-title" id="v53TlHeadTitle">1本タイムライン</span>' +
-            '<button type="button" class="v53-btn" id="v53OpenEndCfgBtn">終了時刻を変更</button>' +
-          '</div>' +
-          '<div class="v53-tl-summary" id="v53TlSummary"></div>' +
-          '<p class="v53-tl-hint">カードのどこを掴んでも上下ドラッグで並べ替え可（スマホは少し長押し／左ハンドル即ドラッグ）。通常スワイプで下にスクロールできます。</p>' +
+        '<div class="v54-tl-sticky">' +
+          '<div class="v54-tl-meta" id="v54TlMeta"></div>' +
+          '<div class="v54-head-acts" id="v54HeadActs"></div>' +
         '</div>' +
-        '<div class="v53-tl-axis" id="v53TlAxis"></div>' +
-        '<div class="v53-carry-shelf" id="v53CarryShelf"></div>';
+        '<div class="v54-tl-axis" id="v54TlAxis"></div>' +
+        '<div class="v54-carry-shelf" id="v54CarryShelf"></div>';
 
       if (taskListEl && taskListEl.parentNode) {
         taskListEl.parentNode.insertBefore(tlWrap, taskListEl);
       }
 
-      document.getElementById('v53OpenEndCfgBtn').addEventListener('click', function() {
-        if (typeof openApiModal === 'function') openApiModal();
-      });
-
-      // 2) Add compact header quick-mode switch button (synced with Settings modal)
+      // Compact Header Mode Pill
       var apiBtn = document.getElementById('apiCfgBtn');
-      if (apiBtn && apiBtn.parentNode && !document.getElementById('v53QuickModeBtn')) {
+      if (apiBtn && apiBtn.parentNode && !document.getElementById('v54QuickModeBtn')) {
         var qBtn = document.createElement('button');
         qBtn.type = 'button';
-        qBtn.id = 'v53QuickModeBtn';
-        qBtn.className = 'v53-mode-chip';
+        qBtn.id = 'v54QuickModeBtn';
+        qBtn.className = 'v54-mode-chip';
         qBtn.textContent = 'タイムライン';
         qBtn.addEventListener('click', function() {
-          v53SetMode(viewMode === 'timeline' ? 'cards' : 'timeline');
+          setMode(viewMode === 'timeline' ? 'cards' : 'timeline');
         });
         apiBtn.parentNode.insertBefore(qBtn, apiBtn);
       }
 
-      function v53SyncSettingsUI() {
-        document.body.classList.toggle('v53-mode-timeline', viewMode === 'timeline');
-        document.querySelectorAll('#v53SetModeSeg .v53-seg-btn').forEach(function(b) {
+      function syncSettingsUI() {
+        document.body.classList.toggle('v54-mode-timeline', viewMode === 'timeline');
+        tlWrap.classList.toggle('is-reordering', reorderMode);
+        document.querySelectorAll('#v54SetModeSeg .v54-seg-btn').forEach(function(b) {
           b.classList.toggle('on', b.getAttribute('data-mode') === viewMode);
         });
-        document.querySelectorAll('#v53SetEndPills .v53-pill').forEach(function(b) {
+        document.querySelectorAll('#v54SetEndPills .v54-pill').forEach(function(b) {
           b.classList.toggle('on', Number(b.getAttribute('data-end')) === endLineMin);
         });
-        var qBtn = document.getElementById('v53QuickModeBtn');
+        var qBtn = document.getElementById('v54QuickModeBtn');
         if (qBtn) qBtn.textContent = viewMode === 'timeline' ? 'タイムライン' : 'カード一覧';
-        var ht = document.getElementById('v53TlHeadTitle');
-        if (ht) ht.textContent = '1本タイムライン（現在 ' + v53FmtHM(v53GetNowMin()) + ' → ' + v53FmtHM(endLineMin) + ' 着地）';
       }
 
-      function v53SetMode(mode) {
+      function setMode(mode) {
         viewMode = mode;
+        reorderMode = false;
         try { localStorage.setItem(LS_MODE_KEY, mode); } catch (e) {}
-        v53SyncSettingsUI();
-        if (mode === 'timeline') v53RenderTimeline();
-        if (typeof window.v44Toast === 'function') {
-          window.v44Toast(mode === 'timeline' ? '1本タイムライン表示へ切替' : '従来のカード一覧表示へ切替', 1300);
-        }
+        syncSettingsUI();
+        if (mode === 'timeline') renderTimeline();
       }
 
-      var modeSeg = document.getElementById('v53SetModeSeg');
+      var modeSeg = document.getElementById('v54SetModeSeg');
       if (modeSeg) {
         modeSeg.addEventListener('click', function(ev) {
           var b = ev.target.closest('button[data-mode]');
-          if (b) v53SetMode(b.getAttribute('data-mode'));
+          if (b) setMode(b.getAttribute('data-mode'));
         });
       }
-      var endPills = document.getElementById('v53SetEndPills');
+      var endPills = document.getElementById('v54SetEndPills');
       if (endPills) {
         endPills.addEventListener('click', function(ev) {
           var b = ev.target.closest('button[data-end]');
           if (!b) return;
           endLineMin = Number(b.getAttribute('data-end'));
           try { localStorage.setItem(LS_END_KEY, String(endLineMin)); } catch (e) {}
-          v53SyncSettingsUI();
-          v53RenderTimeline();
+          syncSettingsUI();
+          renderTimeline();
         });
       }
 
-      // 3) Render Timeline & Task2 Carryover Shelf
-      function v53RenderTimeline() {
-        var axis = document.getElementById('v53TlAxis');
-        var sumEl = document.getElementById('v53TlSummary');
-        var shelf = document.getElementById('v53CarryShelf');
+      function swapActivePositions(posA, posB) {
+        var axis = document.getElementById('v54TlAxis');
+        var beforeTops = {};
+        if (axis) {
+          Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).forEach(function(el) {
+            var k = el.getAttribute('data-allidx');
+            beforeTops[k] = el.getBoundingClientRect().top;
+          });
+        }
+        var carryMap = loadCarryMap();
+        var activeSlots = [];
+        allTasks.forEach(function(t, idx) {
+          if (t && !t.completed && !carryMap[taskKey(t)]) activeSlots.push(idx);
+        });
+        if (posA < 0 || posB < 0 || posA >= activeSlots.length || posB >= activeSlots.length) return;
+        var iA = activeSlots[posA], iB = activeSlots[posB];
+        var tmp = allTasks[iA];
+        allTasks[iA] = allTasks[iB];
+        allTasks[iB] = tmp;
+        saveOrderList();
+        renderTimeline();
+        if (axis) {
+          Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).forEach(function(el) {
+            var k = el.getAttribute('data-allidx');
+            // Note: allIdx values swapped between iA and iB
+            var prevK = (Number(k) === iA) ? String(iB) : (Number(k) === iB ? String(iA) : k);
+            if (beforeTops.hasOwnProperty(prevK)) {
+              var dy = beforeTops[prevK] - el.getBoundingClientRect().top;
+              if (Math.abs(dy) > 1) {
+                el.style.transition = 'none';
+                el.style.transform = 'translate3d(0,' + dy + 'px,0)';
+                requestAnimationFrame(function() {
+                  el.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+                  el.style.transform = '';
+                });
+              }
+            }
+          });
+        }
+      }
+
+      function renderTimeline() {
+        var axis = document.getElementById('v54TlAxis');
+        var metaEl = document.getElementById('v54TlMeta');
+        var actsEl = document.getElementById('v54HeadActs');
+        var shelf = document.getElementById('v54CarryShelf');
         if (!axis || typeof allTasks === 'undefined') return;
 
-        v53SyncSettingsUI();
-        var carryMap = v53LoadCarryMap();
-        var nowMin = v53GetNowMin();
+        syncSettingsUI();
+        var carryMap = loadCarryMap();
+        var nowMin = getNowMin();
 
-        var activeEntries = [];
-        var carriedEntries = [];
+        var active = [], carried = [];
         allTasks.forEach(function(t, idx) {
           if (!t || t.completed) return;
-          var key = v53TaskIdKey(t);
-          if (carryMap[key]) carriedEntries.push({ t: t, allIdx: idx, mins: v53TaskMin(t), key: key });
-          else activeEntries.push({ t: t, allIdx: idx, mins: v53TaskMin(t), key: key });
+          var k = taskKey(t);
+          if (carryMap[k]) carried.push({ t: t, allIdx: idx, mins: taskMin(t), key: k });
+          else active.push({ t: t, allIdx: idx, mins: taskMin(t), key: k });
         });
 
         var cursor = nowMin;
-        var fitCount = 0, fitMin = 0, overCount = 0, overMin = 0;
-        var cutoffInserted = false;
+        var fitCnt = 0, fitMin = 0, overCnt = 0, overMin = 0;
+        var cutoffDone = false;
         var html = '';
 
-        activeEntries.forEach(function(ent, pos) {
-          var start = cursor;
-          var end = cursor + ent.mins;
+        active.forEach(function(ent, pos) {
+          var start = cursor, end = cursor + ent.mins;
           var isOver = end > endLineMin;
-          if (!isOver) { fitCount++; fitMin += ent.mins; }
+          if (!isOver) { fitCnt++; fitMin += ent.mins; }
           else {
-            overCount++; overMin += ent.mins;
-            if (!cutoffInserted) {
-              cutoffInserted = true;
-              html += '<div class="v53-cutoff-line">' + v53FmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）</div>';
+            overCnt++; overMin += ent.mins;
+            if (!cutoffDone) {
+              cutoffDone = true;
+              html += '<div class="v54-cutoff-line">' + fmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）</div>';
             }
           }
-          var hPx = Math.max(58, Math.min(108, Math.round(ent.mins * 1.8)));
+
+          var rightHtml = reorderMode
+            ? ('<button type="button" class="v54-nudge-btn" data-up="' + pos + '"' + (pos === 0 ? ' disabled' : '') + '>↑</button>' +
+               '<button type="button" class="v54-nudge-btn" data-dn="' + pos + '"' + (pos === active.length - 1 ? ' disabled' : '') + '>↓</button>')
+            : ('<button type="button" class="v54-btn go" data-tlgo="' + ent.allIdx + '">開始 ▶</button>' +
+               '<button type="button" class="v54-btn" data-tlcarry="' + ent.allIdx + '">明日希望 →</button>');
+
           html +=
-            '<div class="v53-tl-block ' + (isOver ? 'over' : 'fit') + '" data-pos="' + pos + '" data-allidx="' + ent.allIdx + '" style="min-height:' + hPx + 'px;">' +
-              '<span class="v53-time-lbl">' + v53FmtHM(start) + '</span>' +
-              '<div class="v53-grip" title="上下にドラッグして並べ替え"><span></span><span></span><span></span></div>' +
-              '<div class="v53-b-info">' +
-                '<div class="v53-b-title">' + v53Esc(ent.t.subject) + '｜' + v53Esc(ent.t.materialName) + '</div>' +
-                '<div class="v53-b-sub">' + v53FmtHM(start) + '–' + v53FmtHM(end) + '（' + ent.mins + '分）' + (isOver ? ' · 終了ライン超過' : ' · 時間内に着地OK') + '</div>' +
+            '<div class="v54-tl-block ' + (isOver ? 'over' : 'fit') + '" data-pos="' + pos + '" data-allidx="' + ent.allIdx + '">' +
+              '<span class="v54-time-lbl">' + fmtHM(start) + '</span>' +
+              '<div class="v54-grip" title="上下ドラッグ"><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+              '<div class="v54-b-info">' +
+                '<div class="v54-b-title">' + esc(ent.t.subject) + '｜' + esc(ent.t.materialName) + '</div>' +
+                '<div class="v54-b-sub">' + fmtHM(start) + '–' + fmtHM(end) + '（' + ent.mins + '分）' + (isOver ? ' · 超過' : '') + '</div>' +
               '</div>' +
-              '<div class="v53-b-acts">' +
-                '<button type="button" class="v53-btn go" data-tlgo="' + ent.allIdx + '">開始 ▶</button>' +
-                '<button type="button" class="v53-btn" data-tlcarry="' + ent.allIdx + '">明日希望 →</button>' +
-              '</div>' +
+              '<div class="v54-b-acts">' + rightHtml + '</div>' +
             '</div>';
           cursor = end;
         });
 
-        if (!activeEntries.length) {
+        if (!active.length) {
           html = '<div style="padding:14px;background:#dcfce7;border:2px solid #15803d;border-radius:14px;font-size:12.5px;font-weight:900;color:#166534;">今日の進行中タスクはすべて完了または明日希望へ引き継ぎ済みです。</div>';
-        } else if (!cutoffInserted) {
-          html += '<div class="v53-cutoff-line">' + v53FmtHM(endLineMin) + ' 終了ライン（すべて時間内に着地OK · 余白 ' + (endLineMin - cursor) + '分）</div>';
+        } else if (!cutoffDone) {
+          html += '<div class="v54-cutoff-line">' + fmtHM(endLineMin) + ' 終了ライン（すべて収まる · 余白 ' + (endLineMin - cursor) + '分）</div>';
         }
-
         axis.innerHTML = html;
 
-        if (sumEl) {
-          sumEl.innerHTML =
-            '<span>' + v53FmtHM(endLineMin) + 'までに収まる：<strong>' + fitCount + '件（' + fitMin + '分）</strong> ／ 溢れ：<strong>' + overCount + '件（' + overMin + '分）</strong></span>' +
-            (overCount > 0
-              ? '<button type="button" class="v53-btn go" id="v53FlushCarryBtn">溢れを明日希望へ →</button>'
-              : '<span class="v53-btn mint" style="cursor:default;box-shadow:none;">無理なく着地OK</span>');
-          var fl = document.getElementById('v53FlushCarryBtn');
-          if (fl) {
-            fl.addEventListener('click', function() {
-              var cm = v53LoadCarryMap();
-              var cur = nowMin;
-              var movedCnt = 0;
-              activeEntries.forEach(function(ent) {
-                if (cur + ent.mins <= endLineMin) { cur += ent.mins; }
-                else {
-                  cm[ent.key] = true;
-                  v53SyncCarryoverToGas(ent.t, true);
-                  movedCnt++;
-                }
-              });
-              v53SaveCarryMap(cm);
-              v53RenderTimeline();
-              if (typeof window.v44Toast === 'function') window.v44Toast('溢れた' + movedCnt + '件に「明日へ繰り越し希望」を送信しました（Task2連動）', 1800);
-            });
-          }
+        // Compact Single Sticky Header
+        if (metaEl) {
+          metaEl.innerHTML =
+            '<span>' + fmtHM(nowMin) + ' → ' + fmtHM(endLineMin) + '</span>' +
+            '<span class="v54-stat-badge">収まる ' + fitCnt + '件(' + fitMin + '分)</span>' +
+            (overCnt > 0 ? '<span class="v54-stat-badge over">溢れ ' + overCnt + '件(' + overMin + '分)</span>' : '');
+        }
+        if (actsEl) {
+          actsEl.innerHTML =
+            '<button type="button" class="v54-btn ' + (reorderMode ? 'dark' : '') + '" id="v54ReorderToggle">' + (reorderMode ? '並べ替え完了 ✓' : '並べ替え') + '</button>' +
+            (overCnt > 0 && !reorderMode ? '<button type="button" class="v54-btn go" id="v54FlushCarryBtn">溢れを明日希望へ →</button>' : '');
         }
 
-        axis.querySelectorAll('button[data-tlgo]').forEach(function(btn) {
-          btn.addEventListener('click', function(ev) {
-            ev.stopPropagation();
-            var idx = Number(btn.getAttribute('data-tlgo'));
-            if (typeof startTask === 'function') startTask(idx);
+        var rtBtn = document.getElementById('v54ReorderToggle');
+        if (rtBtn) {
+          rtBtn.addEventListener('click', function() {
+            reorderMode = !reorderMode;
+            renderTimeline();
           });
-        });
+        }
+        var flBtn = document.getElementById('v54FlushCarryBtn');
+        if (flBtn) {
+          flBtn.addEventListener('click', function() {
+            var cm = loadCarryMap();
+            var cur = nowMin, cnt = 0;
+            active.forEach(function(ent) {
+              if (cur + ent.mins <= endLineMin) { cur += ent.mins; }
+              else { cm[ent.key] = true; syncCarryToGas(ent.t, true); cnt++; }
+            });
+            saveCarryMap(cm);
+            renderTimeline();
+            if (typeof window.v44Toast === 'function') window.v44Toast('溢れた' + cnt + '件をTask2の繰り越し希望へ送りました', 1600);
+          });
+        }
 
-        axis.querySelectorAll('button[data-tlcarry]').forEach(function(btn) {
-          btn.addEventListener('click', function(ev) {
+        // Bind Buttons
+        axis.querySelectorAll('button[data-up]').forEach(function(b) {
+          b.addEventListener('click', function(ev) { ev.stopPropagation(); var p = Number(b.getAttribute('data-up')); swapActivePositions(p, p - 1); });
+        });
+        axis.querySelectorAll('button[data-dn]').forEach(function(b) {
+          b.addEventListener('click', function(ev) { ev.stopPropagation(); var p = Number(b.getAttribute('data-dn')); swapActivePositions(p, p + 1); });
+        });
+        axis.querySelectorAll('button[data-tlgo]').forEach(function(b) {
+          b.addEventListener('click', function(ev) { ev.stopPropagation(); if (typeof startTask === 'function') startTask(Number(b.getAttribute('data-tlgo'))); });
+        });
+        axis.querySelectorAll('button[data-tlcarry]').forEach(function(b) {
+          b.addEventListener('click', function(ev) {
             ev.stopPropagation();
-            var idx = Number(btn.getAttribute('data-tlcarry'));
-            var t = allTasks[idx];
+            var t = allTasks[Number(b.getAttribute('data-tlcarry'))];
             if (!t) return;
-            var cm = v53LoadCarryMap();
-            cm[v53TaskIdKey(t)] = true;
-            v53SaveCarryMap(cm);
-            v53SyncCarryoverToGas(t, true);
-            v53RenderTimeline();
-            if (typeof window.v44Toast === 'function') window.v44Toast('「' + t.materialName + '」をTask2の繰り越し希望キューへ送りました', 1600);
+            var cm = loadCarryMap();
+            cm[taskKey(t)] = true;
+            saveCarryMap(cm);
+            syncCarryToGas(t, true);
+            renderTimeline();
+            if (typeof window.v44Toast === 'function') window.v44Toast('「' + t.materialName + '」をTask2繰り越し希望へ送りました', 1500);
           });
         });
 
-        v53BindDragHandlers(axis);
+        bindNativeDrag(axis);
 
+        // Render Carryover Shelf
         if (shelf) {
-          if (!carriedEntries.length) {
-            shelf.classList.remove('show');
-            shelf.innerHTML = '';
-          } else {
+          if (!carried.length) { shelf.classList.remove('show'); shelf.innerHTML = ''; }
+          else {
             shelf.classList.add('show');
             shelf.innerHTML =
-              '<div class="v53-carry-head"><span>明日へ繰り越し希望（' + carriedEntries.length + '件 · Task2が明日の計画へ衝突なく統合）</span></div>' +
-              carriedEntries.map(function(ent) {
-                return '<div class="v53-carry-row"><span>' + v53Esc(ent.t.subject) + '｜' + v53Esc(ent.t.materialName) + '（' + ent.mins + '分）</span>' +
-                  '<button type="button" class="v53-btn mint" data-tlundo="' + ent.allIdx + '">今日に戻す</button></div>';
+              '<div style="font-size:11.5px;font-weight:900;color:#334155;margin-bottom:6px;">明日へ繰り越し希望（' + carried.length + '件 · Task2が明日の計画へ衝突なく統合）</div>' +
+              carried.map(function(ent) {
+                return '<div class="v54-carry-row"><span>' + esc(ent.t.subject) + '｜' + esc(ent.t.materialName) + '（' + ent.mins + '分）</span>' +
+                  '<button type="button" class="v54-btn mint" data-tlundo="' + ent.allIdx + '">今日に戻す</button></div>';
               }).join('');
-            shelf.querySelectorAll('button[data-tlundo]').forEach(function(btn) {
-              btn.addEventListener('click', function() {
-                var idx = Number(btn.getAttribute('data-tlundo'));
-                var t = allTasks[idx];
+            shelf.querySelectorAll('button[data-tlundo]').forEach(function(b) {
+              b.addEventListener('click', function() {
+                var t = allTasks[Number(b.getAttribute('data-tlundo'))];
                 if (!t) return;
-                var cm = v53LoadCarryMap();
-                delete cm[v53TaskIdKey(t)];
-                v53SaveCarryMap(cm);
-                v53SyncCarryoverToGas(t, false);
-                v53RenderTimeline();
-                if (typeof window.v44Toast === 'function') window.v44Toast('繰り越し希望を取り消して今日に戻しました', 1400);
+                var cm = loadCarryMap();
+                delete cm[taskKey(t)];
+                saveCarryMap(cm);
+                syncCarryToGas(t, false);
+                renderTimeline();
               });
             });
           }
         }
       }
 
-      // 4) Native-Feel FLIP Ghost + Placeholder Drag Reorder
-      function v53UpdateTimesInPlace(axis) {
-        if (!axis || typeof allTasks === 'undefined') return;
-        var blocks = Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block'));
-        var oldLine = axis.querySelector('.v53-cutoff-line');
+      // ===== Rock-Solid Touch + Mouse Drag Engine (Zero iOS Scroll Hijack) =====
+      function updateTimesInPlace(axis) {
+        var blocks = Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block'));
+        var oldLine = axis.querySelector('.v54-cutoff-line');
         if (oldLine) oldLine.remove();
-
-        var cursor = v53GetNowMin();
-        var fitCount = 0, fitMin = 0, overCount = 0, overMin = 0;
-        var cutoffInserted = false;
+        var cursor = getNowMin(), fitCnt = 0, fitMin = 0, overCnt = 0, overMin = 0, cutoffDone = false;
 
         blocks.forEach(function(blk, pos) {
           blk.setAttribute('data-pos', String(pos));
           var t = allTasks[Number(blk.getAttribute('data-allidx'))];
-          var mins = v53TaskMin(t);
-          var start = cursor;
-          var end = cursor + mins;
-          var isOver = end > endLineMin;
-
-          if (!isOver) { fitCount++; fitMin += mins; }
+          var mins = taskMin(t), start = cursor, end = cursor + mins, isOver = end > endLineMin;
+          if (!isOver) { fitCnt++; fitMin += mins; }
           else {
-            overCount++; overMin += mins;
-            if (!cutoffInserted) {
-              cutoffInserted = true;
-              var line = document.createElement('div');
-              line.className = 'v53-cutoff-line';
-              line.textContent = v53FmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）';
-              axis.insertBefore(line, blk);
+            overCnt++; overMin += mins;
+            if (!cutoffDone) {
+              cutoffDone = true;
+              var ln = document.createElement('div');
+              ln.className = 'v54-cutoff-line';
+              ln.textContent = fmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）';
+              axis.insertBefore(ln, blk);
             }
           }
-
           blk.classList.toggle('over', isOver);
           blk.classList.toggle('fit', !isOver);
-          var tLbl = blk.querySelector('.v53-time-lbl');
-          if (tLbl) tLbl.textContent = v53FmtHM(start);
-          var subEl = blk.querySelector('.v53-b-sub');
-          if (subEl) subEl.textContent = v53FmtHM(start) + '–' + v53FmtHM(end) + '（' + mins + '分）' + (isOver ? ' · 終了ライン超過' : ' · 時間内に着地OK');
+          var tl = blk.querySelector('.v54-time-lbl');
+          if (tl) tl.textContent = fmtHM(start);
+          var sb = blk.querySelector('.v54-b-sub');
+          if (sb) sb.textContent = fmtHM(start) + '–' + fmtHM(end) + '（' + mins + '分）' + (isOver ? ' · 超過' : '');
           cursor = end;
         });
 
-        if (!cutoffInserted && blocks.length) {
-          var okLine = document.createElement('div');
-          okLine.className = 'v53-cutoff-line';
-          okLine.textContent = v53FmtHM(endLineMin) + ' 終了ライン（すべて時間内に着地OK · 余白 ' + (endLineMin - cursor) + '分）';
-          axis.appendChild(okLine);
+        if (!cutoffDone && blocks.length) {
+          var ok = document.createElement('div');
+          ok.className = 'v54-cutoff-line';
+          ok.textContent = fmtHM(endLineMin) + ' 終了ライン（すべて収まる · 余白 ' + (endLineMin - cursor) + '分）';
+          axis.appendChild(ok);
         }
-
-        var sumEl = document.getElementById('v53TlSummary');
-        if (sumEl) {
-          var sp = sumEl.querySelector('span');
-          if (sp) sp.innerHTML = v53FmtHM(endLineMin) + 'までに収まる：<strong>' + fitCount + '件（' + fitMin + '分）</strong> ／ 溢れ：<strong>' + overCount + '件（' + overMin + '分）</strong>';
+        var metaEl = document.getElementById('v54TlMeta');
+        if (metaEl) {
+          metaEl.innerHTML =
+            '<span>' + fmtHM(getNowMin()) + ' → ' + fmtHM(endLineMin) + '</span>' +
+            '<span class="v54-stat-badge">収まる ' + fitCnt + '件(' + fitMin + '分)</span>' +
+            (overCnt > 0 ? '<span class="v54-stat-badge over">溢れ ' + overCnt + '件(' + overMin + '分)</span>' : '');
         }
       }
 
-      function v53EvaluateDropTarget() {
-        if (!v53Drag || !v53Drag.active) return;
-        var axis = v53Drag.axis;
-        var ph = v53Drag.placeholder;
-        var pointerY = v53Drag.lastY;
-        var siblings = Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block')).filter(function(el) { return el !== ph; });
-
+      function evaluateDrop() {
+        if (!dragState) return;
+        var axis = dragState.axis, ph = dragState.ph, y = dragState.lastY;
+        var sibs = Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).filter(function(el) { return el !== ph; });
         var targetBefore = null;
-        for (var i = 0; i < siblings.length; i++) {
-          var r = siblings[i].getBoundingClientRect();
-          if (pointerY < r.top + r.height / 2) {
-            targetBefore = siblings[i];
-            break;
-          }
+        for (var i = 0; i < sibs.length; i++) {
+          var r = sibs[i].getBoundingClientRect();
+          if (y < r.top + r.height / 2) { targetBefore = sibs[i]; break; }
         }
-
-        // Record FLIP 'First' positions before DOM move
         var firstTops = new Map();
-        siblings.forEach(function(el) { firstTops.set(el, el.getBoundingClientRect().top); });
+        sibs.forEach(function(el) { firstTops.set(el, el.getBoundingClientRect().top); });
 
         var changed = false;
         if (targetBefore) {
-          if (ph.nextElementSibling !== targetBefore) {
-            axis.insertBefore(ph, targetBefore);
-            changed = true;
-          }
+          if (ph.nextElementSibling !== targetBefore) { axis.insertBefore(ph, targetBefore); changed = true; }
         } else {
-          var lastBlk = siblings[siblings.length - 1];
-          if (lastBlk && lastBlk.nextElementSibling !== ph) {
-            axis.appendChild(ph);
-            changed = true;
-          }
+          var last = sibs[sibs.length - 1];
+          if (last && last.nextElementSibling !== ph) { axis.appendChild(ph); changed = true; }
         }
-
         if (changed) {
-          v53Drag.reordered = true;
-          v53UpdateTimesInPlace(axis);
-          // Apply FLIP 'Invert -> Play' smooth glide on moved siblings
-          siblings.forEach(function(el) {
+          dragState.reordered = true;
+          updateTimesInPlace(axis);
+          sibs.forEach(function(el) {
             var dy = firstTops.get(el) - el.getBoundingClientRect().top;
             if (Math.abs(dy) > 1) {
               el.style.transition = 'none';
               el.style.transform = 'translate3d(0,' + dy + 'px,0)';
               requestAnimationFrame(function() {
-                el.style.transition = 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1)';
+                el.style.transition = 'transform 210ms cubic-bezier(0.22, 1, 0.36, 1)';
                 el.style.transform = '';
               });
             }
@@ -11027,181 +11094,358 @@
         }
       }
 
-      function v53AutoScrollStep() {
-        if (!v53Drag || !v53Drag.active) { v53AutoScrollRaf = null; return; }
-        var y = v53Drag.lastY;
-        var wrap = document.getElementById('v53TimelineWrap');
-        var scrolled = false;
+      function autoScrollLoop() {
+        if (!dragState) { autoScrollRaf = null; return; }
+        var y = dragState.lastY, scrolled = false;
+        var wrap = document.getElementById('v54TimelineWrap');
         if (wrap && wrap.scrollHeight > wrap.clientHeight + 4) {
-          var wr = wrap.getBoundingClientRect();
-          var edgeW = 74;
-          if (y < wr.top + edgeW) {
-            wrap.scrollTop -= Math.ceil(((wr.top + edgeW - y) / edgeW) * 13);
-            scrolled = true;
-          } else if (y > wr.bottom - edgeW) {
-            wrap.scrollTop += Math.ceil(((y - (wr.bottom - edgeW)) / edgeW) * 13);
-            scrolled = true;
-          }
+          var wr = wrap.getBoundingClientRect(), edgeW = 68;
+          if (y < wr.top + edgeW) { wrap.scrollTop -= Math.ceil(((wr.top + edgeW - y) / edgeW) * 12); scrolled = true; }
+          else if (y > wr.bottom - edgeW) { wrap.scrollTop += Math.ceil(((y - (wr.bottom - edgeW)) / edgeW) * 12); scrolled = true; }
         }
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        var edge = 80;
-        if (y < edge) {
-          window.scrollBy(0, -Math.ceil(((edge - y) / edge) * 13));
-          scrolled = true;
-        } else if (y > vh - edge) {
-          window.scrollBy(0, Math.ceil(((y - (vh - edge)) / edge) * 13));
-          scrolled = true;
-        }
-        if (scrolled) v53EvaluateDropTarget();
-        v53AutoScrollRaf = requestAnimationFrame(v53AutoScrollStep);
+        var vh = window.innerHeight || document.documentElement.clientHeight, edge = 72;
+        if (y < edge) { window.scrollBy(0, -Math.ceil(((edge - y) / edge) * 12)); scrolled = true; }
+        else if (y > vh - edge) { window.scrollBy(0, Math.ceil(((y - (vh - edge)) / edge) * 12)); scrolled = true; }
+        if (scrolled) evaluateDrop();
+        autoScrollRaf = requestAnimationFrame(autoScrollLoop);
       }
 
-      function v53StartActiveDrag() {
-        if (!v53Drag || v53Drag.active) return;
-        v53Drag.active = true;
-        var blk = v53Drag.placeholder;
-        var rect = blk.getBoundingClientRect();
-        v53Drag.offsetY = v53Drag.lastY - rect.top;
-
-        var ghost = blk.cloneNode(true);
-        ghost.className = 'v53-drag-ghost';
+      function startDragNow(axis, block, clientY) {
+        var rect = block.getBoundingClientRect();
+        var ghost = block.cloneNode(true);
+        ghost.className = 'v54-drag-ghost';
         ghost.style.width = rect.width + 'px';
         ghost.style.left = rect.left + 'px';
-        ghost.style.top = (v53Drag.lastY - v53Drag.offsetY) + 'px';
+        ghost.style.top = rect.top + 'px';
+        ghost.style.transform = 'translate3d(0,0,0) scale(1.022)';
         document.body.appendChild(ghost);
-        v53Drag.ghost = ghost;
 
-        blk.classList.add('v53-is-placeholder');
+        block.classList.add('v54-is-placeholder');
         document.body.style.userSelect = 'none';
-        if (!v53AutoScrollRaf) v53AutoScrollRaf = requestAnimationFrame(v53AutoScrollStep);
+
+        dragState = {
+          axis: axis,
+          ph: block,
+          ghost: ghost,
+          baseTop: rect.top,
+          startY: clientY,
+          lastY: clientY,
+          reordered: false
+        };
+        if (!autoScrollRaf) autoScrollRaf = requestAnimationFrame(autoScrollLoop);
       }
 
-      function v53OnPointerMove(ev) {
-        if (!v53Drag) return;
-        v53Drag.lastY = ev.clientY;
-
-        if (!v53Drag.active) {
-          var dist = Math.hypot(ev.clientX - v53Drag.startX, ev.clientY - v53Drag.startY);
-          if (v53Drag.isTouch && !v53Drag.fromGrip) {
-            if (dist > 8) { v53CancelDrag(false); return; }
-            return;
-          }
-          if (dist >= 4) v53StartActiveDrag();
-          else return;
-        }
-
-        if (ev.cancelable) ev.preventDefault();
-        if (v53Drag.ghost) v53Drag.ghost.style.top = (ev.clientY - v53Drag.offsetY) + 'px';
-        v53EvaluateDropTarget();
+      function moveDrag(clientY) {
+        if (!dragState) return;
+        dragState.lastY = clientY;
+        var dy = clientY - dragState.startY;
+        dragState.ghost.style.transform = 'translate3d(0,' + dy + 'px,0) scale(1.022)';
+        evaluateDrop();
       }
 
-      function v53CommitDomOrder(axis) {
-        if (!axis || typeof allTasks === 'undefined') return;
-        var carryMap = v53LoadCarryMap();
-        var domIdxs = Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block')).map(function(el) {
-          return Number(el.getAttribute('data-allidx'));
-        });
-        var activeSlots = [];
-        allTasks.forEach(function(t, idx) {
-          if (t && !t.completed && !carryMap[v53TaskIdKey(t)]) activeSlots.push(idx);
-        });
-        if (domIdxs.length !== activeSlots.length) return;
-        var reordered = domIdxs.map(function(i) { return allTasks[i]; });
-        activeSlots.forEach(function(slotIdx, k) { allTasks[slotIdx] = reordered[k]; });
-        v53SaveOrderList();
-      }
-
-      function v53CancelDrag(commit) {
-        if (!v53Drag) return;
-        var d = v53Drag;
-        v53Drag = null;
-        if (d.holdTimer) clearTimeout(d.holdTimer);
-        if (v53AutoScrollRaf) { cancelAnimationFrame(v53AutoScrollRaf); v53AutoScrollRaf = null; }
-        window.removeEventListener('pointermove', v53OnPointerMove);
-        window.removeEventListener('pointerup', v53OnPointerUp);
-        window.removeEventListener('pointercancel', v53OnPointerUp);
+      function finishDrag() {
+        if (!dragState) return;
+        var d = dragState;
+        dragState = null;
+        if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
         document.body.style.userSelect = '';
 
-        if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
-        if (d.placeholder) d.placeholder.classList.remove('v53-is-placeholder');
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+        window.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('touchend', onTouchEnd);
+        window.removeEventListener('touchcancel', onTouchEnd);
 
-        if (commit && d.active && d.reordered) {
-          v53CommitDomOrder(d.axis);
-          if (typeof renderTasks === 'function') renderTasks();
-          v53RenderTimeline();
-          if (typeof window.v44Toast === 'function') window.v44Toast('並び順を保存しました（終了ラインを再計算）', 1300);
+        // Smooth 190ms spring-settle ghost onto the exact placeholder rect before committing
+        var targetRect = d.ph ? d.ph.getBoundingClientRect() : null;
+        var finalize = function() {
+          if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+          if (d.ph) d.ph.classList.remove('v54-is-placeholder');
+          if (d.reordered) {
+            var carryMap = loadCarryMap();
+            var domIdxs = Array.prototype.slice.call(d.axis.querySelectorAll('.v54-tl-block')).map(function(el) {
+              return Number(el.getAttribute('data-allidx'));
+            });
+            var activeSlots = [];
+            allTasks.forEach(function(t, idx) {
+              if (t && !t.completed && !carryMap[taskKey(t)]) activeSlots.push(idx);
+            });
+            if (domIdxs.length === activeSlots.length) {
+              var reordered = domIdxs.map(function(i) { return allTasks[i]; });
+              activeSlots.forEach(function(slotIdx, k) { allTasks[slotIdx] = reordered[k]; });
+              saveOrderList();
+            }
+            if (typeof renderTasks === 'function') renderTasks();
+            renderTimeline();
+          }
+        };
+
+        if (d.ghost && targetRect) {
+          var settleDy = targetRect.top - d.baseTop;
+          d.ghost.classList.add('is-settling');
+          requestAnimationFrame(function() {
+            d.ghost.style.transform = 'translate3d(0,' + settleDy + 'px,0) scale(1)';
+          });
+          setTimeout(finalize, 195);
+        } else {
+          finalize();
         }
       }
 
-      function v53OnPointerUp() { v53CancelDrag(true); }
+      function onMouseMove(ev) { ev.preventDefault(); moveDrag(ev.clientY); }
+      function onMouseUp() { finishDrag(); }
+      function onTouchMove(ev) {
+        if (!dragState || !ev.touches || !ev.touches.length) return;
+        ev.preventDefault(); // Non-passive: stops iOS Safari from stealing drag!
+        moveDrag(ev.touches[0].clientY);
+      }
+      function onTouchEnd() { finishDrag(); }
 
-      function v53BindDragHandlers(axis) {
-        Array.prototype.slice.call(axis.querySelectorAll('.v53-tl-block')).forEach(function(block) {
-          block.addEventListener('pointerdown', function(ev) {
-            if (ev.target.closest('button')) return;
-            if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+      function bindNativeDrag(axis) {
+        Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).forEach(function(block) {
+          var canDragFrom = function(target) {
+            if (target.closest('button')) return false;
+            return reorderMode || !!target.closest('.v54-grip');
+          };
 
-            var fromGrip = !!ev.target.closest('.v53-grip');
-            var isTouch = ev.pointerType === 'touch' || ev.pointerType === 'pen';
-
-            v53Drag = {
-              axis: axis,
-              placeholder: block,
-              ghost: null,
-              startX: ev.clientX,
-              startY: ev.clientY,
-              lastY: ev.clientY,
-              offsetY: 0,
-              fromGrip: fromGrip,
-              isTouch: isTouch,
-              active: false,
-              reordered: false,
-              holdTimer: null
-            };
-
-            if (fromGrip) {
-              if (ev.cancelable) ev.preventDefault();
-              v53StartActiveDrag();
-            } else if (isTouch) {
-              v53Drag.holdTimer = setTimeout(function() {
-                if (v53Drag && !v53Drag.active) v53StartActiveDrag();
-              }, 180);
-            }
-
-            window.addEventListener('pointermove', v53OnPointerMove, { passive: false });
-            window.addEventListener('pointerup', v53OnPointerUp);
-            window.addEventListener('pointercancel', v53OnPointerUp);
+          block.addEventListener('mousedown', function(ev) {
+            if (ev.button !== 0 || !canDragFrom(ev.target)) return;
+            ev.preventDefault();
+            startDragNow(axis, block, ev.clientY);
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
           });
+
+          block.addEventListener('touchstart', function(ev) {
+            if (!ev.touches || !ev.touches.length || !canDragFrom(ev.target)) return;
+            ev.preventDefault(); // Instant 0ms drag on grip OR whole card in Reorder Mode; normal card body scrolls natively!
+            startDragNow(axis, block, ev.touches[0].clientY);
+            window.addEventListener('touchmove', onTouchMove, { passive: false });
+            window.addEventListener('touchend', onTouchEnd);
+            window.addEventListener('touchcancel', onTouchEnd);
+          }, { passive: false });
         });
       }
 
-      // Hook onLoaded & renderTasks so saved drag order & timeline stay 100% synced
       if (typeof onLoaded === 'function') {
-        var _origLoaded53 = onLoaded;
+        var _origLoaded54 = onLoaded;
         onLoaded = function() {
-          var r = _origLoaded53.apply(this, arguments);
-          v53ApplySavedOrder();
-          if (viewMode === 'timeline') v53RenderTimeline();
+          var r = _origLoaded54.apply(this, arguments);
+          applySavedOrder();
+          if (viewMode === 'timeline') renderTimeline();
           return r;
         };
       }
       if (typeof renderTasks === 'function') {
-        var _origRT53 = renderTasks;
+        var _origRT54 = renderTasks;
         renderTasks = function() {
-          var r = _origRT53.apply(this, arguments);
-          if (viewMode === 'timeline') v53RenderTimeline();
+          var r = _origRT54.apply(this, arguments);
+          if (viewMode === 'timeline') renderTimeline();
           return r;
         };
       }
 
-      // Auto-refresh live clock on timeline every 30s
       setInterval(function() {
-        if (viewMode === 'timeline' && !v53Drag) v53RenderTimeline();
+        if (viewMode === 'timeline' && !dragState) renderTimeline();
       }, 30000);
 
-      v53SyncSettingsUI();
-      v53ApplySavedOrder();
-      v53RenderTimeline();
+      syncSettingsUI();
+      applySavedOrder();
+      renderTimeline();
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      // ===== v56 Bulletproof iOS Audio Interruption & Background Auto-Recovery =====
+      var v56NeedsHeal = false;
+      var v56Rebuilding = false;
+      var v56CheckTimer = null;
+
+      var healPill = document.createElement('button');
+      healPill.type = 'button';
+      healPill.id = 'v56AudioHealPill';
+      healPill.textContent = 'BGMを復帰 ▶（通知・切替から復旧）';
+      document.body.appendChild(healPill);
+
+      function v56ShowHealPill(show) {
+        healPill.classList.toggle('show', !!show);
+      }
+
+      function v56ShouldBePlaying() {
+        if (typeof v22SoundPreset === 'undefined' || v22SoundPreset === 'off') return false;
+        if (typeof running === 'undefined' || !running) return false;
+        return !!(v33BgmActive || v22AudioOn);
+      }
+
+      function v56RebuildAudioGraph(fromGesture) {
+        if (v56Rebuilding || !v56ShouldBePlaying()) return;
+        v56Rebuilding = true;
+        var targetPreset = v22SoundPreset;
+        try {
+          // 1) Cleanly tear down zombie/interrupted AudioContext & nodes
+          if (typeof v33StopBgm === 'function') v33StopBgm();
+          if (typeof v22Nodes !== 'undefined' && Array.isArray(v22Nodes)) {
+            v22Nodes.forEach(function(n) {
+              try { if (n.stop) n.stop(); } catch (e) {}
+              try { if (n.disconnect) n.disconnect(); } catch (e) {}
+            });
+            v22Nodes = [];
+          }
+          v22AudioOn = false;
+          if (typeof v41ReverbIR !== 'undefined') v41ReverbIR = null;
+          if (typeof v33PinkBuf !== 'undefined') v33PinkBuf = null;
+
+          // Close dead iOS AudioContext and allocate a fresh one
+          if (v22Ctx && typeof v22Ctx.close === 'function') {
+            try { v22Ctx.close(); } catch (e) {}
+          }
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            v22Ctx = new AC();
+            audioCtx = v22Ctx;
+            v34StateHooked = false;
+            if (typeof v34AttachResumeHooks === 'function') v34AttachResumeHooks(v22Ctx);
+          }
+
+          // Re-unlock iOS AVAudioSession playback route
+          if (typeof v33UnlockIosRoute === 'function') v33UnlockIosRoute();
+
+          // Re-start active preset cleanly
+          if (typeof v33IsMusicPreset === 'function' && v33IsMusicPreset(targetPreset)) {
+            if (typeof v33StartBgm === 'function') v33StartBgm(targetPreset);
+          } else if (typeof v22StartAudio === 'function') {
+            v22StartAudio();
+            if (typeof setV22Sound === 'function') setV22Sound(targetPreset);
+          }
+
+          if (v22Ctx && v22Ctx.state !== 'running') {
+            var p = v22Ctx.resume();
+            if (p && p.then) {
+              p.then(function() {
+                if (v22Ctx && v22Ctx.state === 'running') {
+                  v56NeedsHeal = false;
+                  v56ShowHealPill(false);
+                }
+              }).catch(function() {});
+            }
+          } else {
+            v56NeedsHeal = false;
+            v56ShowHealPill(false);
+          }
+        } catch (e) {}
+        v56Rebuilding = false;
+
+        if (!fromGesture) {
+          // Verify after 300ms whether iOS actually started ticking the audio clock
+          setTimeout(function() {
+            if (!v56ShouldBePlaying()) { v56ShowHealPill(false); return; }
+            if (!v22Ctx || v22Ctx.state !== 'running') {
+              v56NeedsHeal = true;
+              v56ShowHealPill(true);
+            }
+          }, 300);
+        }
+      }
+
+      function v56CheckAndHeal(fromGesture) {
+        if (!v56ShouldBePlaying()) {
+          v56NeedsHeal = false;
+          v56ShowHealPill(false);
+          return;
+        }
+        if (v56CheckTimer) { clearTimeout(v56CheckTimer); v56CheckTimer = null; }
+
+        // Always kick iOS silent WAV route & resume first
+        if (typeof v33UnlockIosRoute === 'function') v33UnlockIosRoute();
+        if (v22Ctx && v22Ctx.state !== 'running') {
+          try { v22Ctx.resume(); } catch (e) {}
+        }
+
+        // Zombie-clock watchdog: detect iOS AudioContext stuck at frozen currentTime
+        var c = v22Ctx;
+        if (!c) { v56RebuildAudioGraph(fromGesture); return; }
+        var t0 = c.currentTime;
+        v56CheckTimer = setTimeout(function() {
+          if (!v56ShouldBePlaying()) { v56ShowHealPill(false); return; }
+          var stuckState = !v22Ctx || v22Ctx.state !== 'running';
+          var frozenClock = v22Ctx && (v22Ctx.currentTime === t0);
+          var iosElPaused = (typeof v33IosEl !== 'undefined' && v33IosEl && v33IosEl.paused);
+          if (stuckState || frozenClock || iosElPaused) {
+            v56NeedsHeal = true;
+            if (fromGesture) {
+              v56RebuildAudioGraph(true);
+            } else {
+              // Attempt silent auto-rebuild first; if Safari blocks without gesture, show 1-tap pill
+              v56RebuildAudioGraph(false);
+            }
+          } else {
+            v56NeedsHeal = false;
+            v56ShowHealPill(false);
+          }
+        }, fromGesture ? 120 : 280);
+      }
+
+      // Hook 1: Returning from another app / notification shade / lock screen
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && v56ShouldBePlaying()) {
+          v56CheckAndHeal(false);
+        }
+      });
+      window.addEventListener('pageshow', function() {
+        if (v56ShouldBePlaying()) v56CheckAndHeal(false);
+      });
+      window.addEventListener('focus', function() {
+        if (v56ShouldBePlaying()) v56CheckAndHeal(false);
+      });
+
+      // Hook 2: Periodic light watchdog every 4s while timer is running & visible
+      setInterval(function() {
+        if (document.hidden || v56Rebuilding || !v56ShouldBePlaying()) return;
+        if (!v22Ctx || v22Ctx.state !== 'running') {
+          v56CheckAndHeal(false);
+        }
+      }, 4000);
+
+      // Hook 3: First user tap anywhere on screen heals immediately if iOS required a gesture
+      function v56OnUserGesture() {
+        if (!v56ShouldBePlaying()) {
+          v56NeedsHeal = false;
+          v56ShowHealPill(false);
+          return;
+        }
+        var iosPaused = (typeof v33IosEl !== 'undefined' && v33IosEl && v33IosEl.paused);
+        if (v56NeedsHeal || !v22Ctx || v22Ctx.state !== 'running' || iosPaused) {
+          v56RebuildAudioGraph(true);
+        }
+      }
+      document.addEventListener('touchstart', v56OnUserGesture, { capture: true, passive: true });
+      document.addEventListener('pointerdown', v56OnUserGesture, { capture: true, passive: true });
+
+      healPill.addEventListener('click', function(ev) {
+        ev.stopPropagation();
+        v56RebuildAudioGraph(true);
+        v56ShowHealPill(false);
+      });
+
+      // Hook 4: Clear heal state cleanly whenever user explicitly stops audio or closes timer
+      if (typeof v49StopAllAudio === 'function') {
+        var _origStop49 = v49StopAllAudio;
+        v49StopAllAudio = function() {
+          v56NeedsHeal = false;
+          v56ShowHealPill(false);
+          return _origStop49.apply(this, arguments);
+        };
+      }
+      if (typeof closeTimer === 'function') {
+        var _origClose56 = closeTimer;
+        closeTimer = function() {
+          v56NeedsHeal = false;
+          v56ShowHealPill(false);
+          return _origClose56.apply(this, arguments);
+        };
+      }
     })();
   </script>
 
