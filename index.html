@@ -2605,6 +2605,229 @@
     body.dark-eye .v49-audio-eq i { background: #fde047; }
     body.dark-eye .v49-audio-stop-tag { background: #fde047; color: #0f172a; }
 
+  
+    /* ===== v50 Post-Completion 1-Tap Review Timer Modal ===== */
+    .v50-rev-ov {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 14px max(22px, env(safe-area-inset-bottom));
+      background: rgba(15, 23, 42, 0.42);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .v50-rev-ov.show {
+      display: flex;
+      animation: v50FadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 700px) {
+      .v50-rev-ov { align-items: center; }
+    }
+    @keyframes v50FadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .v50-rev-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fefce8;
+      color: #0f172a;
+      border: 3px solid #0f172a;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.38), 5px 5px 0 #0f172a;
+      animation: v50SlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes v50SlideUp {
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .v50-rev-eyebrow {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .v50-rev-title {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin: 0 0 6px;
+    }
+    .v50-rev-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+    .v50-rev-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .v50-rev-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      box-shadow: 2.5px 2.5px 0 #0f172a;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .v50-rev-btn.rec {
+      background: #fde047;
+    }
+    .v50-rev-btn .v50-rec-tag {
+      font-size: 9px;
+      font-weight: 900;
+      margin-top: 2px;
+      color: #0f172a;
+      opacity: 0.8;
+    }
+    .v50-rev-btn:active {
+      transform: translate3d(1px, 2px, 0);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+    .v50-rev-skip {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: transparent;
+      color: #475569;
+      border: 2px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .v50-rev-skip:active { background: rgba(15, 23, 42, 0.06); }
+    body.dark-eye .v50-rev-card {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #64748b;
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65), 5px 5px 0 #020617;
+    }
+    body.dark-eye .v50-rev-eyebrow { background: #14532d; color: #bbf7d0; border-color: #4ade80; }
+    body.dark-eye .v50-rev-sub { color: #cbd5e1; }
+    body.dark-eye .v50-rev-btn { background: #0f172a; color: #f8fafc; border-color: #64748b; box-shadow: 2.5px 2.5px 0 #020617; }
+    body.dark-eye .v50-rev-btn.rec { background: #fde047; color: #0f172a; border-color: #fde047; }
+    body.dark-eye .v50-rev-btn.rec .v50-rec-tag { color: #0f172a; }
+    body.dark-eye .v50-rev-skip { color: #cbd5e1; border-color: #475569; }
+
+  
+    /* ===== v51 Layout Overflow Fixes & Per-Step Recording UI ===== */
+    .v37-p2-top .close-banner.v25-close-in {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .v37-p2-top .v25-close-summary {
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .v37-p2-top .v25-close-left {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .v37-p2-top .v25-close-right {
+      display: inline-block !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      line-height: 1.28 !important;
+      padding: 2px 7px !important;
+      box-sizing: border-box !important;
+      text-align: left !important;
+    }
+
+    /* Fix #2: Keep .v37-pause-bar centered (preserve translateX(-50%) during slide-up animation) */
+    .v37-pause-bar {
+      box-sizing: border-box !important;
+      left: 50% !important;
+      right: auto !important;
+      width: calc(100vw - 24px) !important;
+      max-width: 440px !important;
+      transform: translate3d(-50%, 0, 0) !important;
+    }
+    .v37-pause-bar.show {
+      animation: v51PauseSlideUp 0.24s cubic-bezier(.22, 1, .36, 1) both !important;
+    }
+    @keyframes v51PauseSlideUp {
+      0% { opacity: 0; transform: translate3d(-50%, 10px, 0); }
+      100% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Fix #3: Per-Step Individual Record Button & Recorded Step Pill */
+    .st-pill.recorded {
+      background: #dcfce7 !important;
+      border-color: #15803d !important;
+      color: #166534 !important;
+    }
+    .st-pill.curr.recorded {
+      background: #bbf7d0 !important;
+      border-color: #0f172a !important;
+      color: #14532d !important;
+    }
+    .v51-step-fin-btn {
+      display: none;
+      width: 100%;
+      margin: 0 0 8px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fde047;
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .v51-step-fin-btn.show { display: block; }
+    .v51-step-fin-btn:active {
+      transform: translate3d(1px, 2px, 0);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+    .v51-step-fin-btn.is-done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #15803d;
+      box-shadow: none;
+      cursor: default;
+    }
+    body.dark-eye .v51-step-fin-btn {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #fde047;
+      box-shadow: 3px 3px 0 #020617;
+    }
+    body.dark-eye .v51-step-fin-btn.is-done {
+      background: #14532d;
+      color: #bbf7d0;
+      border-color: #4ade80;
+    }
+
   </style>
 </head>
 <body ontouchstart="">
@@ -2934,6 +3157,7 @@
         <button class="cbtn" id="pauseBtn" onclick="togglePause()">一時停止</button>
         <button class="cbtn cbtn-lap" onclick="recordLap()">ラップ固定 ＋</button>
       </div>
+      <button type="button" class="v51-step-fin-btn" id="v51StepFinBtn" onclick="v51FinishCurrentStepOnly()">このタイマーだけ記録 ✓</button>
       <div class="m-primary-row">
         <button type="button" class="cbtn cbtn-lap" onclick="recordLap()">ラップ固定 ＋</button>
         <button type="button" class="cbtn cbtn-fin" id="mFinBtn" onclick="finishAndSave()">完了して記録 ✓</button>
@@ -3528,7 +3752,7 @@
       if (!activeTask || !activeTaskKey) return;
       savedStates[activeTaskKey] = {
         steps: steps.map(function(s) {
-          return { label: s.label, baseSec: s.baseSec, elapsedSec: s.elapsedSec, alerted: s.alerted };
+          return { label: s.label, baseSec: s.baseSec, elapsedSec: s.elapsedSec, alerted: s.alerted, recorded: !!s.recorded };
         }),
         stepIdx: stepIdx, laps: laps.slice(), lapPool: lapPool.slice(),
         lastLapTotalSec: lastLapTotalSec, totalSec: totalSec, updatedAt: Date.now()
@@ -4103,6 +4327,9 @@
       allTasks.forEach(function(t) {
         if (t.completed) { doneCount++; fallbackActual += Number(t.lastActualSec) || 0; }
       });
+      if (typeof window.v50GetReviewFallbackSec === 'function') {
+        fallbackActual += window.v50GetReviewFallbackSec();
+      }
       var totalActual = fallbackActual;
       if (serverDailyTotalSec !== null) {
         var pendingTodaySec = pendingLogs.reduce(function(acc, p) {
@@ -4410,7 +4637,7 @@
             label: s.label,
             baseSec: Number(s.baseSec) || 60,
             elapsedSec: Number(s.elapsedSec) || 0,
-            alerted: !!s.alerted
+            alerted: !!s.alerted, recorded: !!s.recorded
           };
         });
         stepIdx = Math.min(Math.max(0, Number(prev.stepIdx) || 0), steps.length - 1);
@@ -4477,18 +4704,46 @@
       var row = document.getElementById('stepNavRow');
       var pb = document.getElementById('prevBtn');
       var nb = document.getElementById('nextBtn');
+      var sfBtn = document.getElementById('v51StepFinBtn');
+      var fb = document.getElementById('finBtn');
+      var mfb = document.getElementById('mFinBtn');
       if (steps.length > 1) {
         bar.style.display = 'flex';
         row.style.display = 'flex';
         bar.innerHTML = steps.map(function(s, i) {
-          var cls = 'st-pill' + (i === stepIdx ? ' curr' : (s.elapsedSec > 0 ? ' done' : ''));
-          return '<button class="' + cls + '" onclick="selectStep(' + i + ')">' + (i + 1) + '. ' + esc(s.label) + ' (' + Math.round(s.baseSec / 60) + '分)</button>';
+          var cls = 'st-pill' + (i === stepIdx ? ' curr' : (s.elapsedSec > 0 ? ' done' : '')) + (s.recorded ? ' recorded' : '');
+          var prefix = s.recorded ? '✓ ' : ((i + 1) + '. ');
+          return '<button class="' + cls + '" onclick="selectStep(' + i + ')">' + prefix + esc(s.label) + ' (' + Math.round(s.baseSec / 60) + '分)</button>';
         }).join('');
         pb.disabled = (stepIdx <= 0);
         nb.disabled = (stepIdx >= steps.length - 1);
+        var cur = steps[stepIdx];
+        var showSingle = !!(activeTask && !activeTask.isBreak && !activeTask.isReview && cur);
+        if (sfBtn) {
+          sfBtn.classList.toggle('show', showSingle);
+          if (showSingle) {
+            if (cur.recorded) {
+              sfBtn.classList.add('is-done');
+              sfBtn.disabled = true;
+              sfBtn.textContent = '✓ [' + (stepIdx + 1) + '/' + steps.length + '] ' + (cur.label || 'このステップ') + ' は記録済み';
+            } else {
+              sfBtn.classList.remove('is-done');
+              sfBtn.disabled = false;
+              var remUnrec = steps.filter(function(st) { return !st.recorded; }).length;
+              sfBtn.textContent = remUnrec > 1
+                ? ('[' + (stepIdx + 1) + '/' + steps.length + '] ' + (cur.label || 'このタイマー') + ' だけ記録して次へ ✓')
+                : ('最後の [' + (stepIdx + 1) + '/' + steps.length + '] を記録して完了 ✓');
+            }
+          }
+        }
+        if (fb && activeTask && !activeTask.isBreak && !activeTask.isReview) fb.textContent = '全ステップをまとめて完了・記録 ✓';
+        if (mfb && activeTask && !activeTask.isBreak && !activeTask.isReview) mfb.textContent = '全ステップ記録 ✓';
       } else {
         bar.style.display = 'none';
         row.style.display = 'none';
+        if (sfBtn) sfBtn.classList.remove('show');
+        if (fb && activeTask && !activeTask.isBreak && !activeTask.isReview && !playlistActive) fb.textContent = '完了してシートへ記録 ✓';
+        if (mfb && activeTask && !activeTask.isBreak && !activeTask.isReview) mfb.textContent = '完了して記録 ✓';
       }
     }
 
@@ -5051,6 +5306,10 @@
         completeLocalTask();
         return;
       }
+      if (activeTask && activeTask.isReview) {
+        commitFinishAndSave('');
+        return;
+      }
       document.getElementById('pauseBtn').textContent = '再開 ▶';
       renderClock();
       var cp = document.getElementById('causePickerBox');
@@ -5063,6 +5322,14 @@
     }
 
     function commitFinishAndSave(causeTag) {
+      var v50DoneTask = (activeTask && !activeTask.isBreak && !activeTask.isReview && !playlistActive) ? {
+        subject: activeTask.subject || '',
+        materialName: activeTask.materialName || '',
+        range: activeTask.range || '',
+        timeSlot: activeTask.timeSlot || '',
+        order: activeTask.order || '',
+        solvedSec: totalSec
+      } : null;
       var cp = document.getElementById('causePickerBox');
       if (cp) cp.classList.remove('show');
       var causeSuffix = causeTag ? (' [原因:' + causeTag + ']') : '';
@@ -5074,12 +5341,14 @@
         ? (' 【Laps】' + laps.map(function(lp) { return lp.label + ':' + fmt(lp.splitSec); }).join(', '))
         : '';
 
-      // 複数タイマー（ステップ）がある場合は合算せず、計測した各タイマーを別々の行として記録する
+      // 複数タイマー（ステップ）がある場合は合算せず、未記録かつ計測済みの各タイマーだけを別々の行として記録する
+      var unrecSteps = steps.map(function(s, i) { return { step: s, idx: i }; }).filter(function(o) { return !o.step.recorded; });
       var targetSteps = steps.length > 1
-        ? steps.map(function(s, i) { return { step: s, idx: i }; }).filter(function(o) { return o.step.elapsedSec > 0; })
-        : [{ step: steps[0], idx: 0 }];
-      if (!targetSteps.length) {
-        targetSteps = [{ step: steps[stepIdx] || steps[0], idx: stepIdx }];
+        ? unrecSteps.filter(function(o) { return o.step.elapsedSec > 0; })
+        : (unrecSteps.length ? [unrecSteps[0]] : []);
+      if (!targetSteps.length && unrecSteps.length) {
+        var curFallback = unrecSteps.find(function(o) { return o.idx === stepIdx; }) || unrecSteps[0];
+        targetSteps = [curFallback];
       }
 
       var payloads = targetSteps.map(function(o, pos) {
@@ -5112,10 +5381,17 @@
       } else if (typeof showV6Toast === 'function') {
         showV6Toast('端末に記録しました');
       }
+      if (v50DoneTask && typeof window.v50OpenReviewPrompt === 'function') {
+        setTimeout(function() { window.v50OpenReviewPrompt(v50DoneTask); }, 260);
+      }
     }
 
     function completeLocalTask() {
-      if (activeTask && !activeTask.isBreak) {
+      if (activeTask && activeTask.isReview) {
+        if (typeof window.v50AddReviewFallbackSec === 'function' && totalSec > 0) {
+          window.v50AddReviewFallbackSec(totalSec);
+        }
+      } else if (activeTask && !activeTask.isBreak) {
         activeTask.completed = true;
         activeTask.lastActualSec = (Number(activeTask.lastActualSec) || 0) + totalSec;
         if (activeTask.isCustom) persistCustomTasks();
@@ -9673,6 +9949,221 @@
       setInterval(window.v49SyncAudioPill, 1200);
       window.v49SyncAudioPill();
     })();
+
+  
+
+    // ===== v50 Post-Completion 1-Tap Review Timer =====
+    (function initV50ReviewTimer() {
+      var pendingRevTask = null;
+
+      function v50RevKey() {
+        return 'v50_rev_sec_' + (currentDate || new Date().toISOString().slice(0, 10));
+      }
+      window.v50GetReviewFallbackSec = function() {
+        try { return Math.max(0, Number(localStorage.getItem(v50RevKey())) || 0); } catch (e) { return 0; }
+      };
+      window.v50AddReviewFallbackSec = function(sec) {
+        try {
+          var cur = window.v50GetReviewFallbackSec();
+          localStorage.setItem(v50RevKey(), String(cur + Math.max(0, Math.floor(Number(sec) || 0))));
+        } catch (e) {}
+      };
+
+      var ov = document.createElement('div');
+      ov.id = 'v50ReviewOv';
+      ov.className = 'v50-rev-ov';
+      ov.innerHTML =
+        '<div class="v50-rev-card" role="dialog" aria-modal="true" aria-labelledby="v50RevTitle">' +
+          '<div class="v50-rev-eyebrow">演習を記録しました</div>' +
+          '<h3 class="v50-rev-title" id="v50RevTitle">このまま復習タイマーに入りますか？</h3>' +
+          '<p class="v50-rev-sub" id="v50RevSub"></p>' +
+          '<div class="v50-rev-grid" id="v50RevGrid">' +
+            '<button type="button" class="v50-rev-btn" data-min="5"><span>5分</span><span class="v50-rec-tag"></span></button>' +
+            '<button type="button" class="v50-rev-btn" data-min="10"><span>10分</span><span class="v50-rec-tag"></span></button>' +
+            '<button type="button" class="v50-rev-btn" data-min="15"><span>15分</span><span class="v50-rec-tag"></span></button>' +
+            '<button type="button" class="v50-rev-btn" data-min="20"><span>20分</span><span class="v50-rec-tag"></span></button>' +
+          '</div>' +
+          '<button type="button" class="v50-rev-skip" id="v50RevSkip">今はスキップして一覧へ戻る</button>' +
+        '</div>';
+      document.body.appendChild(ov);
+
+      window.v50CloseReviewPrompt = function() {
+        ov.classList.remove('show');
+      };
+
+      window.v50OpenReviewPrompt = function(taskSnap) {
+        if (!taskSnap) return;
+        pendingRevTask = taskSnap;
+        var solvedSec = Math.max(0, Number(taskSnap.solvedSec) || 0);
+        var recMin = solvedSec < 900 ? 5 : (solvedSec <= 1800 ? 10 : 15);
+        var sub = document.getElementById('v50RevSub');
+        if (sub) {
+          var label = [taskSnap.subject, taskSnap.materialName].filter(Boolean).join(' · ');
+          sub.textContent = label + '（演習 ' + fmt(solvedSec) + '）— 上限を過ぎたら +MM:SS で超過計測します。';
+        }
+        ov.querySelectorAll('.v50-rev-btn').forEach(function(btn) {
+          var m = Number(btn.getAttribute('data-min'));
+          var isRec = (m === recMin);
+          btn.classList.toggle('rec', isRec);
+          var tag = btn.querySelector('.v50-rec-tag');
+          if (tag) tag.textContent = isRec ? 'おすすめ' : '上限';
+        });
+        ov.classList.add('show');
+      };
+
+      window.v50StartReviewTimer = function(min) {
+        var t = pendingRevTask;
+        ov.classList.remove('show');
+        if (!t) return;
+        var goalSec = Math.max(60, Math.round((Number(min) || 10) * 60));
+        if (typeof unlockAudio === 'function') unlockAudio();
+        activeTask = {
+          isBreak: false,
+          isReview: true,
+          subject: t.subject || '復習',
+          materialName: '[復習] ' + (t.materialName || '演習復習'),
+          range: t.range || '丸付け・誤答分析・解き直し',
+          timeSlot: t.timeSlot || '',
+          order: t.order || '',
+          purposeTag: '復習',
+          steps: [{ label: '復習', targetSec: goalSec }]
+        };
+        activeTaskKey = '';
+        activeGhostLast = 0; activeGhostBest = 0;
+        steps = [{ label: '復習', baseSec: goalSec, elapsedSec: 0, alerted: false }];
+        stepIdx = 0; laps = []; lapPool = []; lastLapTotalSec = 0; totalSec = 0;
+        selectedChipLabel = ''; selectedLapIdx = -1;
+        splitPanelOpen = false; splitMode = '1'; splitCuts = []; hardLocked = false;
+        playlistActive = false;
+        running = true; lastMs = Date.now();
+        var cp = document.getElementById('causePickerBox');
+        if (cp) cp.classList.remove('show');
+        var ab = document.getElementById('autoBanner');
+        if (ab) ab.classList.remove('show');
+        var lo = document.getElementById('lockOv');
+        if (lo) lo.classList.remove('show');
+        document.getElementById('tSub').textContent = '復習モード | ' + [t.subject, t.range].filter(Boolean).join(' | ');
+        document.getElementById('tMat').textContent = '[復習] ' + (t.materialName || '演習復習');
+        document.getElementById('pauseBtn').textContent = '一時停止';
+        var fb = document.getElementById('finBtn');
+        if (fb) { fb.disabled = false; fb.textContent = '復習を完了して記録 ✓'; }
+        document.getElementById('ov').className = 'ov show';
+        document.body.classList.add('timer-open');
+        renderLaps(); updStep(); renderClock(); renderFloatingBar(); reqWake(); syncAmbientAudio();
+        clearInterval(tick); tick = setInterval(onTick, 250);
+        if (typeof window.v44Toast === 'function') window.v44Toast('復習タイマー ' + min + '分 スタート', 1400);
+      };
+
+      ov.querySelectorAll('.v50-rev-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          window.v50StartReviewTimer(Number(btn.getAttribute('data-min')) || 10);
+        });
+      });
+      var skipBtn = document.getElementById('v50RevSkip');
+      if (skipBtn) skipBtn.addEventListener('click', window.v50CloseReviewPrompt);
+      ov.addEventListener('click', function(e) {
+        if (e.target === ov) window.v50CloseReviewPrompt();
+      });
+    })();
+
+  
+
+    // ===== v51 Individual Step Recording for Multi-Timer Tasks =====
+    window.v51FinishCurrentStepOnly = function() {
+      if (!activeTask || activeTask.isBreak || activeTask.isReview) return;
+      if (!steps || steps.length <= 1 || !steps[stepIdx]) return;
+      var cur = steps[stepIdx];
+      if (cur.recorded) return;
+
+      running = false;
+      clearInterval(tick);
+      clearInterval(plAutoTimer);
+      relWake();
+      stopAmbientAudio();
+      document.getElementById('pauseBtn').textContent = '再開 ▶';
+
+      var recIdx = stepIdx;
+      var stepSec = Math.max(0, Math.floor(Number(cur.elapsedSec) || 0));
+      var lapSuffix = laps.length
+        ? (' 【Laps】' + laps.map(function(lp) { return lp.label + ':' + fmt(lp.splitSec); }).join(', '))
+        : '';
+      var summary = '[' + (recIdx + 1) + '/' + steps.length + '] ' + cur.label + ':' + fmt(stepSec) + '/' + fmt(cur.baseSec) + lapSuffix;
+      var payload = {
+        date: currentDate,
+        timeSlot: activeTask.timeSlot,
+        order: activeTask.order,
+        subject: activeTask.subject,
+        materialName: activeTask.materialName,
+        range: activeTask.range,
+        purposeTag: activeTask.purposeTag,
+        targetSec: cur.baseSec,
+        actualSec: stepSec,
+        stepSummary: summary
+      };
+
+      cur.recorded = true;
+      laps = [];
+      lastLapTotalSec = totalSec;
+
+      pendingLogs.push(payload);
+      persistPendingLogs();
+      if (gasApiUrl) flushPendingLogs();
+
+      var revSnap = {
+        subject: activeTask.subject || '',
+        materialName: (activeTask.materialName || '') + ' (' + cur.label + ')',
+        range: activeTask.range || '',
+        timeSlot: activeTask.timeSlot || '',
+        order: activeTask.order || '',
+        solvedSec: stepSec
+      };
+
+      var nextUnrec = -1;
+      for (var i = 0; i < steps.length; i++) {
+        var idx = (recIdx + 1 + i) % steps.length;
+        if (!steps[idx].recorded) { nextUnrec = idx; break; }
+      }
+
+      if (nextUnrec === -1) {
+        // Every step in this task has now been recorded -> complete the whole task
+        activeTask.completed = true;
+        activeTask.lastActualSec = (Number(activeTask.lastActualSec) || 0) + totalSec;
+        if (activeTask.isCustom) persistCustomTasks();
+        clearTaskState(activeTaskKey);
+        closeTimer();
+        updateDailyProgress();
+        updateClosingBanner();
+        renderPendingBanner();
+        renderSlotTabs();
+        renderTasks();
+        renderFloatingBar();
+        if (typeof window.v44Toast === 'function') window.v44Toast('全ステップの記録が完了しました', 1600);
+        if (typeof window.v50OpenReviewPrompt === 'function') {
+          var sk = document.getElementById('v50RevSkip');
+          if (sk) sk.textContent = '今はスキップして一覧へ戻る';
+          setTimeout(function() { window.v50OpenReviewPrompt(revSnap); }, 220);
+        }
+      } else {
+        // Advance to next unrecorded step & keep task open in progress
+        stepIdx = nextUnrec;
+        lastMs = Date.now();
+        saveCurrentState();
+        updStep();
+        renderLaps();
+        renderClock();
+        updateDailyProgress();
+        updateClosingBanner();
+        renderPendingBanner();
+        if (typeof window.v44Toast === 'function') {
+          window.v44Toast('[' + (recIdx + 1) + '/' + steps.length + '] ' + cur.label + ' を記録しました', 1600);
+        }
+        if (typeof window.v50OpenReviewPrompt === 'function') {
+          var sk2 = document.getElementById('v50RevSkip');
+          if (sk2) sk2.textContent = 'スキップして次のタイマー（' + (steps[nextUnrec].label || '次ステップ') + '）へ';
+          setTimeout(function() { window.v50OpenReviewPrompt(revSnap); }, 220);
+        }
+      }
+    };
 
   </script>
 </body>
