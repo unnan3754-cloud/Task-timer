@@ -2834,320 +2834,473 @@
     }
 
   
-    /* ===== v54 Single Timeline — Native-Feel Mobile & Desktop UX ===== */
-    .v54-set-box {
-      background: #fefce8;
-      border: 2px solid #0f172a;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .v54-set-lbl { font-size: 12px; font-weight: 900; color: #0f172a; margin-bottom: 7px; }
-    .v54-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .v54-seg-btn {
-      padding: 9px 10px;
-      border-radius: 11px;
-      background: #ffffff;
-      color: #0f172a;
-      border: 2px solid #0f172a;
-      box-shadow: 2px 2px 0 #0f172a;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .v54-seg-btn.on { background: #0f172a; color: #fde047; box-shadow: none; }
-    .v54-set-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed #cbd5e1;
-    }
-    .v54-pill-grp { display: flex; gap: 5px; flex-wrap: wrap; }
-    .v54-pill {
-      padding: 4px 9px; border-radius: 999px; background: #ffffff; color: #0f172a;
-      border: 1.5px solid #0f172a; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .v54-pill.on { background: #0f172a; color: #fde047; }
-
-    body.v54-mode-timeline #taskList,
-    body.v54-mode-timeline #slotTabs { display: none !important; }
-
-    .v54-mode-chip {
-      padding: 6px 10px; border-radius: 10px; background: #fde047; color: #0f172a;
-      border: 2px solid #0f172a; box-shadow: 2px 2px 0 #0f172a;
-      font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
-    }
-    .v54-mode-chip:active { transform: translate(1px, 1px); box-shadow: none; }
+    /* ===== v60 Single Timeline — Concept 02 Sticker Capsules + 120fps Spring Drag + 4-Layout Responsive ===== */
+    body.v54-mode-timeline #slotTabs,
+    body.v54-mode-timeline #taskList { display: none !important; }
 
     .v54-tl-wrap {
       display: none;
-      margin-top: 8px;
-      background: #fefce8;
-      border: 2.5px solid #0f172a;
-      border-radius: 20px;
-      box-shadow: 4px 4px 0 #0f172a;
-      padding: 0 12px 24px;
       position: relative;
+      padding: 2px 4px calc(92px + env(safe-area-inset-bottom, 0px));
     }
     body.v54-mode-timeline .v54-tl-wrap { display: block; }
+
+    /* Keep home-right flex column & independent scroll on desktop / iPad Landscape */
     @media (min-width: 900px) {
-      .v54-tl-wrap {
+      body.v54-mode-timeline .home-right {
+        position: relative;
+      }
+      body.v54-mode-timeline .v54-tl-wrap {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
+        padding: 4px 6px 88px;
+        scrollbar-width: none;
+      }
+      body.v54-mode-timeline .v54-tl-wrap::-webkit-scrollbar { display: none; }
+    }
+
+    /* iPad Portrait (600px–899px): Horizontal 2-column dashboard card for spacious timeline */
+    @media (min-width: 600px) and (max-width: 899px) {
+      body.v54-mode-timeline .dp-card.v25-unified {
+        padding: 11px 14px;
+      }
+      body.v54-mode-timeline .v54-tl-wrap {
+        padding: 4px 6px calc(96px + env(safe-area-inset-bottom, 0px));
       }
     }
-    body.dark-eye .v54-tl-wrap { background: #1e293b; border-color: #64748b; box-shadow: 4px 4px 0 #020617; color: #f8fafc; }
 
-    /* Ultra-Compact Single Sticky Header (maximizes visible tasks!) */
-    .v54-tl-sticky {
-      position: sticky;
-      top: 0;
-      z-index: 15;
-      background: #fefce8;
-      padding: 10px 0 9px;
-      border-bottom: 2px solid rgba(15, 23, 42, .12);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+    /* iPhone Landscape (compact height, landscape): Safe-area 2-column home */
+    @media (max-height: 500px) and (orientation: landscape) {
+      body.v54-mode-timeline .app {
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+      }
+      body.v54-mode-timeline .home-grid {
+        display: grid !important;
+        grid-template-columns: 264px 1fr !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+        height: calc(100dvh - 102px);
+        overflow: hidden !important;
+      }
+      body.v54-mode-timeline .home-left {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        min-height: 0;
+        padding-bottom: 12px;
+      }
+      body.v54-mode-timeline .home-right {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+        position: relative;
+      }
+      body.v54-mode-timeline .v54-tl-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 4px 72px;
+      }
+      body.v54-mode-timeline .v25-rival-bars { display: none !important; }
+      body.v54-mode-timeline .v35-rank-pill,
+      body.v54-mode-timeline .v35-ipad-launch { white-space: nowrap; flex-shrink: 0; }
     }
-    body.dark-eye .v54-tl-sticky { background: #1e293b; border-bottom-color: rgba(148, 163, 184, .22); }
 
-    .v54-tl-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    /* Header quick mode button & Settings modal controls (preserve v54 IDs) */
+    .v54-mode-chip {
+      border: 2.5px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v54-mode-chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+    .v54-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e4e4e7;
+      padding: 4px;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+    }
+    .v54-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 6px;
       font-size: 12px;
       font-weight: 900;
-      color: #0f172a;
+      cursor: pointer;
     }
-    body.dark-eye .v54-tl-meta { color: #f8fafc; }
-    .v54-stat-badge {
-      padding: 3px 8px;
+    .v54-seg-btn.on { background: var(--ink); color: var(--yellow); }
+
+    .v54-pill-grp { display: flex; flex-wrap: wrap; gap: 6px; }
+    .v54-pill {
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
       border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-      border: 1.5px solid #15803d;
-      font-size: 11px;
+      padding: 5px 11px;
+      font-size: 11.5px;
       font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink);
+      cursor: pointer;
     }
-    .v54-stat-badge.over {
-      background: #ffe4e6;
-      color: #9f1239;
-      border-color: #e11d48;
-    }
-    .v54-head-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .v54-pill.on { background: var(--yellow); }
 
-    /* Vertical Axis */
-    .v54-tl-axis {
-      position: relative;
-      padding-left: 56px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .v54-tl-axis::before {
-      content: "";
-      position: absolute;
-      left: 44px;
-      top: 8px;
-      bottom: 8px;
-      width: 2.5px;
-      background: #0f172a;
-    }
-    body.dark-eye .v54-tl-axis::before { background: #64748b; }
-
-    /* Normal Mode Card: 100% native scrolling, zero accidental drag! */
-    .v54-tl-block {
-      position: relative;
-      background: #ffffff;
-      border: 2px solid #0f172a;
-      border-radius: 14px;
-      box-shadow: 3px 3px 0 #0f172a;
-      padding: 10px 11px;
+    /* NOW Line */
+    .v60-now-line {
       display: flex;
       align-items: center;
-      gap: 9px;
-      transition: background .15s ease, border-color .15s ease, opacity .12s ease;
+      gap: 7px;
+      margin: 2px 0 9px;
     }
-    body.dark-eye .v54-tl-block { background: #0f172a; border-color: #64748b; box-shadow: 3px 3px 0 #020617; }
-    .v54-tl-block.over {
-      background: #fff1f2;
-      border-style: dashed;
-      box-shadow: none;
+    .v60-now-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--orange);
+      border: 2px solid var(--ink);
+      margin-left: 18px;
+      flex-shrink: 0;
     }
-    body.dark-eye .v54-tl-block.over { background: #3b1320; border-color: #fb7185; }
+    .v60-now-bar { flex: 1; height: 2px; background: var(--orange); }
+    .v60-now-tag {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--orange);
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .v60-eta-tag {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .v60-eta-tag.ok { background: #dcfce7; color: #166534; }
+    .v60-eta-tag.over { background: #fee2e2; color: #b91c1c; }
 
-    /* Reorder Mode: whole card is instant 0ms drag surface + 1-tap ↑↓ */
-    .v54-tl-wrap.is-reordering .v54-tl-block {
-      cursor: grab;
-      touch-action: none;
+    /* Concept 02 Sticker Capsule Stream */
+    .v60-stream {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .v60-task-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 11px;
+      align-items: center;
+      padding: 7px 10px;
+      margin: 0 -2px;
+      border-radius: 18px;
+      position: relative;
       user-select: none;
       -webkit-user-select: none;
-      background: #fffbeb;
+      will-change: transform;
+      transition: background 0.16s ease, opacity 0.16s ease;
     }
-    .v54-tl-wrap.is-reordering .v54-tl-block.over { background: #ffe4e6; }
-    .v54-tl-wrap.is-reordering .v54-tl-block:active { cursor: grabbing; }
+    .v60-task-row.is-now {
+      background: rgba(254, 252, 232, 0.96);
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      padding-top: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 2px;
+    }
+    .v60-task-row.is-over { opacity: 0.68; }
 
-    .v54-tl-block.v54-is-placeholder {
-      opacity: .28;
-      background: #fde047 !important;
-      border: 2px dashed #0f172a !important;
+    .v54-tl-wrap.is-reordering .v60-task-row {
+      background: rgba(254, 252, 232, 0.9);
+      border: 1.5px dashed rgba(24, 24, 27, 0.28);
+      box-shadow: none;
+      margin-bottom: 5px;
+      cursor: grab;
+      touch-action: none;
+    }
+    .v54-tl-wrap.is-reordering .v60-task-row:active { cursor: grabbing; }
+    .v54-tl-wrap.is-dragging .v60-conn-row { opacity: 0.12; transition: opacity 0.15s ease; }
+
+    .v60-task-row.is-placeholder {
+      background: rgba(253, 224, 71, 0.42) !important;
+      border: 2px dashed var(--ink) !important;
       box-shadow: none !important;
     }
+    .v60-task-row.is-placeholder > * { opacity: 0 !important; }
 
-    .v54-drag-ghost {
+    /* Left Sticker Capsule Handle — ALWAYS directly draggable (touch-action: none) */
+    .v60-cap-handle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+      padding: 2px 0;
+    }
+    .v60-cap-handle:active { cursor: grabbing; }
+
+    .v60-sticker-cap {
+      width: 38px;
+      border-radius: 19px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+      transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .v60-cap-handle:hover .v60-sticker-cap {
+      transform: translateY(-1.5px) scale(1.03);
+      box-shadow: 0 4.5px 0 var(--ink);
+    }
+    .v60-cap-dots { display: flex; gap: 2.5px; opacity: 0.48; margin-bottom: 1px; }
+    .v60-cap-dots span { width: 2.5px; height: 2.5px; border-radius: 999px; background: var(--ink); }
+    .v60-cap-min { font-size: 9px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+
+    /* Floating 120fps Spring Drag Ghost */
+    .v60-drag-ghost {
       position: fixed;
       z-index: 9999;
       pointer-events: none;
       margin: 0 !important;
-      background: #fef9c3 !important;
-      border: 2.5px solid #0f172a !important;
-      border-radius: 14px;
-      box-shadow: 0 14px 28px rgba(15, 23, 42, .26), 4px 6px 0 #0f172a !important;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 11px;
-      box-sizing: border-box;
+      background: var(--cream) !important;
+      border: 2.5px solid var(--ink) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 22px 42px rgba(24, 24, 27, 0.28), 0 6px 0 var(--ink) !important;
       will-change: transform;
       transform-origin: center center;
+      transition: box-shadow 0.18s ease;
     }
-    .v54-drag-ghost.is-settling {
-      transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 190ms ease;
-      box-shadow: 3px 3px 0 #0f172a !important;
-    }
-    .v54-drag-ghost .v54-time-lbl,
-    .v54-drag-ghost::before { display: none !important; }
+    .v60-drag-ghost.settling { box-shadow: 0 4px 10px rgba(24, 24, 27, 0.12), 0 3px 0 var(--ink) !important; }
 
-    .v54-time-lbl {
-      position: absolute;
-      left: -56px;
-      top: 12px;
-      width: 36px;
-      text-align: right;
-      font-size: 11px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: #0f172a;
-    }
-    body.dark-eye .v54-time-lbl { color: #cbd5e1; }
-    .v54-tl-block::before {
-      content: "";
-      position: absolute;
-      left: -17px;
-      top: 15px;
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #4ade80;
-      border: 2px solid #0f172a;
-    }
-    .v54-tl-block.over::before { background: #fb7185; }
-
-    /* Sleek borderless 6-dot tactile grip (shown cleanly only in Reorder Mode) */
-    .v54-grip {
-      display: none;
-      width: 18px;
-      height: 28px;
-      grid-template-columns: repeat(2, 4px);
-      grid-template-rows: repeat(3, 4px);
-      gap: 3.5px;
-      align-content: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      opacity: .6;
-      transition: opacity .15s ease, transform .15s ease;
-    }
-    .v54-tl-wrap.is-reordering .v54-grip { display: grid; }
-    .v54-grip span {
-      display: block;
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: #64748b;
-    }
-    .v54-tl-wrap.is-reordering .v54-tl-block:active .v54-grip { opacity: 1; transform: scale(1.08); }
-    .v54-drag-ghost .v54-grip { display: grid; opacity: 1; }
-    .v54-drag-ghost .v54-grip span { background: #0f172a; }
-    body.dark-eye .v54-grip span { background: #94a3b8; }
-
-    .v54-b-info { flex: 1 1 130px; min-width: 0; }
-    .v54-b-title { font-size: 13px; font-weight: 900; color: #0f172a; line-height: 1.3; }
-    body.dark-eye .v54-b-title { color: #f8fafc; }
-    .v54-b-sub { font-size: 11px; font-weight: 800; color: #475569; margin-top: 2px; }
-    .v54-tl-block.over .v54-b-sub { color: #9f1239; }
-
-    .v54-b-acts { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
-    .v54-btn {
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #0f172a;
-      box-shadow: 1.5px 1.5px 0 #0f172a;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .v54-btn:active { transform: translate(1px, 1px); box-shadow: none; }
-    .v54-btn.go { background: #fde047; }
-    .v54-btn.dark { background: #0f172a; color: #fde047; }
-    .v54-btn.mint { background: #dcfce7; color: #166534; border-color: #15803d; }
-    .v54-nudge-btn {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #0f172a;
-      box-shadow: 1.5px 1.5px 0 #0f172a;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
+    /* Dotted Connector */
+    .v60-conn-row {
       display: grid;
-      place-items: center;
+      grid-template-columns: 44px 1fr;
+      gap: 11px;
+      align-items: center;
+      height: 14px;
+      padding: 0 10px;
+      margin: 0 -2px;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
     }
-    .v54-nudge-btn:disabled { opacity: .3; box-shadow: none; cursor: default; }
-    .v54-nudge-btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: none; }
+    .v60-conn-row.has-buf { height: 22px; }
+    .v60-conn-line { display: flex; justify-content: center; height: 100%; }
+    .v60-conn-line::before { content: ""; border-left: 2px dotted rgba(24, 24, 27, 0.24); height: 100%; }
+    .v60-conn-txt { font-size: 10px; font-weight: 800; color: var(--muted); opacity: 0.78; }
 
-    .v54-cutoff-line {
-      position: relative;
-      margin: 2px 0;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #fde047;
-      font-size: 11px;
-      font-weight: 900;
-      align-self: flex-start;
+    /* Row Typography & Actions */
+    .v60-row-body { min-width: 0; }
+    .v60-row-time { font-size: 10.5px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .v60-now-bdg { background: var(--ink); color: var(--yellow); padding: 1px 6px; border-radius: 999px; font-size: 9.5px; margin-right: 5px; }
+    .v60-row-title { font-size: 13.5px; font-weight: 900; line-height: 1.3; margin-top: 2px; color: var(--ink); }
+    .v60-task-row.is-now .v60-row-title { font-size: 14.5px; }
+    .v60-row-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .v60-now-acts { margin-top: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .v60-start-btn {
+      background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+      border-radius: 11px; box-shadow: 0 3px 0 var(--ink); padding: 5px 13px;
+      font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+    .v60-start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    .v60-edit-btn {
+      background: var(--white); color: var(--ink); border: 1.8px solid var(--ink);
+      border-radius: 11px; padding: 5px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
 
-    .v54-carry-shelf {
+    .v60-done-ring {
+      width: 25px; height: 25px; border-radius: 999px;
+      border: 2.2px solid var(--ink); background: var(--white);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.14s ease, transform 0.1s ease; flex-shrink: 0;
+    }
+    .v60-done-ring:hover { background: var(--green); }
+    .v60-done-ring:active { transform: scale(0.88); }
+
+    .v60-nudge-pair { display: flex; gap: 4px; flex-shrink: 0; }
+    .v60-nudge-btn {
+      width: 30px; height: 30px; border-radius: 9px;
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      box-shadow: 0 2px 0 var(--ink); font-size: 13px; font-weight: 900;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .v60-nudge-btn:disabled { opacity: 0.28; box-shadow: none; cursor: default; }
+
+    /* Cutoff, Overflow Drawer, Free Band, Carryover Shelf */
+    .v60-cutoff { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    .v60-cutoff-line { flex: 1; border-top: 2px dashed #ef4444; }
+    .v60-cutoff-pill {
+      font-size: 10px; font-weight: 900; background: var(--red); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 999px; padding: 1px 9px; white-space: nowrap;
+    }
+
+    .v60-over-box {
+      margin-top: 8px; padding: 10px 12px; border-radius: 16px;
+      background: #fee2e2; border: 2px solid var(--ink);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .v60-free-band {
+      margin-top: 10px; padding: 11px 12px; border-radius: 16px;
+      background: #dcfce7; border: 2px dashed #16a34a;
+      text-align: center; font-size: 11.5px; font-weight: 900; color: #14532d;
+    }
+    .v60-carry-shelf {
+      margin-top: 14px; padding-top: 10px; border-top: 1.5px dashed rgba(24, 24, 27, 0.24);
+    }
+    .v60-carry-head {
+      font-size: 10.5px; font-weight: 900; color: var(--muted);
+      margin-bottom: 6px; display: flex; justify-content: space-between;
+    }
+    .v60-carry-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 12px; background: var(--white);
+      border: 1.8px solid var(--ink); margin-bottom: 5px; font-size: 11px; font-weight: 700;
+    }
+
+    /* Floating Utility Pill + Fixed-Event FAB */
+    .v60-float-bar {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       display: none;
-      margin-top: 12px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 2px dashed #64748b;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 65;
+      max-width: 960px;
+      margin: 0 auto;
     }
-    .v54-carry-shelf.show { display: block; }
-    body.dark-eye .v54-carry-shelf { background: #0f172a; border-color: #475569; }
-    .v54-carry-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 0; font-size: 12px; font-weight: 800; border-bottom: 1px dashed #cbd5e1;
+    body.v54-mode-timeline .v60-float-bar { display: flex; }
+    @media (min-width: 900px) {
+      .v60-float-bar {
+        position: sticky;
+        left: auto;
+        right: auto;
+        bottom: 12px;
+        margin-top: 10px;
+        max-width: none;
+        padding: 0 2px;
+      }
     }
-    .v54-carry-row:last-child { border-bottom: none; }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .v60-float-bar {
+        position: sticky;
+        left: auto;
+        right: auto;
+        bottom: 8px;
+        margin-top: 8px;
+        max-width: none;
+      }
+    }
+    .v60-util-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(254, 252, 232, 0.96);
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      border-radius: 999px;
+      padding: 4px 5px;
+      backdrop-filter: blur(14px);
+    }
+    .v60-u-btn {
+      border: none; background: transparent; color: var(--ink);
+      border-radius: 999px; padding: 5px 9px; font-size: 10.5px; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
+    }
+    .v60-u-btn.on { background: var(--ink); color: var(--yellow); }
+    .v60-u-btn.green { background: var(--green); color: var(--ink); }
+    .v60-u-btn.yellow { background: var(--yellow); color: var(--ink); }
+    .v60-u-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-  
+    .v60-fab {
+      pointer-events: auto;
+      width: 44px; height: 44px; border-radius: 999px;
+      background: var(--yellow); color: var(--ink);
+      border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .v60-fab:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+
+    /* Smooth Animated Bottom Sheet (Task Adjust & Fixed Event) */
+    .v60-sheet-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 140;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .v60-sheet-bg.open { opacity: 1; pointer-events: auto; }
+    .v60-sheet-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--cream);
+      color: var(--ink);
+      border-top: 3px solid var(--ink);
+      border-left: 2.5px solid var(--ink);
+      border-right: 2.5px solid var(--ink);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate3d(0, 100%, 0);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v60-sheet-bg.open .v60-sheet-box { transform: translate3d(0, 0, 0); }
+    .v60-sheet-grab { width: 36px; height: 4px; border-radius: 999px; background: rgba(24,24,27,0.22); margin: 0 auto 12px; }
+    .v60-sh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .v60-sh-title { font-size: 15.5px; font-weight: 900; margin: 0; line-height: 1.3; }
+    .v60-sh-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .v60-sh-x { background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .v60-sh-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .v60-sh-chip {
+      background: var(--white); color: var(--ink); border: 2px solid var(--ink);
+      border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; font-variant-numeric: tabular-nums;
+    }
+    .v60-sh-chip.active { background: var(--yellow); }
+    .v60-sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .v60-sh-cta {
+      border: 2px solid var(--ink); border-radius: 14px; padding: 11px;
+      font-size: 12.5px; font-weight: 900; cursor: pointer; background: var(--white); color: var(--ink);
+    }
+    .v60-sh-cta.full { grid-column: 1 / -1; }
+    .v60-sh-cta.primary { background: var(--yellow); box-shadow: 0 3px 0 var(--ink); }
+    .v60-sh-cta.danger { background: #fee2e2; color: #b91c1c; }
+    .v60-sh-form { display: grid; grid-template-columns: 1fr 78px 58px auto; gap: 6px; }
+    .v60-sh-inp { border: 2px solid var(--ink); border-radius: 10px; padding: 7px 8px; font-size: 12px; font-weight: 700; min-width: 0; background: var(--white); color: var(--ink); }
+
     /* ===== v58 iPhone Landscape Timer: Full-Size Ring + Zero Clipping ===== */
     @media (orientation: landscape) and (max-height: 540px) and (min-width: 520px) {
       .ov.show {
@@ -10669,28 +10822,67 @@
 
   <script>
     (function() {
-      // ===== v54 Single Timeline — Zero-Friction Reorder Mode + True iOS Touch Drag + 1-Tap ↑↓ + Task2 Carryover =====
+      // ===== v60 Single Timeline — Concept 02 Sticker Capsules + 120fps Zero-DOM-Mutation Spring Drag + Task2 Carryover =====
       var LS_MODE_KEY = 'v54_home_view_mode';
       var LS_END_KEY = 'v54_timeline_end_min';
+      var LS_BUF_KEY = 'v60_buffer_min';
       var viewMode = 'timeline';
       var endLineMin = 1290; // 21:30
+      var bufferMin = 0;
       var reorderMode = false;
+      var overflowOpen = false;
+      var sheetMode = null; // null | 'task' | 'fixed'
+      var sheetTaskKey = null;
+      var undoSnap = null;
       var dragState = null;
-      var autoScrollRaf = null;
+      var physicsRaf = null;
+      var justDraggedUntil = 0;
 
       try {
         var sm = localStorage.getItem(LS_MODE_KEY);
         if (sm === 'cards' || sm === 'timeline') viewMode = sm;
         var se = Number(localStorage.getItem(LS_END_KEY));
         if (se >= 1200 && se <= 1410) endLineMin = se;
+        var sb = Number(localStorage.getItem(LS_BUF_KEY));
+        if (sb === 0 || sb === 3 || sb === 5) bufferMin = sb;
       } catch (e) {}
 
+      var SUBJ_COLORS = {
+        math: '#38bdf8', phys: '#818cf8', chem: '#4ade80',
+        eng: '#fb923c', jpn: '#f472b6', geo: '#2dd4bf', other: '#fde047'
+      };
+      var ICONS = {
+        math: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>',
+        phys: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)"/></svg>',
+        chem: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>',
+        eng:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        jpn:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+        geo:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18"/></svg>',
+        other:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+        fixed:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
+      };
+
+      function subjCode(subj) {
+        var s = String(subj || '');
+        if (s.indexOf('数') !== -1) return 'math';
+        if (s.indexOf('物') !== -1) return 'phys';
+        if (s.indexOf('化') !== -1 || s.indexOf('生') !== -1) return 'chem';
+        if (s.indexOf('英') !== -1) return 'eng';
+        if (s.indexOf('国') !== -1 || s.indexOf('古') !== -1 || s.indexOf('漢') !== -1 || s.indexOf('現') !== -1) return 'jpn';
+        if (s.indexOf('地') !== -1 || s.indexOf('歴') !== -1 || s.indexOf('公') !== -1 || s.indexOf('情') !== -1) return 'geo';
+        return 'other';
+      }
+
       function esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
       function fmtHM(m) {
-        var h = Math.floor(m / 60) % 24, r = m % 60;
+        var v = ((Math.round(m) % 1440) + 1440) % 1440;
+        var h = Math.floor(v / 60), r = v % 60;
         return (h < 10 ? '0' : '') + h + ':' + (r < 10 ? '0' : '') + r;
+      }
+      function capH(min) {
+        return Math.max(40, Math.min(88, Math.round(24 + min * 0.96)));
       }
       function getNowMin() {
         if (typeof window.V54_MOCK_NOW_MIN === 'number') return window.V54_MOCK_NOW_MIN;
@@ -10703,19 +10895,24 @@
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
       function taskKey(t) {
-        return String((t && (t.id || (t.subject + '|' + t.materialName))) || '');
+        return String((t && (t.id || (t.subject + '|' + t.materialName + '|' + (t.range || '')))) || '');
       }
-      function taskMin(t) {
-        if (!t) return 15;
-        if (t.steps && t.steps.length > 1) {
-          var s = t.steps.reduce(function(acc, x) { return acc + (x.recorded ? 0 : (x.targetSec || 0)); }, 0);
-          if (s > 0) return Math.max(1, Math.round(s / 60));
-        }
-        if (Number(t.minutes) > 0) return Math.max(1, Math.round(Number(t.minutes)));
-        if (t.steps && t.steps.length === 1 && t.steps[0].targetSec > 0) return Math.max(1, Math.round(t.steps[0].targetSec / 60));
-        return 20;
+      function toast(msg) {
+        if (typeof window.v44Toast === 'function') window.v44Toast(msg, 2000);
       }
 
+      function loadDurMap() {
+        try { return JSON.parse(localStorage.getItem('v60_dur_' + dateKey()) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function saveDurMap(map) {
+        try { localStorage.setItem('v60_dur_' + dateKey(), JSON.stringify(map)); } catch (e) {}
+      }
+      function loadFixedBlocks() {
+        try { return JSON.parse(localStorage.getItem('v60_fixed_' + dateKey()) || '[]') || []; } catch (e) { return []; }
+      }
+      function saveFixedBlocks(arr) {
+        try { localStorage.setItem('v60_fixed_' + dateKey(), JSON.stringify(arr)); } catch (e) {}
+      }
       function loadCarryMap() {
         try { return JSON.parse(localStorage.getItem('v54_carry_' + dateKey()) || '{}') || {}; } catch (e) { return {}; }
       }
@@ -10740,6 +10937,73 @@
         });
       }
 
+      function taskMin(t) {
+        if (!t) return 15;
+        var dMap = loadDurMap();
+        var k = taskKey(t);
+        if (dMap[k] && Number(dMap[k]) > 0) return Math.max(5, Math.round(Number(dMap[k])));
+        if (t.steps && t.steps.length > 1) {
+          var s = t.steps.reduce(function(acc, x) { return acc + (x.recorded ? 0 : (x.targetSec || 0)); }, 0);
+          if (s > 0) return Math.max(1, Math.round(s / 60));
+        }
+        if (Number(t.minutes) > 0) return Math.max(1, Math.round(Number(t.minutes)));
+        if (t.steps && t.steps.length === 1 && t.steps[0].targetSec > 0) return Math.max(1, Math.round(t.steps[0].targetSec / 60));
+        return 20;
+      }
+
+      function setTaskMinutes(t, newMin) {
+        var m = Math.max(5, Math.min(180, Math.round(newMin)));
+        var dMap = loadDurMap();
+        dMap[taskKey(t)] = m;
+        saveDurMap(dMap);
+        t.minutes = m;
+        if (t.steps && t.steps.length === 1) {
+          t.steps[0].targetSec = m * 60;
+        }
+      }
+
+      function saveUndo(label) {
+        if (typeof allTasks === 'undefined') return;
+        undoSnap = {
+          label: label,
+          orderKeys: allTasks.map(taskKey),
+          durMap: loadDurMap(),
+          carryMap: loadCarryMap(),
+          fixedBlocks: loadFixedBlocks(),
+          bufferMin: bufferMin
+        };
+      }
+
+      function doUndo() {
+        if (!undoSnap) return;
+        var u = undoSnap;
+        undoSnap = null;
+        saveDurMap(u.durMap);
+        saveCarryMap(u.carryMap);
+        saveFixedBlocks(u.fixedBlocks);
+        bufferMin = u.bufferMin;
+        try { localStorage.setItem(LS_BUF_KEY, String(bufferMin)); } catch (e) {}
+        if (typeof allTasks !== 'undefined' && u.orderKeys && u.orderKeys.length) {
+          var rank = {};
+          u.orderKeys.forEach(function(k, i) { rank[k] = i; });
+          allTasks.sort(function(a, b) {
+            var ra = rank.hasOwnProperty(taskKey(a)) ? rank[taskKey(a)] : 9999;
+            var rb = rank.hasOwnProperty(taskKey(b)) ? rank[taskKey(b)] : 9999;
+            return ra - rb;
+          });
+          allTasks.forEach(function(t) {
+            var k = taskKey(t);
+            if (u.durMap[k]) {
+              t.minutes = u.durMap[k];
+              if (t.steps && t.steps.length === 1) t.steps[0].targetSec = u.durMap[k] * 60;
+            }
+          });
+          saveOrderList();
+        }
+        toast('「' + u.label + '」を取り消しました');
+        renderTimeline();
+      }
+
       function syncCarryToGas(t, flag) {
         try {
           var url = (typeof getApiUrl === 'function' ? getApiUrl() : '') || localStorage.getItem('gas_api_url') || '';
@@ -10761,22 +11025,32 @@
         } catch (e) {}
       }
 
-      // Mount Timeline Container
+      // Mount Timeline Container + Floating Bar + Bottom Sheet
       var taskListEl = document.getElementById('taskList');
       var tlWrap = document.createElement('section');
       tlWrap.id = 'v54TimelineWrap';
       tlWrap.className = 'v54-tl-wrap';
       tlWrap.innerHTML =
-        '<div class="v54-tl-sticky">' +
-          '<div class="v54-tl-meta" id="v54TlMeta"></div>' +
-          '<div class="v54-head-acts" id="v54HeadActs"></div>' +
-        '</div>' +
-        '<div class="v54-tl-axis" id="v54TlAxis"></div>' +
-        '<div class="v54-carry-shelf" id="v54CarryShelf"></div>';
+        '<div id="v60NowMount"></div>' +
+        '<div class="v60-stream" id="v54TlAxis"></div>' +
+        '<div id="v60ExtrasMount"></div>' +
+        '<div class="v60-float-bar" id="v60FloatBar"></div>';
 
       if (taskListEl && taskListEl.parentNode) {
         taskListEl.parentNode.insertBefore(tlWrap, taskListEl);
       }
+
+      var sheetBg = document.createElement('div');
+      sheetBg.id = 'v60SheetBg';
+      sheetBg.className = 'v60-sheet-bg';
+      sheetBg.innerHTML = '<div class="v60-sheet-box" id="v60SheetBox"></div>';
+      document.body.appendChild(sheetBg);
+      sheetBg.addEventListener('click', function(ev) {
+        if (ev.target === sheetBg) {
+          sheetMode = null;
+          renderSheet();
+        }
+      });
 
       // Compact Header Mode Pill
       var apiBtn = document.getElementById('apiCfgBtn');
@@ -10802,7 +11076,7 @@
           b.classList.toggle('on', Number(b.getAttribute('data-end')) === endLineMin);
         });
         var qBtn = document.getElementById('v54QuickModeBtn');
-        if (qBtn) qBtn.textContent = viewMode === 'timeline' ? 'タイムライン' : 'カード一覧';
+        if (qBtn) qBtn.textContent = viewMode === 'timeline' ? '一本化ライン' : '時間帯タブ';
       }
 
       function setMode(mode) {
@@ -10832,13 +11106,76 @@
         });
       }
 
+      function computeTimeline() {
+        var tasks = (typeof allTasks !== 'undefined' && Array.isArray(allTasks)) ? allTasks : [];
+        var carryMap = loadCarryMap();
+        var active = [];
+        var carried = [];
+        tasks.forEach(function(t, idx) {
+          if (!t || t.completed) return;
+          if (carryMap[taskKey(t)]) carried.push({ task: t, allIdx: idx });
+          else active.push({ task: t, allIdx: idx });
+        });
+
+        var fixed = loadFixedBlocks().slice().sort(function(a, b) { return a.start - b.start; });
+        var usedFixed = {};
+        var items = [];
+        var cur = getNowMin();
+
+        function flushFixed(limit) {
+          for (var i = 0; i < fixed.length; i++) {
+            var fb = fixed[i];
+            if (usedFixed[fb.id]) continue;
+            if (fb.start <= limit) {
+              if (fb.start > cur) cur = fb.start;
+              items.push({ type: 'fixed', block: fb, start: cur, end: cur + fb.dur });
+              cur += fb.dur;
+              usedFixed[fb.id] = true;
+            }
+          }
+        }
+
+        active.forEach(function(entry, aIdx) {
+          var m = taskMin(entry.task);
+          flushFixed(cur + Math.floor(m * 0.5));
+          if (bufferMin > 0 && aIdx > 0) {
+            items.push({ type: 'buffer', dur: bufferMin, start: cur, end: cur + bufferMin });
+            cur += bufferMin;
+          }
+          var st = cur;
+          var en = cur + m;
+          items.push({
+            type: 'task',
+            task: entry.task,
+            allIdx: entry.allIdx,
+            min: m,
+            start: st,
+            end: en,
+            isOver: en > endLineMin,
+            activeIdx: aIdx
+          });
+          cur = en;
+        });
+        flushFixed(9999);
+
+        var overCount = items.filter(function(x) { return x.type === 'task' && x.isOver; }).length;
+        return {
+          items: items,
+          endTime: cur,
+          diffMin: endLineMin - cur,
+          overCount: overCount,
+          activeCount: active.length,
+          carried: carried
+        };
+      }
+
       function swapActivePositions(posA, posB) {
+        if (typeof allTasks === 'undefined') return;
         var axis = document.getElementById('v54TlAxis');
         var beforeTops = {};
         if (axis) {
-          Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).forEach(function(el) {
-            var k = el.getAttribute('data-allidx');
-            beforeTops[k] = el.getBoundingClientRect().top;
+          Array.prototype.slice.call(axis.querySelectorAll('.v60-task-row[data-allidx]')).forEach(function(el) {
+            beforeTops[el.getAttribute('data-allidx')] = el.getBoundingClientRect().top;
           });
         }
         var carryMap = loadCarryMap();
@@ -10847,24 +11184,24 @@
           if (t && !t.completed && !carryMap[taskKey(t)]) activeSlots.push(idx);
         });
         if (posA < 0 || posB < 0 || posA >= activeSlots.length || posB >= activeSlots.length) return;
+        saveUndo('順番入れ替え');
         var iA = activeSlots[posA], iB = activeSlots[posB];
         var tmp = allTasks[iA];
         allTasks[iA] = allTasks[iB];
         allTasks[iB] = tmp;
         saveOrderList();
         renderTimeline();
-        if (axis) {
-          Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).forEach(function(el) {
+        var axis2 = document.getElementById('v54TlAxis');
+        if (axis2) {
+          Array.prototype.slice.call(axis2.querySelectorAll('.v60-task-row[data-allidx]')).forEach(function(el) {
             var k = el.getAttribute('data-allidx');
-            // Note: allIdx values swapped between iA and iB
-            var prevK = (Number(k) === iA) ? String(iB) : (Number(k) === iB ? String(iA) : k);
-            if (beforeTops.hasOwnProperty(prevK)) {
-              var dy = beforeTops[prevK] - el.getBoundingClientRect().top;
+            if (beforeTops.hasOwnProperty(k)) {
+              var dy = beforeTops[k] - el.getBoundingClientRect().top;
               if (Math.abs(dy) > 1) {
                 el.style.transition = 'none';
                 el.style.transform = 'translate3d(0,' + dy + 'px,0)';
                 requestAnimationFrame(function() {
-                  el.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+                  el.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
                   el.style.transform = '';
                 });
               }
@@ -10873,369 +11210,768 @@
         }
       }
 
-      function renderTimeline() {
-        var axis = document.getElementById('v54TlAxis');
-        var metaEl = document.getElementById('v54TlMeta');
-        var actsEl = document.getElementById('v54HeadActs');
-        var shelf = document.getElementById('v54CarryShelf');
-        if (!axis || typeof allTasks === 'undefined') return;
-
-        syncSettingsUI();
-        var carryMap = loadCarryMap();
-        var nowMin = getNowMin();
-
-        var active = [], carried = [];
-        allTasks.forEach(function(t, idx) {
-          if (!t || t.completed) return;
-          var k = taskKey(t);
-          if (carryMap[k]) carried.push({ t: t, allIdx: idx, mins: taskMin(t), key: k });
-          else active.push({ t: t, allIdx: idx, mins: taskMin(t), key: k });
-        });
-
-        var cursor = nowMin;
-        var fitCnt = 0, fitMin = 0, overCnt = 0, overMin = 0;
-        var cutoffDone = false;
-        var html = '';
-
-        active.forEach(function(ent, pos) {
-          var start = cursor, end = cursor + ent.mins;
-          var isOver = end > endLineMin;
-          if (!isOver) { fitCnt++; fitMin += ent.mins; }
-          else {
-            overCnt++; overMin += ent.mins;
-            if (!cutoffDone) {
-              cutoffDone = true;
-              html += '<div class="v54-cutoff-line">' + fmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）</div>';
-            }
-          }
-
-          var rightHtml = reorderMode
-            ? ('<button type="button" class="v54-nudge-btn" data-up="' + pos + '"' + (pos === 0 ? ' disabled' : '') + '>↑</button>' +
-               '<button type="button" class="v54-nudge-btn" data-dn="' + pos + '"' + (pos === active.length - 1 ? ' disabled' : '') + '>↓</button>')
-            : ('<button type="button" class="v54-btn go" data-tlgo="' + ent.allIdx + '">開始 ▶</button>' +
-               '<button type="button" class="v54-btn" data-tlcarry="' + ent.allIdx + '">明日希望 →</button>');
-
-          html +=
-            '<div class="v54-tl-block ' + (isOver ? 'over' : 'fit') + '" data-pos="' + pos + '" data-allidx="' + ent.allIdx + '">' +
-              '<span class="v54-time-lbl">' + fmtHM(start) + '</span>' +
-              '<div class="v54-grip" title="上下ドラッグ"><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
-              '<div class="v54-b-info">' +
-                '<div class="v54-b-title">' + esc(ent.t.subject) + '｜' + esc(ent.t.materialName) + '</div>' +
-                '<div class="v54-b-sub">' + fmtHM(start) + '–' + fmtHM(end) + '（' + ent.mins + '分）' + (isOver ? ' · 超過' : '') + '</div>' +
-              '</div>' +
-              '<div class="v54-b-acts">' + rightHtml + '</div>' +
-            '</div>';
-          cursor = end;
-        });
-
-        if (!active.length) {
-          html = '<div style="padding:14px;background:#dcfce7;border:2px solid #15803d;border-radius:14px;font-size:12.5px;font-weight:900;color:#166534;">今日の進行中タスクはすべて完了または明日希望へ引き継ぎ済みです。</div>';
-        } else if (!cutoffDone) {
-          html += '<div class="v54-cutoff-line">' + fmtHM(endLineMin) + ' 終了ライン（すべて収まる · 余白 ' + (endLineMin - cursor) + '分）</div>';
+      /* =========================================================
+         120fps ZERO-DOM-MUTATION SPRING PHYSICS DRAG ENGINE
+         ========================================================= */
+      function recalcTargetsAndLiveTimes(d) {
+        var n = d.items.length;
+        var vOrder = [];
+        for (var i = 0; i < n; i++) {
+          if (i !== d.origIdx) vOrder.push(i);
         }
-        axis.innerHTML = html;
+        vOrder.splice(d.targetIdx, 0, d.origIdx);
 
-        // Compact Single Sticky Header
-        if (metaEl) {
-          metaEl.innerHTML =
-            '<span>' + fmtHM(nowMin) + ' → ' + fmtHM(endLineMin) + '</span>' +
-            '<span class="v54-stat-badge">収まる ' + fitCnt + '件(' + fitMin + '分)</span>' +
-            (overCnt > 0 ? '<span class="v54-stat-badge over">溢れ ' + overCnt + '件(' + overMin + '分)</span>' : '');
-        }
-        if (actsEl) {
-          actsEl.innerHTML =
-            '<button type="button" class="v54-btn ' + (reorderMode ? 'dark' : '') + '" id="v54ReorderToggle">' + (reorderMode ? '並べ替え完了 ✓' : '並べ替え') + '</button>' +
-            (overCnt > 0 && !reorderMode ? '<button type="button" class="v54-btn go" id="v54FlushCarryBtn">溢れを明日希望へ →</button>' : '');
+        var accY = d.items[0].origTop;
+        for (var pos = 0; pos < vOrder.length; pos++) {
+          var idx = vOrder[pos];
+          var it = d.items[idx];
+          it.targetY = accY - it.origTop;
+          accY += it.slotH;
         }
 
-        var rtBtn = document.getElementById('v54ReorderToggle');
-        if (rtBtn) {
-          rtBtn.addEventListener('click', function() {
-            reorderMode = !reorderMode;
-            renderTimeline();
-          });
-        }
-        var flBtn = document.getElementById('v54FlushCarryBtn');
-        if (flBtn) {
-          flBtn.addEventListener('click', function() {
-            var cm = loadCarryMap();
-            var cur = nowMin, cnt = 0;
-            active.forEach(function(ent) {
-              if (cur + ent.mins <= endLineMin) { cur += ent.mins; }
-              else { cm[ent.key] = true; syncCarryToGas(ent.t, true); cnt++; }
-            });
-            saveCarryMap(cm);
-            renderTimeline();
-            if (typeof window.v44Toast === 'function') window.v44Toast('溢れた' + cnt + '件をTask2の繰り越し希望へ送りました', 1600);
-          });
+        var cursor = getNowMin();
+        for (var p2 = 0; p2 < vOrder.length; p2++) {
+          var id2 = vOrder[p2];
+          var it2 = d.items[id2];
+          if (bufferMin > 0 && p2 > 0) cursor += bufferMin;
+          var st = cursor;
+          var en = cursor + it2.min;
+          var isOver = en > endLineMin;
+          var timeStr = fmtHM(st) + ' – ' + fmtHM(en) + ' · ' + it2.min + '分';
+          if (it2.timeEl) it2.timeEl.textContent = timeStr;
+          if (id2 === d.origIdx && d.ghostTimeEl) d.ghostTimeEl.textContent = timeStr;
+          it2.el.classList.toggle('is-now', p2 === 0);
+          it2.el.classList.toggle('is-over', isOver);
+          cursor = en;
         }
 
-        // Bind Buttons
-        axis.querySelectorAll('button[data-up]').forEach(function(b) {
-          b.addEventListener('click', function(ev) { ev.stopPropagation(); var p = Number(b.getAttribute('data-up')); swapActivePositions(p, p - 1); });
-        });
-        axis.querySelectorAll('button[data-dn]').forEach(function(b) {
-          b.addEventListener('click', function(ev) { ev.stopPropagation(); var p = Number(b.getAttribute('data-dn')); swapActivePositions(p, p + 1); });
-        });
-        axis.querySelectorAll('button[data-tlgo]').forEach(function(b) {
-          b.addEventListener('click', function(ev) { ev.stopPropagation(); if (typeof startTask === 'function') startTask(Number(b.getAttribute('data-tlgo'))); });
-        });
-        axis.querySelectorAll('button[data-tlcarry]').forEach(function(b) {
-          b.addEventListener('click', function(ev) {
-            ev.stopPropagation();
-            var t = allTasks[Number(b.getAttribute('data-tlcarry'))];
-            if (!t) return;
-            var cm = loadCarryMap();
-            cm[taskKey(t)] = true;
-            saveCarryMap(cm);
-            syncCarryToGas(t, true);
-            renderTimeline();
-            if (typeof window.v44Toast === 'function') window.v44Toast('「' + t.materialName + '」をTask2繰り越し希望へ送りました', 1500);
-          });
-        });
-
-        bindNativeDrag(axis);
-
-        // Render Carryover Shelf
-        if (shelf) {
-          if (!carried.length) { shelf.classList.remove('show'); shelf.innerHTML = ''; }
-          else {
-            shelf.classList.add('show');
-            shelf.innerHTML =
-              '<div style="font-size:11.5px;font-weight:900;color:#334155;margin-bottom:6px;">明日へ繰り越し希望（' + carried.length + '件 · Task2が明日の計画へ衝突なく統合）</div>' +
-              carried.map(function(ent) {
-                return '<div class="v54-carry-row"><span>' + esc(ent.t.subject) + '｜' + esc(ent.t.materialName) + '（' + ent.mins + '分）</span>' +
-                  '<button type="button" class="v54-btn mint" data-tlundo="' + ent.allIdx + '">今日に戻す</button></div>';
-              }).join('');
-            shelf.querySelectorAll('button[data-tlundo]').forEach(function(b) {
-              b.addEventListener('click', function() {
-                var t = allTasks[Number(b.getAttribute('data-tlundo'))];
-                if (!t) return;
-                var cm = loadCarryMap();
-                delete cm[taskKey(t)];
-                saveCarryMap(cm);
-                syncCarryToGas(t, false);
-                renderTimeline();
-              });
-            });
-          }
+        var etaTag = document.getElementById('v60EtaTag');
+        if (etaTag) {
+          var diff = endLineMin - cursor;
+          etaTag.textContent = diff >= 0 ? '余裕 +' + diff + '分 (' + fmtHM(cursor) + ')' : Math.abs(diff) + '分超過 (' + fmtHM(cursor) + ')';
+          etaTag.className = 'v60-eta-tag ' + (diff >= 0 ? 'ok' : 'over');
         }
       }
 
-      // ===== Rock-Solid Touch + Mouse Drag Engine (Zero iOS Scroll Hijack) =====
-      function updateTimesInPlace(axis) {
-        var blocks = Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block'));
-        var oldLine = axis.querySelector('.v54-cutoff-line');
-        if (oldLine) oldLine.remove();
-        var cursor = getNowMin(), fitCnt = 0, fitMin = 0, overCnt = 0, overMin = 0, cutoffDone = false;
-
-        blocks.forEach(function(blk, pos) {
-          blk.setAttribute('data-pos', String(pos));
-          var t = allTasks[Number(blk.getAttribute('data-allidx'))];
-          var mins = taskMin(t), start = cursor, end = cursor + mins, isOver = end > endLineMin;
-          if (!isOver) { fitCnt++; fitMin += mins; }
-          else {
-            overCnt++; overMin += mins;
-            if (!cutoffDone) {
-              cutoffDone = true;
-              var ln = document.createElement('div');
-              ln.className = 'v54-cutoff-line';
-              ln.textContent = fmtHM(endLineMin) + ' 終了ライン（ここから下は今日入りきらない）';
-              axis.insertBefore(ln, blk);
-            }
-          }
-          blk.classList.toggle('over', isOver);
-          blk.classList.toggle('fit', !isOver);
-          var tl = blk.querySelector('.v54-time-lbl');
-          if (tl) tl.textContent = fmtHM(start);
-          var sb = blk.querySelector('.v54-b-sub');
-          if (sb) sb.textContent = fmtHM(start) + '–' + fmtHM(end) + '（' + mins + '分）' + (isOver ? ' · 超過' : '');
-          cursor = end;
-        });
-
-        if (!cutoffDone && blocks.length) {
-          var ok = document.createElement('div');
-          ok.className = 'v54-cutoff-line';
-          ok.textContent = fmtHM(endLineMin) + ' 終了ライン（すべて収まる · 余白 ' + (endLineMin - cursor) + '分）';
-          axis.appendChild(ok);
+      function computeTargetIdx(d) {
+        var scrollDelta = d.scrollEl ? ((d.scrollEl === window ? window.scrollY : d.scrollEl.scrollTop) - d.startScrollTop) : 0;
+        var dragCenter = d.items[d.origIdx].origCenter + d.ghostY + scrollDelta;
+        var newIdx = 0;
+        for (var i = 0; i < d.items.length; i++) {
+          if (i === d.origIdx) continue;
+          if (dragCenter > d.items[i].origCenter) newIdx++;
         }
-        var metaEl = document.getElementById('v54TlMeta');
-        if (metaEl) {
-          metaEl.innerHTML =
-            '<span>' + fmtHM(getNowMin()) + ' → ' + fmtHM(endLineMin) + '</span>' +
-            '<span class="v54-stat-badge">収まる ' + fitCnt + '件(' + fitMin + '分)</span>' +
-            (overCnt > 0 ? '<span class="v54-stat-badge over">溢れ ' + overCnt + '件(' + overMin + '分)</span>' : '');
+        if (newIdx !== d.targetIdx) {
+          d.targetIdx = newIdx;
+          d.reordered = (d.targetIdx !== d.origIdx);
+          recalcTargetsAndLiveTimes(d);
         }
       }
 
-      function evaluateDrop() {
-        if (!dragState) return;
-        var axis = dragState.axis, ph = dragState.ph, y = dragState.lastY;
-        var sibs = Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).filter(function(el) { return el !== ph; });
-        var targetBefore = null;
-        for (var i = 0; i < sibs.length; i++) {
-          var r = sibs[i].getBoundingClientRect();
-          if (y < r.top + r.height / 2) { targetBefore = sibs[i]; break; }
-        }
-        var firstTops = new Map();
-        sibs.forEach(function(el) { firstTops.set(el, el.getBoundingClientRect().top); });
+      function physicsStep(now) {
+        if (!dragState) { physicsRaf = null; return; }
+        var d = dragState;
+        var dt = Math.min(0.032, Math.max(0.004, (now - d.lastTs) / 1000));
+        d.lastTs = now;
 
-        var changed = false;
-        if (targetBefore) {
-          if (ph.nextElementSibling !== targetBefore) { axis.insertBefore(ph, targetBefore); changed = true; }
+        if (!d.settling && d.scrollEl) {
+          var topEdge, botEdge;
+          if (d.scrollEl === window) {
+            topEdge = 70;
+            botEdge = window.innerHeight - 70;
+          } else {
+            var sr = d.scrollEl.getBoundingClientRect();
+            topEdge = sr.top + 64;
+            botEdge = sr.bottom - 64;
+          }
+          var scrollAmt = 0;
+          if (d.pointerY < topEdge) {
+            var r1 = Math.min(1, (topEdge - d.pointerY) / 64);
+            scrollAmt = -(r1 * r1) * 14;
+          } else if (d.pointerY > botEdge) {
+            var r2 = Math.min(1, (d.pointerY - botEdge) / 64);
+            scrollAmt = (r2 * r2) * 14;
+          }
+          if (scrollAmt !== 0) {
+            if (d.scrollEl === window) window.scrollBy(0, scrollAmt);
+            else d.scrollEl.scrollTop += scrollAmt;
+          }
+        }
+
+        var curScroll = d.scrollEl ? (d.scrollEl === window ? window.scrollY : d.scrollEl.scrollTop) : 0;
+        var scrollDelta = curScroll - d.startScrollTop;
+        var goalGhostY;
+
+        if (!d.settling) {
+          goalGhostY = d.pointerY - d.startY;
+          var goalGhostX = Math.max(-14, Math.min(14, (d.pointerX - d.startX) * 0.14));
+          var ay = 820 * (goalGhostY - d.ghostY) - 46 * d.ghostVy;
+          d.ghostVy += ay * dt;
+          d.ghostY += d.ghostVy * dt;
+
+          var ax = 520 * (goalGhostX - d.ghostX) - 36 * d.ghostVx;
+          d.ghostVx += ax * dt;
+          d.ghostX += d.ghostVx * dt;
+
+          var goalRot = Math.max(-2.4, Math.min(2.4, d.ghostVy * 0.0022));
+          d.ghostRot += (goalRot - d.ghostRot) * Math.min(1, dt * 18);
+          d.ghostScale += (1.032 - d.ghostScale) * Math.min(1, dt * 20);
+
+          computeTargetIdx(d);
         } else {
-          var last = sibs[sibs.length - 1];
-          if (last && last.nextElementSibling !== ph) { axis.appendChild(ph); changed = true; }
+          goalGhostY = d.items[d.origIdx].targetY - scrollDelta;
+          var ay2 = 560 * (goalGhostY - d.ghostY) - 38 * d.ghostVy;
+          d.ghostVy += ay2 * dt;
+          d.ghostY += d.ghostVy * dt;
+
+          var ax2 = 560 * (0 - d.ghostX) - 38 * d.ghostVx;
+          d.ghostVx += ax2 * dt;
+          d.ghostX += d.ghostVx * dt;
+
+          d.ghostRot += (0 - d.ghostRot) * Math.min(1, dt * 22);
+          d.ghostScale += (1 - d.ghostScale) * Math.min(1, dt * 22);
         }
-        if (changed) {
-          dragState.reordered = true;
-          updateTimesInPlace(axis);
-          sibs.forEach(function(el) {
-            var dy = firstTops.get(el) - el.getBoundingClientRect().top;
-            if (Math.abs(dy) > 1) {
-              el.style.transition = 'none';
-              el.style.transform = 'translate3d(0,' + dy + 'px,0)';
-              requestAnimationFrame(function() {
-                el.style.transition = 'transform 210ms cubic-bezier(0.22, 1, 0.36, 1)';
-                el.style.transform = '';
-              });
-            }
-          });
+
+        d.ghost.style.transform =
+          'translate3d(' + d.ghostX.toFixed(2) + 'px,' + d.ghostY.toFixed(2) + 'px,0) ' +
+          'scale(' + d.ghostScale.toFixed(4) + ') ' +
+          'rotate(' + d.ghostRot.toFixed(2) + 'deg)';
+
+        var allSettled = true;
+        for (var i = 0; i < d.items.length; i++) {
+          var it = d.items[i];
+          var a = 460 * (it.targetY - it.y) - 34 * it.vy;
+          it.vy += a * dt;
+          it.y += it.vy * dt;
+          if (Math.abs(it.targetY - it.y) > 0.35 || Math.abs(it.vy) > 6) {
+            allSettled = false;
+          } else {
+            it.y = it.targetY;
+            it.vy = 0;
+          }
+          it.el.style.transform = 'translate3d(0,' + it.y.toFixed(2) + 'px,0)';
         }
+
+        if (d.settling) {
+          var ghostDone = Math.abs(goalGhostY - d.ghostY) < 0.6 && Math.abs(d.ghostVy) < 12;
+          if ((ghostDone && allSettled) || (now - d.settleStartTs > 360)) {
+            finalizeDrag(d);
+            return;
+          }
+        }
+
+        physicsRaf = requestAnimationFrame(physicsStep);
       }
 
-      function autoScrollLoop() {
-        if (!dragState) { autoScrollRaf = null; return; }
-        var y = dragState.lastY, scrolled = false;
-        var wrap = document.getElementById('v54TimelineWrap');
-        if (wrap && wrap.scrollHeight > wrap.clientHeight + 4) {
-          var wr = wrap.getBoundingClientRect(), edgeW = 68;
-          if (y < wr.top + edgeW) { wrap.scrollTop -= Math.ceil(((wr.top + edgeW - y) / edgeW) * 12); scrolled = true; }
-          else if (y > wr.bottom - edgeW) { wrap.scrollTop += Math.ceil(((y - (wr.bottom - edgeW)) / edgeW) * 12); scrolled = true; }
+      function findScrollContainer() {
+        var st = window.getComputedStyle(tlWrap);
+        if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && tlWrap.scrollHeight > tlWrap.clientHeight + 4) {
+          return tlWrap;
         }
-        var vh = window.innerHeight || document.documentElement.clientHeight, edge = 72;
-        if (y < edge) { window.scrollBy(0, -Math.ceil(((edge - y) / edge) * 12)); scrolled = true; }
-        else if (y > vh - edge) { window.scrollBy(0, Math.ceil(((y - (vh - edge)) / edge) * 12)); scrolled = true; }
-        if (scrolled) evaluateDrop();
-        autoScrollRaf = requestAnimationFrame(autoScrollLoop);
+        return window;
       }
 
-      function startDragNow(axis, block, clientY) {
-        var rect = block.getBoundingClientRect();
-        var ghost = block.cloneNode(true);
-        ghost.className = 'v54-drag-ghost';
+      function activateDrag(row, startX, startY, curX, curY) {
+        var axis = document.getElementById('v54TlAxis');
+        if (!axis || typeof allTasks === 'undefined') return;
+        var rowEls = Array.prototype.slice.call(axis.querySelectorAll('.v60-task-row[data-allidx]'));
+        var origIdx = rowEls.indexOf(row);
+        if (origIdx === -1) return;
+
+        var rects = rowEls.map(function(el) { return el.getBoundingClientRect(); });
+        var items = rowEls.map(function(el, i) {
+          var r = rects[i];
+          var allIdx = Number(el.getAttribute('data-allidx'));
+          var task = allTasks[allIdx];
+          var nextTop = (i < rects.length - 1) ? rects[i + 1].top : (r.top + r.height + 14);
+          var slotH = Math.max(r.height, nextTop - r.top);
+          return {
+            el: el,
+            allIdx: allIdx,
+            task: task,
+            min: taskMin(task),
+            timeEl: el.querySelector('.v60-time-txt'),
+            origTop: r.top,
+            slotH: slotH,
+            origCenter: r.top + r.height / 2,
+            y: 0,
+            vy: 0,
+            targetY: 0
+          };
+        });
+
+        var rect = rects[origIdx];
+        var ghost = row.cloneNode(true);
+        ghost.classList.add('v60-drag-ghost');
         ghost.style.width = rect.width + 'px';
         ghost.style.left = rect.left + 'px';
         ghost.style.top = rect.top + 'px';
-        ghost.style.transform = 'translate3d(0,0,0) scale(1.022)';
+        ghost.style.transform = 'translate3d(0,' + (curY - startY) + 'px,0) scale(1.032)';
         document.body.appendChild(ghost);
 
-        block.classList.add('v54-is-placeholder');
+        row.classList.add('is-placeholder');
+        tlWrap.classList.add('is-dragging');
         document.body.style.userSelect = 'none';
 
+        var sc = findScrollContainer();
         dragState = {
           axis: axis,
-          ph: block,
+          scrollEl: sc,
+          startScrollTop: sc === window ? window.scrollY : sc.scrollTop,
+          items: items,
+          origIdx: origIdx,
+          targetIdx: origIdx,
           ghost: ghost,
-          baseTop: rect.top,
-          startY: clientY,
-          lastY: clientY,
-          reordered: false
+          ghostTimeEl: ghost.querySelector('.v60-time-txt'),
+          startX: startX,
+          startY: startY,
+          pointerX: curX,
+          pointerY: curY,
+          ghostX: 0,
+          ghostVx: 0,
+          ghostY: curY - startY,
+          ghostVy: 0,
+          ghostScale: 1.0,
+          ghostRot: 0,
+          reordered: false,
+          settling: false,
+          settleStartTs: 0,
+          lastTs: performance.now()
         };
-        if (!autoScrollRaf) autoScrollRaf = requestAnimationFrame(autoScrollLoop);
+
+        if (!physicsRaf) physicsRaf = requestAnimationFrame(physicsStep);
       }
 
-      function moveDrag(clientY) {
-        if (!dragState) return;
-        dragState.lastY = clientY;
-        var dy = clientY - dragState.startY;
-        dragState.ghost.style.transform = 'translate3d(0,' + dy + 'px,0) scale(1.022)';
-        evaluateDrop();
+      function releaseDrag() {
+        if (!dragState || dragState.settling) return;
+        dragState.settling = true;
+        dragState.settleStartTs = performance.now();
+        dragState.ghost.classList.add('settling');
+        justDraggedUntil = Date.now() + 280;
       }
 
-      function finishDrag() {
-        if (!dragState) return;
-        var d = dragState;
+      function finalizeDrag(d) {
         dragState = null;
-        if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+        physicsRaf = null;
         document.body.style.userSelect = '';
+        tlWrap.classList.remove('is-dragging');
 
-        window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('mouseup', onMouseUp);
-        window.removeEventListener('touchmove', onTouchMove);
-        window.removeEventListener('touchend', onTouchEnd);
-        window.removeEventListener('touchcancel', onTouchEnd);
+        if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+        d.items.forEach(function(it) {
+          it.el.style.transform = '';
+          it.el.classList.remove('is-placeholder');
+        });
 
-        // Smooth 190ms spring-settle ghost onto the exact placeholder rect before committing
-        var targetRect = d.ph ? d.ph.getBoundingClientRect() : null;
-        var finalize = function() {
-          if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
-          if (d.ph) d.ph.classList.remove('v54-is-placeholder');
-          if (d.reordered) {
-            var carryMap = loadCarryMap();
-            var domIdxs = Array.prototype.slice.call(d.axis.querySelectorAll('.v54-tl-block')).map(function(el) {
-              return Number(el.getAttribute('data-allidx'));
-            });
-            var activeSlots = [];
-            allTasks.forEach(function(t, idx) {
-              if (t && !t.completed && !carryMap[taskKey(t)]) activeSlots.push(idx);
-            });
-            if (domIdxs.length === activeSlots.length) {
-              var reordered = domIdxs.map(function(i) { return allTasks[i]; });
-              activeSlots.forEach(function(slotIdx, k) { allTasks[slotIdx] = reordered[k]; });
-              saveOrderList();
-            }
-            if (typeof renderTasks === 'function') renderTasks();
-            renderTimeline();
+        if (d.reordered && typeof allTasks !== 'undefined') {
+          saveUndo('ドラッグ並べ替え');
+          var vOrder = [];
+          for (var i = 0; i < d.items.length; i++) {
+            if (i !== d.origIdx) vOrder.push(i);
           }
-        };
+          vOrder.splice(d.targetIdx, 0, d.origIdx);
+          var visTasks = vOrder.map(function(idx) { return d.items[idx].task; });
+          var visSet = {};
+          visTasks.forEach(function(t) { visSet[taskKey(t)] = true; });
 
-        if (d.ghost && targetRect) {
-          var settleDy = targetRect.top - d.baseTop;
-          d.ghost.classList.add('is-settling');
-          requestAnimationFrame(function() {
-            d.ghost.style.transform = 'translate3d(0,' + settleDy + 'px,0) scale(1)';
+          var carryMap = loadCarryMap();
+          var activeSlots = [];
+          var hiddenActive = [];
+          allTasks.forEach(function(t, idx) {
+            if (t && !t.completed && !carryMap[taskKey(t)]) {
+              activeSlots.push(idx);
+              if (!visSet[taskKey(t)]) hiddenActive.push(t);
+            }
           });
-          setTimeout(finalize, 195);
-        } else {
-          finalize();
+          var finalActive = visTasks.concat(hiddenActive);
+          activeSlots.forEach(function(slotIdx, k) {
+            if (finalActive[k]) allTasks[slotIdx] = finalActive[k];
+          });
+          saveOrderList();
+          toast('タイムラインの順番を更新しました');
+          if (typeof renderTasks === 'function') renderTasks();
         }
+        renderTimeline();
       }
 
-      function onMouseMove(ev) { ev.preventDefault(); moveDrag(ev.clientY); }
-      function onMouseUp() { finishDrag(); }
-      function onTouchMove(ev) {
-        if (!dragState || !ev.touches || !ev.touches.length) return;
-        ev.preventDefault(); // Non-passive: stops iOS Safari from stealing drag!
-        moveDrag(ev.touches[0].clientY);
-      }
-      function onTouchEnd() { finishDrag(); }
+      function bindSpringDrag(axis) {
+        Array.prototype.slice.call(axis.querySelectorAll('.v60-task-row[data-allidx]')).forEach(function(row) {
+          var pending = null;
 
-      function bindNativeDrag(axis) {
-        Array.prototype.slice.call(axis.querySelectorAll('.v54-tl-block')).forEach(function(block) {
-          var canDragFrom = function(target) {
+          function onMove(cx, cy, ev) {
+            if (!pending && !dragState) return;
+            if (pending && !dragState) {
+              if (Math.abs(cy - pending.startY) >= 4) {
+                if (ev) ev.preventDefault();
+                activateDrag(row, pending.startX, pending.startY, cx, cy);
+                pending = null;
+              }
+              return;
+            }
+            if (dragState && !dragState.settling) {
+              if (ev) ev.preventDefault();
+              dragState.pointerX = cx;
+              dragState.pointerY = cy;
+            }
+          }
+
+          function onUp() {
+            pending = null;
+            window.removeEventListener('mousemove', mm);
+            window.removeEventListener('mouseup', mu);
+            window.removeEventListener('touchmove', tm);
+            window.removeEventListener('touchend', tu);
+            window.removeEventListener('touchcancel', tu);
+            if (dragState) releaseDrag();
+          }
+
+          function mm(ev) { onMove(ev.clientX, ev.clientY, ev); }
+          function mu() { onUp(); }
+          function tm(ev) { if (ev.touches && ev.touches.length) onMove(ev.touches[0].clientX, ev.touches[0].clientY, ev); }
+          function tu() { onUp(); }
+
+          function canStartFrom(target) {
             if (target.closest('button')) return false;
-            return reorderMode || !!target.closest('.v54-grip');
-          };
+            return reorderMode || !!target.closest('.v60-cap-handle');
+          }
 
-          block.addEventListener('mousedown', function(ev) {
-            if (ev.button !== 0 || !canDragFrom(ev.target)) return;
+          row.addEventListener('mousedown', function(ev) {
+            if (ev.button !== 0 || !canStartFrom(ev.target)) return;
             ev.preventDefault();
-            startDragNow(axis, block, ev.clientY);
-            window.addEventListener('mousemove', onMouseMove);
-            window.addEventListener('mouseup', onMouseUp);
+            pending = { startX: ev.clientX, startY: ev.clientY };
+            window.addEventListener('mousemove', mm);
+            window.addEventListener('mouseup', mu);
           });
 
-          block.addEventListener('touchstart', function(ev) {
-            if (!ev.touches || !ev.touches.length || !canDragFrom(ev.target)) return;
-            ev.preventDefault(); // Instant 0ms drag on grip OR whole card in Reorder Mode; normal card body scrolls natively!
-            startDragNow(axis, block, ev.touches[0].clientY);
-            window.addEventListener('touchmove', onTouchMove, { passive: false });
-            window.addEventListener('touchend', onTouchEnd);
-            window.addEventListener('touchcancel', onTouchEnd);
+          row.addEventListener('touchstart', function(ev) {
+            if (!ev.touches || !ev.touches.length || !canStartFrom(ev.target)) return;
+            ev.preventDefault();
+            pending = { startX: ev.touches[0].clientX, startY: ev.touches[0].clientY };
+            window.addEventListener('touchmove', tm, { passive: false });
+            window.addEventListener('touchend', tu);
+            window.addEventListener('touchcancel', tu);
           }, { passive: false });
         });
       }
+
+      /* =========================================================
+         RENDERING
+         ========================================================= */
+      function renderSheet() {
+        var box = document.getElementById('v60SheetBox');
+        if (!sheetMode || !box) {
+          sheetBg.classList.remove('open');
+          return;
+        }
+        sheetBg.classList.add('open');
+
+        if (sheetMode === 'fixed') {
+          box.innerHTML =
+            '<div class="v60-sheet-grab"></div>' +
+            '<div class="v60-sh-head">' +
+              '<div><h3 class="v60-sh-title">固定予定を差し込む</h3><div class="v60-sh-sub">夕食や移動を入れると学習カプセルが自動で避けます</div></div>' +
+              '<button type="button" class="v60-sh-x" data-v60="close-sheet">閉じる</button>' +
+            '</div>' +
+            '<div class="v60-sh-chips">' +
+              '<button type="button" class="v60-sh-chip active" data-v60="preset-fixed" data-k="dinner">夕食 18:30 (35分)</button>' +
+              '<button type="button" class="v60-sh-chip" data-v60="preset-fixed" data-k="move">移動 17:45 (15分)</button>' +
+              '<button type="button" class="v60-sh-chip" data-v60="preset-fixed" data-k="talk">面談 19:30 (20分)</button>' +
+            '</div>' +
+            '<div class="v60-sh-form">' +
+              '<input type="text" class="v60-sh-inp" id="v60FName" placeholder="予定名">' +
+              '<input type="time" class="v60-sh-inp" id="v60FTime" value="18:30">' +
+              '<input type="number" class="v60-sh-inp" id="v60FDur" value="30" min="5" max="180" step="5">' +
+              '<button type="button" class="v60-sh-chip active" data-v60="submit-fixed">追加</button>' +
+            '</div>';
+          return;
+        }
+
+        var tasks = (typeof allTasks !== 'undefined' && Array.isArray(allTasks)) ? allTasks : [];
+        var foundIdx = -1;
+        for (var i = 0; i < tasks.length; i++) {
+          if (taskKey(tasks[i]) === sheetTaskKey) { foundIdx = i; break; }
+        }
+        if (foundIdx === -1) { sheetMode = null; sheetBg.classList.remove('open'); return; }
+        var t = tasks[foundIdx];
+        var m = taskMin(t);
+        var durs = [15, 25, 35, 45, 60];
+
+        box.innerHTML =
+          '<div class="v60-sheet-grab"></div>' +
+          '<div class="v60-sh-head">' +
+            '<div><h3 class="v60-sh-title">' + esc(t.materialName || 'タスク') + '</h3><div class="v60-sh-sub">' + esc(t.subject || '') + (t.range ? ' · ' + esc(t.range) : '') + '</div></div>' +
+            '<button type="button" class="v60-sh-x" data-v60="close-sheet">閉じる</button>' +
+          '</div>' +
+          '<div style="font-size:10.5px;font-weight:800;color:#52525b;margin-bottom:6px;">所要時間（現在 ' + m + '分）</div>' +
+          '<div class="v60-sh-chips">' +
+            '<button type="button" class="v60-sh-chip" data-v60="adj-min" data-idx="' + foundIdx + '" data-d="-5">-5m</button>' +
+            durs.map(function(d) {
+              return '<button type="button" class="v60-sh-chip ' + (m === d ? 'active' : '') + '" data-v60="set-min" data-idx="' + foundIdx + '" data-v="' + d + '">' + d + 'm</button>';
+            }).join('') +
+            '<button type="button" class="v60-sh-chip" data-v60="adj-min" data-idx="' + foundIdx + '" data-d="5">+5m</button>' +
+          '</div>' +
+          '<div class="v60-sh-grid">' +
+            '<button type="button" class="v60-sh-cta full primary" data-v60="start-task" data-idx="' + foundIdx + '">このタスクでタイマー開始 ▶</button>' +
+            '<button type="button" class="v60-sh-cta" data-v60="warp-top" data-idx="' + foundIdx + '">今すぐやる（最上段）</button>' +
+            (m >= 30
+              ? '<button type="button" class="v60-sh-cta" data-v60="split-task" data-idx="' + foundIdx + '">前半・後半に分割</button>'
+              : '<button type="button" class="v60-sh-cta" data-v60="done-task" data-idx="' + foundIdx + '" style="background:#86efac;">完了にする</button>') +
+            '<button type="button" class="v60-sh-cta full danger" data-v60="carry-task" data-idx="' + foundIdx + '">明日へ繰り越し希望（Task2連携）</button>' +
+          '</div>';
+      }
+
+      function renderTimeline() {
+        syncSettingsUI();
+        if (viewMode !== 'timeline') return;
+        var nowMount = document.getElementById('v60NowMount');
+        var axis = document.getElementById('v54TlAxis');
+        var extras = document.getElementById('v60ExtrasMount');
+        var floatBar = document.getElementById('v60FloatBar');
+        if (!axis || !nowMount || !extras || !floatBar) return;
+
+        var tl = computeTimeline();
+        var nowM = getNowMin();
+        var etaText = tl.diffMin >= 0
+          ? '余裕 +' + tl.diffMin + '分 (' + fmtHM(tl.endTime) + ')'
+          : Math.abs(tl.diffMin) + '分超過 (' + fmtHM(tl.endTime) + ')';
+
+        nowMount.innerHTML =
+          '<div class="v60-now-line">' +
+            '<span class="v60-now-dot"></span>' +
+            '<div class="v60-now-bar"></div>' +
+            '<span class="v60-now-tag">NOW ' + fmtHM(nowM) + '</span>' +
+            '<span class="v60-eta-tag ' + (tl.diffMin >= 0 ? 'ok' : 'over') + '" id="v60EtaTag">' + etaText + '</span>' +
+          '</div>';
+
+        var html = '';
+        var deadlineShown = false;
+        var hiddenOver = [];
+
+        if (!tl.items.length) {
+          html = '<div style="text-align:center;padding:28px 12px;color:#52525b;font-weight:800;font-size:13px;">未完了のタスクはありません</div>';
+        } else {
+          tl.items.forEach(function(item, idx) {
+            if (!deadlineShown && item.type === 'task' && item.isOver) {
+              deadlineShown = true;
+              html +=
+                '<div class="v60-cutoff">' +
+                  '<div class="v60-cutoff-line"></div>' +
+                  '<span class="v60-cutoff-pill">終了ライン ' + fmtHM(endLineMin) + '</span>' +
+                  '<div class="v60-cutoff-line"></div>' +
+                '</div>';
+            }
+
+            if (item.type === 'task' && item.isOver && !overflowOpen && !reorderMode) {
+              hiddenOver.push(item);
+              return;
+            }
+
+            if (item.type === 'buffer') {
+              html +=
+                '<div class="v60-conn-row has-buf">' +
+                  '<div class="v60-conn-line"></div>' +
+                  '<div class="v60-conn-txt">+ ' + item.dur + '分 切替・休憩</div>' +
+                '</div>';
+              return;
+            }
+
+            if (item.type === 'fixed') {
+              var fh = capH(item.block.dur);
+              html +=
+                '<div data-v60="rm-fixed" data-fid="' + esc(item.block.id) + '" style="display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;padding:6px 10px;margin:0 -2px;cursor:pointer;">' +
+                  '<div style="display:flex;justify-content:center;">' +
+                    '<div class="v60-sticker-cap" style="height:' + fh + 'px;background:repeating-linear-gradient(-45deg,#27272a,#27272a 6px,#3f3f46 6px,#3f3f46 12px);color:#fff;">' + ICONS.fixed + '</div>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div style="font-size:10.5px;font-weight:800;color:#52525b;">' + fmtHM(item.start) + ' – ' + fmtHM(item.end) + ' · 固定予定</div>' +
+                    '<div style="font-size:13.5px;font-weight:900;">' + esc(item.block.label) + ' (' + item.block.dur + '分)</div>' +
+                  '</div>' +
+                  '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#fff;border:1.5px solid #18181b;">削除</span>' +
+                '</div>';
+              return;
+            }
+
+            var t = item.task;
+            var isNow = item.activeIdx === 0;
+            var h = capH(item.min);
+            var code = subjCode(t.subject);
+            var bg = SUBJ_COLORS[code] || '#38bdf8';
+
+            var rightCtrl = reorderMode
+              ? ('<div class="v60-nudge-pair">' +
+                  '<button type="button" class="v60-nudge-btn" data-v60="move-up" data-pos="' + item.activeIdx + '"' + (item.activeIdx === 0 ? ' disabled' : '') + '>↑</button>' +
+                  '<button type="button" class="v60-nudge-btn" data-v60="move-dn" data-pos="' + item.activeIdx + '"' + (item.activeIdx === tl.activeCount - 1 ? ' disabled' : '') + '>↓</button>' +
+                '</div>')
+              : '<button type="button" class="v60-done-ring" data-v60="done-task" data-idx="' + item.allIdx + '" aria-label="完了"></button>';
+
+            html +=
+              '<div class="v60-task-row ' + (isNow ? 'is-now' : '') + (item.isOver ? ' is-over' : '') + '" data-allidx="' + item.allIdx + '" data-v60="open-task" data-idx="' + item.allIdx + '">' +
+                '<div class="v60-cap-handle" title="上下にドラッグして並べ替え">' +
+                  '<div class="v60-sticker-cap" style="height:' + h + 'px;background:' + bg + ';">' +
+                    '<div class="v60-cap-dots"><span></span><span></span><span></span></div>' +
+                    (ICONS[code] || ICONS.other) +
+                    (h >= 54 ? '<span class="v60-cap-min">' + item.min + 'm</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="v60-row-body">' +
+                  '<div class="v60-row-time">' +
+                    (isNow ? '<span class="v60-now-bdg">NOW</span>' : '') +
+                    '<span class="v60-time-txt">' + fmtHM(item.start) + ' – ' + fmtHM(item.end) + ' · ' + item.min + '分</span>' +
+                  '</div>' +
+                  '<div class="v60-row-title">' + esc(t.materialName || 'タスク') + '</div>' +
+                  '<div class="v60-row-sub">' + esc(t.subject || '') + (t.range ? ' · ' + esc(t.range) : '') + '</div>' +
+                  (isNow && !reorderMode ? (
+                    '<div class="v60-now-acts">' +
+                      '<button type="button" class="v60-start-btn" data-v60="start-task" data-idx="' + item.allIdx + '">タイマー開始 ▶</button>' +
+                      '<button type="button" class="v60-edit-btn" data-v60="open-task" data-idx="' + item.allIdx + '">時間・分割</button>' +
+                    '</div>'
+                  ) : '') +
+                '</div>' +
+                rightCtrl +
+              '</div>';
+
+            var next = tl.items[idx + 1];
+            if (!reorderMode && next && next.type !== 'buffer' && !(next.type === 'task' && next.isOver && !overflowOpen)) {
+              html += '<div class="v60-conn-row"><div class="v60-conn-line"></div><div></div></div>';
+            }
+          });
+        }
+
+        axis.innerHTML = html;
+        bindSpringDrag(axis);
+
+        var exHtml = '';
+        if (hiddenOver.length > 0) {
+          var sumM = hiddenOver.reduce(function(s, i) { return s + i.min; }, 0);
+          exHtml +=
+            '<div class="v60-over-box">' +
+              '<div data-v60="toggle-over" style="cursor:pointer;flex:1;">' +
+                '<div style="font-size:12px;font-weight:900;color:#991b1b;">' + fmtHM(endLineMin) + '以降 ' + hiddenOver.length + '件（計' + sumM + '分）</div>' +
+                '<div style="font-size:10.5px;color:#991b1b;opacity:0.82;">タップで展開</div>' +
+              '</div>' +
+              '<button type="button" data-v60="carry-over" style="background:#fff;color:#18181b;border:2px solid #18181b;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900;box-shadow:0 2px 0 #18181b;cursor:pointer;">明日へ送る</button>' +
+            '</div>';
+        } else if (overflowOpen && tl.overCount > 0 && !reorderMode) {
+          exHtml +=
+            '<div style="display:flex;gap:8px;margin-top:8px;">' +
+              '<button type="button" data-v60="toggle-over" style="flex:1;border:2px solid #18181b;border-radius:10px;padding:6px;font-size:11px;font-weight:800;background:#fff;color:#18181b;cursor:pointer;">溢れを格納</button>' +
+              '<button type="button" data-v60="carry-over" style="border:2px solid #18181b;border-radius:10px;padding:6px 12px;font-size:11px;font-weight:900;background:#fca5a5;color:#18181b;cursor:pointer;">明日へ送る</button>' +
+            '</div>';
+        }
+
+        if (tl.diffMin > 0 && tl.activeCount > 0) {
+          exHtml +=
+            '<div class="v60-free-band">' +
+              'フリー余白タイム · ' + fmtHM(tl.endTime) + ' – ' + fmtHM(endLineMin) + '（余裕 ' + tl.diffMin + '分）' +
+            '</div>';
+        }
+
+        if (tl.carried.length > 0) {
+          exHtml +=
+            '<div class="v60-carry-shelf">' +
+              '<div class="v60-carry-head"><span>明日へ繰り越し希望 (Task2連携)</span><span>' + tl.carried.length + '件</span></div>' +
+              tl.carried.map(function(entry) {
+                var ct = entry.task;
+                return '<div class="v60-carry-item">' +
+                  '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(ct.subject || '') + ' · ' + esc(ct.materialName || '') + ' (' + taskMin(ct) + 'm)</span>' +
+                  '<button type="button" data-v60="uncarry" data-idx="' + entry.allIdx + '" style="border:1.5px solid #18181b;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:900;background:#fde047;color:#18181b;cursor:pointer;flex-shrink:0;">戻す</button>' +
+                '</div>';
+              }).join('') +
+            '</div>';
+        }
+        extras.innerHTML = exHtml;
+
+        floatBar.innerHTML =
+          '<div class="v60-util-pill">' +
+            '<button type="button" class="v60-u-btn ' + (reorderMode ? 'on' : '') + '" data-v60="toggle-reorder">' + (reorderMode ? '並替完了' : '並替') + '</button>' +
+            '<button type="button" class="v60-u-btn ' + (bufferMin ? 'green' : '') + '" data-v60="cycle-buf">' + (bufferMin ? '休憩+' + bufferMin + 'm' : '休憩OFF') + '</button>' +
+            '<button type="button" class="v60-u-btn ' + (tl.overCount > 0 ? 'yellow' : '') + '" data-v60="compress-fit">' + fmtHM(endLineMin) + '収める</button>' +
+            '<button type="button" class="v60-u-btn" data-v60="undo"' + (undoSnap ? '' : ' disabled') + '>戻す</button>' +
+          '</div>' +
+          '<button type="button" class="v60-fab" data-v60="open-fixed" aria-label="固定予定を追加">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+          '</button>';
+
+        renderSheet();
+      }
+
+      // Unified Delegated Click Handler
+      document.addEventListener('click', function(ev) {
+        if (Date.now() < justDraggedUntil) return;
+        var el = ev.target.closest('[data-v60]');
+        if (!el) return;
+        var act = el.getAttribute('data-v60');
+        var idx = Number(el.getAttribute('data-idx'));
+        if (act !== 'open-task') ev.stopPropagation();
+
+        if (act === 'open-task') {
+          if (reorderMode || typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          sheetMode = 'task';
+          sheetTaskKey = taskKey(allTasks[idx]);
+          renderSheet();
+        } else if (act === 'close-sheet') {
+          sheetMode = null;
+          renderSheet();
+        } else if (act === 'start-task') {
+          sheetMode = null;
+          renderSheet();
+          if (typeof startTask === 'function') startTask(idx);
+        } else if (act === 'done-task') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          allTasks[idx].completed = true;
+          sheetMode = null;
+          toast('「' + (allTasks[idx].materialName || 'タスク') + '」を完了にしました');
+          if (typeof renderTasks === 'function') renderTasks();
+          else renderTimeline();
+        } else if (act === 'toggle-reorder') {
+          reorderMode = !reorderMode;
+          sheetMode = null;
+          renderTimeline();
+        } else if (act === 'move-up') {
+          var pUp = Number(el.getAttribute('data-pos'));
+          swapActivePositions(pUp, pUp - 1);
+        } else if (act === 'move-dn') {
+          var pDn = Number(el.getAttribute('data-pos'));
+          swapActivePositions(pDn, pDn + 1);
+        } else if (act === 'cycle-buf') {
+          saveUndo('切替バッファ変更');
+          bufferMin = bufferMin === 0 ? 3 : (bufferMin === 3 ? 5 : 0);
+          try { localStorage.setItem(LS_BUF_KEY, String(bufferMin)); } catch (e) {}
+          renderTimeline();
+        } else if (act === 'undo') {
+          doUndo();
+        } else if (act === 'open-fixed') {
+          sheetMode = 'fixed';
+          renderSheet();
+        } else if (act === 'preset-fixed') {
+          var k = el.getAttribute('data-k');
+          saveUndo('固定予定追加');
+          var fbs = loadFixedBlocks();
+          if (k === 'dinner') fbs.push({ id: 'fb_' + Date.now(), label: '夕食休憩', start: 18 * 60 + 30, dur: 35 });
+          else if (k === 'move') fbs.push({ id: 'fb_' + Date.now(), label: '移動・支度', start: 17 * 60 + 45, dur: 15 });
+          else fbs.push({ id: 'fb_' + Date.now(), label: 'マナビス面談', start: 19 * 60 + 30, dur: 20 });
+          saveFixedBlocks(fbs);
+          sheetMode = null;
+          toast('固定予定を差し込みました');
+          renderTimeline();
+        } else if (act === 'submit-fixed') {
+          var name = (document.getElementById('v60FName').value || '').trim() || '固定予定';
+          var tv = document.getElementById('v60FTime').value || '18:30';
+          var dur = Math.max(5, Math.min(180, parseInt(document.getElementById('v60FDur').value, 10) || 30));
+          var parts = tv.split(':');
+          var st = (parseInt(parts[0], 10) || 18) * 60 + (parseInt(parts[1], 10) || 30);
+          saveUndo('固定予定追加');
+          var fbs2 = loadFixedBlocks();
+          fbs2.push({ id: 'fb_' + Date.now(), label: name, start: st, dur: dur });
+          saveFixedBlocks(fbs2);
+          sheetMode = null;
+          toast('「' + name + '」を差し込みました');
+          renderTimeline();
+        } else if (act === 'rm-fixed') {
+          var fid = el.getAttribute('data-fid');
+          saveUndo('固定予定削除');
+          saveFixedBlocks(loadFixedBlocks().filter(function(b) { return b.id !== fid; }));
+          toast('固定予定を削除しました');
+          renderTimeline();
+        } else if (act === 'compress-fit') {
+          var tl2 = computeTimeline();
+          var actTasks = tl2.items.filter(function(x) { return x.type === 'task'; });
+          var fDur = loadFixedBlocks().reduce(function(s, b) { return s + b.dur; }, 0);
+          var bDur = bufferMin * Math.max(0, actTasks.length - 1);
+          var avail = Math.max(30, (endLineMin - getNowMin()) - fDur - bDur);
+          var sum = actTasks.reduce(function(s, x) { return s + x.min; }, 0);
+          if (sum <= avail) { toast('すでに終了ライン内に収まっています'); return; }
+          saveUndo('自動圧縮フィット');
+          var ratio = avail / sum;
+          actTasks.forEach(function(x) {
+            setTaskMinutes(x.task, Math.max(10, Math.floor((x.min * ratio) / 5) * 5));
+          });
+          toast('全タスクを ' + fmtHM(endLineMin) + ' までに収めました');
+          renderTimeline();
+        } else if (act === 'adj-min') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          var dlt = Number(el.getAttribute('data-d'));
+          saveUndo('時間調整');
+          setTaskMinutes(allTasks[idx], taskMin(allTasks[idx]) + dlt);
+          renderTimeline();
+        } else if (act === 'set-min') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          saveUndo('時間変更');
+          setTaskMinutes(allTasks[idx], Number(el.getAttribute('data-v')));
+          renderTimeline();
+        } else if (act === 'warp-top') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx] || idx <= 0) return;
+          saveUndo('最上段へ移動');
+          var picked = allTasks.splice(idx, 1)[0];
+          allTasks.unshift(picked);
+          saveOrderList();
+          sheetMode = null;
+          toast('最上段へ移動しました');
+          if (typeof renderTasks === 'function') renderTasks();
+          else renderTimeline();
+        } else if (act === 'split-task') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          var orig = allTasks[idx];
+          var om = taskMin(orig);
+          if (om < 30) return;
+          saveUndo('前後分割');
+          var m1 = Math.ceil(om / 2 / 5) * 5;
+          var m2 = Math.max(10, om - m1);
+          var tA = Object.assign({}, orig, {
+            id: taskKey(orig) + '_a_' + Date.now(),
+            materialName: (orig.materialName || 'タスク') + ' (前半)',
+            minutes: m1,
+            steps: [{ label: '前半', targetSec: m1 * 60, recorded: false }]
+          });
+          var tB = Object.assign({}, orig, {
+            id: taskKey(orig) + '_b_' + Date.now(),
+            materialName: (orig.materialName || 'タスク') + ' (後半)',
+            minutes: m2,
+            steps: [{ label: '後半', targetSec: m2 * 60, recorded: false }]
+          });
+          allTasks.splice(idx, 1, tA, tB);
+          saveOrderList();
+          sheetMode = null;
+          toast('前半' + m1 + '分 / 後半' + m2 + '分に分割しました');
+          if (typeof renderTasks === 'function') renderTasks();
+          else renderTimeline();
+        } else if (act === 'carry-task') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          saveUndo('明日希望へ移動');
+          var cMap = loadCarryMap();
+          cMap[taskKey(allTasks[idx])] = true;
+          saveCarryMap(cMap);
+          syncCarryToGas(allTasks[idx], true);
+          sheetMode = null;
+          toast('明日への繰り越し希望に送りました（Task2連携）');
+          renderTimeline();
+        } else if (act === 'uncarry') {
+          if (typeof allTasks === 'undefined' || !allTasks[idx]) return;
+          saveUndo('今日へ戻す');
+          var cMap2 = loadCarryMap();
+          delete cMap2[taskKey(allTasks[idx])];
+          saveCarryMap(cMap2);
+          syncCarryToGas(allTasks[idx], false);
+          toast('今日のタイムラインに戻しました');
+          renderTimeline();
+        } else if (act === 'toggle-over') {
+          overflowOpen = !overflowOpen;
+          renderTimeline();
+        } else if (act === 'carry-over') {
+          var tl3 = computeTimeline();
+          var overs = tl3.items.filter(function(x) { return x.type === 'task' && x.isOver; });
+          if (!overs.length) return;
+          saveUndo('溢れ一括移動');
+          var cMap3 = loadCarryMap();
+          overs.forEach(function(x) {
+            cMap3[taskKey(x.task)] = true;
+            syncCarryToGas(x.task, true);
+          });
+          saveCarryMap(cMap3);
+          overflowOpen = false;
+          toast(overs.length + '件を明日希望へ送りました（Task2連携）');
+          renderTimeline();
+        }
+      });
 
       if (typeof onLoaded === 'function') {
         var _origLoaded54 = onLoaded;
@@ -11256,7 +11992,7 @@
       }
 
       setInterval(function() {
-        if (viewMode === 'timeline' && !dragState) renderTimeline();
+        if (viewMode === 'timeline' && !dragState && !sheetMode) renderTimeline();
       }, 30000);
 
       syncSettingsUI();
