@@ -3784,7 +3784,61 @@
       .v37-nap-meta { margin-bottom: 7px !important; font-size: 9.5px !important; }
     }
 
-  </style>
+  
+    /* === v64 Header Overflow & iPhone Portrait 2-Row Clean Layout === */
+    .brand {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      overflow: hidden;
+    }
+    .brand > div:last-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .v25-sub-row {
+      min-width: 0;
+      max-width: 100%;
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+    }
+    .brand .sub {
+      min-width: 0;
+      flex: 0 1 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v25-sync-inline {
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .top {
+        flex-wrap: wrap !important;
+        row-gap: 8px !important;
+        column-gap: 8px !important;
+        margin-bottom: 8px !important;
+      }
+      .top .brand {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+      }
+      .top .top-btns {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 0.85fr 0.85fr 1.45fr 0.85fr !important;
+        gap: 6px !important;
+      }
+      .top .top-btns .pill-btn {
+        width: 100% !important;
+        padding: 6px 4px !important;
+        font-size: 11.5px !important;
+        min-height: 36px !important;
+        white-space: nowrap;
+        text-align: center;
+      }
+    }
+</style>
 </head>
 <body ontouchstart="">
   <div class="app">
