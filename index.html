@@ -2834,9 +2834,10 @@
     }
 
   
-    /* ===== v60 Single Timeline — Concept 02 Sticker Capsules + 120fps Spring Drag + 4-Layout Responsive ===== */
+    /* ===== v61 Single Timeline — Concept 02 Sticker Capsules + Bulletproof 4-Viewport Layout ===== */
     body.v54-mode-timeline #slotTabs,
     body.v54-mode-timeline #taskList { display: none !important; }
+    body.timer-open .v60-float-bar { display: none !important; }
 
     .v54-tl-wrap {
       display: none;
@@ -2845,72 +2846,158 @@
     }
     body.v54-mode-timeline .v54-tl-wrap { display: block; }
 
-    /* Keep home-right flex column & independent scroll on desktop / iPad Landscape */
-    @media (min-width: 900px) {
+    /* Floating Utility Bar + FAB (Mounted inside .home-right, sibling of .v54-tl-wrap) */
+    .v60-float-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      padding: 18px 2px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, rgba(232, 244, 253, 0.98) 58%, rgba(232, 244, 253, 0));
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 65;
+    }
+    body.v54-mode-timeline .v60-float-bar { display: flex; }
+
+    /* iPad Landscape & Desktop (min-width: 768px and min-height: 521px) */
+    @media (min-width: 768px) and (min-height: 521px) {
       body.v54-mode-timeline .home-right {
-        position: relative;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
       }
       body.v54-mode-timeline .v54-tl-wrap {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        padding: 4px 6px 88px;
+        padding: 4px 6px 86px;
         scrollbar-width: none;
       }
       body.v54-mode-timeline .v54-tl-wrap::-webkit-scrollbar { display: none; }
-    }
-
-    /* iPad Portrait (600px–899px): Horizontal 2-column dashboard card for spacious timeline */
-    @media (min-width: 600px) and (max-width: 899px) {
-      body.v54-mode-timeline .dp-card.v25-unified {
-        padding: 11px 14px;
-      }
-      body.v54-mode-timeline .v54-tl-wrap {
-        padding: 4px 6px calc(96px + env(safe-area-inset-bottom, 0px));
+      body.v54-mode-timeline .v60-float-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 20px 6px 12px;
       }
     }
 
-    /* iPhone Landscape (compact height, landscape): Safe-area 2-column home */
-    @media (max-height: 500px) and (orientation: landscape) {
-      body.v54-mode-timeline .app {
-        padding-left: max(12px, env(safe-area-inset-left, 0px));
-        padding-right: max(12px, env(safe-area-inset-right, 0px));
-      }
+    /* iPad Portrait (min-width: 700px and max-width: 920px and orientation: portrait) */
+    @media (min-width: 700px) and (max-width: 920px) and (orientation: portrait) {
       body.v54-mode-timeline .home-grid {
-        display: grid !important;
-        grid-template-columns: 264px 1fr !important;
-        gap: 12px !important;
-        align-items: stretch !important;
-        height: calc(100dvh - 102px);
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
         overflow: hidden !important;
       }
       body.v54-mode-timeline .home-left {
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        min-height: 0;
-        padding-bottom: 12px;
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+        padding-bottom: 0 !important;
       }
-      body.v54-mode-timeline .home-right {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        overflow: hidden;
-        position: relative;
-      }
-      body.v54-mode-timeline .v54-tl-wrap {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 2px 4px 72px;
+      body.v54-mode-timeline .dp-card.v25-unified {
+        padding: 10px 13px !important;
+        margin-bottom: 0 !important;
       }
       body.v54-mode-timeline .v25-rival-bars { display: none !important; }
-      body.v54-mode-timeline .v35-rank-pill,
-      body.v54-mode-timeline .v35-ipad-launch { white-space: nowrap; flex-shrink: 0; }
+      body.v54-mode-timeline .home-right {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+      body.v54-mode-timeline .v54-tl-wrap {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 6px 86px !important;
+      }
+      body.v54-mode-timeline .v60-float-bar {
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        padding: 20px 6px 12px !important;
+      }
     }
 
-    /* Header quick mode button & Settings modal controls (preserve v54 IDs) */
+    /* iPhone Landscape (exact same breakpoint as base index.html line 764) */
+    @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+      body.v54-mode-timeline html,
+      body.v54-mode-timeline {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body.v54-mode-timeline .app {
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: calc(6px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 6px max(14px, env(safe-area-inset-left, 0px)) !important;
+      }
+      body.v54-mode-timeline .top { margin-bottom: 5px !important; }
+      body.v54-mode-timeline .top-tools { margin-bottom: 6px !important; }
+      body.v54-mode-timeline .home-grid {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        display: grid !important;
+        grid-template-columns: minmax(248px, 37%) 1fr !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+        overflow: hidden !important;
+      }
+      body.v54-mode-timeline .home-left {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        min-height: 0 !important;
+        padding-bottom: 10px !important;
+      }
+      body.v54-mode-timeline .dp-card.v25-unified { padding: 8px 10px !important; margin-bottom: 6px !important; }
+      body.v54-mode-timeline .v25-rival-bars { display: none !important; }
+      body.v54-mode-timeline .v35-rank-pill,
+      body.v54-mode-timeline .v35-ipad-launch { white-space: nowrap !important; flex-shrink: 0 !important; }
+      body.v54-mode-timeline .home-right {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+      }
+      body.v54-mode-timeline .add-trigger {
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+        margin-bottom: 6px !important;
+      }
+      body.v54-mode-timeline .v54-tl-wrap {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 4px 68px !important;
+      }
+      body.v54-mode-timeline .v60-float-bar {
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        padding: 14px 4px 6px !important;
+      }
+      body.v54-mode-timeline .v60-fab { width: 38px; height: 38px; }
+    }
+
+    /* Header quick mode button & Settings modal controls */
     .v54-mode-chip {
       border: 2.5px solid var(--ink);
       background: var(--yellow);
@@ -2986,6 +3073,7 @@
       border-radius: 999px;
       border: 1.5px solid var(--ink);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .v60-eta-tag {
       font-size: 10px;
@@ -3181,42 +3269,6 @@
       border: 1.8px solid var(--ink); margin-bottom: 5px; font-size: 11px; font-weight: 700;
     }
 
-    /* Floating Utility Pill + Fixed-Event FAB */
-    .v60-float-bar {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 65;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    body.v54-mode-timeline .v60-float-bar { display: flex; }
-    @media (min-width: 900px) {
-      .v60-float-bar {
-        position: sticky;
-        left: auto;
-        right: auto;
-        bottom: 12px;
-        margin-top: 10px;
-        max-width: none;
-        padding: 0 2px;
-      }
-    }
-    @media (max-height: 500px) and (orientation: landscape) {
-      .v60-float-bar {
-        position: sticky;
-        left: auto;
-        right: auto;
-        bottom: 8px;
-        margin-top: 8px;
-        max-width: none;
-      }
-    }
     .v60-util-pill {
       pointer-events: auto;
       display: inline-flex;
@@ -3249,7 +3301,7 @@
     }
     .v60-fab:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
 
-    /* Smooth Animated Bottom Sheet (Task Adjust & Fixed Event) */
+    /* Smooth Animated Bottom Sheet */
     .v60-sheet-bg {
       position: fixed;
       inset: 0;
@@ -3412,6 +3464,325 @@
     }
     #v56AudioHealPill.show { display: inline-flex; align-items: center; gap: 6px; }
     #v56AudioHealPill:active { transform: translateX(-50%) translateY(1px); box-shadow: none; }
+
+  
+    /* ===== v62 Power Nap Modal — Twilight Sleep-Dial (Tactile Cream x Deep Night-Sky) ===== */
+    .v37-nap-ov {
+      background: rgba(15, 19, 28, 0.56) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      padding: 16px !important;
+    }
+    .v37-nap-card {
+      width: 100% !important;
+      max-width: 430px !important;
+      background: var(--cream) !important;
+      color: var(--ink) !important;
+      border: 3px solid var(--ink) !important;
+      border-radius: 28px !important;
+      box-shadow: 0 7px 0 var(--ink), 0 28px 60px rgba(0, 0, 0, 0.36) !important;
+      padding: 18px 18px 20px !important;
+      text-align: left !important;
+      position: relative !important;
+    }
+    .v37-nap-card.flash { animation: v62NapFlash 0.55s ease-in-out 4 !important; }
+    @keyframes v62NapFlash {
+      0%, 100% { background: var(--cream); }
+      50% { background: #fde047; }
+    }
+
+    .v62-nap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .v62-nap-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .v62-nap-moon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--yellow);
+      border: 2.2px solid var(--ink);
+      box-shadow: 0 2.5px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .v62-nap-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .v62-nap-wake-sub {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v62-nap-close {
+      border: 2px solid var(--ink) !important;
+      background: var(--white) !important;
+      color: var(--ink) !important;
+      border-radius: 999px !important;
+      padding: 5px 12px !important;
+      font-size: 11px !important;
+      font-weight: 900 !important;
+      box-shadow: 0 2.5px 0 var(--ink) !important;
+      cursor: pointer;
+    }
+    .v62-nap-close:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink) !important; }
+
+    /* Twilight Dial Stage */
+    .v62-nap-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .v62-dial-stage {
+      background: radial-gradient(circle at 50% 24%, #242d47 0%, #151a29 62%, #101420 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 0 var(--ink);
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .v62-dial-ring {
+      position: relative;
+      width: 172px;
+      height: 172px;
+      display: grid;
+      place-items: center;
+      margin: 2px 0 10px;
+    }
+    .v62-dial-ring svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .v62-dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .v37-nap-card.is-running .v62-dial-ring svg {
+      filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.28));
+    }
+    .v37-nap-clock {
+      font-size: 42px !important;
+      font-weight: 900 !important;
+      color: #fefce8 !important;
+      letter-spacing: -0.03em !important;
+      line-height: 1 !important;
+      margin: 0 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    .v62-nap-status-pill {
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(253, 224, 71, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.34);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v37-nap-meta {
+      font-size: 10.5px !important;
+      font-weight: 700 !important;
+      color: #a1a8bd !important;
+      margin: 0 0 11px !important;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Unified 4-Segment Duration Bar inside Twilight Stage */
+    #v37NapPresets.v37-nap-row {
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px !important;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+      margin: 0 !important;
+    }
+    #v37NapPresets .v37-nap-pill {
+      border: none !important;
+      background: transparent !important;
+      color: #cbd5e1 !important;
+      border-radius: 999px !important;
+      padding: 6px 4px !important;
+      font-size: 11.5px !important;
+      font-weight: 900 !important;
+      box-shadow: none !important;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    #v37NapPresets .v37-nap-pill.on {
+      background: var(--yellow) !important;
+      color: var(--ink) !important;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+    }
+
+    /* Settings Controls Section */
+    .v62-nap-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .v62-nap-sec-lbl {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #v37NapBgmRow.v37-nap-row {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px !important;
+      margin: 0 !important;
+    }
+    #v37NapBgmRow .v37-nap-pill {
+      border: 2px solid var(--ink) !important;
+      background: var(--white) !important;
+      color: var(--ink) !important;
+      border-radius: 12px !important;
+      padding: 7px 8px !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 0 var(--ink) !important;
+      text-align: center;
+    }
+    #v37NapBgmRow .v37-nap-pill.on {
+      background: var(--ink) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 0 var(--ink) !important;
+      font-weight: 900 !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    #v37NapBgmRow .v37-nap-pill.on::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+      flex-shrink: 0;
+    }
+    .v63-prev-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 1.5px 0 var(--ink);
+    }
+    .v63-prev-btn.on {
+      background: var(--yellow);
+    }
+
+    .v62-wake-seg.v37-nap-row {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px !important;
+      background: rgba(24, 24, 27, 0.07);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 3px;
+      margin: 0 !important;
+    }
+    .v62-wake-seg .v37-nap-pill {
+      border: none !important;
+      background: transparent !important;
+      color: var(--muted) !important;
+      border-radius: 10px !important;
+      padding: 6px 6px !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+    .v62-wake-seg .v37-nap-pill.on {
+      background: var(--ink) !important;
+      color: var(--yellow) !important;
+      font-weight: 900 !important;
+    }
+
+    /* Footer Actions */
+    .v62-nap-foot {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.85fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .v37-nap-act {
+      border: 2.2px solid var(--ink) !important;
+      background: var(--white) !important;
+      color: var(--ink) !important;
+      border-radius: 14px !important;
+      padding: 11px 8px !important;
+      font-size: 12px !important;
+      font-weight: 900 !important;
+      box-shadow: 0 3px 0 var(--ink) !important;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v37-nap-act.primary {
+      background: var(--yellow) !important;
+      color: var(--ink) !important;
+      box-shadow: 0 4px 0 var(--ink) !important;
+    }
+    .v37-nap-card.is-running .v37-nap-act.primary {
+      background: var(--orange) !important;
+    }
+    .v37-nap-act:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink) !important; }
+
+    /* Compact Landscape Adaptation (iPhone Landscape) */
+    @media (orientation: landscape) and (max-height: 520px) {
+      .v37-nap-card {
+        max-width: 680px !important;
+        padding: 12px 16px 14px !important;
+      }
+      .v62-nap-head { margin-bottom: 8px; }
+      .v62-nap-body {
+        display: grid !important;
+        grid-template-columns: 240px 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+      .v62-dial-stage { padding: 10px 10px 10px; }
+      .v62-dial-ring { width: 130px; height: 130px; margin: 0 0 6px; }
+      .v37-nap-clock { font-size: 32px !important; }
+      .v37-nap-meta { margin-bottom: 7px !important; font-size: 9.5px !important; }
+    }
 
   </style>
 </head>
@@ -4154,35 +4525,73 @@
     </div>
   </div>
 
-  <!-- v37 Power Nap Timer Modal -->
+  <!-- v62 Power Nap Timer Modal (Twilight Sleep-Dial) -->
   <div class="v37-nap-ov" id="v37NapOv" onclick="if(event.target===this)closeV37NapModal()">
     <div class="v37-nap-card" id="v37NapCard">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:13px;font-weight:900;letter-spacing:.03em;">パワーナップ 仮眠タイマー</span>
-        <button type="button" class="v37-nap-pill" onclick="closeV37NapModal()">閉じる</button>
+      <div class="v62-nap-head">
+        <div class="v62-nap-title-wrap">
+          <div class="v62-nap-moon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <div>
+            <div class="v62-nap-title">パワーナップ</div>
+            <div class="v62-nap-wake-sub" id="v62NapWakeBadge">起床予定 --:-- · 勉強時間とは別枠</div>
+          </div>
+        </div>
+        <button type="button" class="v62-nap-close" onclick="closeV37NapModal()">閉じる</button>
       </div>
-      <div class="v37-nap-row" id="v37NapPresets">
-        <button type="button" class="v37-nap-pill" data-nm="10" onclick="setV37NapMin(10)">10分</button>
-        <button type="button" class="v37-nap-pill on" data-nm="15" onclick="setV37NapMin(15)">15分</button>
-        <button type="button" class="v37-nap-pill" data-nm="20" onclick="setV37NapMin(20)">20分</button>
-        <button type="button" class="v37-nap-pill" data-nm="25" onclick="setV37NapMin(25)">25分</button>
-      </div>
-      <div class="v37-nap-clock" id="v37NapClock">15:00</div>
-      <div class="v37-nap-meta" id="v37NapMeta">待機中 · 勉強時間とは別枠で記録</div>
-      <div class="v37-nap-row" id="v37NapBgmRow">
-        <button type="button" class="v37-nap-pill on" data-nb="rainlofi47" onclick="setV37NapBgm('rainlofi47')">6Hzシータ和音</button>
-        <button type="button" class="v37-nap-pill" data-nb="nordic43" onclick="setV37NapBgm('nordic43')">北欧パッド</button>
-        <button type="button" class="v37-nap-pill" data-nb="lofi41" onclick="setV37NapBgm('lofi41')">フェルト和音</button>
-        <button type="button" class="v37-nap-pill" data-nb="off" onclick="setV37NapBgm('off')">無音</button>
-      </div>
-      <div class="v37-nap-row">
-        <button type="button" class="v37-nap-pill on" id="v37WakeSoundBtn" onclick="setV37WakeMode('sound')">起床: やさしい音</button>
-        <button type="button" class="v37-nap-pill" id="v37WakeSilentBtn" onclick="setV37WakeMode('silent')">起床: 無音フラッシュ</button>
-      </div>
-      <div style="display:flex;justify-content:center;gap:8px;margin-top:6px;">
-        <button type="button" class="v37-nap-act primary" id="v37NapStartBtn" onclick="toggleV37NapRun()">仮眠スタート</button>
-        <button type="button" class="v37-nap-act" onclick="testV37WakeAlert()">起床テスト</button>
-        <button type="button" class="v37-nap-act" onclick="resetV37Nap()">リセット</button>
+
+      <div class="v62-nap-body">
+        <div class="v62-dial-stage">
+          <div class="v62-dial-ring">
+            <svg viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="8"/>
+              <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(253,224,71,0.22)" stroke-width="1.5" stroke-dasharray="2 7"/>
+              <circle id="v62NapArc" cx="90" cy="90" r="76" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="0" transform="rotate(-90 90 90)" style="transition:stroke-dashoffset 0.35s ease;"/>
+            </svg>
+            <div class="v62-dial-center">
+              <div class="v37-nap-clock" id="v37NapClock">15:00</div>
+              <div class="v62-nap-status-pill" id="v62NapStatusPill">準備完了</div>
+            </div>
+          </div>
+          <div class="v37-nap-meta" id="v37NapMeta">待機中 · 勉強時間とは別枠で記録</div>
+          <div class="v37-nap-row" id="v37NapPresets">
+            <button type="button" class="v37-nap-pill" data-nm="10" onclick="setV37NapMin(10)">10分</button>
+            <button type="button" class="v37-nap-pill on" data-nm="15" onclick="setV37NapMin(15)">15分</button>
+            <button type="button" class="v37-nap-pill" data-nm="20" onclick="setV37NapMin(20)">20分</button>
+            <button type="button" class="v37-nap-pill" data-nm="25" onclick="setV37NapMin(25)">25分</button>
+          </div>
+        </div>
+
+        <div class="v62-nap-controls">
+          <div>
+            <div class="v62-nap-sec-lbl"><span>導入サウンド（終了30秒前に自動フェード）</span><button type="button" class="v63-prev-btn" id="v63NapPrevBtn" onclick="toggleV63NapPreview()">試聴</button></div>
+            <div class="v37-nap-row" id="v37NapBgmRow">
+              <button type="button" class="v37-nap-pill on" data-nb="rainlofi47" onclick="setV37NapBgm('rainlofi47')">6Hzシータ和音</button>
+              <button type="button" class="v37-nap-pill" data-nb="nordic43" onclick="setV37NapBgm('nordic43')">北欧パッド</button>
+              <button type="button" class="v37-nap-pill" data-nb="lofi41" onclick="setV37NapBgm('lofi41')">フェルト和音</button>
+              <button type="button" class="v37-nap-pill" data-nb="rain63" onclick="setV37NapBgm('rain63')">夜の小雨</button>
+              <button type="button" class="v37-nap-pill" data-nb="wave63" onclick="setV37NapBgm('wave63')">静かな波音</button>
+              <button type="button" class="v37-nap-pill" data-nb="fire63" onclick="setV37NapBgm('fire63')">暖炉・焚き火</button>
+              <button type="button" class="v37-nap-pill" data-nb="brown63" onclick="setV37NapBgm('brown63')">深いブラウン音</button>
+              <button type="button" class="v37-nap-pill" data-nb="off" onclick="setV37NapBgm('off')">無音</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="v62-nap-sec-lbl"><span>起床アラート</span></div>
+            <div class="v37-nap-row v62-wake-seg">
+              <button type="button" class="v37-nap-pill on" id="v37WakeSoundBtn" onclick="setV37WakeMode('sound')">やさしい音</button>
+              <button type="button" class="v37-nap-pill" id="v37WakeSilentBtn" onclick="setV37WakeMode('silent')">無音フラッシュ</button>
+            </div>
+          </div>
+
+          <div class="v62-nap-foot">
+            <button type="button" class="v37-nap-act primary" id="v37NapStartBtn" onclick="toggleV37NapRun()">仮眠スタート</button>
+            <button type="button" class="v37-nap-act" onclick="testV37WakeAlert()">起床テスト</button>
+            <button type="button" class="v37-nap-act" onclick="resetV37Nap()">リセット</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -9304,6 +9713,36 @@
       }
     }
 
+    function v63MakeNoiseBuf(ctx, mode) {
+      var sr = ctx.sampleRate, len = sr * 4;
+      var buf = ctx.createBuffer(2, len, sr);
+      for (var ch = 0; ch < 2; ch++) {
+        var d = buf.getChannelData(ch);
+        if (mode === 'brown') {
+          var last = 0;
+          for (var i = 0; i < len; i++) {
+            var w = Math.random() * 2 - 1;
+            last = (last + 0.022 * w) / 1.022;
+            d[i] = last * 3.2;
+          }
+        } else {
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var j = 0; j < len; j++) {
+            var white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            d[j] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+            b6 = white * 0.115926;
+          }
+        }
+      }
+      return buf;
+    }
+
     function v37StartNapBgm() {
       v37StopNapBgm();
       if (v37.napBgm === 'off') return;
@@ -9321,8 +9760,99 @@
         napLP.Q.value = 0.5;
         napLP.connect(master);
         v37.napNodes.push(napLP);
+
+        if (v37.napBgm === 'brown63') {
+          var bSrc = ctx.createBufferSource();
+          bSrc.buffer = v63MakeNoiseBuf(ctx, 'brown');
+          bSrc.loop = true;
+          var bLp = ctx.createBiquadFilter();
+          bLp.type = 'lowpass'; bLp.frequency.value = 380; bLp.Q.value = 0.7;
+          var bG = ctx.createGain(); bG.gain.value = 0.65;
+          bSrc.connect(bLp); bLp.connect(bG); bG.connect(master);
+          bSrc.start();
+          v37.napNodes.push(bSrc, bLp, bG);
+          return;
+        }
+
+        if (v37.napBgm === 'rain63') {
+          var rSrc = ctx.createBufferSource();
+          rSrc.buffer = v63MakeNoiseBuf(ctx, 'pink');
+          rSrc.loop = true;
+          var rHp = ctx.createBiquadFilter(); rHp.type = 'highpass'; rHp.frequency.value = 160;
+          var rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 920; rLp.Q.value = 0.6;
+          var rG = ctx.createGain(); rG.gain.value = 0.42;
+          rSrc.connect(rHp); rHp.connect(rLp); rLp.connect(rG); rG.connect(master);
+          rSrc.start();
+          v37.napNodes.push(rSrc, rHp, rLp, rG);
+          var playDrop = function() {
+            if (!v37.napGain || !v37.napCtx) return;
+            var now = v37.napCtx.currentTime;
+            var dOsc = v37.napCtx.createOscillator(), dG = v37.napCtx.createGain();
+            dOsc.type = 'sine';
+            var baseF = 520 + Math.random() * 480;
+            dOsc.frequency.setValueAtTime(baseF, now);
+            dOsc.frequency.exponentialRampToValueAtTime(baseF * 0.68, now + 0.14);
+            dG.gain.setValueAtTime(0.001, now);
+            dG.gain.linearRampToValueAtTime(0.032, now + 0.015);
+            dG.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            dOsc.connect(dG); dG.connect(master);
+            dOsc.start(now); dOsc.stop(now + 0.2);
+          };
+          v37.napInt = setInterval(function() { if (Math.random() < 0.65) playDrop(); }, 850);
+          return;
+        }
+
+        if (v37.napBgm === 'wave63') {
+          var wSrc = ctx.createBufferSource();
+          wSrc.buffer = v63MakeNoiseBuf(ctx, 'pink');
+          wSrc.loop = true;
+          var wLp = ctx.createBiquadFilter(); wLp.type = 'lowpass'; wLp.frequency.value = 440; wLp.Q.value = 0.8;
+          var wG = ctx.createGain(); wG.gain.value = 0.34;
+          var lfo = ctx.createOscillator(), lfoF = ctx.createGain(), lfoG = ctx.createGain();
+          lfo.type = 'sine'; lfo.frequency.value = 0.11;
+          lfoF.gain.value = 260; lfoG.gain.value = 0.18;
+          lfo.connect(lfoF); lfoF.connect(wLp.frequency);
+          lfo.connect(lfoG); lfoG.connect(wG.gain);
+          wSrc.connect(wLp); wLp.connect(wG); wG.connect(master);
+          var subO = ctx.createOscillator(), subG = ctx.createGain();
+          subO.type = 'sine'; subO.frequency.value = 73.42; subG.gain.value = 0.04;
+          subO.connect(subG); subG.connect(master);
+          wSrc.start(); lfo.start(); subO.start();
+          v37.napNodes.push(wSrc, wLp, wG, lfo, lfoF, lfoG, subO, subG);
+          return;
+        }
+
+        if (v37.napBgm === 'fire63') {
+          var fSrc = ctx.createBufferSource();
+          fSrc.buffer = v63MakeNoiseBuf(ctx, 'brown');
+          fSrc.loop = true;
+          var fLp = ctx.createBiquadFilter(); fLp.type = 'lowpass'; fLp.frequency.value = 250; fLp.Q.value = 0.9;
+          var fG = ctx.createGain(); fG.gain.value = 0.52;
+          var fLfo = ctx.createOscillator(), fLfoG = ctx.createGain();
+          fLfo.type = 'sine'; fLfo.frequency.value = 0.35; fLfoG.gain.value = 55;
+          fLfo.connect(fLfoG); fLfoG.connect(fLp.frequency);
+          fSrc.connect(fLp); fLp.connect(fG); fG.connect(master);
+          fSrc.start(); fLfo.start();
+          v37.napNodes.push(fSrc, fLp, fG, fLfo, fLfoG);
+          var crackle = function() {
+            if (!v37.napGain || !v37.napCtx) return;
+            var now = v37.napCtx.currentTime;
+            var cLen = Math.floor(v37.napCtx.sampleRate * 0.035);
+            var cBuf = v37.napCtx.createBuffer(1, cLen, v37.napCtx.sampleRate);
+            var cd = cBuf.getChannelData(0);
+            for (var k = 0; k < cLen; k++) cd[k] = (Math.random() * 2 - 1) * Math.exp(-k / (cLen * 0.25));
+            var cSrc = v37.napCtx.createBufferSource(); cSrc.buffer = cBuf;
+            var cBp = v37.napCtx.createBiquadFilter(); cBp.type = 'bandpass';
+            cBp.frequency.value = 1700 + Math.random() * 1400; cBp.Q.value = 2.2;
+            var cG = v37.napCtx.createGain(); cG.gain.value = 0.12 + Math.random() * 0.14;
+            cSrc.connect(cBp); cBp.connect(cG); cG.connect(master);
+            cSrc.start(now);
+          };
+          v37.napInt = setInterval(function() { if (Math.random() < 0.7) crackle(); }, 460);
+          return;
+        }
+
         if (v37.napBgm === 'rainlofi47') {
-          // Pure-sine 6Hz theta binaural bed (zero white-noise hiss)
           var merger = ctx.createChannelMerger(2);
           var oL = ctx.createOscillator(), oR = ctx.createOscillator();
           var gL = ctx.createGain(), gR = ctx.createGain();
@@ -9358,6 +9888,22 @@
       } catch (e) {}
     }
 
+    v37.napPreviewing = false;
+    window.toggleV63NapPreview = function() {
+      var btn = document.getElementById('v63NapPrevBtn');
+      if (v37.napRunning) return;
+      if (v37.napPreviewing) {
+        v37.napPreviewing = false;
+        v37StopNapBgm();
+        if (btn) { btn.classList.remove('on'); btn.textContent = '試聴'; }
+      } else {
+        if (v37.napBgm === 'off') return;
+        v37.napPreviewing = true;
+        v37StartNapBgm();
+        if (btn) { btn.classList.add('on'); btn.textContent = '停止'; }
+      }
+    };
+
     function v37RenderNapUi() {
       var m = Math.floor(v37.napSecLeft / 60), s = v37.napSecLeft % 60;
       var cl = document.getElementById('v37NapClock');
@@ -9369,6 +9915,18 @@
       if (meta) meta.textContent = (v37.napRunning ? ('仮眠中 · ' + wh + ' 起床予定') : ('待機中 · 予定 ' + wh)) + ' / 本日の仮眠合計 ' + v37GetNapTodayMin() + '分';
       var sb = document.getElementById('v37NapStartBtn');
       if (sb) sb.textContent = v37.napRunning ? '仮眠を中断' : '仮眠スタート';
+      var card = document.getElementById('v37NapCard');
+      if (card) card.classList.toggle('is-running', !!v37.napRunning);
+      var wb = document.getElementById('v62NapWakeBadge');
+      if (wb) wb.textContent = '本日の仮眠合計 ' + v37GetNapTodayMin() + '分 · 勉強時間とは別枠';
+      var sp = document.getElementById('v62NapStatusPill');
+      if (sp) sp.textContent = v37.napRunning ? (wh + ' 起床予定') : (v37.napMin + '分 待機中');
+      var arc = document.getElementById('v62NapArc');
+      if (arc) {
+        var totalS = Math.max(1, (v37.napMin || 15) * 60);
+        var frac = Math.max(0, Math.min(1, v37.napSecLeft / totalS));
+        arc.setAttribute('stroke-dashoffset', (477.52 * (1 - frac)).toFixed(1));
+      }
     }
 
     function v38SyncNapTick() {
@@ -9398,6 +9956,12 @@
       if (ov) { ov.classList.add('show'); v38SyncNapTick(); v37RenderNapUi(); }
     };
     window.closeV37NapModal = function() {
+      if (v37.napPreviewing && !v37.napRunning) {
+        v37.napPreviewing = false;
+        v37StopNapBgm();
+        var pb = document.getElementById('v63NapPrevBtn');
+        if (pb) { pb.classList.remove('on'); pb.textContent = '試聴'; }
+      }
       var ov = document.getElementById('v37NapOv');
       if (ov) ov.classList.remove('show');
     };
@@ -9415,6 +9979,9 @@
         b.classList.toggle('on', b.getAttribute('data-nb') === id);
       });
       if (v37.napRunning) { v37.napFading = false; v37StartNapBgm(); v38SaveNapState(); }
+      else if (v37.napPreviewing) {
+        if (id === 'off') { toggleV63NapPreview(); } else { v37StartNapBgm(); }
+      }
     };
     window.setV37WakeMode = function(mode) {
       v37.wakeMode = mode;
@@ -10882,7 +11449,7 @@
         return (h < 10 ? '0' : '') + h + ':' + (r < 10 ? '0' : '') + r;
       }
       function capH(min) {
-        return Math.max(40, Math.min(88, Math.round(24 + min * 0.96)));
+        return Math.max(48, Math.min(90, Math.round(42 + min * 0.85)));
       }
       function getNowMin() {
         if (typeof window.V54_MOCK_NOW_MIN === 'number') return window.V54_MOCK_NOW_MIN;
@@ -11033,11 +11600,15 @@
       tlWrap.innerHTML =
         '<div id="v60NowMount"></div>' +
         '<div class="v60-stream" id="v54TlAxis"></div>' +
-        '<div id="v60ExtrasMount"></div>' +
-        '<div class="v60-float-bar" id="v60FloatBar"></div>';
+        '<div id="v60ExtrasMount"></div>';
+
+      var floatBarEl = document.createElement('div');
+      floatBarEl.className = 'v60-float-bar';
+      floatBarEl.id = 'v60FloatBar';
 
       if (taskListEl && taskListEl.parentNode) {
         taskListEl.parentNode.insertBefore(tlWrap, taskListEl);
+        taskListEl.parentNode.appendChild(floatBarEl);
       }
 
       var sheetBg = document.createElement('div');
@@ -11709,7 +12280,7 @@
                   '<div class="v60-sticker-cap" style="height:' + h + 'px;background:' + bg + ';">' +
                     '<div class="v60-cap-dots"><span></span><span></span><span></span></div>' +
                     (ICONS[code] || ICONS.other) +
-                    (h >= 54 ? '<span class="v60-cap-min">' + item.min + 'm</span>' : '') +
+                    '<span class="v60-cap-min">' + item.min + 'm</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="v60-row-body">' +
