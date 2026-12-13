@@ -1417,6 +1417,231 @@
     }
     html[data-layout="ipad-landscape"] #tasksCard,
     html[data-layout="ipad-landscape"] #queueCard { display: block !important; }
+  
+    /* ===== v108 r9 REFINED EDITORIAL UI + SUBJECT COLOR SYSTEM ===== */
+    :root {
+      --r9-border: 1.5px solid #18181b;
+      --r9-shadow-card: 0 3px 0 #18181b, 0 8px 20px rgba(24, 24, 27, 0.05);
+      --r9-shadow-btn: 0 2px 0 #18181b;
+      --r9-shadow-xs: 0 1.5px 0 #18181b;
+      --subj-math: #2563eb; --subj-math-bg: #eff6ff; --subj-math-ink: #1d4ed8;
+      --subj-phys: #d97706; --subj-phys-bg: #fffbeb; --subj-phys-ink: #b45309;
+      --subj-chem: #0d9488; --subj-chem-bg: #f0fdfa; --subj-chem-ink: #0f766e;
+      --subj-koku: #e11d48; --subj-koku-bg: #fff1f2; --subj-koku-ink: #be123c;
+      --subj-eng:  #7c3aed; --subj-eng-bg:  #f5f3ff; --subj-eng-ink:  #6d28d9;
+      --subj-word: #4f46e5; --subj-word-bg: #eef2ff; --subj-word-ink: #4338ca;
+    }
+    body {
+      background: linear-gradient(180deg, #e8f4fd 0%, #f1f8fe 100%) !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ic-r9 {
+      width: 14px; height: 14px; flex-shrink: 0; display: inline-block; vertical-align: -2px;
+      fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .ic-r9.sm { width: 13px; height: 13px; }
+    .card {
+      border: var(--r9-border) !important;
+      border-radius: 20px !important;
+      box-shadow: var(--r9-shadow-card) !important;
+      position: relative;
+    }
+    .icon-btn, .m-btn, .mini-btn, .sub-btn, .pill-opt, .seg-bar {
+      border-width: 1.5px !important;
+    }
+    .icon-btn, .m-btn {
+      box-shadow: var(--r9-shadow-xs) !important;
+    }
+    .btn-primary {
+      border: var(--r9-border) !important;
+      border-radius: 14px !important;
+      box-shadow: var(--r9-shadow-btn) !important;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .top-actions {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+    @media (min-width: 841px) {
+      .top-actions { width: auto !important; display: flex !important; }
+    }
+    .icon-btn {
+      display: inline-flex !important; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 9px !important; font-size: 11px !important; font-weight: 700 !important;
+    }
+    .icon-btn.nap-btn { background: #eef2ff !important; color: #312e81 !important; border-color: #312e81 !important; }
+
+    /* TOP STUDY SUMMARY BAR */
+    .r9-total-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: #182234; color: #f8fafc;
+      border: var(--r9-border); border-radius: 16px; padding: 10px 6px;
+      margin-bottom: 12px; box-shadow: var(--r9-shadow-btn);
+    }
+    .r9-tb-cell {
+      padding: 0 10px; min-width: 0;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .r9-tb-cell:last-child { border-right: none; }
+    .r9-tb-k {
+      font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; color: #94a3b8;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;
+    }
+    .r9-tb-v { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .r9-tb-v.y { color: #fde047; }
+    .r9-tb-v.g { color: #86efac; }
+
+    /* AUTO-BREAK STATUS STRIP */
+    .r9-break-strip {
+      display: flex; align-items: center; gap: 7px;
+      background: #f0f9ff; border: 1.25px solid #7dd3fc; border-radius: 12px;
+      padding: 7px 11px; margin-bottom: 10px; font-size: 11px; font-weight: 700; color: #0369a1;
+    }
+    .r9-break-strip.mint {
+      background: #dcfce7; border-color: #166534; color: #14532d;
+    }
+
+    /* TIMER CARD SUBJECT TOP ACCENT */
+    #timerCard { border-top-width: 4px !important; }
+    #timerCard[data-subj="math"] { border-top-color: var(--subj-math) !important; }
+    #timerCard[data-subj="phys"] { border-top-color: var(--subj-phys) !important; }
+    #timerCard[data-subj="chem"] { border-top-color: var(--subj-chem) !important; }
+    #timerCard[data-subj="koku"] { border-top-color: var(--subj-koku) !important; }
+    #timerCard[data-subj="eng"]  { border-top-color: var(--subj-eng)  !important; }
+    #timerCard[data-subj="word"] { border-top-color: var(--subj-word) !important; }
+
+    /* SUBJECT CHIP COLOR CODING */
+    .subj-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      border: 1.25px solid currentColor; white-space: nowrap;
+    }
+    .subj-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    [data-subj="math"] .subj-tag, .subj-tag[data-subj="math"] { background: var(--subj-math-bg); color: var(--subj-math-ink); border-color: var(--subj-math); }
+    [data-subj="phys"] .subj-tag, .subj-tag[data-subj="phys"] { background: var(--subj-phys-bg); color: var(--subj-phys-ink); border-color: var(--subj-phys); }
+    [data-subj="chem"] .subj-tag, .subj-tag[data-subj="chem"] { background: var(--subj-chem-bg); color: var(--subj-chem-ink); border-color: var(--subj-chem); }
+    [data-subj="koku"] .subj-tag, .subj-tag[data-subj="koku"] { background: var(--subj-koku-bg); color: var(--subj-koku-ink); border-color: var(--subj-koku); }
+    [data-subj="eng"]  .subj-tag, .subj-tag[data-subj="eng"]  { background: var(--subj-eng-bg);  color: var(--subj-eng-ink);  border-color: var(--subj-eng); }
+    [data-subj="word"] .subj-tag, .subj-tag[data-subj="word"] { background: var(--subj-word-bg); color: var(--subj-word-ink); border-color: var(--subj-word); }
+
+    /* SUBJECT PICKER CARDS COLOR CODING */
+    .subj-pick-btn {
+      border: 1.5px solid #18181b !important;
+      border-left-width: 5px !important;
+      border-radius: 14px !important;
+      box-shadow: var(--r9-shadow-xs) !important;
+    }
+    .subj-pick-btn[data-subj="math"] { border-left-color: var(--subj-math) !important; }
+    .subj-pick-btn[data-subj="phys"] { border-left-color: var(--subj-phys) !important; }
+    .subj-pick-btn[data-subj="chem"] { border-left-color: var(--subj-chem) !important; }
+    .subj-pick-btn[data-subj="koku"] { border-left-color: var(--subj-koku) !important; }
+    .subj-pick-btn[data-subj="eng"]  { border-left-color: var(--subj-eng)  !important; }
+    .subj-pick-btn[data-subj="word"] { border-left-color: var(--subj-word) !important; }
+    .subj-pick-btn[data-subj="math"].active { background: var(--subj-math-bg) !important; }
+    .subj-pick-btn[data-subj="phys"].active { background: var(--subj-phys-bg) !important; }
+    .subj-pick-btn[data-subj="chem"].active { background: var(--subj-chem-bg) !important; }
+    .subj-pick-btn[data-subj="koku"].active { background: var(--subj-koku-bg) !important; }
+    .subj-pick-btn[data-subj="eng"].active  { background: var(--subj-eng-bg)  !important; }
+    .subj-pick-btn[data-subj="word"].active { background: var(--subj-word-bg) !important; }
+
+    /* TASK CARDS & SR QUEUE COLOR CODING */
+    .task-card, .sr-item {
+      border: 1.5px solid #18181b !important;
+      border-left-width: 5px !important;
+      border-radius: 14px !important;
+      box-shadow: var(--r9-shadow-xs) !important;
+    }
+    .task-card[data-subj="math"], .sr-item[data-subj="math"] { border-left-color: var(--subj-math) !important; }
+    .task-card[data-subj="phys"], .sr-item[data-subj="phys"] { border-left-color: var(--subj-phys) !important; }
+    .task-card[data-subj="chem"], .sr-item[data-subj="chem"] { border-left-color: var(--subj-chem) !important; }
+    .task-card[data-subj="koku"], .sr-item[data-subj="koku"] { border-left-color: var(--subj-koku) !important; }
+    .task-card[data-subj="eng"],  .sr-item[data-subj="eng"]  { border-left-color: var(--subj-eng)  !important; }
+    .task-card[data-subj="word"], .sr-item[data-subj="word"] { border-left-color: var(--subj-word) !important; }
+    .task-card[data-subj="math"].sel { background: var(--subj-math-bg) !important; }
+    .task-card[data-subj="phys"].sel { background: var(--subj-phys-bg) !important; }
+    .task-card[data-subj="chem"].sel { background: var(--subj-chem-bg) !important; }
+    .task-card[data-subj="koku"].sel { background: var(--subj-koku-bg) !important; }
+    .task-card[data-subj="eng"].sel  { background: var(--subj-eng-bg)  !important; }
+    .task-card[data-subj="word"].sel { background: var(--subj-word-bg) !important; }
+
+    /* RING STAGE REFINEMENT + OVERTIME */
+    .ring-stage {
+      border: var(--r9-border) !important;
+      border-radius: 18px !important;
+      background: #fefce8 !important;
+    }
+    .ring-stage.overrun {
+      background: #fee2e2 !important;
+      border-color: #b91c1c !important;
+    }
+    .ring-digits.overrun { color: #b91c1c !important; }
+
+    /* RECORDED LAP DROPDOWN (AUTO 大問1〜 + 1-TAP ORDER CHANGE) */
+    .lap-history {
+      margin-top: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .r9-lap-box {
+      border: 1.5px solid #18181b; border-radius: 14px; background: #f4f6f8;
+      padding: 10px; margin-top: 10px;
+    }
+    .r9-lap-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 7px; flex-wrap: wrap;
+    }
+    .r9-lap-title { font-size: 11.5px; font-weight: 800; color: #18181b; }
+    .r9-lap-hint { font-size: 10px; font-weight: 600; color: #71717a; }
+    .r9-lap-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border: 1.25px solid #18181b; border-radius: 10px;
+      padding: 6px 9px;
+    }
+    .r9-lap-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .r9-lap-idx {
+      font-size: 10px; font-weight: 800; color: #71717a;
+      background: #f4f6f8; border-radius: 6px; padding: 2px 6px; flex-shrink: 0;
+    }
+    .r9-lap-select-wrap { position: relative; display: inline-flex; align-items: center; }
+    .r9-lap-select {
+      appearance: none; -webkit-appearance: none;
+      padding: 4px 24px 4px 9px; border-radius: 8px; border: 1.25px solid #18181b;
+      background: #fef9c3; font-size: 12px; font-weight: 800; color: #18181b; cursor: pointer;
+    }
+    .r9-lap-select.edited { background: #e0f2fe; }
+    .r9-lap-chev { position: absolute; right: 7px; pointer-events: none; color: #18181b; }
+    .r9-edited-tag {
+      font-size: 9.5px; font-weight: 700; color: #0284c7;
+      background: #e0f2fe; padding: 1px 6px; border-radius: 999px;
+    }
+    .r9-lap-time { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+    .r9-gas-prev {
+      margin-top: 7px; padding: 6px 8px; border-radius: 8px;
+      background: #fff; border: 1px dashed #cbd5e1;
+      font-size: 10px; font-weight: 600; color: #71717a; word-break: break-all;
+    }
+
+    /* NAP MODAL RELAX MUSIC */
+    .r9-nap-bgm-box {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      padding: 11px; margin-bottom: 12px;
+    }
+    .r9-nap-bgm-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+    }
+    .r9-nap-bgm-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px;
+    }
+    .r9-nap-bgm-btn {
+      padding: 8px 9px; border-radius: 9px; border: 1px solid #334155;
+      background: #0f172a; color: #cbd5e1; font-size: 11px; font-weight: 700; text-align: left;
+    }
+    .r9-nap-bgm-btn.on { background: #312e81; border-color: #818cf8; color: #fff; }
+    .r9-nap-vol { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .r9-nap-vol input { flex: 1; accent-color: #818cf8; }
+
   </style>
 </head>
 <body>
@@ -1450,63 +1675,25 @@
 
       <div class="top-actions">
         <button class="icon-btn" id="soundToggleBtn" title="ラップ・完了チャイムのON/OFF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>
+          <svg class="ic-r9 sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           <span id="soundLbl">音ON</span>
         </button>
-        <button class="icon-btn" id="openNapBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
-          仮眠
-        </button>
-        <button class="icon-btn mint" id="openChokingBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg>
-          本番前
+        <button class="icon-btn nap-btn" id="openNapBtn">
+          <svg class="ic-r9 sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>仮眠</span>
         </button>
         <button class="icon-btn blue" id="openLogBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          GASログ
+          <svg class="ic-r9 sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>GASログ</span>
         </button>
-        <button class="icon-btn" id="openApiBtn" title="GAS WebアプリURL設定・シート再同期">設定</button>
-        <button class="icon-btn" id="layoutProfileBtn" title="iPhone縦/横・iPad縦/横のレイアウト切替（自動検出）">📱 自動</button>
-        <button class="icon-btn yellow" id="openAuditBtn">108根拠</button>
+        <button class="icon-btn" id="openApiBtn" title="GAS WebアプリURL設定・シート再同期">
+          <svg class="ic-r9 sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>設定</span>
+        </button>
       </div>
     </header>
 
-    <!-- SLIM RHYTHM / SLEEP STRIP -->
-    <section class="rhythm-bar">
-      <div class="rhythm-top">
-        <div class="rhythm-chips">
-          <button class="chip ok btn" id="circChip">07:30 午前ピーク</button>
-          <span class="chip info" id="cafChip">カフェインOK（〜14:30）</span>
-          <button class="chip ok btn" id="sleepBtn">06:00起床 ✓</button>
-          <button class="chip btn" id="sleepinessChip">眠気 1/5</button>
-        </div>
-        <button class="ghost-btn" id="toggleRhythmBtn">調整 ▾</button>
-      </div>
-
-      <div class="rhythm-drawer hidden" id="rhythmDrawer">
-        <div class="drawer-flex">
-          <div class="seg-pills" role="group" aria-label="時間帯">
-            <button class="seg-pill on" data-sim="morning">07:30 朝</button>
-            <button class="seg-pill" data-sim="noon">12:30 昼</button>
-            <button class="seg-pill" data-sim="afternoon">16:30 塾</button>
-            <button class="seg-pill" data-sim="night">20:00 夜</button>
-            <button class="seg-pill" data-sim="walk">21:30 帰宅</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:11.5px;font-weight:800;color:var(--muted);" id="sleepStreak">06:00/23:30固定: 7/7日</span>
-            <div class="scale-grp">
-              <span style="font-size:11.5px;font-weight:900;">眠気:</span>
-              <button class="scale-dot on" data-sl="1">1</button>
-              <button class="scale-dot" data-sl="2">2</button>
-              <button class="scale-dot" data-sl="3">3</button>
-              <button class="scale-dot" data-sl="4">4</button>
-              <button class="scale-dot" data-sl="5">5</button>
-            </div>
-          </div>
-        </div>
-        <div class="advice-strip" id="circAdvice"></div>
-      </div>
-    </section>
+    
 
     <!-- MOBILE 3-TAB BAR -->
     <nav class="mobile-nav" aria-label="画面切替">
@@ -1514,6 +1701,22 @@
       <button class="m-btn" data-mtab="tasks">今日のタスク</button>
       <button class="m-btn" data-mtab="queue">再学習キュー</button>
     </nav>
+
+    <!-- TOTAL STUDY + AUTO-BREAK FOCUS BAR (v108 r9) -->
+    <section class="r9-total-bar tabular" id="r9TotalBar">
+      <div class="r9-tb-cell">
+        <div class="r9-tb-k">今日の総勉強時間</div>
+        <div class="r9-tb-v y" id="r9TodayClock">00:00</div>
+      </div>
+      <div class="r9-tb-cell">
+        <div class="r9-tb-k">連続集中 / 休憩目安</div>
+        <div class="r9-tb-v g" id="r9FocusClock">0分 / 45分+</div>
+      </div>
+      <div class="r9-tb-cell">
+        <div class="r9-tb-k">記録ラップ</div>
+        <div class="r9-tb-v" id="r9LapCount">0 件</div>
+      </div>
+    </section>
 
     <!-- MAIN 2-COLUMN LAYOUT -->
     <div class="grid" id="gridEl">
@@ -1524,7 +1727,7 @@
           <div id="stageActive">
             <!-- AUTO-PICK REASON BAR (r3) -->
             <div class="auto-reason-bar" id="autoReasonBar">
-              <span class="auto-reason-txt" id="autoReasonTxt">✨ 自動選出：今の時間帯の最優先タスク</span>
+              <span class="auto-reason-txt" id="autoReasonTxt">自動選出：今の時間帯の最優先タスク</span>
               <button type="button" class="interleave-toggle on" id="interleaveToggleBtn" title="直前と別の教科を自動で優先">交互切替 ON</button>
             </div>
 
@@ -1543,13 +1746,10 @@
               </div>
             </div>
 
-            <!-- SLEEPINESS AUTO-SUGGEST BANNER (ONLY SHOWN AT SLEEPINESS >= 4) -->
-            <div class="pretest-bar hidden" id="sleepActionBanner" style="background:var(--rose);border-color:#fda4af;margin-bottom:10px;">
-              <div>
-                <div style="font-size:12px;font-weight:900;color:#9f1239;" id="sleepActionTitle">眠気レベル高（4〜5/5）</div>
-                <div style="font-size:11px;font-weight:700;color:#881337;" id="sleepActionSub">負荷を落として回復を優先します</div>
-              </div>
-              <button class="icon-btn dark" id="sleepActionBtn">適用</button>
+            <!-- SMART AUTO-BREAK NOTICE (v108 r9) -->
+            <div class="r9-break-strip" id="r9AutoBreakBar">
+              <svg class="ic-r9 sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              <span id="r9AutoBreakTxt">自動休憩：タスクの区切りで最適タイミングに自動挿入します（途中中断なし）</span>
             </div>
 
             <!-- PRETEST COUNTDOWN BAR -->
@@ -1560,7 +1760,7 @@
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="tabular" style="font-size:22px;font-weight:900;" id="pretestClock">00:30</span>
-                <button class="icon-btn dark" id="skipPretestBtn">本計測へ ▶</button>
+                <button class="icon-btn dark" id="skipPretestBtn">本計測へ</button>
               </div>
             </div>
 
@@ -1596,28 +1796,21 @@
               <div class="timer-split-right">
             <!-- READY CONTROLS (PHASE 1) -->
             <div id="readyControls">
-              <div class="controls-row">
-                <div class="seg-bar" role="group" aria-label="ブロック時間">
-                  <button class="seg-opt on block-opt" data-mode="24">24+6分</button>
-                  <button class="seg-opt block-opt" data-mode="50">50+10分</button>
-                  <button class="seg-opt block-opt" data-mode="exam">模試+15分</button>
-                </div>
+              <div class="controls-row" style="grid-template-columns:1fr;">
                 <div class="seg-bar" role="group" aria-label="目標モード">
                   <button class="seg-opt on-mint mode-opt" data-gmode="perf">本番スピード</button>
                   <button class="seg-opt mode-opt" data-gmode="learn">習得モード</button>
                 </div>
               </div>
 
-              <button class="sub-btn hidden" id="examResetInlineBtn" style="width:100%;margin-bottom:10px;background:var(--cream);border-color:#fcd34d;color:#78350f;">模試前リセット（2〜3分の不安書き出し＋緊張再評価）</button>
-
               <!-- BUILT-IN 8-TRACK STUDY BGM PANEL (v41 + v59 iOS WAV) -->
               <div class="bgm-box" id="r3BgmBox">
                 <div class="bgm-head">
                   <div class="bgm-title">
-                    🎧 集中BGM（オフライン8曲）
+                    集中BGM（オフライン8曲）
                     <span class="chip warn hidden" id="r3ExamMuteBadge">模試＝無音ガード</span>
                   </div>
-                  <button type="button" class="bgm-prev-btn" id="r3BgmPrevBtn">▶ 試聴する</button>
+                  <button type="button" class="bgm-prev-btn" id="r3BgmPrevBtn">試聴する</button>
                 </div>
                 <div class="bgm-grid">
                   <button type="button" class="bgm-pill" data-bgm="k02">星屑スパークル</button>
@@ -1639,20 +1832,17 @@
               </div>
 
               <div class="cta-grid">
-                <button class="btn-primary yellow" id="startBtn">▶ ブロック開始</button>
-                <button class="btn-primary orange" id="start5Btn">⚡ 5分だけ着手</button>
+                <button class="btn-primary yellow" id="startBtn">ブロック開始</button>
+                <button class="btn-primary orange" id="start5Btn">5分だけ着手</button>
               </div>
 
               <div class="tune-box">
                 <div class="tune-toggle" id="tuneToggleBtn">
-                  <span>ラップ配分・If-Then・30秒プレテスト設定</span>
+                  <span>If-Then・30秒プレテスト設定</span>
                   <span id="tuneChevron">開く ▾</span>
                 </div>
                 <div class="tune-body hidden" id="tuneBody">
-                  <div>
-                    <div style="font-size:11px;font-weight:900;color:var(--muted);margin-bottom:5px;">大問ラップ目標（分・タップで編集）</div>
-                    <div class="lap-edit-wrap" id="lapEditWrap"></div>
-                  </div>
+                  
                   <div>
                     <div style="font-size:11px;font-weight:900;color:var(--muted);margin-bottom:5px;">1行 If-Then（脱線防止ルール）</div>
                     <input class="inp" id="ifThenInput" type="text" />
@@ -1669,9 +1859,9 @@
             <div id="runningControls" class="hidden">
               <div class="run-bgm-wrap">
                 <div class="run-bgm-bar">
-                  <span id="r3RunBgmLbl" class="run-bgm-lbl">🎧 BGM：フェルトピアノ</span>
+                  <span id="r3RunBgmLbl" class="run-bgm-lbl">BGM：フェルトピアノ</span>
                   <div class="run-bgm-btns">
-                    <button type="button" class="mini-btn" id="r3RunBgmNextBtn" title="次の曲へ">⏭ 次</button>
+                    <button type="button" class="mini-btn" id="r3RunBgmNextBtn" title="次の曲へ">次へ</button>
                     <button type="button" class="mini-btn" id="r3RunBgmPickBtn" title="曲一覧を開く">曲変更 ▾</button>
                     <button type="button" class="mini-btn" id="r3RunBgmMuteBtn">消音</button>
                   </div>
@@ -1696,7 +1886,7 @@
                 </div>
               </div>
               <div class="cta-grid">
-                <button class="btn-primary blue" id="lapBtn">ラップ記録 ＋</button>
+                <button class="btn-primary blue" id="lapBtn">ラップ記録</button>
                 <button class="btn-primary white" id="pauseBtn">一時停止</button>
               </div>
               <div class="focus-sub-row">
@@ -1704,7 +1894,7 @@
                 <button class="sub-btn" id="openLapPadBtn">ラップパッド</button>
                 <button class="sub-btn dark" id="openBlackoutBtn">黒画面</button>
               </div>
-              <button class="btn-primary mint" id="finishBtn" style="width:100%;">終了して30秒検証へ ✓</button>
+              <button class="btn-primary mint" id="finishBtn" style="width:100%;">終了して30秒検証へ</button>
               <div class="kbd-hint">ショートカット：Space 一時停止 · L ラップ · B 黒画面</div>
               <div class="lap-history" id="lapHistory"></div>
             </div>
@@ -1720,6 +1910,15 @@
                 <div class="card-sub" id="reviewSummarySub">実測 00:00 · 錯覚排除と次回予約</div>
               </div>
               <span class="chip gold tabular" id="reviewActualPill">00:00</span>
+            </div>
+
+            <div class="r9-lap-box hidden" id="reviewLapBox" style="margin-bottom:10px;margin-top:0;">
+              <div class="r9-lap-head">
+                <span class="r9-lap-title">記録ラップ（順番が違う大問だけ変更）</span>
+                <span class="r9-lap-hint">GASログへそのまま反映</span>
+              </div>
+              <div id="reviewLapRows" style="display:flex;flex-direction:column;gap:6px;"></div>
+              <div class="r9-gas-prev tabular" id="reviewGasPrev"></div>
             </div>
 
             <div class="quick-pass-bar">
@@ -1782,7 +1981,7 @@
               </div>
             </div>
 
-            <button class="btn-primary mint" id="commitBtn" style="width:100%;">記録してオフライン休憩へ ▶</button>
+            <button class="btn-primary mint" id="commitBtn" style="width:100%;">記録して次へ（自動休憩判定）</button>
           </div>
         </section>
 
@@ -1791,9 +1990,9 @@
           <div class="card-head" style="margin-bottom:9px;">
             <div>
               <div class="card-title">教科1タップ切替（気分で変えたいときだけ）</div>
-              <div class="card-sub">押した教科の最優先1件を自動セット → ▶で開始</div>
+              <div class="card-sub">押した教科の最優先1件を自動セット → 開始ボタンでスタート</div>
             </div>
-            <button type="button" class="mini-btn" id="r3AutoResetBtn" style="background:var(--cream);">✨ おまかせ</button>
+            <button type="button" class="mini-btn" id="r3AutoResetBtn" style="background:var(--cream);">おまかせ</button>
           </div>
           <div class="subj-picker-grid" id="r3SubjGrid"></div>
         </section>
@@ -1834,7 +2033,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">今日のタスク</div>
-              <div class="card-sub" id="taskProgSub">0 / 0 完了 · ▶で即スタート</div>
+              <div class="card-sub" id="taskProgSub">0 / 0 完了 · タップで即スタート</div>
             </div>
             <div style="display:flex;gap:4px;">
               <button class="mini-btn" id="syncTasksBtn" title="スプレッドシートから再取得">↻ 同期</button>
@@ -1909,36 +2108,59 @@
       <span class="chip ok" id="brkTitle">オフライン休憩（スマホ禁止）</span>
       <div id="brkClock" class="tabular" style="font-size:60px;font-weight:900;margin:14px 0 10px;">06:00</div>
       <div style="text-align:left;background:#020617;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.85;font-weight:700;color:#cbd5e1;margin-bottom:12px;">
-        <div>✓ スマホを裏返して視界から離す</div>
-        <div>✓ 席を立って歩く・水を飲む</div>
-        <div>✓ 目を閉じてぼーっとする</div>
+        <div>スマホを裏返して視界から離す</div>
+        <div>席を立って歩く・水を飲む</div>
+        <div>目を閉じてぼーっとする</div>
       </div>
       <div id="brkReentryBox" style="text-align:left;background:#1e293b;border:1.5px solid #fde047;border-radius:14px;padding:11px 13px;margin-bottom:12px;">
-        <div id="brkReentryKicker" style="font-size:11px;font-weight:900;color:#fde047;margin-bottom:3px;">✨ 休憩後の自動選出（BGM自動停止済）</div>
+        <div id="brkReentryKicker" style="font-size:11px;font-weight:900;color:#fde047;margin-bottom:3px;">休憩後の自動選出（BGM自動停止済）</div>
         <div id="brkReentryTask" style="font-size:13px;font-weight:900;color:#f8fafc;margin-bottom:2px;"></div>
         <div id="brkReentryHint" style="font-size:11.5px;font-weight:700;color:#cbd5e1;"></div>
       </div>
-      <button class="btn-primary mint" id="brkEndBtn" style="width:100%;">休憩終了 → 次のブロックへ</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-primary mint" id="brkEndBtn" style="width:100%;">休憩終了・次へ</button>
+        <button class="btn-primary white" id="brkToNapBtn" style="width:100%;">仮眠（音楽付）</button>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL: POWER NAP -->
+  <!-- MODAL: POWER NAP WITH RELAX MUSIC (v108 r9) -->
   <div class="overlay modal-bg" id="napModal">
-    <div class="modal-card" style="background:#0f172a;color:#f8fafc;border-color:#fde047;">
+    <div class="modal-card" style="background:#0f172a;color:#f8fafc;border-color:#475569;">
       <div class="card-head">
-        <div class="card-title" style="color:#fde047;">パワーナップ（13:00前推奨）</div>
-        <button class="mini-btn" id="closeNapBtn">閉じる</button>
+        <div class="card-title" style="color:#e0e7ff;display:inline-flex;align-items:center;gap:6px;">
+          <svg class="ic-r9" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>仮眠タイマー</span>
+        </div>
+        <button class="mini-btn" id="closeNapBtn" style="background:#1e293b;color:#e2e8f0;border-color:#475569;">閉じる</button>
       </div>
-      <div style="font-size:12px;color:#cbd5e1;font-weight:700;margin-bottom:10px;">
-        10〜15分の机仮眠で午後の集中と記憶を回復。起床後15分は暗記系から再開。
+      <div id="napClock" class="tabular" style="font-size:54px;font-weight:800;letter-spacing:-0.04em;text-align:center;color:#c7d2fe;margin:4px 0 2px;">15:00</div>
+      <div id="r9NapStatus" style="font-size:11px;color:#94a3b8;font-weight:600;text-align:center;margin-bottom:12px;">
+        終了2分前に自動フェードアウト・やさしい起床チャイム付
       </div>
-      <div id="napClock" class="tabular" style="font-size:56px;font-weight:900;text-align:center;color:#fff;margin:6px 0 14px;">15:00</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-        <button class="pill-opt nap-min-btn" data-nm="10">10分</button>
-        <button class="pill-opt on nap-min-btn" data-nm="15">15分（標準）</button>
+        <button class="pill-opt on nap-min-btn" data-nm="15">15分</button>
         <button class="pill-opt nap-min-btn" data-nm="20">20分</button>
+        <button class="pill-opt nap-min-btn" data-nm="25">25分</button>
       </div>
-      <button class="btn-primary yellow" id="napToggleBtn" style="width:100%;">仮眠スタート</button>
+      <div class="r9-nap-bgm-box">
+        <div class="r9-nap-bgm-head">
+          <span>入眠リラックス音楽</span>
+          <button type="button" class="mini-btn" id="r9NapPrevBtn" style="background:#0f172a;color:#cbd5e1;border-color:#475569;">試聴</button>
+        </div>
+        <div class="r9-nap-bgm-grid">
+          <button type="button" class="r9-nap-bgm-btn on" data-napbgm="theta">6Hz 深い仮眠</button>
+          <button type="button" class="r9-nap-bgm-btn" data-napbgm="cello">暖炉＋チェロ</button>
+          <button type="button" class="r9-nap-bgm-btn" data-napbgm="pink">ゆるやか環境音</button>
+          <button type="button" class="r9-nap-bgm-btn" data-napbgm="off">無音</button>
+        </div>
+        <div class="r9-nap-vol">
+          <span>音量</span>
+          <input type="range" id="r9NapVol" min="0" max="100" value="65" />
+          <span class="tabular" id="r9NapVolTxt">65%</span>
+        </div>
+      </div>
+      <button class="btn-primary yellow" id="napToggleBtn" style="width:100%;">仮眠スタート（音楽ON）</button>
     </div>
   </div>
 
@@ -2522,7 +2744,7 @@
         preChk.checked = Boolean(pretestManualOverride[t.id]);
       }
       document.getElementById('pretestPromptTxt').textContent = getPretestPrompt(t);
-      document.getElementById('examResetInlineBtn').classList.toggle('hidden', state.blockMode !== 'exam');
+      const _exBtn = document.getElementById('examResetInlineBtn'); if (_exBtn) _exBtn.classList.toggle('hidden', state.blockMode !== 'exam');
 
       if (state.phase === 1) {
         document.getElementById('ringLabel').textContent = bp.lbl;
@@ -2533,10 +2755,10 @@
       }
 
       const wrap = document.getElementById('lapEditWrap');
-      wrap.innerHTML = t.laps.map((m, i) => `
+      if (wrap) wrap.innerHTML = t.laps.map((m, i) => `
         <span class="lap-pill">大問${i + 1} <input type="number" min="1" max="90" value="${m}" data-lidx="${i}" />分</span>
       `).join('');
-      wrap.querySelectorAll('input').forEach(inp => {
+      if (wrap) wrap.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('change', () => {
           const idx = Number(inp.dataset.lidx);
           const v = Math.max(1, Math.min(90, Number(inp.value) || 5));
@@ -2614,6 +2836,7 @@
       state.lastLapElapsed = 0;
       state.inInterrupt = false;
       state.running = true;
+      state._overrunChimed = false;
       state.lastTickMs = Date.now();
 
       document.getElementById('ringLabel').textContent = lbl;
@@ -2655,18 +2878,13 @@
           return;
         }
         state.elapsedSec += dt;
-        state.remSec = Math.max(0, state.totalSec - state.elapsedSec);
+        state.remSec = state.totalSec - state.elapsedSec;
+        if (window._r9TickHook) window._r9TickHook(dt);
         updateClocks();
-        if (state.blockMode === '50' && !triggered25 && state.elapsedSec >= 25 * 60) {
-          triggered25 = true;
-          chime(523, 0.15);
-          toast('25分経過：30秒だけ手を止めて目標を再確認');
-        }
-        if (state.remSec <= 0) {
-          clearInterval(state.timerId);
-          state.running = false;
+        if (state.remSec <= 0 && !state._overrunChimed) {
+          state._overrunChimed = true;
           chime(880, 0.2);
-          openReview();
+          toast('目標時間に到達しました（超過計測を継続中・完了ボタンで検証へ）');
         }
       }, 500);
     }
@@ -2710,13 +2928,13 @@
 
     function renderTasks() {
       const done = TASKS.filter(t => t.done).length;
-      document.getElementById('taskProgSub').textContent = `${done} / ${TASKS.length} 完了 · ▶で即スタート`;
+      document.getElementById('taskProgSub').textContent = `${done} / ${TASKS.length} 完了 · タップで即スタート`;
       const el = document.getElementById('taskListEl');
       el.innerHTML = TASKS.map(t => `
         <div class="task-card ${t.id === state.taskId ? 'sel' : ''} ${t.done ? 'done-task' : ''}" data-tid="${t.id}" data-color="${t.color}">
           <div style="min-width:0;">
             <div class="t-meta">${t.slot} · ${t.subject} · ${t.dbMin}分</div>
-            <div class="t-title">${t.done ? '✓ ' : ''}${t.title}</div>
+            <div class="t-title">${t.done ? '' : ''}${t.title}</div>
             <div class="t-guide">${t.guide}</div>
           </div>
           <button class="quick-play-btn" data-play="${t.id}" title="このタスクを即スタート">▶</button>
@@ -2761,7 +2979,7 @@
       });
       const el = document.getElementById('srQueueEl');
       if (!list.length) {
-        el.innerHTML = '<div class="card-sub" style="padding:14px;text-align:center;">未卒業のキューはありません 🎉</div>';
+        el.innerHTML = '<div class="card-sub" style="padding:14px;text-align:center;">未卒業のキューはありません </div>';
         return;
       }
       el.innerHTML = list.map(q => {
@@ -2788,7 +3006,7 @@
               <div style="display:flex;gap:6px;">
                 <button class="mini-btn ${isWaiting ? '' : 'ok'} sr-pass" data-srid="${q.id}" style="flex:1;padding:6px;">${isWaiting ? '間隔待機中' : '白紙即答 (+1)'}</button>
                 <button class="mini-btn warn sr-fail" data-srid="${q.id}" style="padding:6px 10px;">詰まった</button>
-              </div>` : `<div style="font-size:11.5px;font-weight:900;color:var(--mint-ink);">✓ 日を跨いだ3回白紙即答で卒業</div>`}
+              </div>` : `<div style="font-size:11.5px;font-weight:900;color:var(--mint-ink);">日を跨いだ3回白紙即答で卒業</div>`}
           </div>
         `;
       }).join('');
@@ -2853,19 +3071,19 @@
 
     function setCircadian(key) {
       const c = CIRCADIAN[key];
-      document.getElementById('circChip').textContent = c.badge;
+      if (document.getElementById('circChip')) document.getElementById('circChip').textContent = c.badge;
       const caf = document.getElementById('cafChip');
       caf.textContent = c.caf;
       caf.className = 'chip ' + c.cls;
-      document.getElementById('circAdvice').textContent = c.advice;
+      if (document.getElementById('circAdvice')) document.getElementById('circAdvice').textContent = c.advice;
       document.querySelectorAll('.seg-pill').forEach(b => b.classList.toggle('on', b.dataset.sim === key));
     }
 
     function renderSleepUI() {
       const b = document.getElementById('sleepBtn');
-      b.textContent = state.sleepChecked ? '06:00起床 ✓' : '06:00起床 未';
+      b.textContent = state.sleepChecked ? '06:00起床 ・' : '06:00起床 未';
       b.className = 'chip btn ' + (state.sleepChecked ? 'ok' : 'warn');
-      document.getElementById('sleepStreak').textContent = `06:00/23:30固定: ${state.sleepStreak}/7日`;
+      if (document.getElementById('sleepStreak')) document.getElementById('sleepStreak').textContent = `06:00/23:30固定: ${state.sleepStreak}/7日`;
       const c = document.getElementById('sleepinessChip');
       c.textContent = `眠気 ${state.sleepiness}/5`;
       c.className = 'chip btn ' + (state.sleepiness >= 4 ? 'warn' : (state.sleepiness === 3 ? 'gold' : ''));
@@ -2941,15 +3159,15 @@
     const toggleRhythm = () => {
       const d = document.getElementById('rhythmDrawer');
       const hidden = d.classList.toggle('hidden');
-      document.getElementById('toggleRhythmBtn').textContent = hidden ? '調整 ▾' : '閉じる ▴';
+      if (document.getElementById('toggleRhythmBtn')) document.getElementById('toggleRhythmBtn').textContent = hidden ? '調整 ▾' : '閉じる ▴';
     };
-    document.getElementById('toggleRhythmBtn').addEventListener('click', toggleRhythm);
-    document.getElementById('circChip').addEventListener('click', toggleRhythm);
-    document.getElementById('sleepinessChip').addEventListener('click', toggleRhythm);
+    if (document.getElementById('toggleRhythmBtn')) document.getElementById('toggleRhythmBtn').addEventListener('click', toggleRhythm);
+    if (document.getElementById('circChip')) document.getElementById('circChip').addEventListener('click', toggleRhythm);
+    if (document.getElementById('sleepinessChip')) document.getElementById('sleepinessChip').addEventListener('click', toggleRhythm);
 
     document.querySelectorAll('.seg-pill').forEach(b => b.addEventListener('click', () => setCircadian(b.dataset.sim)));
 
-    document.getElementById('sleepBtn').addEventListener('click', () => {
+    document.getElementById('sleepBtn')?.addEventListener('click', () => {
       state.sleepChecked = !state.sleepChecked;
       state.sleepStreak = state.sleepChecked ? Math.min(7, state.sleepStreak + 1) : Math.max(0, state.sleepStreak - 1);
       renderSleepUI();
@@ -2992,7 +3210,7 @@
     document.getElementById('pretestChk').addEventListener('change', (e) => {
       pretestManualOverride[getTask().id] = e.target.checked;
     });
-    document.getElementById('sleepActionBtn').addEventListener('click', (e) => {
+    document.getElementById('sleepActionBtn')?.addEventListener('click', (e) => {
       const act = e.currentTarget.dataset.action;
       if (act === 'nap') {
         document.getElementById('napModal').classList.add('show');
@@ -3009,7 +3227,7 @@
         toast(state.extraBreakMin ? '次の休憩を+5分延長しました' : '休憩延長を解除しました');
       }
     });
-    document.getElementById('examResetInlineBtn').addEventListener('click', () => openChokingModal());
+    document.getElementById('examResetInlineBtn')?.addEventListener('click', () => openChokingModal());
 
     document.getElementById('startBtn').addEventListener('click', () => {
       const bp = getBlockPreview();
@@ -3073,7 +3291,7 @@
       state.teachId = setInterval(() => {
         sec -= 1;
         b.textContent = `説明中 ${sec}秒`;
-        if (sec <= 0) { clearInterval(state.teachId); state.teachId = null; b.textContent = '60秒口頭説明 ✓'; chime(880, 0.12); toast('60秒口頭説明完了！'); }
+        if (sec <= 0) { clearInterval(state.teachId); state.teachId = null; b.textContent = '60秒口頭説明 ・'; chime(880, 0.12); toast('60秒口頭説明完了！'); }
       }, 1000);
     });
 
@@ -3340,7 +3558,7 @@
       state.chokingId = null;
       document.getElementById('chokingModal').classList.remove('show');
     }
-    document.getElementById('openChokingBtn').addEventListener('click', openChokingModal);
+    if (document.getElementById('openChokingBtn')) document.getElementById('openChokingBtn').addEventListener('click', openChokingModal);
     document.getElementById('closeChokingBtn').addEventListener('click', closeChokingModal);
     document.getElementById('finishChokingBtn').addEventListener('click', () => {
       document.getElementById('worryInput').value = '';
@@ -3361,7 +3579,7 @@
       flushPendingLogs();
     });
 
-    document.getElementById('openAuditBtn').addEventListener('click', () => document.getElementById('auditModal').classList.add('show'));
+    if (document.getElementById('openAuditBtn')) document.getElementById('openAuditBtn').addEventListener('click', () => document.getElementById('auditModal').classList.add('show'));
     document.getElementById('closeAuditBtn').addEventListener('click', () => document.getElementById('auditModal').classList.remove('show'));
 
     document.addEventListener('keydown', (e) => {
@@ -3449,7 +3667,7 @@
       overrideSubject: null,
       altIdx: 0,
       virtualTask: null,
-      autoReason: '✨ 自動選出：今の時間帯の最優先タスク',
+      autoReason: '自動選出：今の時間帯の最優先タスク',
       bgmType: 'bgm01',
       bgmVol: 0.75,
       previewingBgm: false
@@ -3873,13 +4091,13 @@
       }
       const pBtn = document.getElementById('r3BgmPrevBtn');
       if (pBtn) {
-        pBtn.textContent = r3State.previewingBgm ? '■ 試聴を止める' : '▶ 試聴する';
+        pBtn.textContent = r3State.previewingBgm ? '■ 試聴を止める' : '試聴する';
         pBtn.classList.toggle('playing', r3State.previewingBgm);
       }
       const runLbl = document.getElementById('r3RunBgmLbl');
       const runBtn = document.getElementById('r3RunBgmMuteBtn');
       if (runLbl && runBtn) {
-        runLbl.textContent = live ? `🎧 再生中：${R3_BGM_LABELS[r3State.bgmType]}` : `🔇 BGM：${R3_BGM_LABELS[r3State.bgmType]}（停止中）`;
+        runLbl.textContent = live ? `再生中：${R3_BGM_LABELS[r3State.bgmType]}` : `BGM：${R3_BGM_LABELS[r3State.bgmType]}（停止中）`;
         runBtn.textContent = live ? '消音' : 'BGM ON';
       }
       const note = document.getElementById('r3BgmNote');
@@ -3971,28 +4189,28 @@
       slotInfo.pref.forEach(p => {
         if (p === '再学習') {
           r3DueSrItems().forEach(q => {
-            pushUnique(r3SrToVirtualTask(q), `✨ 自動選出：${slotInfo.tag} × 期限到来の再学習`);
+            pushUnique(r3SrToVirtualTask(q), `自動選出：${slotInfo.tag} × 期限到来の再学習`);
           });
         } else {
           const cands = r3GetCandidatesForSubject(p);
           cands.forEach(c => {
             if (!c.isVirtual || p === '単語') {
-              pushUnique(c, `✨ 自動選出：${slotInfo.tag}の推奨教科（${p}）`);
+              pushUnique(c, `自動選出：${slotInfo.tag}の推奨教科（${p}）`);
             }
           });
         }
       });
 
-      TASKS.filter(t => !t.done).forEach(t => pushUnique(t, '✨ 自動選出：未完了タスクの先頭'));
-      r3DueSrItems().forEach(q => pushUnique(r3SrToVirtualTask(q), '✨ 自動選出：期限到来の再学習'));
+      TASKS.filter(t => !t.done).forEach(t => pushUnique(t, '自動選出：未完了タスクの先頭'));
+      r3DueSrItems().forEach(q => pushUnique(r3SrToVirtualTask(q), '自動選出：期限到来の再学習'));
 
       if (!pool.length) {
-        return { task: r3FreeVirtualTask('単語'), reason: '🎉 今日の予定は全完了：仕上げの1秒再テストを自動セット' };
+        return { task: r3FreeVirtualTask('単語'), reason: '今日の予定は全完了：仕上げの1秒再テストを自動セット' };
       }
       if (avoidSubj) {
         const diff = pool.find(x => normalizeSubjectKey(x.task.subject) !== avoidSubj);
         if (diff) {
-          return { task: diff.task, reason: `✨ 自動選出：直前が${avoidSubj} → 交互切替で${normalizeSubjectKey(diff.task.subject)}をセット` };
+          return { task: diff.task, reason: `自動選出：直前が${avoidSubj} → 交互切替で${normalizeSubjectKey(diff.task.subject)}をセット` };
         }
       }
       return pool[0];
@@ -4034,12 +4252,12 @@
         r3State.virtualTask = null;
         state.taskId = pick.id;
       }
-      r3State.autoReason = `🎯 教科1タップ指定：${subjKey}の最優先候補（▶で開始）`;
+      r3State.autoReason = `教科1タップ指定：${subjKey}の最優先候補（開始ボタンでスタート）`;
       r3RenderPickerUI();
       updateRingPreview();
       renderTasks();
       if (window.innerWidth <= 840) switchMobileTab('timer');
-      toast(`${subjKey}をセット：▶で開始できます`);
+      toast(`${subjKey}をセット：開始ボタンでスタートできます`);
     }
 
     function r3RenderPickerUI() {
@@ -4142,7 +4360,7 @@
       if (e.target.closest('.task-card')) {
         r3State.virtualTask = null;
         r3State.overrideSubject = null;
-        r3State.autoReason = '📌 タスク一覧から直接選択';
+        r3State.autoReason = 'タスク一覧から直接選択';
         setTimeout(r3RenderPickerUI, 0);
       }
     }, true);
@@ -4299,10 +4517,10 @@
     const LAYOUT_STORAGE_KEY = 'tt_layout_override_v7';
     const LAYOUT_CYCLE = ['auto', 'iphone-portrait', 'iphone-landscape', 'ipad-portrait', 'ipad-landscape'];
     const LAYOUT_LABELS = {
-      'iphone-portrait': '📱 iPhone 縦',
-      'iphone-landscape': '📱 iPhone 横',
-      'ipad-portrait': '📟 iPad 縦',
-      'ipad-landscape': '📟 iPad 横'
+      'iphone-portrait': 'iPhone 縦',
+      'iphone-landscape': 'iPhone 横',
+      'ipad-portrait': 'iPad 縦',
+      'ipad-landscape': 'iPad 横'
     };
 
     function detectAutoLayout() {
@@ -4413,6 +4631,497 @@
         screen.orientation.addEventListener('change', () => { applyLayoutProfile(); setTimeout(applyLayoutProfile, 150); });
       }
       applyLayoutProfile();
+    })();
+
+  
+    // =========================================================================
+    // v108 r9 UPGRADE MODULE:
+    //  1) 6-Subject Color-Coding across Timer Hero, Subject Recs, Tasks & SR Queue
+    //  2) Task2 Target-Time Direct Ring + Overtime (+MM:SS)
+    //  3) Auto-Numbered Laps (大問1〜) + 1-Tap Order Override Dropdown (GAS Sync)
+    //  4) Smart Auto-Break Engine (区切り最適化: <45mなし / 45-59m→5m / 60-79m→10m / 80m+or模試→15m)
+    //  5) Nap Timer Dedicated Relax Music (6Hz / Cello / Pink Noise / Off) + 2-min Fade-out
+    // =========================================================================
+    (function initV108R9() {
+      const FOCUS_KEY = 'kt_r9_cont_focus_v1';
+      const DAIMON_OPTS = ['大問1', '大問2', '大問3', '大問4', '大問5', '大問6', '大問7', '大問8', '見直し'];
+      const CHEV_SVG = '<svg class="ic-r9 sm r9-lap-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+
+      function r9SubjCode(subj) {
+        const s = String(subj || '');
+        if (s.includes('数')) return 'math';
+        if (s.includes('物')) return 'phys';
+        if (s.includes('化')) return 'chem';
+        if (s.includes('国') || s.includes('古') || s.includes('漢')) return 'koku';
+        if (s.includes('単')) return 'word';
+        if (s.includes('英')) return 'eng';
+        return 'math';
+      }
+
+      // Persist continuous focus seconds for today
+      let r9ContinuousFocusSec = 0;
+      try {
+        const saved = JSON.parse(localStorage.getItem(FOCUS_KEY) || '{}');
+        if (saved.date === todayISO()) r9ContinuousFocusSec = Number(saved.sec) || 0;
+      } catch (e) {}
+
+      function saveContinuousFocus() {
+        try {
+          localStorage.setItem(FOCUS_KEY, JSON.stringify({ date: todayISO(), sec: r9ContinuousFocusSec }));
+        } catch (e) {}
+      }
+
+      function r9FmtSigned(s) {
+        const neg = s < 0;
+        const a = Math.abs(Math.floor(s));
+        return `${neg ? '+' : ''}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+      }
+
+      function r9EvaluateAutoBreak(focusMin, task) {
+        const isHeavy = (task && task.dbMin >= 70) || focusMin >= 80;
+        if (isHeavy) {
+          return { min: 15, reason: `高負荷・連続${Math.round(focusMin)}分完了 — 15分脳リセット休憩を自動開始` };
+        }
+        if (focusMin >= 60) {
+          return { min: 10, reason: `連続${Math.round(focusMin)}分の好区切り — 10分休憩を自動開始` };
+        }
+        if (focusMin >= 45) {
+          return { min: 5, reason: `連続${Math.round(focusMin)}分到達 — 5分ミニ休憩を自動開始` };
+        }
+        return { min: 0, reason: `連続${Math.round(focusMin)}分（立ち上がり中）— 休憩なしで次のタスクへ連結` };
+      }
+
+      function r9UpdateTopSummary() {
+        const baseDoneSec = (state.minDone || 0) * 60;
+        const liveSec = (state.phase === 2 ? state.elapsedSec : 0);
+        const todayEl = document.getElementById('r9TodayClock');
+        const focusEl = document.getElementById('r9FocusClock');
+        const lapEl = document.getElementById('r9LapCount');
+        if (todayEl) todayEl.textContent = fmt(baseDoneSec + liveSec);
+        if (focusEl) focusEl.textContent = `${Math.floor((r9ContinuousFocusSec + liveSec) / 60)}分 / 45分+`;
+        if (lapEl) lapEl.textContent = `${state.laps.length} 件`;
+      }
+
+      window._r9TickHook = function(dt) {
+        r9UpdateTopSummary();
+      };
+
+      // 1) Task2 Target-Time Direct Ring
+      getBlockPreview = function() {
+        const t = getTask();
+        const m = Math.max(5, Number(t.dbMin) || 24);
+        return { min: m, brk: 0, lbl: `Task2 目標 ${m}分` };
+      };
+
+      // 2) Subject Color Coding on Hero Card + Ring Preview
+      const _prevUpdateRingPreview = updateRingPreview;
+      updateRingPreview = function() {
+        _prevUpdateRingPreview();
+        const t = getTask();
+        const code = r9SubjCode(t.subject);
+        const card = document.getElementById('timerCard');
+        if (card) card.setAttribute('data-subj', code);
+        const heroSlot = document.getElementById('heroSlot');
+        if (heroSlot) {
+          heroSlot.className = 'subj-tag';
+          heroSlot.setAttribute('data-subj', code);
+          heroSlot.innerHTML = `<span class="subj-dot"></span><span>${t.slot} · ${t.subject}</span>`;
+        }
+        const stage = document.querySelector('.ring-stage');
+        if (stage) stage.classList.remove('overrun');
+        const mc = document.getElementById('mainClock');
+        if (mc) mc.classList.remove('overrun');
+        r9UpdateTopSummary();
+      };
+
+      // 3) Overtime Clock Rendering
+      const _prevUpdateClocks = updateClocks;
+      updateClocks = function() {
+        const isOver = state.remSec < 0;
+        const s = r9FmtSigned(state.remSec);
+        document.getElementById('mainClock').textContent = s;
+        document.getElementById('boClock').textContent = s;
+        document.getElementById('padClock').textContent = s;
+        document.getElementById('mainClock').classList.toggle('overrun', isOver);
+        const stage = document.querySelector('.ring-stage');
+        if (stage) stage.classList.toggle('overrun', isOver);
+
+        const fg = document.getElementById('ringFg');
+        if (fg) {
+          const frac = isOver ? 1 : (state.totalSec > 0 ? Math.min(1, state.elapsedSec / state.totalSec) : 0);
+          fg.style.strokeDashoffset = (RING_CIRC * (1 - frac)).toFixed(2);
+          fg.style.stroke = isOver ? '#dc2626' : (state.goalMode === 'perf' ? '#38bdf8' : '#22c55e');
+        }
+
+        const idx = state.laps.length;
+        const lapEl = state.elapsedSec - state.lastLapElapsed;
+        const pl = document.getElementById('paceLapLbl');
+        const pt = document.getElementById('paceLapTime');
+        if (pl) pl.textContent = `現在ラップ（次：大問${idx + 1}）`;
+        if (pt) {
+          pt.textContent = fmt(lapEl);
+          pt.style.color = '#18181b';
+        }
+        r9UpdateTopSummary();
+      };
+
+      // 4) Auto-Numbered Laps + 1-Tap Order Dropdown (Running & Phase 3 Review)
+      function buildLapRowsHTML() {
+        if (!state.laps.length) {
+          return '<div style="font-size:11px;color:#71717a;font-weight:600;padding:4px 2px;">「ラップ記録」を押すと自動で「大問1」「大問2」…と記録されます。</div>';
+        }
+        return state.laps.map((l, idx) => {
+          const autoName = l.autoName || `大問${idx + 1}`;
+          const edited = l.name !== autoName;
+          return `
+            <div class="r9-lap-row">
+              <div class="r9-lap-left">
+                <span class="r9-lap-idx">#${idx + 1}</span>
+                <span class="r9-lap-select-wrap">
+                  <select class="r9-lap-select ${edited ? 'edited' : ''}" data-r9lidx="${idx}">
+                    ${DAIMON_OPTS.map(opt => `<option value="${opt}" ${l.name === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                  </select>
+                  ${CHEV_SVG}
+                </span>
+                ${edited ? '<span class="r9-edited-tag">変更済</span>' : ''}
+              </div>
+              <span class="r9-lap-time tabular">${fmt(l.dur)}</span>
+            </div>`;
+        }).join('');
+      }
+
+      function bindLapSelects(container) {
+        if (!container) return;
+        container.querySelectorAll('.r9-lap-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const i = Number(e.target.dataset.r9lidx);
+            if (!state.laps[i]) return;
+            state.laps[i].name = e.target.value;
+            renderLaps();
+          });
+        });
+      }
+
+      renderLaps = function() {
+        const gasStr = state.laps.length
+          ? 'GAS送信：【Laps】' + state.laps.map(l => `${l.name}:${fmt(l.dur)}`).join(', ')
+          : 'GAS送信プレビュー：（まだラップなし）';
+
+        const runBox = document.getElementById('lapHistory');
+        if (runBox) {
+          runBox.innerHTML = `
+            <div class="r9-lap-box" style="margin-top:4px;">
+              <div class="r9-lap-head">
+                <span class="r9-lap-title">記録ラップ（大問自動連番）</span>
+                <span class="r9-lap-hint">順番が違うものだけ変更</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">${buildLapRowsHTML()}</div>
+              <div class="r9-gas-prev tabular">${gasStr}</div>
+            </div>`;
+          bindLapSelects(runBox);
+        }
+
+        const revBox = document.getElementById('reviewLapBox');
+        const revRows = document.getElementById('reviewLapRows');
+        const revPrev = document.getElementById('reviewGasPrev');
+        if (revBox && revRows && revPrev) {
+          revBox.classList.toggle('hidden', state.laps.length === 0);
+          revRows.innerHTML = buildLapRowsHTML();
+          revPrev.textContent = gasStr;
+          bindLapSelects(revRows);
+        }
+        r9UpdateTopSummary();
+      };
+
+      recordLap = function() {
+        if (state.phase !== 2) return;
+        chime(880, 0.08);
+        const dur = Math.max(1, state.elapsedSec - state.lastLapElapsed);
+        state.lastLapElapsed = state.elapsedSec;
+        const n = state.laps.length + 1;
+        state.laps.push({ name: `大問${n}`, autoName: `大問${n}`, dur, at: state.elapsedSec });
+        renderLaps();
+        updateClocks();
+        const padLast = document.getElementById('padLastLap');
+        if (padLast) padLast.textContent = `直前: 大問${n} ${fmt(dur)}`;
+        toast(`大問${n} を記録しました（${fmt(dur)}）`);
+      };
+
+      const _prevOpenReview = openReview;
+      openReview = function() {
+        _prevOpenReview();
+        renderLaps();
+      };
+
+      // 5) Color-code Tasks, SR Queue, and Subject Auto-Recommendation Cards
+      const _prevRenderTasks = renderTasks;
+      renderTasks = function() {
+        _prevRenderTasks();
+        document.querySelectorAll('#taskListEl .task-card').forEach(card => {
+          const tid = card.dataset.tid;
+          const t = TASKS.find(x => x.id === tid);
+          if (!t) return;
+          const code = r9SubjCode(t.subject);
+          card.setAttribute('data-subj', code);
+          const metaEl = card.querySelector('.t-meta');
+          if (metaEl) {
+            metaEl.innerHTML = `<span class="subj-tag" data-subj="${code}" style="margin-right:6px;padding:1px 7px;font-size:10px;"><span class="subj-dot"></span>${t.subject}</span><span>${t.slot} · 目標 ${t.dbMin}分</span>`;
+          }
+        });
+      };
+
+      const _prevRenderSRQueue = renderSRQueue;
+      renderSRQueue = function() {
+        _prevRenderSRQueue();
+        document.querySelectorAll('#srQueueEl .sr-item').forEach((item, i) => {
+          const titleEl = item.querySelector('.sr-title');
+          const txt = titleEl ? titleEl.textContent : '';
+          const subj = r3InferSrSubject({ title: txt });
+          item.setAttribute('data-subj', r9SubjCode(subj));
+        });
+      };
+
+      const _prevR3RenderPickerUI = r3RenderPickerUI;
+      r3RenderPickerUI = function() {
+        _prevR3RenderPickerUI();
+        document.querySelectorAll('#r3SubjGrid .subj-pick-btn').forEach(btn => {
+          const key = btn.dataset.r3subj;
+          const code = r9SubjCode(key);
+          btn.setAttribute('data-subj', code);
+          const topSpan = btn.querySelector('.subj-pick-top > span:first-child');
+          if (topSpan && !topSpan.querySelector('.subj-dot')) {
+            topSpan.innerHTML = `<span class="subj-tag" data-subj="${code}" style="padding:1px 7px;font-size:11px;"><span class="subj-dot"></span>${key}</span>`;
+          }
+        });
+      };
+
+      // 6) Smart Auto-Break Hook on Commit (overrides fixed mandatory break)
+      const commitBtn = document.getElementById('commitBtn');
+      if (commitBtn) {
+        commitBtn.addEventListener('click', () => {
+          const doneTask = getTask();
+          r9ContinuousFocusSec += Math.max(0, state.elapsedSec || 0);
+          saveContinuousFocus();
+          const decision = r9EvaluateAutoBreak(r9ContinuousFocusSec / 60, doneTask);
+
+          setTimeout(() => {
+            const bar = document.getElementById('r9AutoBreakBar');
+            const barTxt = document.getElementById('r9AutoBreakTxt');
+            if (decision.min <= 0) {
+              // Skip break cleanly — flow directly to next auto-recommended task!
+              clearInterval(state.brkId);
+              document.getElementById('breakOv').classList.remove('show');
+              setPhase(1);
+              updateRingPreview();
+              renderTasks();
+              r3RenderPickerUI();
+              if (bar) bar.className = 'r9-break-strip';
+              if (barTxt) barTxt.textContent = decision.reason;
+              toast(decision.reason);
+            } else {
+              // Start smart auto-break with optimal duration
+              state.breakMin = decision.min;
+              state.brkEndMs = Date.now() + decision.min * 60 * 1000;
+              document.getElementById('brkTitle').textContent = `自動休憩（${decision.min}分）— ${decision.reason.split('—')[0].trim()}`;
+              document.getElementById('brkClock').textContent = fmt(decision.min * 60);
+              if (bar) bar.className = 'r9-break-strip mint';
+              if (barTxt) barTxt.textContent = decision.reason;
+            }
+            r9UpdateTopSummary();
+          }, 20);
+        });
+      }
+
+      const brkEndBtn = document.getElementById('brkEndBtn');
+      if (brkEndBtn) {
+        brkEndBtn.addEventListener('click', () => {
+          r9ContinuousFocusSec = 0;
+          saveContinuousFocus();
+          const bar = document.getElementById('r9AutoBreakBar');
+          const barTxt = document.getElementById('r9AutoBreakTxt');
+          if (bar) bar.className = 'r9-break-strip';
+          if (barTxt) barTxt.textContent = '自動休憩完了 — 連続集中をリセットしました。次のタスクを開始できます';
+          r9UpdateTopSummary();
+        });
+      }
+
+      const brkToNapBtn = document.getElementById('brkToNapBtn');
+      if (brkToNapBtn) {
+        brkToNapBtn.addEventListener('click', () => {
+          clearInterval(state.brkId);
+          r9ContinuousFocusSec = 0;
+          saveContinuousFocus();
+          document.getElementById('breakOv').classList.remove('show');
+          setPhase(1);
+          updateRingPreview();
+          document.getElementById('napModal').classList.add('show');
+          r9UpdateTopSummary();
+        });
+      }
+
+      // 7) Nap Timer Dedicated Relax Music Engine (iOS-safe WebAudio + 2-min fade-out)
+      const r9NapAudio = (() => {
+        let ctx = null, master = null, nodes = [], playing = false;
+        function unlock() {
+          try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!ctx) ctx = new AC();
+          if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+          return ctx;
+        }
+        function stop() {
+          nodes.forEach(n => { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+          nodes = []; master = null; playing = false;
+        }
+        function start(kind, vol) {
+          stop();
+          if (kind === 'off') return;
+          const c = unlock(); if (!c) return;
+          playing = true;
+          master = c.createGain();
+          master.gain.value = Math.max(0.001, vol * 0.42);
+          const lp = c.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = kind === 'pink' ? 680 : 1200;
+          lp.connect(master); master.connect(c.destination);
+          nodes.push(lp, master);
+          if (kind === 'pink') {
+            const buf = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
+            const d = buf.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < d.length; i++) {
+              const w = Math.random() * 2 - 1;
+              b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048;
+              d[i] = (b0 + b1 + b2 + w * 0.015) * 0.45;
+            }
+            const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+            src.connect(lp); src.start(); nodes.push(src);
+          } else {
+            const m = c.createChannelMerger(2);
+            const oL = c.createOscillator(), oR = c.createOscillator();
+            const gL = c.createGain(), gR = c.createGain();
+            oL.type = kind === 'cello' ? 'triangle' : 'sine';
+            oR.type = 'sine';
+            oL.frequency.value = kind === 'cello' ? 130.8 : 136.1;
+            oR.frequency.value = kind === 'cello' ? 132.8 : 142.1;
+            gL.gain.value = 0.22; gR.gain.value = 0.22;
+            oL.connect(gL); gL.connect(m, 0, 0);
+            oR.connect(gR); gR.connect(m, 0, 1);
+            m.connect(lp); oL.start(); oR.start();
+            nodes.push(oL, oR, gL, gR, m);
+          }
+        }
+        function setVol(v) {
+          if (playing && master && ctx) master.gain.setTargetAtTime(Math.max(0.0001, v * 0.42), ctx.currentTime, 0.06);
+        }
+        function wakeChime() {
+          const c = unlock(); if (!c) return;
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const t = c.currentTime + i * 0.24;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sine'; o.frequency.value = f;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.2, t + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+            o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.15);
+          });
+        }
+        return { start, stop, setVol, wakeChime, get playing() { return playing; } };
+      })();
+
+      let r9NapKind = 'theta';
+      let r9NapVol = 0.65;
+      let r9NapPreview = false;
+
+      document.querySelectorAll('.r9-nap-bgm-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.r9-nap-bgm-btn').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        r9NapKind = b.dataset.napbgm;
+        if (state.napRunning || r9NapPreview) r9NapAudio.start(r9NapKind, r9NapVol);
+      }));
+
+      const napVolInp = document.getElementById('r9NapVol');
+      if (napVolInp) {
+        napVolInp.addEventListener('input', (e) => {
+          r9NapVol = Number(e.target.value) / 100;
+          const vt = document.getElementById('r9NapVolTxt');
+          if (vt) vt.textContent = `${e.target.value}%`;
+          r9NapAudio.setVol(r9NapVol);
+        });
+      }
+
+      const napPrevBtn = document.getElementById('r9NapPrevBtn');
+      if (napPrevBtn) {
+        napPrevBtn.addEventListener('click', () => {
+          if (r9NapPreview) {
+            r9NapPreview = false;
+            r9NapAudio.stop();
+            napPrevBtn.textContent = '試聴';
+          } else {
+            r9NapPreview = true;
+            r9NapAudio.start(r9NapKind, r9NapVol);
+            napPrevBtn.textContent = '停止';
+          }
+        });
+      }
+
+      // Replace old napToggleBtn listener by cloning it cleanly so music + 2-min fade-out run natively
+      const oldNapBtn = document.getElementById('napToggleBtn');
+      if (oldNapBtn) {
+        const newNapBtn = oldNapBtn.cloneNode(true);
+        oldNapBtn.parentNode.replaceChild(newNapBtn, oldNapBtn);
+        newNapBtn.addEventListener('click', () => {
+          r9NapPreview = false;
+          if (napPrevBtn) napPrevBtn.textContent = '試聴';
+          state.napRunning = !state.napRunning;
+          newNapBtn.textContent = state.napRunning ? '仮眠を終了（音楽停止）' : '仮眠スタート（音楽ON）';
+          const stEl = document.getElementById('r9NapStatus');
+          if (state.napRunning) {
+            if (typeof r3BgmEngine !== 'undefined') r3BgmEngine.stop();
+            acquireWakeLock();
+            r9NapAudio.start(r9NapKind, r9NapVol);
+            if (stEl) stEl.textContent = '入眠BGM再生中（残り2分で自動フェードアウト）';
+            state.napEndMs = Date.now() + state.napRem * 1000;
+            clearInterval(state.napId);
+            state.napId = setInterval(() => {
+              state.napRem = Math.max(0, Math.ceil((state.napEndMs - Date.now()) / 1000));
+              document.getElementById('napClock').textContent = fmt(state.napRem);
+              if (state.napRem <= 120 && state.napRem > 0) {
+                r9NapAudio.setVol(r9NapVol * (state.napRem / 120));
+              }
+              if (state.napRem <= 0) {
+                clearInterval(state.napId);
+                state.napRunning = false;
+                releaseWakeLock();
+                r9NapAudio.stop();
+                r9NapAudio.wakeChime();
+                newNapBtn.textContent = '仮眠スタート（音楽ON）';
+                if (stEl) stEl.textContent = '起床時間です（暗記系から再開がおすすめ）';
+                toast('仮眠終了！暗記系から再開');
+              }
+            }, 500);
+          } else {
+            clearInterval(state.napId);
+            releaseWakeLock();
+            r9NapAudio.stop();
+            if (stEl) stEl.textContent = '終了2分前に自動フェードアウト・やさしい起床チャイム付';
+          }
+        });
+      }
+
+      document.getElementById('closeNapBtn')?.addEventListener('click', () => {
+        r9NapPreview = false;
+        r9NapAudio.stop();
+        if (napPrevBtn) napPrevBtn.textContent = '試聴';
+      });
+
+      // Initial r9 paint
+      updateRingPreview();
+      renderTasks();
+      renderSRQueue();
+      r3RenderPickerUI();
+      r9UpdateTopSummary();
     })();
 
   </script>
