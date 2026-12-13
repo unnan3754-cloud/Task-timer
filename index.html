@@ -1181,6 +1181,22 @@
       vertical-align: middle;
     }
 
+    .run-bgm-wrap { width: 100%; max-width: 100%; min-width: 0; margin-bottom: 8px; }
+    .run-bgm-wrap .run-bgm-bar { margin-bottom: 0; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+    .run-bgm-lbl { min-width: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .run-bgm-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .run-bgm-btns .mini-btn { padding: 4px 7px; font-size: 10.5px; white-space: nowrap; }
+    .run-bgm-drawer {
+      margin-top: 6px;
+      padding: 8px;
+      background: var(--surface);
+      border: var(--border-sm);
+      border-radius: 12px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .run-bgm-drawer .bgm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .run-bgm-drawer .bgm-pill { padding: 6px 3px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .timer-split-body { display: block; width: 100%; }
     html[data-device="iphone"] .mobile-hide { display: none !important; }
     html[data-device="ipad"] .mobile-hide { display: block !important; }
@@ -1651,9 +1667,33 @@
 
             <!-- RUNNING CONTROLS (PHASE 2) -->
             <div id="runningControls" class="hidden">
-              <div class="run-bgm-bar">
-                <span id="r3RunBgmLbl">🎧 BGM：フェルトピアノ</span>
-                <button type="button" class="mini-btn" id="r3RunBgmMuteBtn">消音</button>
+              <div class="run-bgm-wrap">
+                <div class="run-bgm-bar">
+                  <span id="r3RunBgmLbl" class="run-bgm-lbl">🎧 BGM：フェルトピアノ</span>
+                  <div class="run-bgm-btns">
+                    <button type="button" class="mini-btn" id="r3RunBgmNextBtn" title="次の曲へ">⏭ 次</button>
+                    <button type="button" class="mini-btn" id="r3RunBgmPickBtn" title="曲一覧を開く">曲変更 ▾</button>
+                    <button type="button" class="mini-btn" id="r3RunBgmMuteBtn">消音</button>
+                  </div>
+                </div>
+                <div class="run-bgm-drawer hidden" id="r3RunBgmDrawer">
+                  <div class="bgm-grid">
+                    <button type="button" class="bgm-pill" data-bgm="k02">星屑スパークル</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm01">フェルトピアノ</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm09">弦楽カルテット</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm27">ガラスのハープ</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm38">暖炉＋チェロ</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm39">夜桜ピアノ</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm42">10Hz北欧パッド</button>
+                    <button type="button" class="bgm-pill" data-bgm="bgm43">6Hz記憶定着</button>
+                    <button type="button" class="bgm-pill" data-bgm="off">無音（本番）</button>
+                  </div>
+                  <div class="bgm-foot" style="margin-top:6px;">
+                    <span>音量</span>
+                    <input class="bgm-slider" id="r3RunBgmVol" type="range" min="0" max="100" value="75" />
+                    <span class="tabular" id="r3RunBgmVolTxt" style="width:32px;text-align:right;">75%</span>
+                  </div>
+                </div>
               </div>
               <div class="cta-grid">
                 <button class="btn-primary blue" id="lapBtn">ラップ記録 ＋</button>
@@ -3814,6 +3854,10 @@
       if (sl) sl.value = volPct;
       const vt = document.getElementById('r3BgmVolTxt');
       if (vt) vt.textContent = `${volPct}%`;
+      const rsl = document.getElementById('r3RunBgmVol');
+      if (rsl) rsl.value = volPct;
+      const rvt = document.getElementById('r3RunBgmVolTxt');
+      if (rvt) rvt.textContent = `${volPct}%`;
 
       const examBadge = document.getElementById('r3ExamMuteBadge');
       if (examBadge) examBadge.classList.toggle('hidden', state.blockMode !== 'exam');
@@ -4317,6 +4361,40 @@
         toast(msg);
       }
     }
+
+    // ===== v108 r8: IN-SESSION BGM SWITCHER (Next + 8-Track Drawer + Volume) =====
+    (function initRunBgmControls() {
+      const TRACK_ORDER = ['k02', 'bgm01', 'bgm09', 'bgm27', 'bgm38', 'bgm39', 'bgm42', 'bgm43'];
+      const nextBtn = document.getElementById('r3RunBgmNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const idx = TRACK_ORDER.indexOf(r3State.bgmType);
+          r3State.bgmType = TRACK_ORDER[(idx + 1) % TRACK_ORDER.length];
+          r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+          r3SavePrefs();
+          r3UpdateBgmUI();
+          if (typeof toast === 'function') toast(`BGM変更：${R3_BGM_LABELS[r3State.bgmType]}`);
+        });
+      }
+      const pickBtn = document.getElementById('r3RunBgmPickBtn');
+      const drawer = document.getElementById('r3RunBgmDrawer');
+      if (pickBtn && drawer) {
+        pickBtn.addEventListener('click', () => {
+          const closed = drawer.classList.toggle('hidden');
+          pickBtn.textContent = closed ? '曲変更 ▾' : '閉じる ▴';
+        });
+      }
+      const runVol = document.getElementById('r3RunBgmVol');
+      if (runVol) {
+        runVol.addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          r3State.bgmVol = v / 100;
+          r3BgmEngine.setVolume(r3State.bgmVol);
+          r3SavePrefs();
+          r3UpdateBgmUI();
+        });
+      }
+    })();
 
     (function initLayoutEngine() {
       const btn = document.getElementById('layoutProfileBtn');
