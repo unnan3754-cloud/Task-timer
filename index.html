@@ -902,7 +902,7 @@
   /* Studio Hall Reverb 8-Track BGM Panel (v108 r13) */
   .bgm-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     margin-bottom: 10px;
   }
@@ -1262,6 +1262,45 @@
     margin-top: 6px;
   }
 
+
+  .task-instr {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .gas-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 210px;
+    overflow-y: auto;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1.5px dashed rgba(24, 24, 27, 0.22);
+  }
+  .gas-log-row {
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1.5px solid var(--ink);
+    background: var(--cream-2);
+    font-size: 11px;
+  }
+  .gas-log-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .gas-log-summary {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    word-break: break-all;
+  }
+
   /* Generic Modal Backdrop */
   .modal-backdrop {
     position: fixed;
@@ -1340,7 +1379,7 @@
   }
   .nap-seg {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     margin-bottom: 12px;
   }
@@ -1403,7 +1442,7 @@
   }
   .calc-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
   .calc-key {
@@ -1517,7 +1556,7 @@
     }
     .dial-time { font-size: 36px; }
     .neo-card { padding: 11px; margin-bottom: 8px; }
-    .bgm-grid { grid-template-columns: repeat(4, 1fr); }
+    .bgm-grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -1542,7 +1581,7 @@
       </div>
       <div>
         <div class="brand-title">Task Timer</div>
-        <div class="brand-sub" id="gasSyncSub" style="cursor:pointer;">v108 r14・ローカル保存</div>
+        <div class="brand-sub" id="gasSyncSub" style="cursor:pointer;">v108 r16・ローカル保存</div>
       </div>
     </div>
 
@@ -1652,6 +1691,7 @@
           <div class="task-badges" id="activeTaskBadges"></div>
           <h1 class="task-name" id="activeTaskTitle">良問の風 vol.1 問題52・問題53・問題66</h1>
           <div class="task-calib" id="activeTaskCalib">DB標準 45分 × 個人補正 0.65 = 目安 29分</div>
+          <div class="task-instr" id="activeTaskInstr" style="display:none;"></div>
         </div>
         <button class="alt-btn" id="btnNextCandidate" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -2035,6 +2075,13 @@
       <button class="neo-btn btn-secondary" id="btnGasSyncNow" type="button" style="font-size:13px;">今すぐ同期</button>
       <button class="neo-btn btn-start" id="btnGasSave" type="button" style="font-size:13px;">URLを保存して同期</button>
     </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+      <span style="font-size:12px;font-weight:900;">シート記録ログ（Task1参照用）</span>
+      <span style="font-size:11px;font-weight:700;color:var(--ink-soft);" id="gasLogCountLabel">0件</span>
+    </div>
+    <div class="gas-log-list" id="gasLogList">
+      <div class="status-meta" style="text-align:center;padding:8px 0;">まだ送信ログがありません</div>
+    </div>
   </div>
 </div>
 
@@ -2053,15 +2100,26 @@
     word: { name: '単語', color: '#4f46e5', bg: '#eef2ff' }
   };
 
+  const BGM_CHORDS = {
+    cmaj9:   [[48,55,59,62,64],[45,52,55,59,60],[41,48,52,55,57],[43,50,53,57,59]],
+    debussy: [[49,56,61,64,68],[47,54,59,63,66],[44,51,56,59,63],[42,49,54,57,61]],
+    heroic:  [[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62]],
+    miyako:  [[45,52,53,57,64],[40,47,48,52,59],[41,48,52,57,60],[45,52,53,57,64]],
+    nordic:  [[45,52,57,60,67],[41,48,53,57,64],[48,55,60,64,67],[43,50,55,59,62]],
+    calm60:  [[48,55,60,62,64],[43,50,55,59,62],[45,52,57,60,64],[41,48,53,57,60]],
+    sparkle: [[47,54,59,63,66],[49,56,61,65,68],[46,53,58,61,65],[51,58,63,66,70]]
+  };
+
   const BGM_TRACKS = [
-    { id: 'sparkle', name: '星屑スパークル', freqs: [523.25, 659.25, 783.99, 1046.5], wave: 'sine' },
-    { id: 'felt',    name: 'フェルトピアノ', freqs: [261.63, 329.63, 392.0, 493.88], wave: 'triangle' },
-    { id: 'strings', name: '弦楽カルテット', freqs: [220.0, 277.18, 329.63, 440.0], wave: 'sine' },
-    { id: 'harp',    name: 'ガラスのハープ', freqs: [392.0, 493.88, 587.33, 783.99], wave: 'sine' },
-    { id: 'cello',   name: '暖炉＋チェロ',   freqs: [130.81, 196.0, 246.94, 293.66], wave: 'triangle' },
-    { id: 'sakura',  name: '夜桜ピアノ',     freqs: [293.66, 349.23, 440.0, 523.25], wave: 'triangle' },
-    { id: 'nordic',  name: '10Hz北欧パッド', freqs: [196.0, 246.94, 293.66, 392.0], wave: 'sine' },
-    { id: 'silent',  name: '無音（本番）',   freqs: [], wave: 'sine' }
+    { id: 'sparkle', name: '星屑スパークル', bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78,73,75,73,78,73,80,73] },
+    { id: 'felt',    name: 'フェルトピアノ', bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
+    { id: 'strings', name: '弦楽カルテット', bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
+    { id: 'harp',    name: 'ガラスのハープ', bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
+    { id: 'cello',   name: '暖炉＋チェロ',   bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
+    { id: 'sakura',  name: '夜桜ピアノ',     bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
+    { id: 'nordic',  name: '10Hz北欧パッド', bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
+    { id: 'theta6',  name: '6Hz記憶定着',    bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' },
+    { id: 'silent',  name: '無音（本番）',   bpm: 0 }
   ];
 
   const MY_MATERIALS = [
@@ -2135,95 +2193,221 @@
   let napInterval = null;
   let breakInterval = null;
 
-  // Lightweight 3-Tap Stereo Hall Reverb Audio Engine (Zero ConvolverNode freeze)
+  // Full Studio 8-Track BGM Synthesizer + Lightweight 3-Tap Stereo Hall Reverb (0ms instant switch)
+  const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+
   const AudioEngine = {
     ctx: null,
     master: null,
+    trackBus: null,
+    warmLP: null,
     activeTimer: null,
+    activeNodes: [],
     noiseNode: null,
-    mode: null, // 'bgm' | 'nap'
+    mode: null,
+    playGen: 0,
+
     init() {
       if (!this.ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return false;
         this.ctx = new AC();
         this.master = this.ctx.createGain();
-        this.master.gain.value = state.bgmVol * 0.28;
+        this.master.gain.value = state.bgmVol * 0.62;
 
-        // 3-tap stereo hall reverb
+        // Dry path
         const dry = this.ctx.createGain();
-        dry.gain.value = 0.72;
+        dry.gain.value = 0.78;
         this.master.connect(dry);
         dry.connect(this.ctx.destination);
 
-        const delays = [0.11, 0.23, 0.37];
-        delays.forEach((d, idx) => {
-          const delay = this.ctx.createDelay(0.6);
-          delay.delayTime.value = d;
-          const fb = this.ctx.createGain();
-          fb.gain.value = 0.24 - idx * 0.04;
-          const lp = this.ctx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.value = 2400 - idx * 450;
-          this.master.connect(delay);
-          delay.connect(lp);
-          lp.connect(fb);
-          fb.connect(delay);
-          lp.connect(this.ctx.destination);
-        });
+        // Lightweight 3-tap stereo hall reverb (zero ConvolverNode freeze)
+        const dL = this.ctx.createDelay(0.4); dL.delayTime.value = 0.089;
+        const dR = this.ctx.createDelay(0.4); dR.delayTime.value = 0.143;
+        const dM = this.ctx.createDelay(0.4); dM.delayTime.value = 0.217;
+        const fbL = this.ctx.createGain(); fbL.gain.value = 0.28;
+        const fbR = this.ctx.createGain(); fbR.gain.value = 0.26;
+        const fbM = this.ctx.createGain(); fbM.gain.value = 0.20;
+        const dampL = this.ctx.createBiquadFilter(); dampL.type = 'lowpass'; dampL.frequency.value = 2600;
+        const dampR = this.ctx.createBiquadFilter(); dampR.type = 'lowpass'; dampR.frequency.value = 2200;
+        const merger = this.ctx.createChannelMerger(2);
+        const wet = this.ctx.createGain(); wet.gain.value = 0.36;
+
+        this.master.connect(dL); this.master.connect(dR); this.master.connect(dM);
+        dL.connect(dampL); dampL.connect(fbL); fbL.connect(dR);
+        dR.connect(dampR); dampR.connect(fbR); fbR.connect(dL);
+        dM.connect(fbM); fbM.connect(dM);
+        dampL.connect(merger, 0, 0);
+        dampR.connect(merger, 0, 1);
+        dM.connect(merger, 0, 0);
+        dM.connect(merger, 0, 1);
+        merger.connect(wet);
+        wet.connect(this.ctx.destination);
       }
       if (this.ctx.state === 'suspended') this.ctx.resume();
       return true;
     },
+
     stop() {
+      this.playGen++;
       if (this.activeTimer) { clearInterval(this.activeTimer); this.activeTimer = null; }
-      if (this.noiseNode) { try { this.noiseNode.stop(); } catch (e) {} this.noiseNode = null; }
+      this.activeNodes.forEach(n => {
+        try { n.stop(); } catch (e) {}
+        try { n.disconnect(); } catch (e) {}
+      });
+      this.activeNodes = [];
+      if (this.noiseNode) {
+        try { this.noiseNode.stop(); } catch (e) {}
+        try { this.noiseNode.disconnect(); } catch (e) {}
+        this.noiseNode = null;
+      }
+      if (this.trackBus) {
+        try { this.trackBus.disconnect(); } catch (e) {}
+        this.trackBus = null;
+      }
+      if (this.warmLP) {
+        try { this.warmLP.disconnect(); } catch (e) {}
+        this.warmLP = null;
+      }
       this.mode = null;
       state.bgmPlaying = false;
       updateAudioUI();
     },
+
     playBgm(trackId) {
       this.stop();
-      const track = BGM_TRACKS.find(t => t.id === trackId);
-      if (!track || track.freqs.length === 0) {
+      const tr = BGM_TRACKS.find(t => t.id === trackId);
+      if (!tr || !tr.bpm) {
         showToast('無音（本番）モードに設定しました');
         return;
       }
       if (!this.init()) return;
+      const myGen = this.playGen;
       this.mode = 'bgm';
       state.bgmPlaying = true;
-      let step = 0;
-      const playNote = () => {
-        if (!this.ctx || this.mode !== 'bgm') return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        const freq = track.freqs[step % track.freqs.length] * (step % 7 === 0 ? 0.5 : 1);
-        osc.type = track.wave;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.32, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(now);
-        osc.stop(now + 2.0);
-        step++;
+
+      const ctx = this.ctx;
+      const bus = ctx.createGain();
+      bus.gain.value = 1.0;
+      const warmLP = ctx.createBiquadFilter();
+      warmLP.type = 'lowpass';
+      warmLP.frequency.value = (tr.voice === 'crystal' || tr.voice === 'harp') ? 4400 : 2600;
+      warmLP.Q.value = 0.65;
+      warmLP.connect(bus);
+      bus.connect(this.master);
+      this.trackBus = bus;
+      this.warmLP = warmLP;
+
+      // Continuous binaural layer for alpha10 / theta6 tracks
+      if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
+        const diff = tr.tex === 'alpha10' ? 10 : 6;
+        const merger = ctx.createChannelMerger(2);
+        const bL = ctx.createOscillator(), bR = ctx.createOscillator();
+        const gL = ctx.createGain(), gR = ctx.createGain();
+        gL.gain.value = 0.032; gR.gain.value = 0.032;
+        bL.type = 'sine'; bR.type = 'sine';
+        bL.frequency.value = 144; bR.frequency.value = 144 + diff;
+        bL.connect(gL); gL.connect(merger, 0, 0);
+        bR.connect(gR); gR.connect(merger, 0, 1);
+        merger.connect(bus);
+        bL.start(); bR.start();
+        this.activeNodes.push(bL, bR);
+      }
+
+      const chords = BGM_CHORDS[tr.prog] || BGM_CHORDS.cmaj9;
+      const beatSec = 60 / tr.bpm;
+      const barSec = beatSec * 4;
+      let bar = 0;
+
+      const playVoice = (midi, startT, dur, amp, voiceType) => {
+        const freq = midiHz(midi);
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+        const g = ctx.createGain(), g2 = ctx.createGain();
+        if (voiceType === 'felt' || voiceType === 'crystal' || voiceType === 'harp') {
+          o1.type = 'triangle'; o2.type = 'sine';
+          o1.frequency.setValueAtTime(freq, startT);
+          o2.frequency.setValueAtTime(freq * (voiceType === 'crystal' ? 2 : 1.0025), startT);
+          const atk = voiceType === 'harp' ? 0.008 : 0.018;
+          g.gain.setValueAtTime(0.0001, startT);
+          g.gain.linearRampToValueAtTime(amp, startT + atk);
+          g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+        } else {
+          o1.type = 'sine'; o2.type = 'triangle';
+          o1.frequency.setValueAtTime(freq, startT);
+          o2.frequency.setValueAtTime(freq * 1.003, startT);
+          g.gain.setValueAtTime(0.0001, startT);
+          g.gain.linearRampToValueAtTime(amp, startT + Math.min(0.65, dur * 0.35));
+          g.gain.setValueAtTime(amp * 0.85, startT + dur * 0.72);
+          g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+        }
+        g2.gain.value = voiceType === 'crystal' ? 0.28 : 0.42;
+        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(warmLP);
+        o1.start(startT); o2.start(startT);
+        o1.stop(startT + dur + 0.05); o2.stop(startT + dur + 0.05);
+        this.activeNodes.push(o1, o2);
+        if (this.activeNodes.length > 80) this.activeNodes.splice(0, 30);
       };
-      playNote();
-      this.activeTimer = setInterval(playNote, 1550);
+
+      const scheduleBar = () => {
+        if (this.playGen !== myGen || this.mode !== 'bgm') return;
+        const chord = chords[bar % chords.length];
+        const barT = ctx.currentTime + 0.04;
+
+        if (tr.pad && tr.pad !== 'none') {
+          chord.slice(0, 3).forEach(m => playVoice(m, barT, barSec * 1.08, 0.07, 'pad'));
+        } else {
+          playVoice(chord[0], barT, barSec * 0.98, 0.11, tr.voice);
+        }
+
+        if (tr.pat === 'sparkle' && tr.osti) {
+          const eighth = beatSec / 2;
+          for (let i = 0; i < 8; i++) {
+            playVoice(tr.osti[i % tr.osti.length], barT + i * eighth, eighth * 1.9, 0.11, 'crystal');
+          }
+          playVoice(chord[2] + 12, barT + beatSec * 2, beatSec * 2.2, 0.085, 'felt');
+        } else if (tr.pat === 'arpSlow' || tr.pat === 'arpMid' || tr.pat === 'dream') {
+          const steps = tr.pat === 'arpMid' ? 8 : 4;
+          const sDur = barSec / steps;
+          for (let k = 0; k < steps; k++) {
+            playVoice(chord[k % chord.length] + (k >= chord.length ? 12 : 0), barT + k * sDur, sDur * 2.15, 0.125, tr.voice);
+          }
+        } else {
+          chord.forEach((m, idx) => playVoice(m + (idx >= 3 ? 12 : 0), barT + idx * 0.06, barSec * 1.05, 0.082, tr.voice));
+        }
+
+        if (tr.tex === 'crackle') {
+          for (let p = 0; p < 5; p++) {
+            const pt = barT + (p * 0.8 + 0.15 + Math.random() * 0.5) * beatSec;
+            const po = ctx.createOscillator(), pg = ctx.createGain();
+            po.type = 'triangle';
+            po.frequency.setValueAtTime(280 + Math.random() * 340, pt);
+            po.frequency.exponentialRampToValueAtTime(90, pt + 0.018);
+            pg.gain.setValueAtTime(0.045, pt);
+            pg.gain.exponentialRampToValueAtTime(0.0001, pt + 0.025);
+            po.connect(pg); pg.connect(warmLP);
+            po.start(pt); po.stop(pt + 0.03);
+            this.activeNodes.push(po);
+          }
+        }
+        bar++;
+      };
+
+      scheduleBar();
+      this.activeTimer = setInterval(scheduleBar, Math.round(barSec * 1000));
       updateAudioUI();
     },
+
     playNapSound(kind) {
       this.stop();
       if (kind === 'none') return;
       if (!this.init()) return;
+      const myGen = this.playGen;
       this.mode = 'nap';
       if (kind === 'pad') {
         let idx = 0;
         const freqs = [174.61, 220.0, 261.63];
         const pulse = () => {
-          if (!this.ctx || this.mode !== 'nap') return;
+          if (this.playGen !== myGen || this.mode !== 'nap') return;
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const g = this.ctx.createGain();
@@ -2234,6 +2418,7 @@
           g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
           osc.connect(g); g.connect(this.master);
           osc.start(now); osc.stop(now + 3.3);
+          this.activeNodes.push(osc);
           idx++;
         };
         pulse();
@@ -2262,9 +2447,10 @@
       }
       updateAudioUI();
     },
+
     setVolume(v) {
       state.bgmVol = v;
-      if (this.master) this.master.gain.value = v * 0.28;
+      if (this.master) this.master.gain.value = v * 0.62;
     }
   };
 
@@ -2386,7 +2572,11 @@
     if (!task) return;
     state.activeTaskId = task.id;
     state.selectedSub = task.sub;
-    state.targetSec = task.targetMin * 60;
+    const fi = getLearnedFactorInfo(task.sub, task.factor);
+    const effFactor = fi.count >= 3 ? fi.factor : (task.factor || 1.0);
+    const effMin = Math.max(5, Math.round((task.dbMin || task.targetMin) * effFactor));
+    task.targetMin = effMin;
+    state.targetSec = effMin * 60;
     state.elapsedSec = 0;
     state.running = false;
     state.paused = false;
@@ -2400,13 +2590,25 @@
     const sub = SUBJECTS[t.sub];
     const banner = $('activeTaskBanner');
     banner.style.borderLeftColor = sub.color;
+    const fi = getLearnedFactorInfo(t.sub, t.factor);
+    const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
+    const effMin = Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
+    const fTag = fi.count >= 3 ? `${effFactor.toFixed(2)}(実績${fi.count}件)` : `${effFactor.toFixed(2)}(学習中 ${fi.count}/3件)`;
     $('activeTaskBadges').innerHTML = `
       <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
-      ${t.isKyote ? '<span class="badge-pill" style="background:#fef3c7;color:#92400e;">共テ演習・30秒採点対象</span>' : '<span class="badge-pill" style="background:#f4f4f5;color:#3f3f46;">1タップ即完了</span>'}
-      ${state.interleave ? '<span class="badge-pill" style="background:#dcfce7;color:#166534;">交互混合推奨</span>' : ''}
+      ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0284c7;">${t.slot}</span>` : ''}
+      ${t.purposeTag ? `<span class="badge-pill" style="background:#fef3c7;color:#92400e;">${t.purposeTag}</span>` : ''}
+      ${t.isKyote ? '<span class="badge-pill" style="background:#fef3c7;color:#92400e;">共テ演習・30秒採点対象</span>' : ''}
     `;
     $('activeTaskTitle').textContent = t.title;
-    $('activeTaskCalib').textContent = `DB標準 ${t.dbMin}分 × 個人補正 ${t.factor.toFixed(2)} = 目安 ${t.targetMin}分`;
+    $('activeTaskCalib').textContent = `DB標準 ${t.dbMin || t.targetMin}分 × 個人補正 ${fTag} = 目安 ${effMin}分`;
+    const instrEl = $('activeTaskInstr');
+    if (t.instruction) {
+      instrEl.textContent = `Task2指示: ${t.instruction}`;
+      instrEl.style.display = 'block';
+    } else {
+      instrEl.style.display = 'none';
+    }
 
     const cands = state.tasks.filter(x => x.sub === t.sub && !x.done);
     const idx = Math.max(0, cands.findIndex(x => x.id === t.id));
@@ -2586,10 +2788,13 @@
       btn.addEventListener('click', () => {
         state.bgmTrack = tr.id;
         renderBgm();
-        if (state.bgmPlaying || state.running) {
-          AudioEngine.playBgm(tr.id);
+        saveProductionState();
+        if (tr.id === 'silent') {
+          AudioEngine.stop();
+          showToast('無音（本番）に切替えました');
         } else {
-          showToast(`BGMを「${tr.name}」に切替えました`);
+          AudioEngine.playBgm(tr.id);
+          showToast(`BGM再生中: ${tr.name}`);
         }
       });
       grid.appendChild(btn);
@@ -2609,15 +2814,21 @@
       const item = document.createElement('div');
       item.className = 'task-item' + (t.done ? ' done' : '');
       item.style.borderLeftColor = sub.color;
+      const fi = getLearnedFactorInfo(t.sub, t.factor);
+      const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
+      const effMin = Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
       item.innerHTML = `
         <div class="task-item-main">
-          <div style="display:flex;gap:5px;align-items:center;">
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
             <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
+            ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0284c7;">${t.slot}</span>` : ''}
+            ${t.purposeTag ? `<span class="badge-pill" style="background:#fef3c7;color:#92400e;">${t.purposeTag}</span>` : ''}
             ${t.isKyote ? '<span class="badge-pill" style="background:#fef3c7;color:#92400e;">共テ演習</span>' : ''}
             ${t.done ? '<span class="badge-pill" style="background:#dcfce7;color:#166534;">完了</span>' : ''}
           </div>
           <div class="task-item-title">${t.title}</div>
-          <div class="task-item-sub">目安 ${t.targetMin}分（DB ${t.dbMin}分 × ${t.factor.toFixed(2)}）</div>
+          <div class="task-item-sub">目安 ${effMin}分（DB ${t.dbMin || t.targetMin}分 × ${effFactor.toFixed(2)}）</div>
+          ${t.instruction ? `<div class="task-instr">${t.instruction}</div>` : ''}
         </div>
         <button class="task-launch-btn" type="button">${t.id === state.activeTaskId ? 'セット中' : '開始'}</button>
       `;
@@ -3385,12 +3596,67 @@
   const PENDING_KEY = 'kt_pending_logs_v1';
   const CUSTOM_KEY = 'kt_custom_tasks_v108';
   const LOGS_KEY = 'kt_local_logs_v108';
+  const FACTORS_KEY = 'kt_factors_v108';
+  const GAS_SENT_KEY = 'kt_gas_sent_logs_v108';
   const SESSION_KEY = 'kt_session_v108_r14';
 
   let gasApiUrl = '';
   let pendingLogs = [];
+  let gasSentLogs = [];
+  let factorHistory = {};
   let isFlushing = false;
   let wakeLock = null;
+
+  function getLearnedFactorInfo(subKey, fallback) {
+    const arr = Array.isArray(factorHistory[subKey]) ? factorHistory[subKey] : [];
+    if (arr.length < 3) return { factor: 1.0, count: arr.length };
+    const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+    const clamped = Math.max(0.80, Math.min(1.30, avg));
+    return { factor: Math.round(clamped * 100) / 100, count: arr.length };
+  }
+
+  function recordFactorSample(subKey, actualSec, dbSec) {
+    if (!subKey || actualSec < 60 || !dbSec || dbSec <= 0) return;
+    const ratio = actualSec / dbSec;
+    if (!Number.isFinite(ratio) || ratio < 0.3 || ratio > 2.5) return;
+    if (!Array.isArray(factorHistory[subKey])) factorHistory[subKey] = [];
+    factorHistory[subKey].push(Math.round(ratio * 1000) / 1000);
+    if (factorHistory[subKey].length > 15) factorHistory[subKey] = factorHistory[subKey].slice(-15);
+  }
+
+  function renderGasLogList() {
+    const list = $('gasLogList');
+    const cnt = $('gasLogCountLabel');
+    if (!list) return;
+    const combined = [
+      ...pendingLogs.map(p => ({ ...p, status: 'pending' })),
+      ...gasSentLogs.map(p => ({ ...p, status: 'sent' }))
+    ];
+    if (cnt) cnt.textContent = `${combined.length}件`;
+    if (combined.length === 0) {
+      list.innerHTML = '<div class="status-meta" style="text-align:center;padding:8px 0;">まだ送信ログがありません</div>';
+      return;
+    }
+    list.innerHTML = combined.slice(0, 30).map(item => {
+      const badge = item.status === 'sent'
+        ? '<span class="badge-pill" style="background:#dcfce7;color:#166534;border-color:#16a34a;">送信済</span>'
+        : '<span class="badge-pill" style="background:#fef3c7;color:#92400e;border-color:#d97706;">同期待機</span>';
+      const title = [item.materialName, item.range].filter(Boolean).join(' ');
+      const timeTag = item.loggedAt || item.date || '';
+      return `
+        <div class="gas-log-row">
+          <div class="gas-log-top">
+            <strong>${item.subject || ''} ${title}</strong>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <span style="color:var(--ink-soft);">${timeTag}</span>
+              ${badge}
+            </div>
+          </div>
+          <div class="gas-log-summary">${item.stepSummary || ''}</div>
+        </div>
+      `;
+    }).join('');
+  }
 
   function todayISO() {
     const d = new Date();
@@ -3434,6 +3700,8 @@
       localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.tasks.slice(0, 60)));
       localStorage.setItem(LOGS_KEY, JSON.stringify(state.completedLogs.slice(0, 60)));
       localStorage.setItem(PENDING_KEY, JSON.stringify(pendingLogs));
+      localStorage.setItem(FACTORS_KEY, JSON.stringify(factorHistory));
+      localStorage.setItem(GAS_SENT_KEY, JSON.stringify(gasSentLogs.slice(0, 30)));
       localStorage.setItem(SESSION_KEY, JSON.stringify({
         date: today,
         activeTaskId: state.activeTaskId,
@@ -3461,6 +3729,10 @@
       gasApiUrl = (localStorage.getItem(API_URL_KEY) || '').trim();
       const pRaw = localStorage.getItem(PENDING_KEY);
       if (pRaw) pendingLogs = JSON.parse(pRaw) || [];
+      const fRaw = localStorage.getItem(FACTORS_KEY);
+      if (fRaw) factorHistory = JSON.parse(fRaw) || {};
+      const gsRaw = localStorage.getItem(GAS_SENT_KEY);
+      if (gsRaw) gasSentLogs = JSON.parse(gsRaw) || [];
 
       const cRaw = localStorage.getItem(CUSTOM_KEY);
       if (cRaw) {
@@ -3523,13 +3795,13 @@
     if (ms) ms.textContent = `未送信ログ: ${pendingLogs.length}件`;
     if (!gasApiUrl) {
       lbl.textContent = 'GAS設定';
-      sub.textContent = 'v108 r14・ローカル保存';
+      sub.textContent = 'v108 r16・ローカル保存';
     } else if (pendingLogs.length > 0) {
       lbl.textContent = `未送信 ${pendingLogs.length}`;
       sub.textContent = `GAS同期待機 (${pendingLogs.length}件)`;
     } else {
       lbl.textContent = 'GAS同期';
-      sub.textContent = 'v108 r14・GAS同期OK';
+      sub.textContent = 'v108 r16・GAS同期OK';
     }
   }
 
@@ -3546,18 +3818,23 @@
         const subKey = mapSubjectKey(t.subject);
         const min = parseMinFromInstruction(t.instruction);
         const title = [t.materialName, t.range].filter(Boolean).join(' ') || 'タスク';
+        const pm = String(t.instruction || '').match(/【[^】]+】/);
+        const fi = getLearnedFactorInfo(subKey, 1.0);
+        const calMin = Math.max(5, Math.round(min * fi.factor));
         return {
           id: 'sh_' + idx + '_' + (t.order || idx),
           sub: subKey,
           slot: t.timeSlot || '学習枠',
+          purposeTag: pm ? pm[0] : '',
+          instruction: String(t.instruction || '').trim(),
           subjectRaw: t.subject || SUBJECTS[subKey].name,
           materialName: t.materialName || title,
           range: t.range || '',
           order: t.order || (idx + 1),
           title,
           dbMin: min,
-          factor: 1.0,
-          targetMin: min,
+          factor: fi.factor,
+          targetMin: calMin,
           isKyote: title.includes('共テ') || title.includes('模試') || String(t.instruction || '').includes('共テ'),
           done: Boolean(t.completed)
         };
@@ -3615,8 +3892,11 @@
       .then(r => r.json())
       .then(res => {
         if (res && res.ok) {
-          pendingLogs.shift();
+          const sentItem = pendingLogs.shift();
+          if (sentItem) gasSentLogs.unshift(sentItem);
+          if (gasSentLogs.length > 30) gasSentLogs = gasSentLogs.slice(0, 30);
           saveProductionState();
+          renderGasLogList();
           isFlushing = false;
           updateGasUI();
           if (pendingLogs.length > 0) flushPendingLogs();
@@ -3658,14 +3938,17 @@
       : `全体:${fmtMMSS(actualSec)}`;
     const gradeTag = gradeInfo ? ` [自己採点:${gradeInfo.score}点/${gradeInfo.reason}]` : '';
     const summary = `実測${fmtMMSS(actualSec)}/目標${t.dbMin}:00 【Laps】${lapTxt}${gradeTag}`;
+    recordFactorSample(t.sub, actualSec, (t.dbMin || t.targetMin) * 60);
+    const nowD = new Date();
     pendingLogs.push({
       date: state.dateStr || todayISO(),
+      loggedAt: `${pad2(nowD.getHours())}:${pad2(nowD.getMinutes())}`,
       timeSlot: t.slot || '学習枠',
       order: t.order || 1,
       subject: t.subjectRaw || SUBJECTS[t.sub].name,
       materialName: t.materialName || t.title,
       range: t.range || '',
-      purposeTag: t.isKyote ? '【共テ演習】' : '',
+      purposeTag: t.purposeTag || (t.isKyote ? '【共テ演習】' : ''),
       targetSec: (t.dbMin || t.targetMin) * 60,
       actualSec,
       stepSummary: summary
@@ -3679,6 +3962,7 @@
   $('btnOpenGas').addEventListener('click', () => {
     $('gasUrlInput').value = gasApiUrl;
     updateGasUI();
+    renderGasLogList();
     $('gasModal').classList.add('open');
   });
   $('gasSyncSub').addEventListener('click', () => $('btnOpenGas').click());
