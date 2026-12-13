@@ -876,12 +876,12 @@
   .bgm-btn {
     min-width: 44px;
     min-height: 44px;
-    padding: 4px 6px;
+    padding: 4px 4px;
     border-radius: var(--r-btn);
     border: var(--bw) solid var(--border);
     background: var(--bg-subtle);
     color: var(--ink);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -889,6 +889,7 @@
     gap: 4px;
     text-align: center;
     line-height: 1.2;
+    white-space: nowrap;
   }
 
   .bgm-btn.active {
@@ -1101,7 +1102,128 @@
     gap: 8px;
   }
 
-  /* Task List Items */
+  /* Task List Summary, Quick Filters & High-Scannability Whole-Row Items */
+  /* Priority Badges (WCAG AA >= 4.5:1 Light & Dark-Eye) */
+  .prio-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: var(--r-pill);
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .prio-badge.prio-S { background: #fff1f2; color: #be123c; border-color: #fda4af; }
+  .prio-badge.prio-A { background: #fffbeb; color: #9a4408; border-color: #fcd34d; }
+  .prio-badge.prio-B { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+  .prio-badge.prio-C { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+  body.dark-eye .prio-badge.prio-S { background: #4c0519; color: #fecdd3; border-color: #be123c; }
+  body.dark-eye .prio-badge.prio-A { background: #451a03; color: #fde68a; border-color: #b45309; }
+  body.dark-eye .prio-badge.prio-B { background: #172554; color: #bfdbfe; border-color: #2563eb; }
+  body.dark-eye .prio-badge.prio-C { background: #1e293b; color: #cbd5e1; border-color: #475569; }
+
+  .prio-seg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .prio-seg-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    border-radius: var(--r-btn);
+    border: var(--bw) solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 130ms ease, background-color 140ms ease, border-color 140ms ease;
+  }
+  .prio-seg-btn:active { transform: scale(0.97); }
+  .prio-seg-btn.active[data-prio="S"] { background: #be123c; border-color: #be123c; color: #ffffff; }
+  .prio-seg-btn.active[data-prio="A"] { background: #9a4408; border-color: #9a4408; color: #ffffff; }
+  .prio-seg-btn.active[data-prio="B"] { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+  .prio-seg-btn.active[data-prio="C"] { background: #475569; border-color: #475569; color: #ffffff; }
+
+  .tasks-head {
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .tasks-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .tasks-head-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .tasks-summary {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .task-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .task-filter-chip {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    border: var(--bw) solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 130ms ease, background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .task-filter-chip:active { transform: scale(0.97); }
+
+  .task-filter-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  body.dark-eye .task-filter-chip.active {
+    background: #e2e8f0;
+    border-color: #e2e8f0;
+    color: #0f172a;
+  }
+
   .task-list {
     display: flex;
     flex-direction: column;
@@ -1109,18 +1231,51 @@
   }
 
   .task-item {
+    width: 100%;
+    min-height: 58px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     background: var(--bg-subtle);
     border: var(--bw) solid var(--border);
     border-left: 4px solid var(--sub-math);
     border-radius: var(--r-inner);
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    transition: transform 130ms ease, background-color 140ms ease, border-color 140ms ease;
   }
 
-  .task-item.done { opacity: 0.6; }
+  .task-item:hover {
+    background: var(--bg-hover);
+  }
+
+  .task-item:active {
+    transform: scale(0.985);
+  }
+
+  .task-item:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+
+  .task-item.is-current {
+    background: var(--accent-yellow-soft);
+    border-color: #ca8a04;
+  }
+
+  body.dark-eye .task-item.is-current {
+    background: #2b2714;
+    border-color: #eab308;
+  }
+
+  .task-item.done {
+    background: var(--bg-surface);
+    border-color: var(--border);
+  }
 
   .task-item-main {
     flex: 1;
@@ -1130,37 +1285,101 @@
     gap: 4px;
   }
 
+  .task-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
   .task-item-title {
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 800;
+    line-height: 1.35;
     color: var(--ink);
-    word-break: break-word;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
   }
 
-  .task-item-sub {
-    font-size: 12px;
-    font-weight: 700;
+  .task-item.done .task-item-title {
     color: var(--ink-muted);
+    text-decoration: line-through;
+    font-weight: 700;
   }
 
-  .task-launch-btn {
-    min-width: 68px;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: var(--r-btn);
-    border: var(--bw) solid var(--border-strong);
-    background: var(--bg-surface);
-    color: var(--ink);
+  .task-item-instr {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .task-time-pill {
+    font-variant-numeric: tabular-nums;
     font-size: 13px;
     font-weight: 800;
+    padding: 5px 10px;
+    border-radius: var(--r-pill);
+    background: var(--bg-surface);
+    border: var(--bw) solid var(--border);
+    color: var(--ink);
     white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .task-launch-btn.active {
-    background: var(--accent-yellow);
+  .task-item.is-current .task-time-pill {
+    background: #fef08a;
     border-color: #ca8a04;
-    color: var(--accent-yellow-ink);
+    color: #713f12;
+  }
+
+  .task-item.done .task-time-pill {
+    color: var(--ink-muted);
+  }
+
+  .task-cur-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: var(--r-pill);
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .task-done-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 2px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+
+  .task-done-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .picker-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0 6px;
+  }
+
+  .picker-group-head .settings-group-label {
+    margin: 0;
   }
 
   /* Status Strip (Today Progress & Closing Time) */
@@ -2171,6 +2390,37 @@
       padding: 12px 14px;
     }
 
+    #taskPickerModal .modal-card {
+      padding: 10px 14px;
+    }
+
+    #taskPickerModal .modal-head {
+      margin-bottom: 8px;
+    }
+
+    #taskPickerModal .subject-grid {
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    #taskPickerModal .picker-group-head {
+      margin: 6px 0 6px;
+    }
+
+    #taskPickerModal .task-item {
+      min-height: 48px;
+      padding: 6px 10px;
+    }
+
+    #taskPickerModal .task-item-main {
+      gap: 2px;
+    }
+
+    #taskPickerModal .task-item-title {
+      font-size: 13.5px;
+      line-height: 1.28;
+    }
+
     .nap-layout {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
@@ -2235,6 +2485,7 @@
     <div class="active-task-info">
       <div class="active-task-top">
         <span class="badge-pill" id="stripSubBadge">--</span>
+        <span class="prio-badge prio-S" id="stripPrioBadge">#1 最優先(S)</span>
         <span class="badge-pill" id="stripKyoteBadge" style="display:none;background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ</span>
         <span class="active-task-meta" id="stripTargetMeta">目安 --分</span>
       </div>
@@ -2254,8 +2505,9 @@
     <div class="cockpit-left">
       <section class="clock-surface state-idle" id="clockSurface" aria-label="タイマー計器">
         <!-- Landscape-only Task Summary Row (1-Tap to Task Picker Drawer) -->
-        <div class="landscape-task-summary">
+        <div class="landscape-task-summary" id="lsTaskHeader">
           <span class="badge-pill" id="lsSubBadge">--</span>
+          <span class="prio-badge prio-S" id="lsPrioBadge">#1 S</span>
           <span class="ls-task-title" id="lsTaskTitle">--</span>
           <button class="clock-mode-btn" id="btnLsSwitchTask" type="button" aria-label="タスク選択を開く">切替</button>
         </div>
@@ -2436,15 +2688,27 @@
     <!-- Tab 2: Today's Tasks -->
     <section id="tab-tasks" class="tab-panel">
       <div class="neo-card">
-        <div class="section-head">
-          <div class="section-title">今日のタスク一覧</div>
-          <button class="icon-sq-btn accent" id="btnOpenAddTask" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-            <span>タスク追加</span>
-          </button>
+        <div class="section-head tasks-head">
+          <div class="tasks-head-left">
+            <div class="section-title">今日のタスク</div>
+            <div class="tasks-summary num" id="todayTaskSummary">残り 0件・計 0m</div>
+          </div>
+          <div class="tasks-head-actions">
+            <button class="icon-sq-btn" id="btnToggleTaskSort" type="button" aria-label="並び替えを切替">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="15" y2="6"/><line x1="3" y1="12" x2="12" y2="12"/><line x1="3" y1="18" x2="9" y2="18"/><polyline points="16 15 19 18 22 15"/><line x1="19" y1="6" x2="19" y2="18"/>
+              </svg>
+              <span id="taskSortLabel">優先順</span>
+            </button>
+            <button class="icon-sq-btn accent" id="btnOpenAddTask" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>追加</span>
+            </button>
+          </div>
         </div>
+        <div class="task-filter-bar" id="todayTaskFilterBar" role="group" aria-label="教科で絞り込み"></div>
         <div class="task-list" id="todayTaskList"></div>
       </div>
     </section>
@@ -2557,8 +2821,11 @@
       </div>
     </div>
     <div class="subject-grid" id="pickerSubjectGrid"></div>
-    <div class="settings-group-label">今日のタスク</div>
-    <div class="task-list" id="pickerTaskList" style="margin-bottom:12px;"></div>
+    <div class="picker-group-head">
+      <div class="settings-group-label">今日のタスク</div>
+      <div class="tasks-summary num" id="pickerTaskSummary">残り 0件・計 0m</div>
+    </div>
+    <div class="task-list" id="pickerTaskList" style="margin-bottom:10px;"></div>
     <div class="settings-group-label">再学習キュー</div>
     <div class="task-list" id="pickerSrList"></div>
   </div>
@@ -2867,6 +3134,14 @@
       <button class="toggle-chip" id="btnManualKyote" type="button">OFF</button>
     </div>
 
+    <div style="font-size:12px;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">3. 優先順位</div>
+    <div class="prio-seg-grid" id="addPrioSeg" role="group" aria-label="優先順位を選択">
+      <button class="prio-seg-btn" data-prio="S" type="button">最優先(S)</button>
+      <button class="prio-seg-btn active" data-prio="A" type="button">高(A)</button>
+      <button class="prio-seg-btn" data-prio="B" type="button">中(B)</button>
+      <button class="prio-seg-btn" data-prio="C" type="button">余力(C)</button>
+    </div>
+
     <div class="preset-min-row" id="wheelMinPresets">
       <button class="mini-step-btn" data-pmin="15" type="button">15分</button>
       <button class="mini-step-btn" data-pmin="25" type="button">25分</button>
@@ -2964,14 +3239,95 @@
     { id: 'm15', sub: 'word', name: '当日印つき英古単語 1秒再テスト',     dbMin: 15, factor: 1.00, targetMin: 15, isKyote: false }
   ];
 
+  const PRIORITY_META = {
+    S: { order: 0, label: '最優先', short: 'S' },
+    A: { order: 1, label: '高',     short: 'A' },
+    B: { order: 2, label: '中',     short: 'B' },
+    C: { order: 3, label: '余力',   short: 'C' }
+  };
+
+  function parsePriorityFromTask(t, idx) {
+    const instr = String((t && t.instruction) || '');
+    const title = String((t && t.title) || '');
+    const slot = String((t && (t.slot || t.timeSlot)) || '');
+    const fallbackRank = Number(t && (t.priorityRank || t.order)) || ((idx || 0) + 1);
+
+    // 1. New Task2 format: [P1:S:PHY-04:...]
+    const mNew = instr.match(/\[P(\d+):([SABC])\b/i);
+    if (mNew) {
+      return {
+        priority: mNew[2].toUpperCase(),
+        priorityRank: Math.max(1, parseInt(mNew[1], 10))
+      };
+    }
+
+    // 2. Legacy format: [S:...]
+    const mOld = instr.match(/\[([SABC]):/i);
+    if (mOld) {
+      return {
+        priority: mOld[1].toUpperCase(),
+        priorityRank: fallbackRank
+      };
+    }
+
+    // 3. Direct fields from GAS or local object
+    const directP = String((t && t.priority) || '').trim().toUpperCase();
+    if (PRIORITY_META[directP]) {
+      return {
+        priority: directP,
+        priorityRank: fallbackRank
+      };
+    }
+
+    // 4. Safe default inference
+    const isKyoteLike = Boolean(t && t.isKyote) || title.includes('共テ') || title.includes('模試') || instr.includes('共テ');
+    const isExtraLike = title.includes('余力') || instr.includes('余力') || slot.includes('余力');
+    return {
+      priority: isKyoteLike ? 'A' : (isExtraLike ? 'C' : 'B'),
+      priorityRank: fallbackRank
+    };
+  }
+
+  function formatPriorityLabel(t, compact) {
+    const p = PRIORITY_META[t && t.priority] ? t.priority : parsePriorityFromTask(t, 0).priority;
+    const meta = PRIORITY_META[p] || PRIORITY_META.B;
+    const rank = Number(t && t.priorityRank);
+    const prefix = rank > 0 ? `#${rank} ` : '';
+    return compact ? `${prefix}${meta.short}` : `${prefix}${meta.label}(${meta.short})`;
+  }
+
+  function sortTasksByMode(tasks, mode) {
+    const indexed = tasks.map((t, i) => ({ t, i }));
+    if (mode === 'order') {
+      indexed.sort((a, b) => {
+        const oa = Number(a.t.order) || (a.i + 1);
+        const ob = Number(b.t.order) || (b.i + 1);
+        return oa !== ob ? oa - ob : a.i - b.i;
+      });
+    } else {
+      indexed.sort((a, b) => {
+        const pa = PRIORITY_META[a.t.priority] ? PRIORITY_META[a.t.priority].order : 2;
+        const pb = PRIORITY_META[b.t.priority] ? PRIORITY_META[b.t.priority].order : 2;
+        if (pa !== pb) return pa - pb;
+        const ra = Number(a.t.priorityRank) || 999;
+        const rb = Number(b.t.priorityRank) || 999;
+        if (ra !== rb) return ra - rb;
+        const oa = Number(a.t.order) || (a.i + 1);
+        const ob = Number(b.t.order) || (b.i + 1);
+        return oa !== ob ? oa - ob : a.i - b.i;
+      });
+    }
+    return indexed.map(x => x.t);
+  }
+
   const DEFAULT_TASKS = [
-    { id: 't1', sub: 'phys', title: '良問の風 vol.1 問題52・問題53・問題66', dbMin: 45, factor: 0.65, targetMin: 29, isKyote: false, done: false },
-    { id: 't2', sub: 'math', title: '共テ数学IA 実戦模試 第4回', dbMin: 70, factor: 0.90, targetMin: 63, isKyote: true, done: false },
-    { id: 't3', sub: 'chem', title: '化学重要問題集 理論 平衡 82-85', dbMin: 40, factor: 0.85, targetMin: 34, isKyote: false, done: false },
-    { id: 't4', sub: 'math', title: 'Focus Gold 数III 極限 例題124-127', dbMin: 50, factor: 0.80, targetMin: 40, isKyote: false, done: false },
-    { id: 't5', sub: 'eng',  title: '共テ英語R 2025追試 第5・6問', dbMin: 35, factor: 0.92, targetMin: 32, isKyote: true, done: false },
-    { id: 't6', sub: 'word', title: '鉄壁 Section 18-19 高速復習', dbMin: 20, factor: 0.75, targetMin: 15, isKyote: false, done: false },
-    { id: 't7', sub: 'koku', title: '古文単語330 頻出50語＋助動詞識別', dbMin: 25, factor: 0.80, targetMin: 20, isKyote: false, done: false }
+    { id: 't1', sub: 'phys', title: '良問の風 vol.1 問題52・問題53・問題66', dbMin: 45, factor: 0.65, targetMin: 29, isKyote: false, done: false, order: 1, priority: 'S', priorityRank: 1 },
+    { id: 't2', sub: 'math', title: '共テ数学IA 実戦模試 第4回', dbMin: 70, factor: 0.90, targetMin: 63, isKyote: true, done: false, order: 2, priority: 'S', priorityRank: 2 },
+    { id: 't3', sub: 'chem', title: '化学重要問題集 理論 平衡 82-85', dbMin: 40, factor: 0.85, targetMin: 34, isKyote: false, done: false, order: 3, priority: 'A', priorityRank: 3 },
+    { id: 't4', sub: 'math', title: 'Focus Gold 数III 極限 例題124-127', dbMin: 50, factor: 0.80, targetMin: 40, isKyote: false, done: false, order: 4, priority: 'A', priorityRank: 4 },
+    { id: 't5', sub: 'eng',  title: '共テ英語R 2025追試 第5・6問', dbMin: 35, factor: 0.92, targetMin: 32, isKyote: true, done: false, order: 5, priority: 'B', priorityRank: 5 },
+    { id: 't6', sub: 'word', title: '鉄壁 Section 18-19 高速復習', dbMin: 20, factor: 0.75, targetMin: 15, isKyote: false, done: false, order: 6, priority: 'B', priorityRank: 6 },
+    { id: 't7', sub: 'koku', title: '古文単語330 頻出50語＋助動詞識別', dbMin: 25, factor: 0.80, targetMin: 20, isKyote: false, done: false, order: 7, priority: 'C', priorityRank: 7 }
   ];
 
   const SR_QUEUE = [
@@ -2990,6 +3346,8 @@
     tasks: DEFAULT_TASKS.map(t => ({ ...t })),
     activeTaskId: 't1',
     selectedSub: 'phys',
+    taskFilterSub: 'all',
+    taskSortMode: 'priority',
     interleave: true,
     targetSec: 29 * 60,
     baseElapsedSec: 0,
@@ -3819,6 +4177,13 @@
     sb.style.background = sub.bg;
     sb.style.color = sub.color;
     sb.style.borderColor = sub.color;
+    const pInfo = parsePriorityFromTask(t, 0);
+    const pCode = PRIORITY_META[t.priority] ? t.priority : pInfo.priority;
+    const spb = $('stripPrioBadge');
+    if (spb) {
+      spb.className = `prio-badge prio-${pCode}`;
+      spb.textContent = formatPriorityLabel(t, false);
+    }
     $('stripKyoteBadge').style.display = t.isKyote ? 'inline-flex' : 'none';
     $('stripTargetMeta').textContent = `目安 ${effMin}分`;
     $('stripTaskTitle').textContent = t.title;
@@ -3829,11 +4194,17 @@
     lsb.style.background = sub.bg;
     lsb.style.color = sub.color;
     lsb.style.borderColor = sub.color;
+    const lpb = $('lsPrioBadge');
+    if (lpb) {
+      lpb.className = `prio-badge prio-${pCode}`;
+      lpb.textContent = formatPriorityLabel(t, true);
+    }
     $('lsTaskTitle').textContent = t.title;
 
     // Detail box (No nested parentheses)
     $('activeTaskBadges').innerHTML = `
       <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
+      <span class="prio-badge prio-${pCode}">${formatPriorityLabel(t, false)}</span>
       ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0369a1;">${t.slot}</span>` : ''}
       ${t.purposeTag ? `<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">${t.purposeTag}</span>` : ''}
       ${t.isKyote ? '<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ演習・30秒採点</span>' : ''}
@@ -4092,35 +4463,56 @@
     updateAudioUI();
   }
 
-  function buildTaskItemEl(t, closePickerAfter) {
-    const sub = SUBJECTS[t.sub] || SUBJECTS.math;
-    const item = document.createElement('div');
-    item.className = 'task-item' + (t.done ? ' done' : '');
-    item.style.borderLeftColor = sub.color;
+  function getEffectiveTaskMin(t) {
     const fi = getLearnedFactorInfo(t.sub, t.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
-    const effMin = Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
+    return Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
+  }
+
+  function formatDurationSummary(totalMin) {
+    const m = Math.max(0, Math.round(totalMin));
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    return h > 0 ? `${h}h ${String(rem).padStart(2, '0')}m` : `${rem}m`;
+  }
+
+  function buildTaskItemEl(t, closePickerAfter) {
+    const sub = SUBJECTS[t.sub] || SUBJECTS.math;
+    const effMin = getEffectiveTaskMin(t);
     const isCur = t.id === state.activeTaskId;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'task-item' + (isCur ? ' is-current' : '') + (t.done ? ' done' : '');
+    item.style.borderLeftColor = sub.color;
+    item.setAttribute('aria-pressed', String(isCur));
+    const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:2px;"><polyline points="20 6 9 17 4 12"/></svg>';
+    const pCode = PRIORITY_META[t.priority] ? t.priority : parsePriorityFromTask(t, 0).priority;
     item.innerHTML = `
-      <div class="task-item-main">
-        <div class="task-badges">
+      <span class="task-item-main">
+        <span class="task-item-meta">
           <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
-          ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0369a1;">${t.slot}</span>` : ''}
+          <span class="prio-badge prio-${pCode}">${formatPriorityLabel(t, false)}</span>
           ${t.isKyote ? '<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ</span>' : ''}
-          ${t.done ? '<span class="badge-pill" style="background:#ecfdf5;color:#047857;border-color:#047857;">完了</span>' : ''}
-        </div>
-        <div class="task-item-title">${t.title}</div>
-        <div class="task-item-sub">目安 ${effMin}分・標準${t.dbMin || t.targetMin}分 × ${effFactor.toFixed(2)}</div>
-        ${t.instruction ? `<div class="task-instr">${t.instruction}</div>` : ''}
-      </div>
-      <button class="task-launch-btn${isCur ? ' active' : ''}" type="button">${isCur ? 'セット中' : 'セット'}</button>
+          ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0369a1;">${t.slot}</span>` : ''}
+          ${isCur ? '<span class="task-cur-badge">選択中</span>' : ''}
+          ${t.done ? `<span class="badge-pill" style="background:#ecfdf5;color:#047857;border-color:#047857;">${checkSvg}完了</span>` : ''}
+        </span>
+        <span class="task-item-title">${t.title}</span>
+        ${t.instruction ? `<span class="task-item-instr">${t.instruction}</span>` : ''}
+      </span>
+      <span class="task-time-pill">${effMin}分</span>
     `;
-    item.querySelector('button').addEventListener('click', () => {
+    item.addEventListener('click', () => {
+      if (isCur) {
+        if (closePickerAfter) closeModal('taskPickerModal');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       requestTaskSwitch(() => {
         loadTaskIntoTimer(t.id);
         if (closePickerAfter) closeModal('taskPickerModal');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(`セットしました: ${shortTitle(t.title, 18)}`);
+        showToast(`セット: ${shortTitle(t.title, 18)}`);
       }, t.title);
     });
     return item;
@@ -4128,21 +4520,21 @@
 
   function buildSrItemEl(itemData, closePickerAfter) {
     const sub = SUBJECTS[itemData.sub] || SUBJECTS.math;
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'task-item';
     el.style.borderLeftColor = sub.color;
     el.innerHTML = `
-      <div class="task-item-main">
-        <div class="task-badges">
+      <span class="task-item-main">
+        <span class="task-item-meta">
           <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
           <span class="badge-pill" style="background:#fff1f2;color:#be123c;border-color:#be123c;">${itemData.due}</span>
-        </div>
-        <div class="task-item-title">${itemData.title}</div>
-        <div class="task-item-sub">再学習目安 ${itemData.targetMin}分</div>
-      </div>
-      <button class="task-launch-btn" type="button">セット</button>
+        </span>
+        <span class="task-item-title">${itemData.title}</span>
+      </span>
+      <span class="task-time-pill">${itemData.targetMin}分</span>
     `;
-    el.querySelector('button').addEventListener('click', () => {
+    el.addEventListener('click', () => {
       requestTaskSwitch(() => {
         const newId = 'sr_' + Date.now();
         state.tasks.unshift({
@@ -4153,23 +4545,83 @@
         loadTaskIntoTimer(newId);
         if (closePickerAfter) closeModal('taskPickerModal');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(`再学習をセット: ${shortTitle(itemData.title, 16)}`);
+        showToast(`再学習セット: ${shortTitle(itemData.title, 16)}`);
       }, itemData.title);
     });
     return el;
   }
 
-  function renderTaskLists() {
-    const undone = state.tasks.filter(t => !t.done).length;
-    $('taskCountBadge').textContent = String(undone);
-    $('srCountBadge').textContent = String(SR_QUEUE.length);
-
-    ['todayTaskList', 'pickerTaskList'].forEach(listId => {
-      const list = $(listId);
-      if (!list) return;
-      list.innerHTML = '';
-      state.tasks.forEach(t => list.appendChild(buildTaskItemEl(t, listId === 'pickerTaskList')));
+  function renderTaskFilterBar() {
+    const bar = $('todayTaskFilterBar');
+    if (!bar) return;
+    const presentSubs = Object.keys(SUBJECTS).filter(k => state.tasks.some(t => t.sub === k));
+    if (state.taskFilterSub !== 'all' && !presentSubs.includes(state.taskFilterSub)) {
+      state.taskFilterSub = 'all';
+    }
+    bar.innerHTML = '';
+    const allCount = state.tasks.length;
+    const chips = [{ key: 'all', label: `すべて ${allCount}` }].concat(
+      presentSubs.map(k => ({
+        key: k,
+        label: `${SUBJECTS[k].name} ${state.tasks.filter(t => t.sub === k).length}`
+      }))
+    );
+    chips.forEach(c => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'task-filter-chip' + (state.taskFilterSub === c.key ? ' active' : '');
+      btn.setAttribute('aria-pressed', String(state.taskFilterSub === c.key));
+      btn.textContent = c.label;
+      btn.addEventListener('click', () => {
+        state.taskFilterSub = c.key;
+        renderTaskLists();
+      });
+      bar.appendChild(btn);
     });
+  }
+
+  function populateGroupedTasks(container, tasks, closePickerAfter, sortMode) {
+    container.innerHTML = '';
+    const undoneTasks = sortTasksByMode(tasks.filter(t => !t.done), sortMode || 'priority');
+    const doneTasks = sortTasksByMode(tasks.filter(t => t.done), sortMode || 'priority');
+    if (undoneTasks.length === 0 && doneTasks.length === 0) {
+      container.innerHTML = '<div class="lap-empty">該当するタスクはありません</div>';
+      return;
+    }
+    undoneTasks.forEach(t => container.appendChild(buildTaskItemEl(t, closePickerAfter)));
+    if (doneTasks.length > 0) {
+      const div = document.createElement('div');
+      div.className = 'task-done-divider';
+      div.innerHTML = `<span>完了済み (${doneTasks.length}件)</span>`;
+      container.appendChild(div);
+      doneTasks.forEach(t => container.appendChild(buildTaskItemEl(t, closePickerAfter)));
+    }
+  }
+
+  function renderTaskLists() {
+    const undoneAll = state.tasks.filter(t => !t.done);
+    const totalUndoneMin = undoneAll.reduce((acc, t) => acc + getEffectiveTaskMin(t), 0);
+    const summaryText = `残り ${undoneAll.length}件・計 ${formatDurationSummary(totalUndoneMin)}`;
+    $('taskCountBadge').textContent = String(undoneAll.length);
+    $('srCountBadge').textContent = String(SR_QUEUE.length);
+    if ($('todayTaskSummary')) $('todayTaskSummary').textContent = summaryText;
+    if ($('pickerTaskSummary')) $('pickerTaskSummary').textContent = summaryText;
+    if ($('taskSortLabel')) $('taskSortLabel').textContent = state.taskSortMode === 'priority' ? '優先順' : '予定順';
+
+    renderTaskFilterBar();
+
+    const todayList = $('todayTaskList');
+    if (todayList) {
+      const filtered = state.taskFilterSub === 'all'
+        ? state.tasks
+        : state.tasks.filter(t => t.sub === state.taskFilterSub);
+      populateGroupedTasks(todayList, filtered, false, state.taskSortMode);
+    }
+
+    const pickerList = $('pickerTaskList');
+    if (pickerList) {
+      populateGroupedTasks(pickerList, state.tasks, true, 'priority');
+    }
 
     ['srQueueList', 'pickerSrList'].forEach(listId => {
       const srList = $(listId);
@@ -4612,7 +5064,17 @@
   }
 
   // ===== Add Task Material List (Zero Top Void) =====
-  const addState = { sub: 'math', items: [], activeIdx: 0, manualKyote: false };
+  const addState = { sub: 'math', items: [], activeIdx: 0, manualKyote: false, manualPriority: 'A' };
+
+  function syncAddPriorityUI() {
+    const seg = $('addPrioSeg');
+    if (!seg) return;
+    seg.querySelectorAll('.prio-seg-btn').forEach(btn => {
+      const active = btn.dataset.prio === addState.manualPriority;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
 
   function getWheelItemsForSub(subKey) {
     const mats = MY_MATERIALS.filter(m => m.sub === subKey);
@@ -4624,6 +5086,8 @@
 
   function openAddTaskModal() {
     addState.sub = state.selectedSub || 'math';
+    addState.manualPriority = 'A';
+    syncAddPriorityUI();
     renderAddSubjectGrid();
     renderMaterialWheel(true);
     openModal('addTaskModal');
@@ -4690,7 +5154,7 @@
     txtInput.classList.toggle('manual-active', isManual);
     txtInput.placeholder = isManual
       ? '教材・タスク名を入力（例: 情報I 共テ2025）'
-      : '範囲・問題番号（任意 例: 54-56）';
+      : '範囲・問題番号（例: 54-56）';
 
     if (forceTimeUpdate) {
       $('wheelMinInput').value = String(cur.targetMin);
@@ -4721,6 +5185,8 @@
       isKyote = addState.manualKyote;
     }
 
+    const maxRank = state.tasks.reduce((m, x) => Math.max(m, Number(x.priorityRank) || 0), 0);
+    const newRank = addState.manualPriority === 'S' ? 1 : (maxRank + 1);
     const newTask = {
       id: 't_' + Date.now(),
       sub: addState.sub,
@@ -4729,6 +5195,9 @@
       factor: cur.isManual ? 1.0 : cur.factor,
       targetMin: min,
       isKyote,
+      priority: addState.manualPriority || 'A',
+      priorityRank: newRank,
+      order: state.tasks.length + 1,
       done: false
     };
 
@@ -4904,7 +5373,12 @@
       const cRaw = localStorage.getItem(CUSTOM_KEY);
       if (cRaw) {
         const parsed = JSON.parse(cRaw);
-        if (Array.isArray(parsed) && parsed.length) state.tasks = parsed;
+        if (Array.isArray(parsed) && parsed.length) {
+          state.tasks = parsed.map((t, i) => {
+            const p = parsePriorityFromTask(t, i);
+            return { ...t, priority: p.priority, priorityRank: p.priorityRank, order: t.order || (i + 1) };
+          });
+        }
       }
 
       const lRaw = localStorage.getItem(LOGS_KEY);
@@ -5023,6 +5497,16 @@
         const pm = String(t.instruction || '').match(/【[^】]+】/);
         const fi = getLearnedFactorInfo(subKey, 1.0);
         const calMin = Math.max(5, Math.round(min * fi.factor));
+        const isKyote = title.includes('共テ') || title.includes('模試') || String(t.instruction || '').includes('共テ');
+        const prio = parsePriorityFromTask({
+          instruction: t.instruction,
+          title,
+          timeSlot: t.timeSlot,
+          order: t.order,
+          priority: t.priority,
+          priorityRank: t.priorityRank,
+          isKyote
+        }, idx);
         return {
           id: 'sh_' + idx + '_' + (t.order || idx),
           sub: subKey,
@@ -5037,7 +5521,9 @@
           dbMin: min,
           factor: fi.factor,
           targetMin: calMin,
-          isKyote: title.includes('共テ') || title.includes('模試') || String(t.instruction || '').includes('共テ'),
+          isKyote,
+          priority: prio.priority,
+          priorityRank: prio.priorityRank,
           done: Boolean(t.completed)
         };
       });
@@ -5473,6 +5959,24 @@
 
   // Add Task Controls
   $('btnOpenAddTask').addEventListener('click', openAddTaskModal);
+  const sortBtn = $('btnToggleTaskSort');
+  if (sortBtn) {
+    sortBtn.addEventListener('click', () => {
+      state.taskSortMode = state.taskSortMode === 'priority' ? 'order' : 'priority';
+      renderTaskLists();
+      showToast(state.taskSortMode === 'priority' ? '優先順で表示' : '予定順で表示');
+    });
+  }
+  const prioSeg = $('addPrioSeg');
+  if (prioSeg) {
+    prioSeg.addEventListener('click', e => {
+      const btn = e.target.closest('.prio-seg-btn');
+      if (!btn || !btn.dataset.prio) return;
+      addState.manualPriority = btn.dataset.prio;
+      syncAddPriorityUI();
+    });
+  }
+  window.__applySheetPayload = applySheetPayload;
   $('btnAddOnly').addEventListener('click', () => submitWheelTask(false));
   $('btnAddStart').addEventListener('click', () => submitWheelTask(true));
   $('btnManualKyote').addEventListener('click', () => {

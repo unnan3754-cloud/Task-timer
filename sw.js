@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-v109-r3';
+const CACHE_NAME = 'task-timer-v109-r5';
 const ASSETS = [
   './',
   './index.html',
