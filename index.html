@@ -1108,6 +1108,160 @@
       width: 100%;
     }
 
+  
+    /* =====================================================================
+       v108 r4: 4 DEDICATED LAYOUTS (iPhone Portrait/Landscape & iPad Portrait/Landscape)
+       Controlled by html[data-layout="iphone-portrait|iphone-landscape|ipad-portrait|ipad-landscape"]
+       ===================================================================== */
+    .timer-split-body { display: block; }
+    .timer-split-left, .timer-split-right { min-width: 0; }
+
+    /* ----- 1. iPHONE PORTRAIT (片手親指フォーカス設計) ----- */
+    html[data-layout="iphone-portrait"] body {
+      padding: max(8px, env(safe-area-inset-top)) 10px max(18px, env(safe-area-inset-bottom));
+    }
+    html[data-layout="iphone-portrait"] .shell { max-width: 520px; }
+    html[data-layout="iphone-portrait"] .topbar { gap: 6px; margin-bottom: 8px; }
+    html[data-layout="iphone-portrait"] .brand-logo { width: 34px; height: 34px; border-radius: 10px; }
+    html[data-layout="iphone-portrait"] .brand-title { font-size: 15.5px; }
+    html[data-layout="iphone-portrait"] .brand-sub { display: none; }
+    html[data-layout="iphone-portrait"] .top-actions { gap: 5px; width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    html[data-layout="iphone-portrait"] .top-actions .icon-btn { flex-shrink: 0; padding: 6px 9px; font-size: 11px; }
+    html[data-layout="iphone-portrait"] .rhythm-bar { padding: 7px 10px; margin-bottom: 8px; }
+    html[data-layout="iphone-portrait"] .rhythm-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+    html[data-layout="iphone-portrait"] .mobile-nav { display: grid !important; margin-bottom: 10px; }
+    html[data-layout="iphone-portrait"] .grid { grid-template-columns: 1fr !important; gap: 10px; }
+    html[data-layout="iphone-portrait"] #timerCard { padding: 13px 12px; }
+    html[data-layout="iphone-portrait"] .ring-wrap { width: 204px; height: 204px; margin: 4px auto 8px; }
+    html[data-layout="iphone-portrait"] .ring-digits { font-size: 40px; }
+    html[data-layout="iphone-portrait"] .cta-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    html[data-layout="iphone-portrait"] .cta-grid .btn-primary,
+    html[data-layout="iphone-portrait"] #finishBtn { min-height: 50px; font-size: 14px; }
+    html[data-layout="iphone-portrait"] .bgm-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    html[data-layout="iphone-portrait"] .bgm-pill { padding: 8px 4px; font-size: 10.5px; }
+    html[data-layout="iphone-portrait"] .subj-picker-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    html[data-layout="iphone-portrait"] .kbd-hint { display: none; }
+
+    /* ----- 2. iPHONE LANDSCAPE (机上横置きスタンド・2ペインゼロスクロール設計) ----- */
+    html[data-layout="iphone-landscape"] body {
+      padding: max(4px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+    html[data-layout="iphone-landscape"] .shell { max-width: 960px; }
+    html[data-layout="iphone-landscape"] .topbar {
+      flex-wrap: nowrap; gap: 6px; margin-bottom: 5px;
+    }
+    html[data-layout="iphone-landscape"] .brand-logo { width: 28px; height: 28px; border-radius: 8px; }
+    html[data-layout="iphone-landscape"] .brand-title { font-size: 13.5px; }
+    html[data-layout="iphone-landscape"] .brand-sub { display: none; }
+    html[data-layout="iphone-landscape"] .top-actions { gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+    html[data-layout="iphone-landscape"] .top-actions .icon-btn { padding: 4px 8px; font-size: 10.5px; flex-shrink: 0; }
+    html[data-layout="iphone-landscape"] .rhythm-bar { display: none; }
+    html[data-layout="iphone-landscape"] .mobile-nav {
+      display: grid !important; margin-bottom: 6px; padding: 3px;
+    }
+    html[data-layout="iphone-landscape"] .mobile-nav .m-btn { padding: 5px 6px; font-size: 11px; }
+    html[data-layout="iphone-landscape"] .grid { grid-template-columns: 1fr !important; gap: 8px; }
+    html[data-layout="iphone-landscape"] #timerCard { padding: 10px 12px; }
+    html[data-layout="iphone-landscape"] .auto-reason-bar { padding: 4px 9px; margin-bottom: 6px; font-size: 11px; }
+    html[data-layout="iphone-landscape"] .timer-header { margin-bottom: 6px; }
+    html[data-layout="iphone-landscape"] .hero-task-title { font-size: 15px; line-height: 1.25; }
+    html[data-layout="iphone-landscape"] .bench-caption { display: none; }
+    html[data-layout="iphone-landscape"] .timer-split-body {
+      display: grid;
+      grid-template-columns: minmax(175px, 40%) 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    html[data-layout="iphone-landscape"] .ring-stage { margin: 0; padding: 0; }
+    html[data-layout="iphone-landscape"] .ring-wrap { width: 162px; height: 162px; margin: 0 auto 4px; }
+    html[data-layout="iphone-landscape"] .ring-digits { font-size: 33px; }
+    html[data-layout="iphone-landscape"] .ring-phase-lbl { font-size: 10px; }
+    html[data-layout="iphone-landscape"] .ring-sub { font-size: 10px; }
+    html[data-layout="iphone-landscape"] .ring-bgm-row { font-size: 9.5px; margin-top: 2px; }
+    html[data-layout="iphone-landscape"] .ifthen-line { font-size: 10.5px; padding: 4px 8px; margin-top: 4px; }
+    html[data-layout="iphone-landscape"] .controls-row { gap: 5px; margin-bottom: 6px; }
+    html[data-layout="iphone-landscape"] .seg-opt { padding: 5px 7px; font-size: 10.5px; }
+    html[data-layout="iphone-landscape"] .bgm-box { padding: 7px 9px; margin-bottom: 6px; }
+    html[data-layout="iphone-landscape"] .bgm-head { margin-bottom: 5px; }
+    html[data-layout="iphone-landscape"] .bgm-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    html[data-layout="iphone-landscape"] .bgm-pill { padding: 5px 3px; font-size: 10px; }
+    html[data-layout="iphone-landscape"] .bgm-note { display: none; }
+    html[data-layout="iphone-landscape"] .cta-grid { gap: 6px; margin-bottom: 6px; }
+    html[data-layout="iphone-landscape"] .cta-grid .btn-primary,
+    html[data-layout="iphone-landscape"] #finishBtn { padding: 10px 8px; min-height: 40px; font-size: 13px; }
+    html[data-layout="iphone-landscape"] .tune-box { margin-top: 4px; }
+    html[data-layout="iphone-landscape"] .tune-toggle { padding: 6px 9px; font-size: 11px; }
+    html[data-layout="iphone-landscape"] .kbd-hint { display: none; }
+    html[data-layout="iphone-landscape"] .subj-picker-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    /* ----- 3. iPAD PORTRAIT (ノート横・縦長司令塔設計) ----- */
+    html[data-layout="ipad-portrait"] body {
+      padding: max(12px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+    }
+    html[data-layout="ipad-portrait"] .shell { max-width: 960px; }
+    html[data-layout="ipad-portrait"] .mobile-nav { display: none !important; }
+    html[data-layout="ipad-portrait"] .grid {
+      grid-template-columns: 1fr !important;
+      gap: 14px;
+    }
+    html[data-layout="ipad-portrait"] #mainCol { display: flex; flex-direction: column; gap: 14px; }
+    html[data-layout="ipad-portrait"] #timerCard { padding: 18px 20px; }
+    html[data-layout="ipad-portrait"] .timer-split-body {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    html[data-layout="ipad-portrait"] .ring-wrap { width: 224px; height: 224px; margin: 0 auto 8px; }
+    html[data-layout="ipad-portrait"] .ring-digits { font-size: 44px; }
+    html[data-layout="ipad-portrait"] .bgm-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    html[data-layout="ipad-portrait"] .subj-picker-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    html[data-layout="ipad-portrait"] #sideCol {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    html[data-layout="ipad-portrait"] #tasksCard,
+    html[data-layout="ipad-portrait"] #queueCard { display: block !important; }
+
+    /* ----- 4. iPAD LANDSCAPE (フルダッシュボード・2ペイン固定司令塔設計) ----- */
+    html[data-layout="ipad-landscape"] body {
+      padding: max(12px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+    }
+    html[data-layout="ipad-landscape"] .shell { max-width: 1420px; }
+    html[data-layout="ipad-landscape"] .mobile-nav { display: none !important; }
+    html[data-layout="ipad-landscape"] .grid {
+      grid-template-columns: minmax(430px, 46%) 1fr !important;
+      gap: 16px;
+      align-items: start;
+    }
+    html[data-layout="ipad-landscape"] #mainCol {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    html[data-layout="ipad-landscape"] #timerCard { padding: 18px 20px; }
+    html[data-layout="ipad-landscape"] .timer-split-body { display: block; }
+    html[data-layout="ipad-landscape"] .ring-wrap { width: 236px; height: 236px; margin: 4px auto 10px; }
+    html[data-layout="ipad-landscape"] .ring-digits { font-size: 46px; }
+    html[data-layout="ipad-landscape"] .bgm-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    html[data-layout="ipad-landscape"] .subj-picker-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    html[data-layout="ipad-landscape"] #sideCol {
+      display: flex !important;
+      flex-direction: column;
+      gap: 14px;
+    }
+    html[data-layout="ipad-landscape"] #taskListEl {
+      max-height: 48vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    html[data-layout="ipad-landscape"] #tasksCard,
+    html[data-layout="ipad-landscape"] #queueCard { display: block !important; }
+
   </style>
 </head>
 <body>
@@ -1157,6 +1311,7 @@
           GASログ
         </button>
         <button class="icon-btn" id="openApiBtn" title="GAS WebアプリURL設定・シート再同期">設定</button>
+        <button class="icon-btn" id="layoutProfileBtn" title="iPhone縦/横・iPad縦/横のレイアウト切替（自動検出）">📱 自動</button>
         <button class="icon-btn yellow" id="openAuditBtn">108根拠</button>
       </div>
     </header>
@@ -1254,6 +1409,9 @@
               </div>
             </div>
 
+            <!-- 4-LAYOUT RESPONSIVE SPLIT BODY (r4) -->
+            <div class="timer-split-body">
+              <div class="timer-split-left">
             <!-- CIRCULAR RING CLOCK CENTERPIECE -->
             <div class="ring-stage">
               <div class="ring-wrap">
@@ -1279,6 +1437,8 @@
               <div class="ifthen-line" id="ifThenPreview">ルール：もし3分手が止まったら、△を付けて次の問題へ進む</div>
             </div>
 
+              </div>
+              <div class="timer-split-right">
             <!-- READY CONTROLS (PHASE 1) -->
             <div id="readyControls">
               <div class="controls-row">
@@ -1368,6 +1528,8 @@
               <button class="btn-primary mint" id="finishBtn" style="width:100%;">終了して30秒検証へ ✓</button>
               <div class="kbd-hint">ショートカット：Space 一時停止 · L ラップ · B 黒画面</div>
               <div class="lap-history" id="lapHistory"></div>
+            </div>
+              </div>
             </div>
           </div>
 
@@ -2566,7 +2728,7 @@
       const side = document.getElementById('sideCol');
       const tc = document.getElementById('tasksCard');
       const qc = document.getElementById('queueCard');
-      if (window.innerWidth > 840) {
+      if (document.documentElement.dataset.device === 'ipad') {
         main.classList.remove('mobile-hide');
         side.classList.remove('mobile-hide');
         tc.classList.remove('hidden');
@@ -3123,17 +3285,20 @@
       if (svIl === '0') r3State.interleave = false;
     } catch (e) {}
 
-    // Hybrid v59 OfflineAudioContext Seamless WAV Pre-Renderer + v41 Live WebAudio Fallback
+    // Hybrid v59 OfflineAudioContext Seamless WAV Pre-Renderer + v41 Live WebAudio (iOS Gesture-Safe v108 r5)
     const r3BgmEngine = (() => {
       let wavCache = {};
       let audioEl = null;
+      let audioUnlocked = false;
       let liveCtx = null;
-      let liveReverbIR = null;
       let liveMaster = null;
       let liveNodes = [];
       let liveTimers = [];
       let activeKind = null;
       let gen = 0;
+
+      // 0.05s silent WAV data URI to synchronously unlock HTMLAudioElement inside iOS tap gesture
+      const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
       function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
@@ -3147,6 +3312,38 @@
         el.preload = 'auto';
         document.body.appendChild(el);
         audioEl = el;
+        return el;
+      }
+
+      // Synchronously unlock BOTH WebAudio AudioContext and HTMLAudioElement inside user tap
+      function unlockSync(skipAudioElPrime) {
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!liveCtx) liveCtx = new AC();
+          if (liveCtx.state === 'suspended') {
+            try { liveCtx.resume(); } catch (e) {}
+          }
+          try {
+            const b = liveCtx.createBuffer(1, 1, 22050);
+            const srcNode = liveCtx.createBufferSource();
+            srcNode.buffer = b;
+            srcNode.connect(liveCtx.destination);
+            srcNode.start(0);
+          } catch (e) {}
+        }
+        const el = ensureAudioEl();
+        if (!skipAudioElPrime && !audioUnlocked) {
+          try {
+            el.src = SILENT_WAV_URI;
+            const p = el.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => { audioUnlocked = true; }).catch(() => {});
+            } else {
+              audioUnlocked = true;
+            }
+          } catch (e) {}
+        }
         return el;
       }
 
@@ -3289,14 +3486,27 @@
           bL.start(0); bR.start(0); bL.stop(loopSec); bR.stop(loopSec);
         }
 
-        return ctx.startRendering().then(rendered => {
+        // Support both Promise-based startRendering() and legacy Safari webkitOfflineAudioContext oncomplete
+        const renderPromise = new Promise((resolve, reject) => {
+          let settled = false;
+          const done = (buf) => { if (!settled) { settled = true; resolve(buf); } };
+          ctx.oncomplete = (ev) => { if (ev && ev.renderedBuffer) done(ev.renderedBuffer); };
+          try {
+            const p = ctx.startRendering();
+            if (p && typeof p.then === 'function') p.then(done).catch(reject);
+          } catch (err) {
+            reject(err);
+          }
+        });
+
+        return renderPromise.then(rendered => {
           const loopSamples = Math.floor(loopSec * sr);
           const outBuf = ctx.createBuffer(2, loopSamples, sr);
           const tailSamples = Math.min(rendered.length - loopSamples, Math.floor(tailSec * sr));
           for (let c = 0; c < 2; c++) {
-            const src = rendered.getChannelData(c), dst = outBuf.getChannelData(c);
-            for (let i = 0; i < loopSamples; i++) dst[i] = src[i];
-            for (let j = 0; j < tailSamples; j++) dst[j] = Math.max(-1, Math.min(1, dst[j] + src[loopSamples + j]));
+            const srcData = rendered.getChannelData(c), dstData = outBuf.getChannelData(c);
+            for (let i = 0; i < loopSamples; i++) dstData[i] = srcData[i];
+            for (let j = 0; j < tailSamples; j++) dstData[j] = Math.max(-1, Math.min(1, dstData[j] + srcData[loopSamples + j]));
           }
           const url = bufferToWavUrl(outBuf);
           wavCache[kind] = url;
@@ -3319,10 +3529,11 @@
         if (!AC) return;
         if (!liveCtx) liveCtx = new AC();
         const launch = () => {
-          if (myGen !== gen) return;
+          if (myGen !== gen || activeKind !== kind) return;
+          stopLive();
           const c = liveCtx;
           const warmLP = c.createBiquadFilter(); warmLP.type = 'lowpass'; warmLP.frequency.value = kind === 'k02' ? 4400 : 3200;
-          const master = c.createGain(); master.gain.value = Math.max(0.0001, vol * 1.1);
+          const master = c.createGain(); master.gain.value = Math.max(0.0001, vol * 1.15);
           liveMaster = master;
           warmLP.connect(master); master.connect(c.destination);
           liveNodes.push(warmLP, master);
@@ -3336,7 +3547,7 @@
             o.type = (tr.voice === 'felt' || tr.voice === 'crystal' || tr.voice === 'harp') ? 'triangle' : 'sine';
             o.frequency.setValueAtTime(midiHz(midi), now);
             g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(amp * 0.22, now + 0.02);
+            g.gain.linearRampToValueAtTime(amp * 0.28, now + 0.02);
             g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
             o.connect(g); g.connect(warmLP);
             o.start(now); o.stop(now + dur + 0.05);
@@ -3347,10 +3558,10 @@
             const chord = prog[Math.floor(step / 8) % prog.length];
             const beat = step % 8;
             if (tr.pat === 'sparkle' && tr.osti) {
-              playN(tr.osti[step % tr.osti.length], beatSec * 1.8, 0.55, now);
-              if (beat === 0) playN(chord[0], beatSec * 5.5, 0.65, now);
+              playN(tr.osti[step % tr.osti.length], beatSec * 1.8, 0.65, now);
+              if (beat === 0) playN(chord[0], beatSec * 5.5, 0.72, now);
             } else if (beat % 2 === 0) {
-              playN(chord[(beat / 2) % chord.length], beatSec * 3.0, 0.55, now);
+              playN(chord[(beat / 2) % chord.length], beatSec * 3.0, 0.65, now);
             }
             step++;
           };
@@ -3386,28 +3597,59 @@
         stop();
         const myGen = ++gen;
         activeKind = kind;
-        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
 
-        const el = ensureAudioEl();
+        const hasCachedWav = !!wavCache[kind];
+        // 1. Synchronously unlock AudioContext + HTMLAudioElement INSIDE the user tap gesture
+        const el = unlockSync(hasCachedWav);
         el.volume = Math.max(0, Math.min(1, vol));
-        renderTrackWav(kind).then(url => {
-          if (myGen !== gen || activeKind !== kind) return;
-          if (el.src !== url) el.src = url;
+
+        // 2. If WAV is already cached, play HTMLAudioElement SYNCHRONOUSLY inside the tap!
+        if (hasCachedWav) {
+          if (el.src !== wavCache[kind]) el.src = wavCache[kind];
+          el.currentTime = 0;
           const p = el.play();
-          if (p && typeof p.catch === 'function') {
-            p.then(() => updateMediaSession(kind)).catch(() => startLive(kind, vol, myGen));
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (myGen === gen && activeKind === kind) updateMediaSession(kind);
+            }).catch(() => {
+              if (myGen === gen && activeKind === kind) startLive(kind, vol, myGen);
+            });
           } else {
             updateMediaSession(kind);
           }
+          return;
+        }
+
+        // 3. First play of this track: start synchronously-unlocked Live WebAudio IMMEDIATELY (0ms delay),
+        //    then render seamless WAV in background and hand off ONLY if audioEl.play() succeeds!
+        startLive(kind, vol, myGen);
+        renderTrackWav(kind).then(url => {
+          if (myGen !== gen || activeKind !== kind) return;
+          el.src = url;
+          el.volume = Math.max(0, Math.min(1, vol));
+          const p = el.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (myGen === gen && activeKind === kind) {
+                stopLive(); // Seamless handoff to lock-screen-safe HTML5 audio
+                updateMediaSession(kind);
+              }
+            }).catch(() => {
+              // Keep Live WebAudio running uninterrupted!
+            });
+          } else {
+            stopLive();
+            updateMediaSession(kind);
+          }
         }).catch(() => {
-          if (myGen === gen && activeKind === kind) startLive(kind, vol, myGen);
+          // Keep Live WebAudio running uninterrupted!
         });
       }
 
       function setVolume(vol) {
         if (audioEl) audioEl.volume = Math.max(0, Math.min(1, vol));
         if (liveMaster && liveCtx) {
-          try { liveMaster.gain.setTargetAtTime(Math.max(0.0001, vol * 1.1), liveCtx.currentTime, 0.03); } catch (e) {}
+          try { liveMaster.gain.setTargetAtTime(Math.max(0.0001, vol * 1.15), liveCtx.currentTime, 0.03); } catch (e) {}
         }
       }
 
@@ -3869,6 +4111,82 @@
       loadTasksFromGAS(false);
       if (pendingLogs.length > 0 && navigator.onLine !== false) setTimeout(flushPendingLogs, 1500);
     }
+  
+    // ===== v108 r4: 4-LAYOUT ENGINE (iPhone Portrait/Landscape & iPad Portrait/Landscape) =====
+    const LAYOUT_STORAGE_KEY = 'tt_layout_override_v4';
+    const LAYOUT_CYCLE = ['auto', 'iphone-portrait', 'iphone-landscape', 'ipad-portrait', 'ipad-landscape'];
+    const LAYOUT_LABELS = {
+      'iphone-portrait': '📱 iPhone 縦',
+      'iphone-landscape': '📱 iPhone 横',
+      'ipad-portrait': '📟 iPad 縦',
+      'ipad-landscape': '📟 iPad 横'
+    };
+
+    function detectAutoLayout() {
+      const w = window.innerWidth || document.documentElement.clientWidth;
+      const h = window.innerHeight || document.documentElement.clientHeight;
+      const shortEdge = Math.min(w, h);
+      const device = shortEdge < 600 ? 'iphone' : 'ipad';
+      const orient = w > h ? 'landscape' : 'portrait';
+      return { device, orient, layout: `${device}-${orient}` };
+    }
+
+    function applyLayoutProfile() {
+      let override = 'auto';
+      try { override = localStorage.getItem(LAYOUT_STORAGE_KEY) || 'auto'; } catch (_) {}
+      if (!LAYOUT_CYCLE.includes(override)) override = 'auto';
+
+      let device, orient, layout;
+      if (override === 'auto') {
+        ({ device, orient, layout } = detectAutoLayout());
+      } else {
+        [device, orient] = override.split('-');
+        layout = override;
+      }
+
+      const root = document.documentElement;
+      root.dataset.device = device;
+      root.dataset.orient = orient;
+      root.dataset.layout = layout;
+
+      const btn = document.getElementById('layoutProfileBtn');
+      if (btn) {
+        btn.textContent = override === 'auto'
+          ? `${LAYOUT_LABELS[layout]}（自動）`
+          : `${LAYOUT_LABELS[layout]}（固定）`;
+      }
+
+      if (typeof switchMobileTab === 'function') {
+        switchMobileTab(state.mobileTab || 'timer');
+      }
+    }
+
+    function cycleLayoutOverride() {
+      let cur = 'auto';
+      try { cur = localStorage.getItem(LAYOUT_STORAGE_KEY) || 'auto'; } catch (_) {}
+      const idx = LAYOUT_CYCLE.indexOf(cur);
+      const next = LAYOUT_CYCLE[(idx + 1) % LAYOUT_CYCLE.length];
+      try { localStorage.setItem(LAYOUT_STORAGE_KEY, next); } catch (_) {}
+      applyLayoutProfile();
+      if (typeof showToast === 'function') {
+        const msg = next === 'auto'
+          ? 'レイアウト：自動判定（iPhone/iPad・縦/横）'
+          : `レイアウト固定：${LAYOUT_LABELS[next]}`;
+        showToast(msg);
+      }
+    }
+
+    (function initLayoutEngine() {
+      const btn = document.getElementById('layoutProfileBtn');
+      if (btn) btn.addEventListener('click', cycleLayoutOverride);
+      window.addEventListener('resize', applyLayoutProfile);
+      window.addEventListener('orientationchange', () => setTimeout(applyLayoutProfile, 120));
+      if (screen && screen.orientation && typeof screen.orientation.addEventListener === 'function') {
+        screen.orientation.addEventListener('change', () => setTimeout(applyLayoutProfile, 120));
+      }
+      applyLayoutProfile();
+    })();
+
   </script>
 </body>
 </html>
