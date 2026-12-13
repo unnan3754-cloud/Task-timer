@@ -887,6 +887,227 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ===== r3: Auto-Pick Reason Bar, Pattern-1 Subject Bar & 8-Track Study BGM ===== */
+    .auto-reason-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border: var(--border-sm);
+      border-radius: 13px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .auto-reason-txt {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .interleave-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--white);
+      cursor: pointer;
+    }
+    .interleave-toggle.on {
+      background: var(--mint);
+      color: var(--mint-ink);
+    }
+    .alt-cand-btn {
+      padding: 5px 9px;
+      border-radius: 10px;
+      border: var(--border-sm);
+      background: var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: var(--shadow-xs);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ring-bgm-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars span {
+      width: 2.5px;
+      height: 3px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+    .eq-bars.playing span:nth-child(1) { animation: r3Eq 0.7s ease-in-out infinite alternate; }
+    .eq-bars.playing span:nth-child(2) { animation: r3Eq 0.5s ease-in-out 0.15s infinite alternate; }
+    .eq-bars.playing span:nth-child(3) { animation: r3Eq 0.8s ease-in-out 0.3s infinite alternate; }
+    @keyframes r3Eq { from { height: 3px; } to { height: 11px; } }
+
+    .bgm-box {
+      background: var(--surface);
+      border: var(--border-sm);
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .bgm-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .bgm-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .bgm-prev-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: var(--border-sm);
+      background: var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+    }
+    .bgm-prev-btn.playing {
+      background: var(--mint);
+      color: var(--mint-ink);
+    }
+    .bgm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .bgm-pill {
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: var(--border-sm);
+      background: var(--white);
+      font-size: 10.5px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .bgm-pill.on {
+      background: var(--blue-soft);
+      border-color: var(--ink);
+    }
+    .bgm-pill.off-on {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .bgm-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .bgm-slider {
+      flex: 1;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    .bgm-note {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .run-bgm-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: var(--border-sm);
+      border-radius: 12px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    .subj-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .subj-pick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      border: var(--border-sm);
+      background: var(--white);
+      box-shadow: var(--shadow-xs);
+      text-align: left;
+      cursor: pointer;
+    }
+    .subj-pick-btn.active {
+      background: var(--blue-soft);
+      border-width: 2.5px;
+    }
+    .subj-pick-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .subj-pick-bdg {
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+    }
+    .subj-pick-bdg.urgent { background: var(--rose); color: #9f1239; }
+    .subj-pick-bdg.review { background: var(--orange-soft); }
+    .subj-pick-bdg.free { background: var(--mint); color: var(--mint-ink); }
+    .subj-pick-mini {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
   </style>
 </head>
 <body>
@@ -991,8 +1212,14 @@
         <section class="card" id="timerCard">
           <!-- PHASE 1 & 2 UNIFIED LIVE CLOCK VIEW -->
           <div id="stageActive">
+            <!-- AUTO-PICK REASON BAR (r3) -->
+            <div class="auto-reason-bar" id="autoReasonBar">
+              <span class="auto-reason-txt" id="autoReasonTxt">✨ 自動選出：今の時間帯の最優先タスク</span>
+              <button type="button" class="interleave-toggle on" id="interleaveToggleBtn" title="直前と別の教科を自動で優先">交互切替 ON</button>
+            </div>
+
             <div class="timer-header">
-              <div>
+              <div style="min-width:0;">
                 <div class="task-kicker">
                   <span class="chip gold" id="heroSlot">朝・学校 · 数学</span>
                   <span class="chip ok" id="heroGuide">交互混合推奨</span>
@@ -1000,7 +1227,10 @@
                 <h1 class="hero-task-title" id="heroTitle">タスクを選択してください</h1>
                 <div class="bench-caption" id="heroBench">DB標準 24分 × 個人補正 1.00 ＝ 目安 24分</div>
               </div>
-              <span class="chip" id="phasePill">準備OK</span>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+                <span class="chip" id="phasePill">準備OK</span>
+                <button type="button" class="alt-cand-btn hidden" id="altCandBtn">別候補 ↻</button>
+              </div>
             </div>
 
             <!-- SLEEPINESS AUTO-SUGGEST BANNER (ONLY SHOWN AT SLEEPINESS >= 4) -->
@@ -1035,6 +1265,10 @@
                   <div class="ring-phase-lbl" id="ringLabel">24分 ＋ 6分休憩</div>
                   <div class="ring-digits tabular" id="mainClock">24:00</div>
                   <div class="ring-sub" id="ringSub">本番スピード（9割ライン）</div>
+                  <div class="ring-bgm-row">
+                    <span class="eq-bars" id="r3EqBars"><span></span><span></span><span></span></span>
+                    <span id="r3RingBgmTxt">BGM待機：フェルトピアノ</span>
+                  </div>
                 </div>
               </div>
 
@@ -1060,6 +1294,34 @@
               </div>
 
               <button class="sub-btn hidden" id="examResetInlineBtn" style="width:100%;margin-bottom:10px;background:var(--cream);border-color:#fcd34d;color:#78350f;">模試前リセット（2〜3分の不安書き出し＋緊張再評価）</button>
+
+              <!-- BUILT-IN 8-TRACK STUDY BGM PANEL (v41 + v59 iOS WAV) -->
+              <div class="bgm-box" id="r3BgmBox">
+                <div class="bgm-head">
+                  <div class="bgm-title">
+                    🎧 集中BGM（オフライン8曲）
+                    <span class="chip warn hidden" id="r3ExamMuteBadge">模試＝無音ガード</span>
+                  </div>
+                  <button type="button" class="bgm-prev-btn" id="r3BgmPrevBtn">▶ 試聴する</button>
+                </div>
+                <div class="bgm-grid">
+                  <button type="button" class="bgm-pill" data-bgm="k02">星屑スパークル</button>
+                  <button type="button" class="bgm-pill on" data-bgm="bgm01">フェルトピアノ</button>
+                  <button type="button" class="bgm-pill" data-bgm="bgm09">弦楽カルテット</button>
+                  <button type="button" class="bgm-pill" data-bgm="bgm27">ガラスのハープ</button>
+                  <button type="button" class="bgm-pill" data-bgm="bgm38">暖炉＋チェロ</button>
+                  <button type="button" class="bgm-pill" data-bgm="bgm39">夜桜ピアノ</button>
+                  <button type="button" class="bgm-pill" data-bgm="bgm42">10Hz北欧パッド</button>
+                  <button type="button" class="bgm-pill" data-bgm="bgm43">6Hz記憶定着</button>
+                  <button type="button" class="bgm-pill" data-bgm="off">無音（本番）</button>
+                </div>
+                <div class="bgm-foot">
+                  <span>音量</span>
+                  <input class="bgm-slider" id="r3BgmVol" type="range" min="0" max="100" value="75" />
+                  <span class="tabular" id="r3BgmVolTxt" style="width:32px;text-align:right;">75%</span>
+                </div>
+                <div class="bgm-note" id="r3BgmNote">開始で自動再生／オフライン休憩に入ると自動で無音停止します</div>
+              </div>
 
               <div class="cta-grid">
                 <button class="btn-primary yellow" id="startBtn">▶ ブロック開始</button>
@@ -1090,6 +1352,10 @@
 
             <!-- RUNNING CONTROLS (PHASE 2) -->
             <div id="runningControls" class="hidden">
+              <div class="run-bgm-bar">
+                <span id="r3RunBgmLbl">🎧 BGM：フェルトピアノ</span>
+                <button type="button" class="mini-btn" id="r3RunBgmMuteBtn">消音</button>
+              </div>
               <div class="cta-grid">
                 <button class="btn-primary blue" id="lapBtn">ラップ記録 ＋</button>
                 <button class="btn-primary white" id="pauseBtn">一時停止</button>
@@ -1177,6 +1443,18 @@
 
             <button class="btn-primary mint" id="commitBtn" style="width:100%;">記録してオフライン休憩へ ▶</button>
           </div>
+        </section>
+
+        <!-- PATTERN 1: SUBJECT 1-TAP OVERRIDE BAR (r3) -->
+        <section class="card" id="subjPickerCard" style="padding:14px 16px;">
+          <div class="card-head" style="margin-bottom:9px;">
+            <div>
+              <div class="card-title">教科1タップ切替（気分で変えたいときだけ）</div>
+              <div class="card-sub">押した教科の最優先1件を自動セット → ▶で開始</div>
+            </div>
+            <button type="button" class="mini-btn" id="r3AutoResetBtn" style="background:var(--cream);">✨ おまかせ</button>
+          </div>
+          <div class="subj-picker-grid" id="r3SubjGrid"></div>
         </section>
 
         <!-- SELF-REFERENCED PROGRESS BAR -->
@@ -1294,8 +1572,8 @@
         <div>✓ 席を立って歩く・水を飲む</div>
         <div>✓ 目を閉じてぼーっとする</div>
       </div>
-      <div id="brkReentryBox" class="hidden" style="text-align:left;background:#1e293b;border:1.5px solid #38bdf8;border-radius:14px;padding:11px 13px;margin-bottom:12px;">
-        <div style="font-size:11px;font-weight:900;color:#38bdf8;margin-bottom:3px;">再開30秒前：次の1手を確認</div>
+      <div id="brkReentryBox" style="text-align:left;background:#1e293b;border:1.5px solid #fde047;border-radius:14px;padding:11px 13px;margin-bottom:12px;">
+        <div id="brkReentryKicker" style="font-size:11px;font-weight:900;color:#fde047;margin-bottom:3px;">✨ 休憩後の自動選出（BGM自動停止済）</div>
         <div id="brkReentryTask" style="font-size:13px;font-weight:900;color:#f8fafc;margin-bottom:2px;"></div>
         <div id="brkReentryHint" style="font-size:11.5px;font-weight:700;color:#cbd5e1;"></div>
       </div>
@@ -2767,6 +3045,812 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+
+    // ===== r3: ORIGINAL v41/v59 8-TRACK BGM ENGINE + AUTO-PICK & PATTERN-1 SUBJECT PICKER =====
+    const BGM_PRESET_KEY = 'kt_bgm_preset_v108';
+    const BGM_VOL_KEY = 'v41_bgm_vol';
+    const INTERLEAVE_KEY = 'kt_interleave_v108';
+
+    const R3_SUBJECTS = [
+      { key: '数学', guide: '交互混合推奨' },
+      { key: '物理', guide: '交互混合推奨' },
+      { key: '化学', guide: '交互混合推奨' },
+      { key: '国語', guide: '共テ9割ライン' },
+      { key: '英語', guide: '読解・音読' },
+      { key: '単語', guide: '1秒再テスト' }
+    ];
+
+    const R3_SLOT_PREF = {
+      morning:   { pref: ['再学習', '数学', '物理', '化学'], tag: '午前ピーク' },
+      noon:      { pref: ['単語', '英語', '化学', '国語'], tag: '昼ウォームアップ' },
+      afternoon: { pref: ['国語', '物理', '数学', '英語'], tag: '放課後実戦' },
+      night:     { pref: ['再学習', '化学', '英語', '単語'], tag: '睡眠前仕込み' },
+      walk:      { pref: ['単語', '英語', '再学習'], tag: '退館前1秒再テスト' }
+    };
+
+    const R3_BGM_LABELS = {
+      k02: '星屑スパークル',
+      bgm01: 'フェルトピアノ',
+      bgm09: '弦楽カルテット',
+      bgm27: 'ガラスのハープ',
+      bgm38: '暖炉＋チェロ',
+      bgm39: '夜桜ピアノ',
+      bgm42: '10Hz北欧パッド',
+      bgm43: '6Hz記憶定着',
+      off: '無音（本番）'
+    };
+
+    const V41_CHORDS = {
+      cmaj9:   [[48,55,59,62,64],[45,52,55,59,60],[41,48,52,55,57],[43,50,53,57,59]],
+      debussy: [[49,56,61,64,68],[47,54,59,63,66],[44,51,56,59,63],[42,49,54,57,61]],
+      heroic:  [[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62]],
+      miyako:  [[45,52,53,57,64],[40,47,48,52,59],[41,48,52,57,60],[45,52,53,57,64]],
+      nordic:  [[45,52,57,60,67],[41,48,53,57,64],[48,55,60,64,67],[43,50,55,59,62]],
+      calm60:  [[48,55,60,62,64],[43,50,55,59,62],[45,52,57,60,64],[41,48,53,57,60]],
+      sparkle: [[47,54,59,63,66],[49,56,61,65,68],[46,53,58,61,65],[51,58,63,66,70]]
+    };
+
+    const V41_TRACKS = {
+      k02:   { bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78, 73, 75, 73, 78, 73, 80, 73] },
+      bgm01: { bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
+      bgm09: { bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
+      bgm27: { bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
+      bgm38: { bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
+      bgm39: { bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
+      bgm42: { bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
+      bgm43: { bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' }
+    };
+
+    const r3State = {
+      circKey: autoCircadianKey(),
+      interleave: true,
+      lastDoneSubject: null,
+      overrideSubject: null,
+      altIdx: 0,
+      virtualTask: null,
+      autoReason: '✨ 自動選出：今の時間帯の最優先タスク',
+      bgmType: 'bgm01',
+      bgmVol: 0.75,
+      previewingBgm: false
+    };
+
+    try {
+      const svPreset = localStorage.getItem(BGM_PRESET_KEY);
+      if (svPreset && (svPreset === 'off' || V41_TRACKS[svPreset])) r3State.bgmType = svPreset;
+      const svVol = Number(localStorage.getItem(BGM_VOL_KEY));
+      if (!isNaN(svVol) && svVol >= 0 && svVol <= 100 && localStorage.getItem(BGM_VOL_KEY) !== null) r3State.bgmVol = svVol / 100;
+      const svIl = localStorage.getItem(INTERLEAVE_KEY);
+      if (svIl === '0') r3State.interleave = false;
+    } catch (e) {}
+
+    // Hybrid v59 OfflineAudioContext Seamless WAV Pre-Renderer + v41 Live WebAudio Fallback
+    const r3BgmEngine = (() => {
+      let wavCache = {};
+      let audioEl = null;
+      let liveCtx = null;
+      let liveReverbIR = null;
+      let liveMaster = null;
+      let liveNodes = [];
+      let liveTimers = [];
+      let activeKind = null;
+      let gen = 0;
+
+      function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+      function ensureAudioEl() {
+        if (audioEl) return audioEl;
+        const el = document.createElement('audio');
+        el.id = 'r3BgmAudioEl';
+        el.loop = true;
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.preload = 'auto';
+        document.body.appendChild(el);
+        audioEl = el;
+        return el;
+      }
+
+      function bufferToWavUrl(buf) {
+        const numCh = Math.min(2, buf.numberOfChannels);
+        const sr = buf.sampleRate;
+        const len = buf.length;
+        const dataBytes = len * numCh * 2;
+        const ab = new ArrayBuffer(44 + dataBytes);
+        const dv = new DataView(ab);
+        const wStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+        wStr(0, 'RIFF'); dv.setUint32(4, 36 + dataBytes, true); wStr(8, 'WAVE');
+        wStr(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+        dv.setUint16(22, numCh, true); dv.setUint32(24, sr, true);
+        dv.setUint32(28, sr * numCh * 2, true); dv.setUint16(32, numCh * 2, true);
+        dv.setUint16(34, 16, true); wStr(36, 'data'); dv.setUint32(40, dataBytes, true);
+        const ch0 = buf.getChannelData(0);
+        const ch1 = numCh > 1 ? buf.getChannelData(1) : ch0;
+        let off = 44;
+        for (let i = 0; i < len; i++) {
+          const s0 = Math.max(-1, Math.min(1, ch0[i]));
+          dv.setInt16(off, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true); off += 2;
+          if (numCh > 1) {
+            const s1 = Math.max(-1, Math.min(1, ch1[i]));
+            dv.setInt16(off, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true); off += 2;
+          }
+        }
+        return URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+      }
+
+      function renderTrackWav(kind) {
+        if (wavCache[kind]) return Promise.resolve(wavCache[kind]);
+        const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        const tr = V41_TRACKS[kind];
+        if (!OAC || !tr) return Promise.reject(new Error('OAC unavailable'));
+        const chords = V41_CHORDS[tr.prog] || V41_CHORDS.cmaj9;
+        const sr = 22050;
+        const beatSec = 60 / (tr.bpm || 64);
+        const barSec = beatSec * 4;
+        const totalBars = 8;
+        const loopSec = barSec * totalBars;
+        const tailSec = 1.2;
+        const ctx = new OAC(2, Math.ceil((loopSec + tailSec) * sr), sr);
+
+        const master = ctx.createGain();
+        master.gain.value = 0.85;
+        const warmLP = ctx.createBiquadFilter();
+        warmLP.type = 'lowpass';
+        warmLP.frequency.value = (tr.voice === 'crystal' || tr.voice === 'harp') ? 4200 : 2400;
+        warmLP.Q.value = 0.6;
+
+        const irLen = Math.floor(sr * 1.9);
+        const irBuf = ctx.createBuffer(2, irLen, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = irBuf.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < irLen; i++) {
+            const env = Math.pow(1 - i / irLen, 3.1);
+            lp += 0.09 * (((Math.random() * 2 - 1) * env) - lp);
+            d[i] = lp * 1.9;
+          }
+        }
+        const rev = ctx.createConvolver(); rev.buffer = irBuf;
+        const wet = ctx.createGain(); wet.gain.value = 0.34;
+        const dry = ctx.createGain(); dry.gain.value = 0.78;
+        warmLP.connect(dry); warmLP.connect(rev); rev.connect(wet);
+        dry.connect(master); wet.connect(master); master.connect(ctx.destination);
+
+        function playVoice(midi, startT, dur, amp, voiceType) {
+          const freq = midiHz(midi);
+          const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+          if (voiceType === 'felt' || voiceType === 'crystal' || voiceType === 'harp') {
+            o1.type = 'triangle'; o2.type = 'sine';
+            o1.frequency.setValueAtTime(freq, startT);
+            o2.frequency.setValueAtTime(freq * (voiceType === 'crystal' ? 2 : 1.002), startT);
+            const atk = voiceType === 'harp' ? 0.008 : 0.018;
+            g.gain.setValueAtTime(0.0001, startT);
+            g.gain.linearRampToValueAtTime(amp, startT + atk);
+            g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+          } else {
+            o1.type = 'sine'; o2.type = 'triangle';
+            o1.frequency.setValueAtTime(freq, startT);
+            o2.frequency.setValueAtTime(freq * 1.003, startT);
+            g.gain.setValueAtTime(0.0001, startT);
+            g.gain.linearRampToValueAtTime(amp, startT + Math.min(0.65, dur * 0.35));
+            g.gain.setValueAtTime(amp * 0.85, startT + dur * 0.72);
+            g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+          }
+          g2.gain.value = voiceType === 'crystal' ? 0.25 : 0.42;
+          o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(warmLP);
+          o1.start(startT); o2.start(startT);
+          o1.stop(startT + dur + 0.05); o2.stop(startT + dur + 0.05);
+        }
+
+        for (let bar = 0; bar < totalBars; bar++) {
+          const chord = chords[bar % chords.length];
+          const barT = bar * barSec;
+          if (tr.pad && tr.pad !== 'none') {
+            chord.slice(0, 3).forEach(m => playVoice(m, barT, barSec * 1.08, 0.055, 'pad'));
+          } else {
+            playVoice(chord[0], barT, barSec * 0.96, 0.085, tr.voice);
+          }
+          if (tr.pat === 'sparkle' && tr.osti) {
+            const eighth = beatSec / 2;
+            for (let s = 0; s < 8; s++) playVoice(tr.osti[s % tr.osti.length], barT + s * eighth, eighth * 1.9, 0.095, 'crystal');
+            playVoice(chord[2] + 12, barT + beatSec * 2, beatSec * 2.2, 0.07, 'felt');
+          } else if (tr.pat === 'arpSlow' || tr.pat === 'arpMid' || tr.pat === 'dream') {
+            const steps = tr.pat === 'arpMid' ? 8 : 4;
+            const sDur = barSec / steps;
+            for (let k = 0; k < steps; k++) playVoice(chord[k % chord.length] + (k >= chord.length ? 12 : 0), barT + k * sDur, sDur * 2.1, 0.105, tr.voice);
+          } else {
+            chord.forEach((m, idx) => playVoice(m + (idx >= 3 ? 12 : 0), barT + idx * 0.06, barSec * 1.05, 0.065, tr.voice));
+          }
+          if (tr.tex === 'crackle') {
+            for (let p = 0; p < 4; p++) {
+              const pt = barT + (p + 0.2 + Math.random() * 0.6) * beatSec;
+              const po = ctx.createOscillator(), pg = ctx.createGain();
+              po.type = 'triangle';
+              po.frequency.setValueAtTime(280 + Math.random() * 320, pt);
+              po.frequency.exponentialRampToValueAtTime(90, pt + 0.018);
+              pg.gain.setValueAtTime(0.038, pt);
+              pg.gain.exponentialRampToValueAtTime(0.0001, pt + 0.025);
+              po.connect(pg); pg.connect(warmLP);
+              po.start(pt); po.stop(pt + 0.03);
+            }
+          }
+        }
+
+        if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
+          const diff = tr.tex === 'alpha10' ? 10 : 6;
+          const merger = ctx.createChannelMerger(2);
+          const bL = ctx.createOscillator(), bR = ctx.createOscillator();
+          const gL = ctx.createGain(), gR = ctx.createGain();
+          gL.gain.value = 0.024; gR.gain.value = 0.024;
+          bL.type = 'sine'; bR.type = 'sine';
+          bL.frequency.value = 144; bR.frequency.value = 144 + diff;
+          bL.connect(gL); gL.connect(merger, 0, 0);
+          bR.connect(gR); gR.connect(merger, 0, 1);
+          merger.connect(master);
+          bL.start(0); bR.start(0); bL.stop(loopSec); bR.stop(loopSec);
+        }
+
+        return ctx.startRendering().then(rendered => {
+          const loopSamples = Math.floor(loopSec * sr);
+          const outBuf = ctx.createBuffer(2, loopSamples, sr);
+          const tailSamples = Math.min(rendered.length - loopSamples, Math.floor(tailSec * sr));
+          for (let c = 0; c < 2; c++) {
+            const src = rendered.getChannelData(c), dst = outBuf.getChannelData(c);
+            for (let i = 0; i < loopSamples; i++) dst[i] = src[i];
+            for (let j = 0; j < tailSamples; j++) dst[j] = Math.max(-1, Math.min(1, dst[j] + src[loopSamples + j]));
+          }
+          const url = bufferToWavUrl(outBuf);
+          wavCache[kind] = url;
+          return url;
+        });
+      }
+
+      function stopLive() {
+        liveTimers.forEach(t => { clearInterval(t); clearTimeout(t); });
+        liveTimers = [];
+        liveNodes.forEach(n => { try { if (n.stop) n.stop(); } catch (e) {} try { if (n.disconnect) n.disconnect(); } catch (e) {} });
+        liveNodes = [];
+        liveMaster = null;
+      }
+
+      function startLive(kind, vol, myGen) {
+        const tr = V41_TRACKS[kind];
+        if (!tr) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!liveCtx) liveCtx = new AC();
+        const launch = () => {
+          if (myGen !== gen) return;
+          const c = liveCtx;
+          const warmLP = c.createBiquadFilter(); warmLP.type = 'lowpass'; warmLP.frequency.value = kind === 'k02' ? 4400 : 3200;
+          const master = c.createGain(); master.gain.value = Math.max(0.0001, vol * 1.1);
+          liveMaster = master;
+          warmLP.connect(master); master.connect(c.destination);
+          liveNodes.push(warmLP, master);
+
+          const prog = V41_CHORDS[tr.prog] || V41_CHORDS.cmaj9;
+          const stepMs = Math.round((60000 / tr.bpm) / 2);
+          const beatSec = stepMs / 1000;
+          let step = 0;
+          const playN = (midi, dur, amp, now) => {
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = (tr.voice === 'felt' || tr.voice === 'crystal' || tr.voice === 'harp') ? 'triangle' : 'sine';
+            o.frequency.setValueAtTime(midiHz(midi), now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(amp * 0.22, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            o.connect(g); g.connect(warmLP);
+            o.start(now); o.stop(now + dur + 0.05);
+          };
+          const tick = () => {
+            if (myGen !== gen || activeKind !== kind) return;
+            const now = c.currentTime + 0.02;
+            const chord = prog[Math.floor(step / 8) % prog.length];
+            const beat = step % 8;
+            if (tr.pat === 'sparkle' && tr.osti) {
+              playN(tr.osti[step % tr.osti.length], beatSec * 1.8, 0.55, now);
+              if (beat === 0) playN(chord[0], beatSec * 5.5, 0.65, now);
+            } else if (beat % 2 === 0) {
+              playN(chord[(beat / 2) % chord.length], beatSec * 3.0, 0.55, now);
+            }
+            step++;
+          };
+          tick();
+          liveTimers.push(setInterval(tick, stepMs));
+        };
+        if (liveCtx.state !== 'running') liveCtx.resume().then(launch).catch(launch);
+        else launch();
+      }
+
+      function updateMediaSession(kind) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          const t = getTask();
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: t ? t.title : 'タスクタイマー',
+            artist: `集中BGM：${R3_BGM_LABELS[kind] || ''}`,
+            album: 'タスクタイマー v108'
+          });
+        } catch (e) {}
+      }
+
+      function stop() {
+        gen++;
+        activeKind = null;
+        stopLive();
+        if (audioEl) { try { audioEl.pause(); } catch (e) {} }
+        if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = null; } catch (e) {} }
+      }
+
+      function start(kind, vol) {
+        if (!kind || kind === 'off' || !V41_TRACKS[kind]) { stop(); return; }
+        stop();
+        const myGen = ++gen;
+        activeKind = kind;
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+        const el = ensureAudioEl();
+        el.volume = Math.max(0, Math.min(1, vol));
+        renderTrackWav(kind).then(url => {
+          if (myGen !== gen || activeKind !== kind) return;
+          if (el.src !== url) el.src = url;
+          const p = el.play();
+          if (p && typeof p.catch === 'function') {
+            p.then(() => updateMediaSession(kind)).catch(() => startLive(kind, vol, myGen));
+          } else {
+            updateMediaSession(kind);
+          }
+        }).catch(() => {
+          if (myGen === gen && activeKind === kind) startLive(kind, vol, myGen);
+        });
+      }
+
+      function setVolume(vol) {
+        if (audioEl) audioEl.volume = Math.max(0, Math.min(1, vol));
+        if (liveMaster && liveCtx) {
+          try { liveMaster.gain.setTargetAtTime(Math.max(0.0001, vol * 1.1), liveCtx.currentTime, 0.03); } catch (e) {}
+        }
+      }
+
+      return { start, stop, setVolume, get playing() { return !!activeKind; } };
+    })();
+
+    function r3SavePrefs() {
+      try {
+        localStorage.setItem(BGM_PRESET_KEY, r3State.bgmType);
+        localStorage.setItem(BGM_VOL_KEY, String(Math.round(r3State.bgmVol * 100)));
+        localStorage.setItem(INTERLEAVE_KEY, r3State.interleave ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function r3SyncBgmUI() {
+      document.querySelectorAll('.bgm-pill').forEach(b => {
+        const sel = b.dataset.bgm === r3State.bgmType;
+        b.classList.toggle('on', sel && r3State.bgmType !== 'off');
+        b.classList.toggle('off-on', sel && r3State.bgmType === 'off');
+      });
+      const volPct = Math.round(r3State.bgmVol * 100);
+      const sl = document.getElementById('r3BgmVol');
+      if (sl) sl.value = volPct;
+      const vt = document.getElementById('r3BgmVolTxt');
+      if (vt) vt.textContent = `${volPct}%`;
+
+      const examBadge = document.getElementById('r3ExamMuteBadge');
+      if (examBadge) examBadge.classList.toggle('hidden', state.blockMode !== 'exam');
+
+      const live = r3BgmEngine.playing;
+      const eq = document.getElementById('r3EqBars');
+      if (eq) eq.classList.toggle('playing', live);
+      const rTxt = document.getElementById('r3RingBgmTxt');
+      if (rTxt) {
+        rTxt.textContent = live
+          ? `再生中：${R3_BGM_LABELS[r3State.bgmType]}`
+          : (r3State.bgmType === 'off' ? '無音（本番環境）' : `BGM待機：${R3_BGM_LABELS[r3State.bgmType]}`);
+      }
+      const pBtn = document.getElementById('r3BgmPrevBtn');
+      if (pBtn) {
+        pBtn.textContent = r3State.previewingBgm ? '■ 試聴を止める' : '▶ 試聴する';
+        pBtn.classList.toggle('playing', r3State.previewingBgm);
+      }
+      const runLbl = document.getElementById('r3RunBgmLbl');
+      const runBtn = document.getElementById('r3RunBgmMuteBtn');
+      if (runLbl && runBtn) {
+        runLbl.textContent = live ? `🎧 再生中：${R3_BGM_LABELS[r3State.bgmType]}` : `🔇 BGM：${R3_BGM_LABELS[r3State.bgmType]}（停止中）`;
+        runBtn.textContent = live ? '消音' : 'BGM ON';
+      }
+      const note = document.getElementById('r3BgmNote');
+      if (note) {
+        note.textContent = state.blockMode === 'exam'
+          ? '模試モードのため本番同様の無音を自動選択中（手動ONも可）'
+          : '開始で自動再生／オフライン休憩に入ると自動で無音停止します';
+      }
+    }
+
+    function r3InferSrSubject(q) {
+      const txt = `${q.title || ''} ${q.due || ''}`;
+      if (/数/.test(txt)) return '数学';
+      if (/物/.test(txt)) return '物理';
+      if (/化/.test(txt)) return '化学';
+      if (/古文|漢文|国語|現代文/.test(txt)) return '国語';
+      if (/単語|1秒/.test(txt)) return '単語';
+      if (/英/.test(txt)) return '英語';
+      return '数学';
+    }
+
+    function r3DueSrItems() {
+      const today = todayISO();
+      return SR_QUEUE.filter(q => q.count < 3 && (q.nextDueDate || today) <= today && q.lastReviewedDate !== today);
+    }
+
+    function r3SrToVirtualTask(q) {
+      const subj = r3InferSrSubject(q);
+      const meta = subjectMeta(subj);
+      return {
+        id: 'vsr_' + q.id,
+        srId: q.id,
+        slot: '再学習キュー',
+        subject: subj,
+        color: meta.color,
+        guide: '連続再学習（白紙即答）',
+        title: `【再学習】${q.title}`,
+        materialName: q.title,
+        range: '',
+        purposeTag: '【再学習】',
+        order: 0,
+        dbMin: 15,
+        factor: 1.0,
+        laps: [15],
+        ifThen: '白紙から10秒で方針が出なければ解説を確認し0/3リセット',
+        done: false,
+        isVirtual: true
+      };
+    }
+
+    function r3FreeVirtualTask(subjKey) {
+      const meta = subjectMeta(subjKey);
+      const isWord = subjKey === '単語';
+      return {
+        id: 'vfree_' + subjKey,
+        slot: 'フリー枠',
+        subject: subjKey,
+        color: meta.color,
+        guide: isWord ? '1秒再テスト' : meta.guide,
+        title: isWord ? '英古単語 1秒再テスト（15分）' : `${subjKey} 24分フリー演習`,
+        materialName: isWord ? '英古単語 1秒再テスト' : `${subjKey} フリー演習`,
+        range: '',
+        purposeTag: '【フリー演習】',
+        order: 99,
+        dbMin: isWord ? 15 : 24,
+        factor: 1.0,
+        laps: isWord ? [15] : [12, 12],
+        ifThen: isWord ? '1秒で出なければ即裏返して次へ' : 'もし3分手が止まったら△を付けて次へ進む',
+        done: false,
+        isVirtual: true
+      };
+    }
+
+    function r3GetCandidatesForSubject(subjKey) {
+      const pending = TASKS.filter(t => !t.done && normalizeSubjectKey(t.subject) === subjKey);
+      const dueSr = r3DueSrItems().filter(q => r3InferSrSubject(q) === subjKey).map(r3SrToVirtualTask);
+      const all = pending.concat(dueSr);
+      return all.length ? all : [r3FreeVirtualTask(subjKey)];
+    }
+
+    function r3PickRecommendedTask() {
+      const slotInfo = R3_SLOT_PREF[r3State.circKey] || R3_SLOT_PREF.morning;
+      const avoidSubj = r3State.interleave ? r3State.lastDoneSubject : null;
+      const pool = [];
+      const pushUnique = (task, reason) => {
+        if (!pool.some(x => x.task.id === task.id)) pool.push({ task, reason });
+      };
+
+      slotInfo.pref.forEach(p => {
+        if (p === '再学習') {
+          r3DueSrItems().forEach(q => {
+            pushUnique(r3SrToVirtualTask(q), `✨ 自動選出：${slotInfo.tag} × 期限到来の再学習`);
+          });
+        } else {
+          const cands = r3GetCandidatesForSubject(p);
+          cands.forEach(c => {
+            if (!c.isVirtual || p === '単語') {
+              pushUnique(c, `✨ 自動選出：${slotInfo.tag}の推奨教科（${p}）`);
+            }
+          });
+        }
+      });
+
+      TASKS.filter(t => !t.done).forEach(t => pushUnique(t, '✨ 自動選出：未完了タスクの先頭'));
+      r3DueSrItems().forEach(q => pushUnique(r3SrToVirtualTask(q), '✨ 自動選出：期限到来の再学習'));
+
+      if (!pool.length) {
+        return { task: r3FreeVirtualTask('単語'), reason: '🎉 今日の予定は全完了：仕上げの1秒再テストを自動セット' };
+      }
+      if (avoidSubj) {
+        const diff = pool.find(x => normalizeSubjectKey(x.task.subject) !== avoidSubj);
+        if (diff) {
+          return { task: diff.task, reason: `✨ 自動選出：直前が${avoidSubj} → 交互切替で${normalizeSubjectKey(diff.task.subject)}をセット` };
+        }
+      }
+      return pool[0];
+    }
+
+    function r3ApplyAutoPick(silent) {
+      r3State.overrideSubject = null;
+      r3State.altIdx = 0;
+      const rec = r3PickRecommendedTask();
+      if (rec.task.isVirtual) {
+        r3State.virtualTask = rec.task;
+      } else {
+        r3State.virtualTask = null;
+        state.taskId = rec.task.id;
+      }
+      r3State.autoReason = rec.reason;
+      r3RenderPickerUI();
+      updateRingPreview();
+      renderTasks();
+      if (!silent) toast('今の時間帯の最優先1件を自動セットしました');
+    }
+
+    function r3SelectSubjectPattern1(subjKey) {
+      if (state.phase === 2) {
+        toast('計測中です。終了してから教科を切り替えてください');
+        return;
+      }
+      if (r3State.overrideSubject === subjKey) {
+        r3State.altIdx += 1;
+      } else {
+        r3State.overrideSubject = subjKey;
+        r3State.altIdx = 0;
+      }
+      const cands = r3GetCandidatesForSubject(subjKey);
+      const pick = cands[r3State.altIdx % cands.length];
+      if (pick.isVirtual) {
+        r3State.virtualTask = pick;
+      } else {
+        r3State.virtualTask = null;
+        state.taskId = pick.id;
+      }
+      r3State.autoReason = `🎯 教科1タップ指定：${subjKey}の最優先候補（▶で開始）`;
+      r3RenderPickerUI();
+      updateRingPreview();
+      renderTasks();
+      if (window.innerWidth <= 840) switchMobileTab('timer');
+      toast(`${subjKey}をセット：▶で開始できます`);
+    }
+
+    function r3RenderPickerUI() {
+      const reasonEl = document.getElementById('autoReasonTxt');
+      if (reasonEl) reasonEl.textContent = r3State.autoReason;
+      const ilBtn = document.getElementById('interleaveToggleBtn');
+      if (ilBtn) {
+        ilBtn.classList.toggle('on', r3State.interleave);
+        ilBtn.textContent = r3State.interleave ? '交互切替 ON' : '交互切替 OFF';
+      }
+      const altBtn = document.getElementById('altCandBtn');
+      if (altBtn) {
+        if (r3State.overrideSubject && state.phase === 1) {
+          const cands = r3GetCandidatesForSubject(r3State.overrideSubject);
+          if (cands.length > 1) {
+            altBtn.classList.remove('hidden');
+            altBtn.textContent = `別候補 (${(r3State.altIdx % cands.length) + 1}/${cands.length}) ↻`;
+          } else {
+            altBtn.classList.add('hidden');
+          }
+        } else {
+          altBtn.classList.add('hidden');
+        }
+      }
+
+      const grid = document.getElementById('r3SubjGrid');
+      if (!grid) return;
+      const curSubj = normalizeSubjectKey(getTask().subject);
+      const dueSr = r3DueSrItems();
+      grid.innerHTML = R3_SUBJECTS.map(s => {
+        const pending = TASKS.filter(t => !t.done && normalizeSubjectKey(t.subject) === s.key);
+        const sr = dueSr.filter(q => r3InferSrSubject(q) === s.key);
+        let bdg = 'フリー', bCls = 'free', mini = s.key === '単語' ? '1秒再テスト(15分)' : '24分フリー演習';
+        if (pending.length > 0) {
+          bdg = `${pending.length}件`; bCls = ''; mini = pending[0].title;
+        } else if (sr.length > 0) {
+          bdg = sr[0].urgent ? '! 復習' : '復習'; bCls = sr[0].urgent ? 'urgent' : 'review'; mini = sr[0].title;
+        }
+        return `
+          <button type="button" class="subj-pick-btn ${curSubj === s.key ? 'active' : ''}" data-r3subj="${s.key}">
+            <div class="subj-pick-top">
+              <span>${s.key}</span>
+              <span class="subj-pick-bdg ${bCls}">${bdg}</span>
+            </div>
+            <div class="subj-pick-mini">${mini}</div>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.subj-pick-btn').forEach(b => {
+        b.addEventListener('click', () => r3SelectSubjectPattern1(b.dataset.r3subj));
+      });
+    }
+
+    // Override getTask cleanly so virtual SR / free tasks work across timer, laps, reflection & GAS logs
+    const _origGetTask = getTask;
+    getTask = function() {
+      if (r3State.virtualTask) return r3State.virtualTask;
+      return _origGetTask();
+    };
+
+    // Hook setCircadian to track current slot & re-pick when idle
+    const _origSetCircadian = setCircadian;
+    setCircadian = function(key) {
+      r3State.circKey = key;
+      _origSetCircadian(key);
+      if (state.phase === 1 && !r3State.overrideSubject) r3ApplyAutoPick(true);
+    };
+
+    // Hook startSession to auto-start Study BGM
+    const _origStartSession = startSession;
+    startSession = function(minutes, breakMin, lbl) {
+      r3State.previewingBgm = false;
+      _origStartSession(minutes, breakMin, lbl);
+      if (r3State.bgmType !== 'off') {
+        r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+      } else {
+        r3BgmEngine.stop();
+      }
+      r3SyncBgmUI();
+    };
+
+    // Hook openReview to auto-stop BGM before reflection & offline break
+    const _origOpenReview = openReview;
+    openReview = function() {
+      r3BgmEngine.stop();
+      r3SyncBgmUI();
+      _origOpenReview();
+    };
+
+    // Hook applySheetPayload so fresh GAS tasks re-run auto-pick when idle
+    const _origApplySheetPayload = applySheetPayload;
+    applySheetPayload = function(data) {
+      _origApplySheetPayload(data);
+      if (state.phase === 1 && !r3State.overrideSubject) r3ApplyAutoPick(true);
+      else r3RenderPickerUI();
+    };
+
+    // Hook task card clicks to clear virtualTask
+    document.getElementById('taskListEl').addEventListener('click', (e) => {
+      if (e.target.closest('.task-card')) {
+        r3State.virtualTask = null;
+        r3State.overrideSubject = null;
+        r3State.autoReason = '📌 タスク一覧から直接選択';
+        setTimeout(r3RenderPickerUI, 0);
+      }
+    }, true);
+
+    // Pause / Interrupt BGM sync
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        if (!state.running || state.inInterrupt) r3BgmEngine.stop();
+        else if (r3State.bgmType !== 'off') r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+        r3SyncBgmUI();
+      }, 0);
+    });
+    document.getElementById('interruptBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        if (state.inInterrupt || !state.running) r3BgmEngine.stop();
+        else if (r3State.bgmType !== 'off') r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+        r3SyncBgmUI();
+      }, 0);
+    });
+
+    // Exam mode automatic silent guard
+    document.querySelectorAll('.block-opt').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.mode === 'exam' && r3State.bgmType !== 'off') {
+        r3State.bgmType = 'off';
+        r3State.previewingBgm = false;
+        r3BgmEngine.stop();
+        r3SavePrefs();
+        toast('模試モード：本番環境に合わせて無音へ切替しました');
+      }
+      r3SyncBgmUI();
+    }));
+
+    // Commit -> record lastDoneSubject, auto-pick next task, show it inside Break Overlay
+    document.getElementById('commitBtn').addEventListener('click', () => {
+      const doneTask = getTask();
+      r3State.lastDoneSubject = normalizeSubjectKey(doneTask.subject);
+      r3State.overrideSubject = null;
+      r3State.altIdx = 0;
+      r3State.virtualTask = null;
+      r3BgmEngine.stop();
+
+      setTimeout(() => {
+        const nextRec = r3PickRecommendedTask();
+        if (nextRec.task.isVirtual) {
+          r3State.virtualTask = nextRec.task;
+        } else {
+          r3State.virtualTask = null;
+          state.taskId = nextRec.task.id;
+        }
+        r3State.autoReason = nextRec.reason;
+        document.getElementById('brkReentryKicker').textContent = `${nextRec.reason}（BGM自動停止済）`;
+        document.getElementById('brkReentryTask').textContent = `[${nextRec.task.subject}] ${nextRec.task.title}`;
+        document.getElementById('brkReentryHint').textContent = `目安 ${nextRec.task.dbMin}分 · ルール：${nextRec.task.ifThen}`;
+        document.getElementById('brkReentryBox').classList.remove('hidden');
+        r3RenderPickerUI();
+        r3SyncBgmUI();
+      }, 0);
+    });
+
+    document.getElementById('brkEndBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        r3RenderPickerUI();
+        updateRingPreview();
+        renderTasks();
+        r3SyncBgmUI();
+      }, 0);
+    });
+
+    // r3 UI Events
+    document.getElementById('interleaveToggleBtn').addEventListener('click', () => {
+      r3State.interleave = !r3State.interleave;
+      r3SavePrefs();
+      if (state.phase === 1 && !r3State.overrideSubject) r3ApplyAutoPick(true);
+      else r3RenderPickerUI();
+      toast(r3State.interleave ? '自動交互切替 ON（直前と別教科を優先）' : '自動交互切替 OFF');
+    });
+
+    document.getElementById('altCandBtn').addEventListener('click', () => {
+      if (!r3State.overrideSubject) return;
+      r3SelectSubjectPattern1(r3State.overrideSubject);
+    });
+
+    document.getElementById('r3AutoResetBtn').addEventListener('click', () => {
+      if (state.phase === 2) return;
+      r3ApplyAutoPick(false);
+    });
+
+    document.querySelectorAll('.bgm-pill').forEach(b => b.addEventListener('click', () => {
+      r3State.bgmType = b.dataset.bgm;
+      r3SavePrefs();
+      if (r3State.previewingBgm || (state.phase === 2 && state.running && !state.inInterrupt)) {
+        if (r3State.bgmType === 'off') {
+          r3State.previewingBgm = false;
+          r3BgmEngine.stop();
+        } else {
+          r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+        }
+      }
+      r3SyncBgmUI();
+      toast(`BGM：${R3_BGM_LABELS[r3State.bgmType]}`);
+    }));
+
+    document.getElementById('r3BgmVol').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      r3State.bgmVol = v / 100;
+      document.getElementById('r3BgmVolTxt').textContent = `${v}%`;
+      r3BgmEngine.setVolume(r3State.bgmVol);
+      r3SavePrefs();
+    });
+
+    document.getElementById('r3BgmPrevBtn').addEventListener('click', () => {
+      if (r3State.previewingBgm) {
+        r3State.previewingBgm = false;
+        r3BgmEngine.stop();
+      } else {
+        if (r3State.bgmType === 'off') r3State.bgmType = 'bgm01';
+        r3State.previewingBgm = true;
+        r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+      }
+      r3SavePrefs();
+      r3SyncBgmUI();
+    });
+
+    document.getElementById('r3RunBgmMuteBtn').addEventListener('click', () => {
+      if (r3BgmEngine.playing) {
+        r3BgmEngine.stop();
+      } else {
+        if (r3State.bgmType === 'off') r3State.bgmType = 'bgm01';
+        r3BgmEngine.start(r3State.bgmType, r3State.bgmVol);
+      }
+      r3SyncBgmUI();
+    });
+
     // Init
     updateDDay();
     loadAllLocal();
@@ -2778,6 +3862,8 @@
     renderSRQueue();
     renderLogs();
     updateSyncUI();
+    r3ApplyAutoPick(true);
+    r3SyncBgmUI();
     switchMobileTab('timer');
     if (gasApiUrl) {
       loadTasksFromGAS(false);
