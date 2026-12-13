@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-v108-r11';
+const CACHE_NAME = 'task-timer-v108-r14';
 const ASSETS = [
   './',
   './index.html',
@@ -27,12 +27,18 @@ self.addEventListener('fetch', (e) => {
   }
   const isNav = e.request.mode === 'navigate' || url.endsWith('/') || url.indexOf('index.html') !== -1;
   if (isNav) {
+    // Stale-While-Revalidate: serve cached app in 0ms, update in background
     e.respondWith(
-      fetch(e.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-        return res;
-      }).catch(() => caches.match(e.request))
+      caches.match('./index.html').then((cached) => {
+        const netFetch = fetch(e.request).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
+          }
+          return res;
+        }).catch(() => cached);
+        return cached || netFetch;
+      })
     );
     return;
   }
