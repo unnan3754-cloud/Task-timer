@@ -1581,7 +1581,7 @@
       </div>
       <div>
         <div class="brand-title">Task Timer</div>
-        <div class="brand-sub" id="gasSyncSub" style="cursor:pointer;">v108 r16・ローカル保存</div>
+        <div class="brand-sub" id="gasSyncSub" style="cursor:pointer;">v108 r17・ローカル保存</div>
       </div>
     </div>
 
@@ -1794,7 +1794,7 @@
           <div class="section-head">
             <div class="section-title">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              <span>スタジオBGM（3タップ軽量ホール残響）</span>
+              <span>集中BGM（オフライン8曲）</span>
             </div>
             <button class="toggle-chip" id="btnBgmPlayToggle" type="button">再生 / 試聴</button>
           </div>
@@ -2193,81 +2193,68 @@
   let napInterval = null;
   let breakInterval = null;
 
-  // Full Studio 8-Track BGM Synthesizer + Lightweight 3-Tap Stereo Hall Reverb (0ms instant switch)
-  const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // Exact Original v41 Zero-Hiss Realistic 8-Track Study BGM Engine (Restored from v64)
+  const v41MidiToHz = m => 440 * Math.pow(2, (m - 69) / 12);
+  let v41ReverbIR = null;
+
+  function v41GetReverbIR(audioCtx, sec) {
+    if (v41ReverbIR && v41ReverbIR.sampleRate === audioCtx.sampleRate) return v41ReverbIR;
+    const sr = audioCtx.sampleRate;
+    const len = Math.floor(sr * (sec || 2.6));
+    const buf = audioCtx.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      let lp1 = 0, lp2 = 0;
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        const env = Math.pow(1 - t, 3.0);
+        const raw = (Math.random() * 2 - 1) * env;
+        lp1 += 0.08 * (raw - lp1);
+        lp2 += 0.058 * (lp1 - lp2);
+        d[i] = lp2 * 2.3;
+      }
+    }
+    v41ReverbIR = buf;
+    return buf;
+  }
 
   const AudioEngine = {
     ctx: null,
-    master: null,
-    trackBus: null,
-    warmLP: null,
-    activeTimer: null,
-    activeNodes: [],
+    bgmMasterGain: null,
+    bgmActive: null,
+    bgmTimers: [],
+    bgmNodes: [],
     noiseNode: null,
     mode: null,
-    playGen: 0,
+    launchGen: 0,
 
-    init() {
+    ensureCtx() {
       if (!this.ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return false;
         this.ctx = new AC();
-        this.master = this.ctx.createGain();
-        this.master.gain.value = state.bgmVol * 0.62;
-
-        // Dry path
-        const dry = this.ctx.createGain();
-        dry.gain.value = 0.78;
-        this.master.connect(dry);
-        dry.connect(this.ctx.destination);
-
-        // Lightweight 3-tap stereo hall reverb (zero ConvolverNode freeze)
-        const dL = this.ctx.createDelay(0.4); dL.delayTime.value = 0.089;
-        const dR = this.ctx.createDelay(0.4); dR.delayTime.value = 0.143;
-        const dM = this.ctx.createDelay(0.4); dM.delayTime.value = 0.217;
-        const fbL = this.ctx.createGain(); fbL.gain.value = 0.28;
-        const fbR = this.ctx.createGain(); fbR.gain.value = 0.26;
-        const fbM = this.ctx.createGain(); fbM.gain.value = 0.20;
-        const dampL = this.ctx.createBiquadFilter(); dampL.type = 'lowpass'; dampL.frequency.value = 2600;
-        const dampR = this.ctx.createBiquadFilter(); dampR.type = 'lowpass'; dampR.frequency.value = 2200;
-        const merger = this.ctx.createChannelMerger(2);
-        const wet = this.ctx.createGain(); wet.gain.value = 0.36;
-
-        this.master.connect(dL); this.master.connect(dR); this.master.connect(dM);
-        dL.connect(dampL); dampL.connect(fbL); fbL.connect(dR);
-        dR.connect(dampR); dampR.connect(fbR); fbR.connect(dL);
-        dM.connect(fbM); fbM.connect(dM);
-        dampL.connect(merger, 0, 0);
-        dampR.connect(merger, 0, 1);
-        dM.connect(merger, 0, 0);
-        dM.connect(merger, 0, 1);
-        merger.connect(wet);
-        wet.connect(this.ctx.destination);
       }
-      if (this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
       return true;
     },
 
     stop() {
-      this.playGen++;
-      if (this.activeTimer) { clearInterval(this.activeTimer); this.activeTimer = null; }
-      this.activeNodes.forEach(n => {
-        try { n.stop(); } catch (e) {}
-        try { n.disconnect(); } catch (e) {}
+      this.launchGen++;
+      this.bgmActive = null;
+      this.bgmMasterGain = null;
+      this.bgmTimers.forEach(t => { clearInterval(t); clearTimeout(t); });
+      this.bgmTimers = [];
+      this.bgmNodes.forEach(n => {
+        try { if (n.stop) n.stop(); } catch (e) {}
+        try { if (n.disconnect) n.disconnect(); } catch (e) {}
       });
-      this.activeNodes = [];
+      this.bgmNodes = [];
       if (this.noiseNode) {
         try { this.noiseNode.stop(); } catch (e) {}
         try { this.noiseNode.disconnect(); } catch (e) {}
         this.noiseNode = null;
-      }
-      if (this.trackBus) {
-        try { this.trackBus.disconnect(); } catch (e) {}
-        this.trackBus = null;
-      }
-      if (this.warmLP) {
-        try { this.warmLP.disconnect(); } catch (e) {}
-        this.warmLP = null;
       }
       this.mode = null;
       state.bgmPlaying = false;
@@ -2275,157 +2262,268 @@
     },
 
     playBgm(trackId) {
-      this.stop();
       const tr = BGM_TRACKS.find(t => t.id === trackId);
       if (!tr || !tr.bpm) {
+        this.stop();
         showToast('無音（本番）モードに設定しました');
         return;
       }
-      if (!this.init()) return;
-      const myGen = this.playGen;
-      this.mode = 'bgm';
-      state.bgmPlaying = true;
+      this.stop();
+      if (!this.ensureCtx()) return;
+      const myGen = ++this.launchGen;
+      const c = this.ctx;
+      const isK02 = trackId === 'sparkle';
 
-      const ctx = this.ctx;
-      const bus = ctx.createGain();
-      bus.gain.value = 1.0;
-      const warmLP = ctx.createBiquadFilter();
-      warmLP.type = 'lowpass';
-      warmLP.frequency.value = (tr.voice === 'crystal' || tr.voice === 'harp') ? 4400 : 2600;
-      warmLP.Q.value = 0.65;
-      warmLP.connect(bus);
-      bus.connect(this.master);
-      this.trackBus = bus;
-      this.warmLP = warmLP;
+      const launch = () => {
+        if (myGen !== this.launchGen) return;
+        this.bgmActive = trackId;
+        this.mode = 'bgm';
+        state.bgmPlaying = true;
+        updateAudioUI();
 
-      // Continuous binaural layer for alpha10 / theta6 tracks
-      if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
-        const diff = tr.tex === 'alpha10' ? 10 : 6;
-        const merger = ctx.createChannelMerger(2);
-        const bL = ctx.createOscillator(), bR = ctx.createOscillator();
-        const gL = ctx.createGain(), gR = ctx.createGain();
-        gL.gain.value = 0.032; gR.gain.value = 0.032;
-        bL.type = 'sine'; bR.type = 'sine';
-        bL.frequency.value = 144; bR.frequency.value = 144 + diff;
-        bL.connect(gL); gL.connect(merger, 0, 0);
-        bR.connect(gR); gR.connect(merger, 0, 1);
-        merger.connect(bus);
-        bL.start(); bR.start();
-        this.activeNodes.push(bL, bR);
+        const warmLP = c.createBiquadFilter();
+        warmLP.type = 'lowpass';
+        warmLP.frequency.value = isK02 ? 4600 : 3600;
+        warmLP.Q.value = 0.5;
+
+        const dryGain = c.createGain();
+        dryGain.gain.value = isK02 ? 0.68 : 0.74;
+        const wetGain = c.createGain();
+        wetGain.gain.value = isK02 ? 0.54 : 0.42;
+
+        const conv = c.createConvolver();
+        conv.buffer = v41GetReverbIR(c, 2.6);
+
+        const comp = c.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.knee.value = 22;
+        comp.ratio.value = 3.2;
+
+        const master = c.createGain();
+        master.gain.value = state.bgmVol * 1.45;
+        this.bgmMasterGain = master;
+
+        warmLP.connect(dryGain);
+        warmLP.connect(conv);
+        conv.connect(wetGain);
+        dryGain.connect(comp);
+        wetGain.connect(comp);
+        comp.connect(master);
+        master.connect(c.destination);
+        this.bgmNodes.push(warmLP, dryGain, wetGain, conv, comp, master);
+
+        const connectOut = (out, midi) => {
+          if (typeof midi === 'number' && c.createStereoPanner) {
+            const pan = c.createStereoPanner();
+            pan.pan.value = Math.max(-0.52, Math.min(0.52, (midi - 60) / 34));
+            out.connect(pan);
+            pan.connect(warmLP);
+          } else {
+            out.connect(warmLP);
+          }
+        };
+
+        const playVoiceNote = (voice, midi, dur, vel, startTime) => {
+          if (!this.ctx || this.bgmActive !== trackId) return;
+          const now = startTime || c.currentTime;
+          const hz = v41MidiToHz(midi);
+          const out = c.createGain();
+          const flt = c.createBiquadFilter();
+          flt.type = 'lowpass';
+          flt.connect(out);
+          connectOut(out, (voice === 'felt' || voice === 'crystal' || voice === 'harp') ? midi : null);
+          const g = Math.max(0.01, vel);
+
+          if (voice === 'felt' || voice === 'crystal') {
+            const o1 = c.createOscillator(), o2 = c.createOscillator(), o3 = c.createOscillator();
+            const g2 = c.createGain(), g3 = c.createGain();
+            o1.type = 'triangle'; o1.frequency.setValueAtTime(hz, now);
+            o2.type = 'sine'; o2.frequency.setValueAtTime(hz * 2, now); o2.detune.value = 1.6;
+            o3.type = 'sine'; o3.frequency.setValueAtTime(hz * 3, now); o3.detune.value = -1.4;
+            g2.gain.value = voice === 'felt' ? 0.22 : 0.36;
+            g3.gain.value = voice === 'felt' ? 0.06 : 0.18;
+
+            flt.frequency.setValueAtTime(voice === 'felt' ? 1400 : 3800, now);
+            flt.frequency.exponentialRampToValueAtTime(voice === 'felt' ? 420 : 950, now + Math.min(dur, 2.0));
+
+            out.gain.setValueAtTime(0.0001, now);
+            out.gain.linearRampToValueAtTime(g * 0.28, now + (voice === 'felt' ? 0.018 : 0.011));
+            out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.75);
+
+            o1.connect(flt); o2.connect(g2); g2.connect(flt); o3.connect(g3); g3.connect(flt);
+            [o1, o2, o3].forEach(o => { o.start(now); o.stop(now + dur + 0.8); });
+          } else if (voice === 'harp') {
+            const h1 = c.createOscillator(), h2 = c.createOscillator(), hg2 = c.createGain();
+            h1.type = 'triangle'; h1.frequency.setValueAtTime(hz, now);
+            h2.type = 'sine'; h2.frequency.setValueAtTime(hz * 2, now);
+            hg2.gain.value = 0.3;
+            flt.frequency.setValueAtTime(1950, now);
+            flt.frequency.exponentialRampToValueAtTime(480, now + Math.min(dur, 1.1));
+            out.gain.setValueAtTime(0.0001, now);
+            out.gain.linearRampToValueAtTime(g * 0.24, now + 0.008);
+            out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.45);
+            h1.connect(flt); h2.connect(hg2); hg2.connect(flt);
+            h1.start(now); h2.start(now);
+            h1.stop(now + dur + 0.5); h2.stop(now + dur + 0.5);
+          } else {
+            const s1 = c.createOscillator(), s2 = c.createOscillator(), sg2 = c.createGain();
+            s1.type = 'triangle';
+            s2.type = (voice === 'strings' || voice === 'cello') ? 'sawtooth' : 'triangle';
+            s1.frequency.setValueAtTime(hz, now);
+            s2.frequency.setValueAtTime(hz, now);
+            s2.detune.value = 7;
+            sg2.gain.value = (voice === 'strings' || voice === 'cello') ? 0.22 : 0.5;
+            const cutoff = voice === 'cello' ? 680 : 950;
+            flt.frequency.setValueAtTime(cutoff * 0.65, now);
+            flt.frequency.linearRampToValueAtTime(cutoff, now + Math.min(1.4, dur * 0.5));
+            flt.frequency.linearRampToValueAtTime(cutoff * 0.6, now + dur + 0.8);
+            out.gain.setValueAtTime(0.0001, now);
+            out.gain.linearRampToValueAtTime(g * 0.16, now + Math.min(1.1, dur * 0.4));
+            out.gain.setValueAtTime(g * 0.15, now + Math.max(0.2, dur - 0.3));
+            out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 1.2);
+            s1.connect(flt); s2.connect(sg2); sg2.connect(flt);
+            s1.start(now); s2.start(now);
+            s1.stop(now + dur + 1.3); s2.stop(now + dur + 1.3);
+          }
+        };
+
+        const playWoodPop = now => {
+          if (!this.ctx || this.bgmActive !== trackId) return;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(280 + Math.random() * 340, now);
+          o.frequency.exponentialRampToValueAtTime(90, now + 0.018);
+          g.gain.setValueAtTime(0.045, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+          o.connect(g); g.connect(warmLP);
+          o.start(now); o.stop(now + 0.03);
+        };
+
+        if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
+          const diff = tr.tex === 'alpha10' ? 10 : 6;
+          const carrier = 144;
+          const merger = c.createChannelMerger(2);
+          const oL = c.createOscillator(), oR = c.createOscillator();
+          const gL = c.createGain(), gR = c.createGain();
+          oL.type = 'sine'; oR.type = 'sine';
+          oL.frequency.value = carrier;
+          oR.frequency.value = carrier + diff;
+          gL.gain.value = 0.032; gR.gain.value = 0.032;
+          oL.connect(gL); gL.connect(merger, 0, 0);
+          oR.connect(gR); gR.connect(merger, 0, 1);
+          merger.connect(warmLP);
+          oL.start(); oR.start();
+          this.bgmNodes.push(oL, oR, gL, gR, merger);
+        }
+
+        const prog = BGM_CHORDS[tr.prog] || BGM_CHORDS.cmaj9;
+        const stepMs = Math.round((60000 / tr.bpm) / 2);
+        const beatSec = stepMs / 1000;
+        let step = 0;
+
+        const tick = () => {
+          if (!this.ctx || myGen !== this.launchGen || this.bgmActive !== trackId) return;
+          if (c.state !== 'running') { try { c.resume(); } catch (e) {} }
+          const rubato = isK02 ? (Math.random() * 0.014) : 0;
+          const now = c.currentTime + 0.02 + rubato;
+          const barIdx = Math.floor(step / 8) % prog.length;
+          const beat = step % 8;
+          const chord = prog[barIdx];
+
+          if (tr.pat === 'sparkle') {
+            const ostiNote = tr.osti[step % tr.osti.length];
+            const dyn = (beat % 2 === 0 ? 0.56 : 0.40) * (0.9 + Math.random() * 0.14);
+            playVoiceNote('crystal', ostiNote, beatSec * 1.9, dyn, now);
+            if (beat === 0) {
+              playVoiceNote('crystal', chord[0], beatSec * 6.5, 0.72, now);
+              playVoiceNote('crystal', chord[1], beatSec * 5.8, 0.52, now + 0.03);
+              playVoiceNote('crystal', chord[2], beatSec * 5.2, 0.45, now + 0.06);
+            } else if (beat === 4) {
+              playVoiceNote('crystal', chord[3], beatSec * 3.5, 0.44, now);
+            }
+          } else {
+            if (beat === 0 && tr.pad !== 'none') {
+              const padVoice = tr.pad === 'cello' ? 'cello' : (tr.pad === 'strings' ? 'strings' : 'pad');
+              playVoiceNote(padVoice, chord[0] - (tr.pad === 'cello' ? 12 : 0), beatSec * 7.8, 0.55, now);
+              playVoiceNote(padVoice, chord[2], beatSec * 7.8, 0.35, now);
+            }
+            if (tr.pat === 'sustain') {
+              if (beat === 0) {
+                chord.slice(0, 4).forEach((m, i) => {
+                  playVoiceNote(tr.voice, m, beatSec * 7.6, 0.55 - i * 0.06, now + i * 0.05);
+                });
+              }
+            } else if (tr.pat === 'arpMid') {
+              const midIdx = [0, 2, 4, 3, 1, 3, 4, 2][beat];
+              playVoiceNote(tr.voice, chord[midIdx], beatSec * 2.1, 0.56, now);
+            } else if (tr.pat === 'dream') {
+              if (beat === 0) {
+                playVoiceNote(tr.voice, chord[0], beatSec * 5.2, 0.68, now);
+                playVoiceNote(tr.voice, chord[2], beatSec * 4.8, 0.48, now + 0.04);
+              } else if (beat === 2 || beat === 5) {
+                const pick = chord[beat === 2 ? 3 : 4];
+                playVoiceNote(tr.voice, pick + (Math.random() < 0.4 ? 12 : 0), beatSec * 3.4, 0.52, now);
+              }
+            } else {
+              if (beat === 0 || beat === 2 || beat === 4 || beat === 6) {
+                const slowIdx = [0, 2, 3, 4][beat / 2];
+                playVoiceNote(tr.voice, chord[slowIdx], beatSec * 3.2, 0.58, now);
+              } else if (beat === 5 && Math.random() < 0.5) {
+                playVoiceNote(tr.voice, chord[4] + 12, beatSec * 2.4, 0.42, now);
+              }
+            }
+            if (tr.tex === 'crackle' && Math.random() < 0.55) {
+              playWoodPop(now + Math.random() * 0.25);
+            }
+          }
+          step++;
+        };
+
+        tick();
+        this.bgmTimers.push(setInterval(tick, stepMs));
+      };
+
+      if (c.state !== 'running') {
+        c.resume().then(launch).catch(launch);
+      } else {
+        launch();
       }
-
-      const chords = BGM_CHORDS[tr.prog] || BGM_CHORDS.cmaj9;
-      const beatSec = 60 / tr.bpm;
-      const barSec = beatSec * 4;
-      let bar = 0;
-
-      const playVoice = (midi, startT, dur, amp, voiceType) => {
-        const freq = midiHz(midi);
-        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
-        const g = ctx.createGain(), g2 = ctx.createGain();
-        if (voiceType === 'felt' || voiceType === 'crystal' || voiceType === 'harp') {
-          o1.type = 'triangle'; o2.type = 'sine';
-          o1.frequency.setValueAtTime(freq, startT);
-          o2.frequency.setValueAtTime(freq * (voiceType === 'crystal' ? 2 : 1.0025), startT);
-          const atk = voiceType === 'harp' ? 0.008 : 0.018;
-          g.gain.setValueAtTime(0.0001, startT);
-          g.gain.linearRampToValueAtTime(amp, startT + atk);
-          g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
-        } else {
-          o1.type = 'sine'; o2.type = 'triangle';
-          o1.frequency.setValueAtTime(freq, startT);
-          o2.frequency.setValueAtTime(freq * 1.003, startT);
-          g.gain.setValueAtTime(0.0001, startT);
-          g.gain.linearRampToValueAtTime(amp, startT + Math.min(0.65, dur * 0.35));
-          g.gain.setValueAtTime(amp * 0.85, startT + dur * 0.72);
-          g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
-        }
-        g2.gain.value = voiceType === 'crystal' ? 0.28 : 0.42;
-        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(warmLP);
-        o1.start(startT); o2.start(startT);
-        o1.stop(startT + dur + 0.05); o2.stop(startT + dur + 0.05);
-        this.activeNodes.push(o1, o2);
-        if (this.activeNodes.length > 80) this.activeNodes.splice(0, 30);
-      };
-
-      const scheduleBar = () => {
-        if (this.playGen !== myGen || this.mode !== 'bgm') return;
-        const chord = chords[bar % chords.length];
-        const barT = ctx.currentTime + 0.04;
-
-        if (tr.pad && tr.pad !== 'none') {
-          chord.slice(0, 3).forEach(m => playVoice(m, barT, barSec * 1.08, 0.07, 'pad'));
-        } else {
-          playVoice(chord[0], barT, barSec * 0.98, 0.11, tr.voice);
-        }
-
-        if (tr.pat === 'sparkle' && tr.osti) {
-          const eighth = beatSec / 2;
-          for (let i = 0; i < 8; i++) {
-            playVoice(tr.osti[i % tr.osti.length], barT + i * eighth, eighth * 1.9, 0.11, 'crystal');
-          }
-          playVoice(chord[2] + 12, barT + beatSec * 2, beatSec * 2.2, 0.085, 'felt');
-        } else if (tr.pat === 'arpSlow' || tr.pat === 'arpMid' || tr.pat === 'dream') {
-          const steps = tr.pat === 'arpMid' ? 8 : 4;
-          const sDur = barSec / steps;
-          for (let k = 0; k < steps; k++) {
-            playVoice(chord[k % chord.length] + (k >= chord.length ? 12 : 0), barT + k * sDur, sDur * 2.15, 0.125, tr.voice);
-          }
-        } else {
-          chord.forEach((m, idx) => playVoice(m + (idx >= 3 ? 12 : 0), barT + idx * 0.06, barSec * 1.05, 0.082, tr.voice));
-        }
-
-        if (tr.tex === 'crackle') {
-          for (let p = 0; p < 5; p++) {
-            const pt = barT + (p * 0.8 + 0.15 + Math.random() * 0.5) * beatSec;
-            const po = ctx.createOscillator(), pg = ctx.createGain();
-            po.type = 'triangle';
-            po.frequency.setValueAtTime(280 + Math.random() * 340, pt);
-            po.frequency.exponentialRampToValueAtTime(90, pt + 0.018);
-            pg.gain.setValueAtTime(0.045, pt);
-            pg.gain.exponentialRampToValueAtTime(0.0001, pt + 0.025);
-            po.connect(pg); pg.connect(warmLP);
-            po.start(pt); po.stop(pt + 0.03);
-            this.activeNodes.push(po);
-          }
-        }
-        bar++;
-      };
-
-      scheduleBar();
-      this.activeTimer = setInterval(scheduleBar, Math.round(barSec * 1000));
-      updateAudioUI();
     },
 
     playNapSound(kind) {
       this.stop();
       if (kind === 'none') return;
-      if (!this.init()) return;
-      const myGen = this.playGen;
+      if (!this.ensureCtx()) return;
+      const myGen = ++this.launchGen;
+      const c = this.ctx;
       this.mode = 'nap';
+      const master = c.createGain();
+      master.gain.value = state.bgmVol * 0.65;
+      master.connect(c.destination);
+      this.bgmMasterGain = master;
+      this.bgmNodes.push(master);
+
       if (kind === 'pad') {
         let idx = 0;
         const freqs = [174.61, 220.0, 261.63];
         const pulse = () => {
-          if (this.playGen !== myGen || this.mode !== 'nap') return;
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
+          if (this.launchGen !== myGen || this.mode !== 'nap') return;
+          const now = c.currentTime;
+          const osc = c.createOscillator(), g = c.createGain();
           osc.type = 'sine';
           osc.frequency.value = freqs[idx % freqs.length];
           g.gain.setValueAtTime(0.0001, now);
           g.gain.exponentialRampToValueAtTime(0.22, now + 0.6);
           g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-          osc.connect(g); g.connect(this.master);
+          osc.connect(g); g.connect(master);
           osc.start(now); osc.stop(now + 3.3);
-          this.activeNodes.push(osc);
           idx++;
         };
         pulse();
-        this.activeTimer = setInterval(pulse, 2600);
+        this.bgmTimers.push(setInterval(pulse, 2600));
       } else {
-        const bufferSize = this.ctx.sampleRate * 2;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const bufferSize = c.sampleRate * 2;
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
         const data = buffer.getChannelData(0);
         let lastOut = 0;
         for (let i = 0; i < bufferSize; i++) {
@@ -2433,15 +2531,15 @@
           lastOut = (lastOut + (0.02 * white)) / 1.02;
           data[i] = kind === 'brown' ? lastOut * 2.5 : white * 0.14;
         }
-        const src = this.ctx.createBufferSource();
+        const src = c.createBufferSource();
         src.buffer = buffer;
         src.loop = true;
-        const filt = this.ctx.createBiquadFilter();
+        const filt = c.createBiquadFilter();
         filt.type = 'lowpass';
         filt.frequency.value = kind === 'brown' ? 380 : 1200;
-        const g = this.ctx.createGain();
+        const g = c.createGain();
         g.gain.value = 0.45;
-        src.connect(filt); filt.connect(g); g.connect(this.master);
+        src.connect(filt); filt.connect(g); g.connect(master);
         src.start();
         this.noiseNode = src;
       }
@@ -2450,7 +2548,12 @@
 
     setVolume(v) {
       state.bgmVol = v;
-      if (this.master) this.master.gain.value = v * 0.62;
+      if (this.bgmMasterGain && this.ctx) {
+        try {
+          const scale = this.mode === 'bgm' ? 1.45 : 0.65;
+          this.bgmMasterGain.gain.setTargetAtTime(v * scale, this.ctx.currentTime, 0.03);
+        } catch (e) {}
+      }
     }
   };
 
@@ -3795,13 +3898,13 @@
     if (ms) ms.textContent = `未送信ログ: ${pendingLogs.length}件`;
     if (!gasApiUrl) {
       lbl.textContent = 'GAS設定';
-      sub.textContent = 'v108 r16・ローカル保存';
+      sub.textContent = 'v108 r17・ローカル保存';
     } else if (pendingLogs.length > 0) {
       lbl.textContent = `未送信 ${pendingLogs.length}`;
       sub.textContent = `GAS同期待機 (${pendingLogs.length}件)`;
     } else {
       lbl.textContent = 'GAS同期';
-      sub.textContent = 'v108 r16・GAS同期OK';
+      sub.textContent = 'v108 r17・GAS同期OK';
     }
   }
 
