@@ -1642,6 +1642,210 @@
     .r9-nap-vol { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #94a3b8; font-weight: 700; }
     .r9-nap-vol input { flex: 1; accent-color: #818cf8; }
 
+  
+    #r11BgmExpandBtn { display: none; }
+    html[data-layout="iphone-landscape"] #r11BgmExpandBtn { display: inline-flex; }
+    /* ===== v108 r11: iPHONE LANDSCAPE 1-SCREEN DESK-STAND COCKPIT ===== */
+    html[data-layout="iphone-landscape"] .app {
+      max-width: 100vw !important;
+      padding: calc(4px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) !important;
+    }
+    /* Single-row ultra-slim topbar */
+    html[data-layout="iphone-landscape"] .topbar {
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      margin-bottom: 5px !important;
+    }
+    html[data-layout="iphone-landscape"] .brand-logo { width: 24px !important; height: 24px !important; border-radius: 7px !important; }
+    html[data-layout="iphone-landscape"] .brand-title { font-size: 13px !important; gap: 5px !important; }
+    html[data-layout="iphone-landscape"] .d-day { font-size: 9.5px !important; padding: 1px 6px !important; }
+    html[data-layout="iphone-landscape"] .brand-sub { display: none !important; }
+    html[data-layout="iphone-landscape"] .top-actions {
+      display: flex !important;
+      width: auto !important;
+      flex-wrap: nowrap !important;
+      gap: 5px !important;
+      flex-shrink: 0 !important;
+    }
+    html[data-layout="iphone-landscape"] .top-actions .icon-btn {
+      padding: 4px 8px !important;
+      font-size: 10.5px !important;
+      border-radius: 999px !important;
+    }
+
+    /* Compact inline 3-tab nav + inline summary bar */
+    html[data-layout="iphone-landscape"] .mobile-nav {
+      margin-bottom: 5px !important;
+      gap: 5px !important;
+    }
+    html[data-layout="iphone-landscape"] .mobile-nav .m-btn {
+      padding: 4px 6px !important;
+      font-size: 11px !important;
+      border-radius: 9px !important;
+    }
+    html[data-layout="iphone-landscape"] .r9-total-bar {
+      padding: 5px 8px !important;
+      margin-bottom: 6px !important;
+      border-radius: 11px !important;
+    }
+    html[data-layout="iphone-landscape"] .r9-tb-cell {
+      display: flex !important;
+      align-items: baseline !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      padding: 0 6px !important;
+    }
+    html[data-layout="iphone-landscape"] .r9-tb-k { font-size: 9.5px !important; margin-bottom: 0 !important; }
+    html[data-layout="iphone-landscape"] .r9-tb-v { font-size: 13px !important; }
+
+    /* Compact Hero Header inside Timer Card */
+    html[data-layout="iphone-landscape"] #timerCard {
+      padding: 9px 12px !important;
+      margin-bottom: 8px !important;
+      border-radius: 16px !important;
+    }
+    html[data-layout="iphone-landscape"] .auto-reason-bar { display: none !important; }
+    html[data-layout="iphone-landscape"] .r9-break-strip {
+      padding: 4px 9px !important;
+      margin-bottom: 6px !important;
+      font-size: 10px !important;
+      border-radius: 9px !important;
+    }
+    html[data-layout="iphone-landscape"] .timer-header {
+      margin-bottom: 6px !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+    html[data-layout="iphone-landscape"] .task-kicker { margin-bottom: 2px !important; gap: 4px !important; }
+    html[data-layout="iphone-landscape"] .hero-task-title {
+      font-size: 13.5px !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      margin-bottom: 0 !important;
+    }
+    html[data-layout="iphone-landscape"] .bench-caption { display: none !important; }
+
+    /* TRUE 2-PANE COCKPIT: Left Ring (40%) + Right Controls (60%) */
+    html[data-layout="iphone-landscape"] .timer-split-body {
+      display: grid !important;
+      grid-template-columns: minmax(175px, 40%) minmax(0, 1fr) !important;
+      gap: 12px !important;
+      align-items: stretch !important;
+    }
+    html[data-layout="iphone-landscape"] .timer-split-left {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    html[data-layout="iphone-landscape"] .timer-split-right {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      min-width: 0 !important;
+    }
+    html[data-layout="iphone-landscape"] .ring-stage {
+      margin: 0 !important;
+      padding: 8px 6px !important;
+      border-radius: 14px !important;
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    html[data-layout="iphone-landscape"] .ring-wrap {
+      width: 146px !important;
+      height: 146px !important;
+      margin: 0 auto 4px !important;
+    }
+    html[data-layout="iphone-landscape"] .ring-digits { font-size: 32px !important; }
+    html[data-layout="iphone-landscape"] .ring-phase-lbl { font-size: 9px !important; }
+    html[data-layout="iphone-landscape"] .ring-sub { display: none !important; }
+    html[data-layout="iphone-landscape"] .ring-bgm-row { font-size: 9px !important; max-width: 108px !important; }
+    html[data-layout="iphone-landscape"] .ifthen-line { display: none !important; }
+    html[data-layout="iphone-landscape"] .pace-pill {
+      padding: 2px 9px !important;
+      font-size: 10.5px !important;
+      margin-top: 2px !important;
+    }
+
+    /* Right Pane: Big Thumb-Friendly CTAs on Top + Collapsible BGM */
+    html[data-layout="iphone-landscape"] #readyControls {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+    html[data-layout="iphone-landscape"] #readyControls .cta-grid {
+      order: -2 !important;
+      margin-bottom: 0 !important;
+      gap: 7px !important;
+    }
+    html[data-layout="iphone-landscape"] #readyControls .cta-grid .btn-primary {
+      min-height: 44px !important;
+      padding: 10px 8px !important;
+      font-size: 13.5px !important;
+    }
+    html[data-layout="iphone-landscape"] #readyControls .controls-row {
+      order: -1 !important;
+      margin-bottom: 0 !important;
+    }
+    html[data-layout="iphone-landscape"] #readyControls .bgm-box {
+      padding: 6px 8px !important;
+      margin-bottom: 0 !important;
+      border-radius: 12px !important;
+    }
+    html[data-layout="iphone-landscape"] #readyControls .bgm-head { margin-bottom: 0 !important; }
+    html[data-layout="iphone-landscape"] #readyControls .bgm-box:not(.land-open) .bgm-grid,
+    html[data-layout="iphone-landscape"] #readyControls .bgm-box:not(.land-open) .bgm-foot {
+      display: none !important;
+    }
+    html[data-layout="iphone-landscape"] #readyControls .bgm-box.land-open .bgm-head { margin-bottom: 5px !important; }
+    html[data-layout="iphone-landscape"] #readyControls .tune-box { margin-top: 0 !important; }
+    html[data-layout="iphone-landscape"] #readyControls .tune-toggle { padding: 4px 8px !important; font-size: 10px !important; }
+
+    /* Running state in iPhone Landscape: big Lap/Pause/Finish + scrollable compact lap list */
+    html[data-layout="iphone-landscape"] #runningControls .cta-grid {
+      gap: 7px !important;
+      margin-bottom: 6px !important;
+    }
+    html[data-layout="iphone-landscape"] #runningControls .cta-grid .btn-primary {
+      min-height: 44px !important;
+      font-size: 13.5px !important;
+    }
+    html[data-layout="iphone-landscape"] #runningControls .focus-sub-row {
+      margin-bottom: 6px !important;
+      gap: 5px !important;
+    }
+    html[data-layout="iphone-landscape"] #runningControls .focus-sub-row .sub-btn {
+      padding: 5px 6px !important;
+      font-size: 10.5px !important;
+    }
+    html[data-layout="iphone-landscape"] #runningControls #finishBtn {
+      min-height: 40px !important;
+      font-size: 13px !important;
+    }
+    html[data-layout="iphone-landscape"] .r9-lap-box {
+      padding: 7px 8px !important;
+      margin-top: 6px !important;
+      max-height: 112px !important;
+      overflow-y: auto !important;
+    }
+    html[data-layout="iphone-landscape"] .r9-lap-row { padding: 4px 7px !important; }
+    html[data-layout="iphone-landscape"] .r9-gas-prev { display: none !important; }
+
+    /* Subject Recommendation Grid: compact 3x2 in landscape */
+    html[data-layout="iphone-landscape"] #subjPickerCard { padding: 9px 12px !important; }
+    html[data-layout="iphone-landscape"] .subj-picker-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    html[data-layout="iphone-landscape"] .subj-pick-btn { padding: 6px 8px !important; }
+
   </style>
 </head>
 <body>
@@ -1710,7 +1914,7 @@
       </div>
       <div class="r9-tb-cell">
         <div class="r9-tb-k">連続集中 / 休憩目安</div>
-        <div class="r9-tb-v g" id="r9FocusClock">0分 / 45分+</div>
+        <div class="r9-tb-v g" id="r9FocusClock">0分 / 60分+</div>
       </div>
       <div class="r9-tb-cell">
         <div class="r9-tb-k">記録ラップ</div>
@@ -1749,7 +1953,7 @@
             <!-- SMART AUTO-BREAK NOTICE (v108 r9) -->
             <div class="r9-break-strip" id="r9AutoBreakBar">
               <svg class="ic-r9 sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-              <span id="r9AutoBreakTxt">自動休憩：タスクの区切りで最適タイミングに自動挿入します（途中中断なし）</span>
+              <span id="r9AutoBreakTxt">自動休憩：連続60分で10分・90分で15分をタスク区切りで自動挿入</span>
             </div>
 
             <!-- PRETEST COUNTDOWN BAR -->
@@ -1775,8 +1979,8 @@
                   <circle class="ring-fg" id="ringFg" cx="105" cy="105" r="92" stroke-dasharray="578.05" stroke-dashoffset="0"></circle>
                 </svg>
                 <div class="ring-center">
-                  <div class="ring-phase-lbl" id="ringLabel">24分 ＋ 6分休憩</div>
-                  <div class="ring-digits tabular" id="mainClock">24:00</div>
+                  <div class="ring-phase-lbl" id="ringLabel">タスク目安時間</div>
+                  <div class="ring-digits tabular" id="mainClock">--:--</div>
                   <div class="ring-sub" id="ringSub">本番スピード（9割ライン）</div>
                   <div class="ring-bgm-row">
                     <span class="eq-bars" id="r3EqBars"><span></span><span></span><span></span></span>
@@ -1810,7 +2014,10 @@
                     集中BGM（オフライン8曲）
                     <span class="chip warn hidden" id="r3ExamMuteBadge">模試＝無音ガード</span>
                   </div>
-                  <button type="button" class="bgm-prev-btn" id="r3BgmPrevBtn">試聴する</button>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <button type="button" class="mini-btn" id="r11BgmExpandBtn">曲変更</button>
+                    <button type="button" class="bgm-prev-btn" id="r3BgmPrevBtn">試聴</button>
+                  </div>
                 </div>
                 <div class="bgm-grid">
                   <button type="button" class="bgm-pill" data-bgm="k02">星屑スパークル</button>
@@ -3073,49 +3280,14 @@
       const c = CIRCADIAN[key];
       if (document.getElementById('circChip')) document.getElementById('circChip').textContent = c.badge;
       const caf = document.getElementById('cafChip');
-      caf.textContent = c.caf;
-      caf.className = 'chip ' + c.cls;
+      if (caf) { caf.textContent = c.caf; caf.className = 'chip ' + c.cls; }
       if (document.getElementById('circAdvice')) document.getElementById('circAdvice').textContent = c.advice;
       document.querySelectorAll('.seg-pill').forEach(b => b.classList.toggle('on', b.dataset.sim === key));
     }
 
     function renderSleepUI() {
       const b = document.getElementById('sleepBtn');
-      b.textContent = state.sleepChecked ? '06:00起床 ・' : '06:00起床 未';
-      b.className = 'chip btn ' + (state.sleepChecked ? 'ok' : 'warn');
-      if (document.getElementById('sleepStreak')) document.getElementById('sleepStreak').textContent = `06:00/23:30固定: ${state.sleepStreak}/7日`;
-      const c = document.getElementById('sleepinessChip');
-      c.textContent = `眠気 ${state.sleepiness}/5`;
-      c.className = 'chip btn ' + (state.sleepiness >= 4 ? 'warn' : (state.sleepiness === 3 ? 'gold' : ''));
-      document.querySelectorAll('.scale-dot').forEach(x => x.classList.toggle('on', Number(x.dataset.sl) === state.sleepiness));
-
-      const banner = document.getElementById('sleepActionBanner');
-      if (state.sleepiness >= 4) {
-        const h = new Date().getHours();
-        const title = document.getElementById('sleepActionTitle');
-        const sub = document.getElementById('sleepActionSub');
-        const btn = document.getElementById('sleepActionBtn');
-        banner.classList.remove('hidden');
-        if (h < 13) {
-          title.textContent = `眠気高（${state.sleepiness}/5）：13:00前の15分仮眠を推奨`;
-          sub.textContent = '机仮眠で午後の記憶と集中を回復します';
-          btn.textContent = '15分仮眠';
-          btn.dataset.action = 'nap';
-        } else if (state.blockMode !== '24') {
-          title.textContent = `眠気高（${state.sleepiness}/5）：24分＋6分枠へ短縮推奨`;
-          sub.textContent = '高負荷の長ブロックを避け、短い休憩間隔で回します';
-          btn.textContent = '24+6分へ';
-          btn.dataset.action = 'to24';
-        } else {
-          title.textContent = `眠気高（${state.sleepiness}/5）：休憩＋5分延長で回復優先`;
-          sub.textContent = state.extraBreakMin ? '延長休憩（+5分）適用中' : '次のオフライン休憩を11分へ延長します';
-          btn.textContent = state.extraBreakMin ? '延長解除' : '休憩+5分';
-          btn.dataset.action = 'extbrk';
-        }
-      } else {
-        banner.classList.add('hidden');
-        state.extraBreakMin = 0;
-      }
+      if (!b) return;
     }
 
     function switchMobileTab(tab) {
@@ -3158,6 +3330,7 @@
 
     const toggleRhythm = () => {
       const d = document.getElementById('rhythmDrawer');
+      if (!d) return;
       const hidden = d.classList.toggle('hidden');
       if (document.getElementById('toggleRhythmBtn')) document.getElementById('toggleRhythmBtn').textContent = hidden ? '調整 ▾' : '閉じる ▴';
     };
@@ -4635,19 +4808,20 @@
 
   
     // =========================================================================
-    // v108 r9 UPGRADE MODULE:
-    //  1) 6-Subject Color-Coding across Timer Hero, Subject Recs, Tasks & SR Queue
-    //  2) Task2 Target-Time Direct Ring + Overtime (+MM:SS)
+    // v108 r10 UPGRADE MODULE:
+    //  1) Calibrated Task Target Time (DB標準 × 個人補正 = 目安分) Directly on Ring
+    //  2) 6-Subject Color-Coding across Hero Card, Subject Recs, Tasks & SR Queue
     //  3) Auto-Numbered Laps (大問1〜) + 1-Tap Order Override Dropdown (GAS Sync)
-    //  4) Smart Auto-Break Engine (区切り最適化: <45mなし / 45-59m→5m / 60-79m→10m / 80m+or模試→15m)
-    //  5) Nap Timer Dedicated Relax Music (6Hz / Cello / Pink Noise / Off) + 2-min Fade-out
+    //  4) Smart Auto-Break (<60m: なし / 60-89m: 10分 / 90m+: 15分) at Task Boundaries
+    //  5) 共テ演習のみ30秒自己採点・参考書は1タップ即記録＆自動休憩判定
+    //  6) Nap Timer Dedicated Relax Music (6Hz / Cello / Pink Noise / Off) + 2m Fade-out
     // =========================================================================
-    (function initV108R9() {
+    (function initV108R10() {
       const FOCUS_KEY = 'kt_r9_cont_focus_v1';
       const DAIMON_OPTS = ['大問1', '大問2', '大問3', '大問4', '大問5', '大問6', '大問7', '大問8', '見直し'];
       const CHEV_SVG = '<svg class="ic-r9 sm r9-lap-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
 
-      function r9SubjCode(subj) {
+      function r10SubjCode(subj) {
         const s = String(subj || '');
         if (s.includes('数')) return 'math';
         if (s.includes('物')) return 'phys';
@@ -4658,59 +4832,67 @@
         return 'math';
       }
 
+      function r10IsKyoteTask(t) {
+        if (!t) return false;
+        const txt = `${t.title || ''} ${t.materialName || ''} ${t.purposeTag || ''}`;
+        return /共テ|共通テスト|パック|模試|過去問|実戦|プレテスト|駿台青|河合|Z会/.test(txt) || (Number(t.dbMin) || 0) >= 60;
+      }
+
       // Persist continuous focus seconds for today
-      let r9ContinuousFocusSec = 0;
+      let r10ContinuousFocusSec = 0;
       try {
         const saved = JSON.parse(localStorage.getItem(FOCUS_KEY) || '{}');
-        if (saved.date === todayISO()) r9ContinuousFocusSec = Number(saved.sec) || 0;
+        if (saved.date === todayISO()) r10ContinuousFocusSec = Number(saved.sec) || 0;
       } catch (e) {}
 
       function saveContinuousFocus() {
         try {
-          localStorage.setItem(FOCUS_KEY, JSON.stringify({ date: todayISO(), sec: r9ContinuousFocusSec }));
+          localStorage.setItem(FOCUS_KEY, JSON.stringify({ date: todayISO(), sec: r10ContinuousFocusSec }));
         } catch (e) {}
       }
 
-      function r9FmtSigned(s) {
+      function r10FmtSigned(s) {
         const neg = s < 0;
         const a = Math.abs(Math.floor(s));
         return `${neg ? '+' : ''}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
       }
 
-      function r9EvaluateAutoBreak(focusMin, task) {
-        const isHeavy = (task && task.dbMin >= 70) || focusMin >= 80;
-        if (isHeavy) {
-          return { min: 15, reason: `高負荷・連続${Math.round(focusMin)}分完了 — 15分脳リセット休憩を自動開始` };
+      // User-confirmed thresholds: <60m none / 60-89m -> 10m / 90m+ -> 15m
+      function r10EvaluateAutoBreak(focusMin, task) {
+        if (focusMin >= 90 || (task && Number(task.dbMin) >= 85 && focusMin >= 75)) {
+          return { min: 15, reason: `連続${Math.round(focusMin)}分到達 — 15分脳リセット休憩を自動開始` };
         }
         if (focusMin >= 60) {
           return { min: 10, reason: `連続${Math.round(focusMin)}分の好区切り — 10分休憩を自動開始` };
         }
-        if (focusMin >= 45) {
-          return { min: 5, reason: `連続${Math.round(focusMin)}分到達 — 5分ミニ休憩を自動開始` };
-        }
-        return { min: 0, reason: `連続${Math.round(focusMin)}分（立ち上がり中）— 休憩なしで次のタスクへ連結` };
+        return { min: 0, reason: `連続${Math.round(focusMin)}分（60分未満）— 休憩なしで次のタスクへ連結` };
       }
 
-      function r9UpdateTopSummary() {
+      function r10UpdateTopSummary() {
         const baseDoneSec = (state.minDone || 0) * 60;
         const liveSec = (state.phase === 2 ? state.elapsedSec : 0);
         const todayEl = document.getElementById('r9TodayClock');
         const focusEl = document.getElementById('r9FocusClock');
         const lapEl = document.getElementById('r9LapCount');
         if (todayEl) todayEl.textContent = fmt(baseDoneSec + liveSec);
-        if (focusEl) focusEl.textContent = `${Math.floor((r9ContinuousFocusSec + liveSec) / 60)}分 / 45分+`;
+        if (focusEl) focusEl.textContent = `${Math.floor((r10ContinuousFocusSec + liveSec) / 60)}分 / 60分+`;
         if (lapEl) lapEl.textContent = `${state.laps.length} 件`;
       }
 
-      window._r9TickHook = function(dt) {
-        r9UpdateTopSummary();
+      window._r9TickHook = function() {
+        r10UpdateTopSummary();
       };
 
-      // 1) Task2 Target-Time Direct Ring
+      // 1) Calibrated Task Target Time Directly on Ring (個人補正後の目安時間)
       getBlockPreview = function() {
         const t = getTask();
-        const m = Math.max(5, Number(t.dbMin) || 24);
-        return { min: m, brk: 0, lbl: `Task2 目標 ${m}分` };
+        const fi = getLearnedFactorInfo(t.subject, t.factor);
+        const dbM = Math.max(5, Number(t.dbMin) || 24);
+        const calMin = Math.max(5, Math.round(dbM * fi.factor));
+        const lbl = Math.abs(fi.factor - 1.0) >= 0.02
+          ? `目安 ${calMin}分（標準${dbM}分 × ${fi.factor.toFixed(2)}）`
+          : `目標 ${calMin}分`;
+        return { min: calMin, brk: 0, lbl };
       };
 
       // 2) Subject Color Coding on Hero Card + Ring Preview
@@ -4718,7 +4900,7 @@
       updateRingPreview = function() {
         _prevUpdateRingPreview();
         const t = getTask();
-        const code = r9SubjCode(t.subject);
+        const code = r10SubjCode(t.subject);
         const card = document.getElementById('timerCard');
         if (card) card.setAttribute('data-subj', code);
         const heroSlot = document.getElementById('heroSlot');
@@ -4731,14 +4913,19 @@
         if (stage) stage.classList.remove('overrun');
         const mc = document.getElementById('mainClock');
         if (mc) mc.classList.remove('overrun');
-        r9UpdateTopSummary();
+        const finBtn = document.getElementById('finishBtn');
+        if (finBtn) {
+          finBtn.textContent = r10IsKyoteTask(t)
+            ? '終了して自己採点へ（共テ演習）'
+            : '完了して次へ（自動休憩判定）';
+        }
+        r10UpdateTopSummary();
       };
 
       // 3) Overtime Clock Rendering
-      const _prevUpdateClocks = updateClocks;
       updateClocks = function() {
         const isOver = state.remSec < 0;
-        const s = r9FmtSigned(state.remSec);
+        const s = r10FmtSigned(state.remSec);
         document.getElementById('mainClock').textContent = s;
         document.getElementById('boClock').textContent = s;
         document.getElementById('padClock').textContent = s;
@@ -4762,10 +4949,10 @@
           pt.textContent = fmt(lapEl);
           pt.style.color = '#18181b';
         }
-        r9UpdateTopSummary();
+        r10UpdateTopSummary();
       };
 
-      // 4) Auto-Numbered Laps + 1-Tap Order Dropdown (Running & Phase 3 Review)
+      // 4) Auto-Numbered Laps + 1-Tap Order Override Dropdown
       function buildLapRowsHTML() {
         if (!state.laps.length) {
           return '<div style="font-size:11px;color:#71717a;font-weight:600;padding:4px 2px;">「ラップ記録」を押すと自動で「大問1」「大問2」…と記録されます。</div>';
@@ -4830,7 +5017,7 @@
           revPrev.textContent = gasStr;
           bindLapSelects(revRows);
         }
-        r9UpdateTopSummary();
+        r10UpdateTopSummary();
       };
 
       recordLap = function() {
@@ -4847,13 +5034,145 @@
         toast(`大問${n} を記録しました（${fmt(dur)}）`);
       };
 
+      // 5) Helper: launch auto-break or flow directly to next task
+      function r10RunAutoBreakOrNext(doneTask, elapsedSec) {
+        r10ContinuousFocusSec += Math.max(0, elapsedSec || 0);
+        saveContinuousFocus();
+        const decision = r10EvaluateAutoBreak(r10ContinuousFocusSec / 60, doneTask);
+
+        // Auto-pick next task
+        r3State.lastDoneSubject = normalizeSubjectKey(doneTask.subject);
+        r3State.overrideSubject = null;
+        r3State.altIdx = 0;
+        r3State.virtualTask = null;
+        const nextRec = r3PickRecommendedTask();
+        if (nextRec.task.isVirtual) {
+          r3State.virtualTask = nextRec.task;
+        } else {
+          r3State.virtualTask = null;
+          state.taskId = nextRec.task.id;
+        }
+        r3State.autoReason = nextRec.reason;
+
+        const bar = document.getElementById('r9AutoBreakBar');
+        const barTxt = document.getElementById('r9AutoBreakTxt');
+
+        if (decision.min <= 0) {
+          clearInterval(state.brkId);
+          document.getElementById('breakOv').classList.remove('show');
+          setPhase(1);
+          updateRingPreview();
+          renderTasks();
+          r3RenderPickerUI();
+          r3SyncBgmUI();
+          if (bar) bar.className = 'r9-break-strip';
+          if (barTxt) barTxt.textContent = decision.reason;
+          toast(decision.reason);
+        } else {
+          state.breakMin = decision.min;
+          state.brkEndMs = Date.now() + decision.min * 60 * 1000;
+          document.getElementById('brkTitle').textContent = `自動休憩（${decision.min}分）— ${decision.reason.split('—')[0].trim()}`;
+          document.getElementById('brkClock').textContent = fmt(decision.min * 60);
+          document.getElementById('brkReentryKicker').textContent = `${nextRec.reason}（BGM自動停止済）`;
+          document.getElementById('brkReentryTask').textContent = `[${nextRec.task.subject}] ${nextRec.task.title}`;
+          document.getElementById('brkReentryHint').textContent = `目安 ${getBlockPreview().min}分 · ルール：${nextRec.task.ifThen}`;
+          document.getElementById('brkReentryBox').classList.remove('hidden');
+          document.getElementById('breakOv').classList.add('show');
+          if (bar) bar.className = 'r9-break-strip mint';
+          if (barTxt) barTxt.textContent = decision.reason;
+          let reentryChimed = false;
+          clearInterval(state.brkId);
+          state.brkId = setInterval(() => {
+            const rem = Math.max(0, Math.ceil((state.brkEndMs - Date.now()) / 1000));
+            document.getElementById('brkClock').textContent = fmt(rem);
+            if (rem <= 30 && !reentryChimed) {
+              reentryChimed = true;
+              chime(587, 0.1);
+            }
+            if (rem <= 0) {
+              clearInterval(state.brkId);
+              chime(880, 0.18);
+            }
+          }, 500);
+          r3RenderPickerUI();
+          r3SyncBgmUI();
+        }
+        r10UpdateTopSummary();
+      }
+
+      // 6) Smart Finish Flow: 共テ演習 → 30秒自己採点, 参考書 → 即記録＆自動休憩判定
       const _prevOpenReview = openReview;
       openReview = function() {
-        _prevOpenReview();
-        renderLaps();
+        const t = getTask();
+        if (r10IsKyoteTask(t)) {
+          _prevOpenReview();
+          renderLaps();
+          return;
+        }
+        // Reference book / regular study: skip 30s self-grading & commit cleanly!
+        clearInterval(state.timerId);
+        state.running = false;
+        state.inInterrupt = false;
+        if (typeof r3BgmEngine !== 'undefined') r3BgmEngine.stop();
+        document.getElementById('blackoutOv').classList.remove('show');
+        document.getElementById('lapPadOv').classList.remove('show');
+
+        t.done = true;
+        const lapTxt = state.laps.length ? state.laps.map(l => `${l.name}:${fmt(l.dur)}`).join(', ') : `全体:${fmt(state.elapsedSec)}`;
+        const now = new Date();
+        const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const summary = `実測${fmt(state.elapsedSec)}/目標${t.dbMin}:00 【Laps】${lapTxt} [通常完了]`;
+
+        recordFactorSample(t.subject, state.elapsedSec, t.dbMin * 60);
+        t.factor = getLearnedFactorInfo(t.subject, t.factor).factor;
+        state.logs.unshift({ time: hm, task: t.title, summary });
+        state.blocksDone += 1;
+        state.minDone += Math.max(1, Math.round(state.elapsedSec / 60));
+        document.getElementById('fbBlocks').textContent = `${state.blocksDone}枠 (${state.minDone}分)`;
+
+        pendingLogs.push({
+          date: state.dateStr || todayISO(),
+          timeSlot: t.slot,
+          order: t.order || 1,
+          subject: t.subject,
+          materialName: t.materialName || t.title,
+          range: t.range || '',
+          purposeTag: t.purposeTag || '',
+          targetSec: t.dbMin * 60,
+          actualSec: state.elapsedSec,
+          stepSummary: summary
+        });
+
+        saveAllLocal();
+        renderTasks();
+        renderSRQueue();
+        renderLogs();
+        flushPendingLogs();
+
+        r10RunAutoBreakOrNext(t, state.elapsedSec);
       };
 
-      // 5) Color-code Tasks, SR Queue, and Subject Auto-Recommendation Cards
+      // Replace finishBtn listener cleanly so it calls our overridden openReview
+      const oldFin = document.getElementById('finishBtn');
+      if (oldFin) {
+        const newFin = oldFin.cloneNode(true);
+        oldFin.parentNode.replaceChild(newFin, oldFin);
+        newFin.addEventListener('click', () => openReview());
+      }
+
+      // Hook commitBtn (used for 共テ演習 after 30s review) to apply r10 auto-break thresholds
+      const commitBtn = document.getElementById('commitBtn');
+      if (commitBtn) {
+        commitBtn.addEventListener('click', () => {
+          const doneTask = getTask();
+          const elSec = state.elapsedSec || 0;
+          setTimeout(() => {
+            r10RunAutoBreakOrNext(doneTask, elSec);
+          }, 25);
+        });
+      }
+
+      // 7) Color-code Tasks, SR Queue, and Subject Auto-Recommendation Cards
       const _prevRenderTasks = renderTasks;
       renderTasks = function() {
         _prevRenderTasks();
@@ -4861,11 +5180,13 @@
           const tid = card.dataset.tid;
           const t = TASKS.find(x => x.id === tid);
           if (!t) return;
-          const code = r9SubjCode(t.subject);
+          const code = r10SubjCode(t.subject);
+          const fi = getLearnedFactorInfo(t.subject, t.factor);
+          const calMin = Math.max(5, Math.round((Number(t.dbMin) || 24) * fi.factor));
           card.setAttribute('data-subj', code);
           const metaEl = card.querySelector('.t-meta');
           if (metaEl) {
-            metaEl.innerHTML = `<span class="subj-tag" data-subj="${code}" style="margin-right:6px;padding:1px 7px;font-size:10px;"><span class="subj-dot"></span>${t.subject}</span><span>${t.slot} · 目標 ${t.dbMin}分</span>`;
+            metaEl.innerHTML = `<span class="subj-tag" data-subj="${code}" style="margin-right:6px;padding:1px 7px;font-size:10px;"><span class="subj-dot"></span>${t.subject}</span><span>${t.slot} · 目安 ${calMin}分</span>`;
           }
         });
       };
@@ -4873,11 +5194,11 @@
       const _prevRenderSRQueue = renderSRQueue;
       renderSRQueue = function() {
         _prevRenderSRQueue();
-        document.querySelectorAll('#srQueueEl .sr-item').forEach((item, i) => {
+        document.querySelectorAll('#srQueueEl .sr-item').forEach(item => {
           const titleEl = item.querySelector('.sr-title');
           const txt = titleEl ? titleEl.textContent : '';
           const subj = r3InferSrSubject({ title: txt });
-          item.setAttribute('data-subj', r9SubjCode(subj));
+          item.setAttribute('data-subj', r10SubjCode(subj));
         });
       };
 
@@ -4886,7 +5207,7 @@
         _prevR3RenderPickerUI();
         document.querySelectorAll('#r3SubjGrid .subj-pick-btn').forEach(btn => {
           const key = btn.dataset.r3subj;
-          const code = r9SubjCode(key);
+          const code = r10SubjCode(key);
           btn.setAttribute('data-subj', code);
           const topSpan = btn.querySelector('.subj-pick-top > span:first-child');
           if (topSpan && !topSpan.querySelector('.subj-dot')) {
@@ -4895,53 +5216,16 @@
         });
       };
 
-      // 6) Smart Auto-Break Hook on Commit (overrides fixed mandatory break)
-      const commitBtn = document.getElementById('commitBtn');
-      if (commitBtn) {
-        commitBtn.addEventListener('click', () => {
-          const doneTask = getTask();
-          r9ContinuousFocusSec += Math.max(0, state.elapsedSec || 0);
-          saveContinuousFocus();
-          const decision = r9EvaluateAutoBreak(r9ContinuousFocusSec / 60, doneTask);
-
-          setTimeout(() => {
-            const bar = document.getElementById('r9AutoBreakBar');
-            const barTxt = document.getElementById('r9AutoBreakTxt');
-            if (decision.min <= 0) {
-              // Skip break cleanly — flow directly to next auto-recommended task!
-              clearInterval(state.brkId);
-              document.getElementById('breakOv').classList.remove('show');
-              setPhase(1);
-              updateRingPreview();
-              renderTasks();
-              r3RenderPickerUI();
-              if (bar) bar.className = 'r9-break-strip';
-              if (barTxt) barTxt.textContent = decision.reason;
-              toast(decision.reason);
-            } else {
-              // Start smart auto-break with optimal duration
-              state.breakMin = decision.min;
-              state.brkEndMs = Date.now() + decision.min * 60 * 1000;
-              document.getElementById('brkTitle').textContent = `自動休憩（${decision.min}分）— ${decision.reason.split('—')[0].trim()}`;
-              document.getElementById('brkClock').textContent = fmt(decision.min * 60);
-              if (bar) bar.className = 'r9-break-strip mint';
-              if (barTxt) barTxt.textContent = decision.reason;
-            }
-            r9UpdateTopSummary();
-          }, 20);
-        });
-      }
-
       const brkEndBtn = document.getElementById('brkEndBtn');
       if (brkEndBtn) {
         brkEndBtn.addEventListener('click', () => {
-          r9ContinuousFocusSec = 0;
+          r10ContinuousFocusSec = 0;
           saveContinuousFocus();
           const bar = document.getElementById('r9AutoBreakBar');
           const barTxt = document.getElementById('r9AutoBreakTxt');
           if (bar) bar.className = 'r9-break-strip';
           if (barTxt) barTxt.textContent = '自動休憩完了 — 連続集中をリセットしました。次のタスクを開始できます';
-          r9UpdateTopSummary();
+          r10UpdateTopSummary();
         });
       }
 
@@ -4949,18 +5233,18 @@
       if (brkToNapBtn) {
         brkToNapBtn.addEventListener('click', () => {
           clearInterval(state.brkId);
-          r9ContinuousFocusSec = 0;
+          r10ContinuousFocusSec = 0;
           saveContinuousFocus();
           document.getElementById('breakOv').classList.remove('show');
           setPhase(1);
           updateRingPreview();
           document.getElementById('napModal').classList.add('show');
-          r9UpdateTopSummary();
+          r10UpdateTopSummary();
         });
       }
 
-      // 7) Nap Timer Dedicated Relax Music Engine (iOS-safe WebAudio + 2-min fade-out)
-      const r9NapAudio = (() => {
+      // 8) Nap Timer Dedicated Relax Music Engine (iOS-safe WebAudio + 2-min fade-out)
+      const r10NapAudio = (() => {
         let ctx = null, master = null, nodes = [], playing = false;
         function unlock() {
           try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -5027,52 +5311,49 @@
             o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.15);
           });
         }
-        return { start, stop, setVol, wakeChime, get playing() { return playing; } };
+        return { start, stop, setVol, wakeChime };
       })();
 
-      let r9NapKind = 'theta';
-      let r9NapVol = 0.65;
-      let r9NapPreview = false;
+      let r10NapKind = 'theta', r10NapVol = 0.65, r10NapPreview = false;
 
       document.querySelectorAll('.r9-nap-bgm-btn').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('.r9-nap-bgm-btn').forEach(x => x.classList.remove('on'));
         b.classList.add('on');
-        r9NapKind = b.dataset.napbgm;
-        if (state.napRunning || r9NapPreview) r9NapAudio.start(r9NapKind, r9NapVol);
+        r10NapKind = b.dataset.napbgm;
+        if (state.napRunning || r10NapPreview) r10NapAudio.start(r10NapKind, r10NapVol);
       }));
 
       const napVolInp = document.getElementById('r9NapVol');
       if (napVolInp) {
         napVolInp.addEventListener('input', (e) => {
-          r9NapVol = Number(e.target.value) / 100;
+          r10NapVol = Number(e.target.value) / 100;
           const vt = document.getElementById('r9NapVolTxt');
           if (vt) vt.textContent = `${e.target.value}%`;
-          r9NapAudio.setVol(r9NapVol);
+          r10NapAudio.setVol(r10NapVol);
         });
       }
 
       const napPrevBtn = document.getElementById('r9NapPrevBtn');
       if (napPrevBtn) {
         napPrevBtn.addEventListener('click', () => {
-          if (r9NapPreview) {
-            r9NapPreview = false;
-            r9NapAudio.stop();
+          if (r10NapPreview) {
+            r10NapPreview = false;
+            r10NapAudio.stop();
             napPrevBtn.textContent = '試聴';
           } else {
-            r9NapPreview = true;
-            r9NapAudio.start(r9NapKind, r9NapVol);
+            r10NapPreview = true;
+            r10NapAudio.start(r10NapKind, r10NapVol);
             napPrevBtn.textContent = '停止';
           }
         });
       }
 
-      // Replace old napToggleBtn listener by cloning it cleanly so music + 2-min fade-out run natively
       const oldNapBtn = document.getElementById('napToggleBtn');
       if (oldNapBtn) {
         const newNapBtn = oldNapBtn.cloneNode(true);
         oldNapBtn.parentNode.replaceChild(newNapBtn, oldNapBtn);
         newNapBtn.addEventListener('click', () => {
-          r9NapPreview = false;
+          r10NapPreview = false;
           if (napPrevBtn) napPrevBtn.textContent = '試聴';
           state.napRunning = !state.napRunning;
           newNapBtn.textContent = state.napRunning ? '仮眠を終了（音楽停止）' : '仮眠スタート（音楽ON）';
@@ -5080,7 +5361,7 @@
           if (state.napRunning) {
             if (typeof r3BgmEngine !== 'undefined') r3BgmEngine.stop();
             acquireWakeLock();
-            r9NapAudio.start(r9NapKind, r9NapVol);
+            r10NapAudio.start(r10NapKind, r10NapVol);
             if (stEl) stEl.textContent = '入眠BGM再生中（残り2分で自動フェードアウト）';
             state.napEndMs = Date.now() + state.napRem * 1000;
             clearInterval(state.napId);
@@ -5088,14 +5369,14 @@
               state.napRem = Math.max(0, Math.ceil((state.napEndMs - Date.now()) / 1000));
               document.getElementById('napClock').textContent = fmt(state.napRem);
               if (state.napRem <= 120 && state.napRem > 0) {
-                r9NapAudio.setVol(r9NapVol * (state.napRem / 120));
+                r10NapAudio.setVol(r10NapVol * (state.napRem / 120));
               }
               if (state.napRem <= 0) {
                 clearInterval(state.napId);
                 state.napRunning = false;
                 releaseWakeLock();
-                r9NapAudio.stop();
-                r9NapAudio.wakeChime();
+                r10NapAudio.stop();
+                r10NapAudio.wakeChime();
                 newNapBtn.textContent = '仮眠スタート（音楽ON）';
                 if (stEl) stEl.textContent = '起床時間です（暗記系から再開がおすすめ）';
                 toast('仮眠終了！暗記系から再開');
@@ -5104,24 +5385,37 @@
           } else {
             clearInterval(state.napId);
             releaseWakeLock();
-            r9NapAudio.stop();
+            r10NapAudio.stop();
             if (stEl) stEl.textContent = '終了2分前に自動フェードアウト・やさしい起床チャイム付';
           }
         });
       }
 
       document.getElementById('closeNapBtn')?.addEventListener('click', () => {
-        r9NapPreview = false;
-        r9NapAudio.stop();
+        r10NapPreview = false;
+        r10NapAudio.stop();
         if (napPrevBtn) napPrevBtn.textContent = '試聴';
       });
 
-      // Initial r9 paint
+      // Initial r10 paint (now guaranteed to execute cleanly!)
       updateRingPreview();
       renderTasks();
       renderSRQueue();
       r3RenderPickerUI();
-      r9UpdateTopSummary();
+      r10UpdateTopSummary();
+    })();
+
+  
+    // ===== v108 r11: iPhone Landscape BGM Drawer Toggle =====
+    (function initV108R11() {
+      const expBtn = document.getElementById('r11BgmExpandBtn');
+      const bgmBox = document.getElementById('r3BgmBox');
+      if (expBtn && bgmBox) {
+        expBtn.addEventListener('click', () => {
+          const opened = bgmBox.classList.toggle('land-open');
+          expBtn.textContent = opened ? '閉じる' : '曲変更';
+        });
+      }
     })();
 
   </script>
