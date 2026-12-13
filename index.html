@@ -1581,7 +1581,7 @@
       </div>
       <div>
         <div class="brand-title">Task Timer</div>
-        <div class="brand-sub" id="gasSyncSub" style="cursor:pointer;">v108 r17・ローカル保存</div>
+        <div class="brand-sub" id="gasSyncSub" style="cursor:pointer;">v108 r18・ローカル保存</div>
       </div>
     </div>
 
@@ -2193,12 +2193,10 @@
   let napInterval = null;
   let breakInterval = null;
 
-  // Exact Original v41 Zero-Hiss Realistic 8-Track Study BGM Engine (Restored from v64)
+  // Exact Original v41 8-Track Study BGM Engine + Background/Lock-Screen <audio loop> & MediaSession (iOS Ready)
   const v41MidiToHz = m => 440 * Math.pow(2, (m - 69) / 12);
-  let v41ReverbIR = null;
 
-  function v41GetReverbIR(audioCtx, sec) {
-    if (v41ReverbIR && v41ReverbIR.sampleRate === audioCtx.sampleRate) return v41ReverbIR;
+  function buildV41ReverbIR(audioCtx, sec) {
     const sr = audioCtx.sampleRate;
     const len = Math.floor(sr * (sec || 2.6));
     const buf = audioCtx.createBuffer(2, len, sr);
@@ -2214,50 +2212,405 @@
         d[i] = lp2 * 2.3;
       }
     }
-    v41ReverbIR = buf;
     return buf;
   }
 
+  function audioBufferToWavUrl(buf) {
+    const numCh = Math.min(2, buf.numberOfChannels);
+    const sr = buf.sampleRate;
+    const len = buf.length;
+    const dataBytes = len * numCh * 2;
+    const ab = new ArrayBuffer(44 + dataBytes);
+    const dv = new DataView(ab);
+    const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(off + i, str.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    dv.setUint32(4, 36 + dataBytes, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true);
+    dv.setUint16(22, numCh, true);
+    dv.setUint32(24, sr, true);
+    dv.setUint32(28, sr * numCh * 2, true);
+    dv.setUint16(32, numCh * 2, true);
+    dv.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    dv.setUint32(40, dataBytes, true);
+
+    const ch0 = buf.getChannelData(0);
+    const ch1 = numCh > 1 ? buf.getChannelData(1) : ch0;
+    let off = 44;
+    for (let i = 0; i < len; i++) {
+      const s0 = Math.max(-1, Math.min(1, ch0[i]));
+      dv.setInt16(off, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true);
+      off += 2;
+      if (numCh > 1) {
+        const s1 = Math.max(-1, Math.min(1, ch1[i]));
+        dv.setInt16(off, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true);
+        off += 2;
+      }
+    }
+    return URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+  }
+
+  // Tiny silent WAV data URI to unlock iOS <audio> synchronously inside user tap gesture
+  const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
   const AudioEngine = {
-    ctx: null,
-    bgmMasterGain: null,
-    bgmActive: null,
-    bgmTimers: [],
-    bgmNodes: [],
-    noiseNode: null,
-    mode: null,
+    audioEl: null,
+    wavCache: {},
+    napCache: {},
+    mode: null, // 'bgm' | 'nap'
+    activeId: null,
     launchGen: 0,
 
-    ensureCtx() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return false;
-        this.ctx = new AC();
+    ensureAudioEl() {
+      if (this.audioEl) return this.audioEl;
+      const el = document.createElement('audio');
+      el.id = 'bgBgmAudio';
+      el.loop = true;
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', '');
+      el.preload = 'auto';
+      el.volume = Math.max(0, Math.min(1, state.bgmVol));
+      document.body.appendChild(el);
+      this.audioEl = el;
+      return el;
+    },
+
+    primeIosAudio() {
+      const el = this.ensureAudioEl();
+      try {
+        if (!el.src || el.paused) {
+          el.src = SILENT_WAV_URI;
+          const p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (e) {}
+    },
+
+    updateMediaSession(trackName) {
+      try {
+        if (!('mediaSession' in navigator)) return;
+        const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: trackName || '集中BGM',
+          artist: t ? t.title : 'Task Timer',
+          album: 'Task Timer'
+        });
+        navigator.mediaSession.playbackState = 'playing';
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (this.audioEl) this.audioEl.play().catch(() => {});
+          if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing';
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          if (this.audioEl) this.audioEl.pause();
+          if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused';
+        });
+        navigator.mediaSession.setActionHandler('stop', () => {
+          this.stop();
+        });
+      } catch (e) {}
+    },
+
+    renderV41TrackWav(trackId) {
+      if (this.wavCache[trackId]) return Promise.resolve(this.wavCache[trackId]);
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const tr = BGM_TRACKS.find(t => t.id === trackId);
+      if (!OAC || !tr || !tr.bpm) return Promise.reject(new Error('OAC unavailable'));
+
+      const isK02 = trackId === 'sparkle';
+      const prog = BGM_CHORDS[tr.prog] || BGM_CHORDS.cmaj9;
+      const stepSec = (60 / tr.bpm) / 2; // 8th note step (exact v41 timing)
+      const barSec = stepSec * 8;
+      const totalBars = 4; // 1 full 4-chord cycle (~14-18s seamless loop)
+      const loopSec = barSec * totalBars;
+      const tailSec = 2.6; // full 2.6s reverb tail folded cleanly into start for zero-click loop
+      const sr = 22050;
+      const c = new OAC(2, Math.ceil((loopSec + tailSec) * sr), sr);
+
+      const warmLP = c.createBiquadFilter();
+      warmLP.type = 'lowpass';
+      warmLP.frequency.value = isK02 ? 4600 : 3600;
+      warmLP.Q.value = 0.5;
+
+      const dryGain = c.createGain();
+      dryGain.gain.value = isK02 ? 0.68 : 0.74;
+      const wetGain = c.createGain();
+      wetGain.gain.value = isK02 ? 0.54 : 0.42;
+
+      const conv = c.createConvolver();
+      conv.buffer = buildV41ReverbIR(c, 2.6);
+
+      const comp = c.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 22;
+      comp.ratio.value = 3.2;
+
+      const master = c.createGain();
+      master.gain.value = 1.25;
+
+      warmLP.connect(dryGain);
+      warmLP.connect(conv);
+      conv.connect(wetGain);
+      dryGain.connect(comp);
+      wetGain.connect(comp);
+      comp.connect(master);
+      master.connect(c.destination);
+
+      const connectOut = (out, midi) => {
+        if (typeof midi === 'number' && c.createStereoPanner) {
+          const pan = c.createStereoPanner();
+          pan.pan.value = Math.max(-0.52, Math.min(0.52, (midi - 60) / 34));
+          out.connect(pan);
+          pan.connect(warmLP);
+        } else {
+          out.connect(warmLP);
+        }
+      };
+
+      const playVoiceNote = (voice, midi, dur, vel, startTime) => {
+        const now = startTime;
+        const hz = v41MidiToHz(midi);
+        const out = c.createGain();
+        const flt = c.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.connect(out);
+        connectOut(out, (voice === 'felt' || voice === 'crystal' || voice === 'harp') ? midi : null);
+        const g = Math.max(0.01, vel);
+
+        if (voice === 'felt' || voice === 'crystal') {
+          const o1 = c.createOscillator(), o2 = c.createOscillator(), o3 = c.createOscillator();
+          const g2 = c.createGain(), g3 = c.createGain();
+          o1.type = 'triangle'; o1.frequency.setValueAtTime(hz, now);
+          o2.type = 'sine'; o2.frequency.setValueAtTime(hz * 2, now); o2.detune.value = 1.6;
+          o3.type = 'sine'; o3.frequency.setValueAtTime(hz * 3, now); o3.detune.value = -1.4;
+          g2.gain.value = voice === 'felt' ? 0.22 : 0.36;
+          g3.gain.value = voice === 'felt' ? 0.06 : 0.18;
+
+          flt.frequency.setValueAtTime(voice === 'felt' ? 1400 : 3800, now);
+          flt.frequency.exponentialRampToValueAtTime(voice === 'felt' ? 420 : 950, now + Math.min(dur, 2.0));
+
+          out.gain.setValueAtTime(0.0001, now);
+          out.gain.linearRampToValueAtTime(g * 0.28, now + (voice === 'felt' ? 0.018 : 0.011));
+          out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.75);
+
+          o1.connect(flt); o2.connect(g2); g2.connect(flt); o3.connect(g3); g3.connect(flt);
+          [o1, o2, o3].forEach(o => { o.start(now); o.stop(now + dur + 0.8); });
+        } else if (voice === 'harp') {
+          const h1 = c.createOscillator(), h2 = c.createOscillator(), hg2 = c.createGain();
+          h1.type = 'triangle'; h1.frequency.setValueAtTime(hz, now);
+          h2.type = 'sine'; h2.frequency.setValueAtTime(hz * 2, now);
+          hg2.gain.value = 0.3;
+          flt.frequency.setValueAtTime(1950, now);
+          flt.frequency.exponentialRampToValueAtTime(480, now + Math.min(dur, 1.1));
+          out.gain.setValueAtTime(0.0001, now);
+          out.gain.linearRampToValueAtTime(g * 0.24, now + 0.008);
+          out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.45);
+          h1.connect(flt); h2.connect(hg2); hg2.connect(flt);
+          h1.start(now); h2.start(now);
+          h1.stop(now + dur + 0.5); h2.stop(now + dur + 0.5);
+        } else {
+          const s1 = c.createOscillator(), s2 = c.createOscillator(), sg2 = c.createGain();
+          s1.type = 'triangle';
+          s2.type = (voice === 'strings' || voice === 'cello') ? 'sawtooth' : 'triangle';
+          s1.frequency.setValueAtTime(hz, now);
+          s2.frequency.setValueAtTime(hz, now);
+          s2.detune.value = 7;
+          sg2.gain.value = (voice === 'strings' || voice === 'cello') ? 0.22 : 0.5;
+          const cutoff = voice === 'cello' ? 680 : 950;
+          flt.frequency.setValueAtTime(cutoff * 0.65, now);
+          flt.frequency.linearRampToValueAtTime(cutoff, now + Math.min(1.4, dur * 0.5));
+          flt.frequency.linearRampToValueAtTime(cutoff * 0.6, now + dur + 0.8);
+          out.gain.setValueAtTime(0.0001, now);
+          out.gain.linearRampToValueAtTime(g * 0.16, now + Math.min(1.1, dur * 0.4));
+          out.gain.setValueAtTime(g * 0.15, now + Math.max(0.2, dur - 0.3));
+          out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 1.2);
+          s1.connect(flt); s2.connect(sg2); sg2.connect(flt);
+          s1.start(now); s2.start(now);
+          s1.stop(now + dur + 1.3); s2.stop(now + dur + 1.3);
+        }
+      };
+
+      const playWoodPop = now => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(280 + Math.random() * 340, now);
+        o.frequency.exponentialRampToValueAtTime(90, now + 0.018);
+        g.gain.setValueAtTime(0.045, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+        o.connect(g); g.connect(warmLP);
+        o.start(now); o.stop(now + 0.03);
+      };
+
+      if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
+        const diff = tr.tex === 'alpha10' ? 10 : 6;
+        const carrier = 144;
+        const merger = c.createChannelMerger(2);
+        const oL = c.createOscillator(), oR = c.createOscillator();
+        const gL = c.createGain(), gR = c.createGain();
+        oL.type = 'sine'; oR.type = 'sine';
+        oL.frequency.value = carrier;
+        oR.frequency.value = carrier + diff;
+        gL.gain.value = 0.032; gR.gain.value = 0.032;
+        oL.connect(gL); gL.connect(merger, 0, 0);
+        oR.connect(gR); gR.connect(merger, 0, 1);
+        merger.connect(warmLP);
+        oL.start(0); oR.start(0);
+        oL.stop(loopSec); oR.stop(loopSec);
       }
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+
+      // Schedule all 4 bars (32 eighth-note steps) with exact v41 patterns
+      for (let step = 0; step < totalBars * 8; step++) {
+        const rubato = isK02 ? (Math.random() * 0.014) : 0;
+        const now = step * stepSec + rubato;
+        const barIdx = Math.floor(step / 8) % prog.length;
+        const beat = step % 8;
+        const chord = prog[barIdx];
+
+        if (tr.pat === 'sparkle') {
+          const ostiNote = tr.osti[step % tr.osti.length];
+          const dyn = (beat % 2 === 0 ? 0.56 : 0.40) * (0.9 + Math.random() * 0.14);
+          playVoiceNote('crystal', ostiNote, stepSec * 1.9, dyn, now);
+          if (beat === 0) {
+            playVoiceNote('crystal', chord[0], stepSec * 6.5, 0.72, now);
+            playVoiceNote('crystal', chord[1], stepSec * 5.8, 0.52, now + 0.03);
+            playVoiceNote('crystal', chord[2], stepSec * 5.2, 0.45, now + 0.06);
+          } else if (beat === 4) {
+            playVoiceNote('crystal', chord[3], stepSec * 3.5, 0.44, now);
+          }
+        } else {
+          if (beat === 0 && tr.pad !== 'none') {
+            const padVoice = tr.pad === 'cello' ? 'cello' : (tr.pad === 'strings' ? 'strings' : 'pad');
+            playVoiceNote(padVoice, chord[0] - (tr.pad === 'cello' ? 12 : 0), stepSec * 7.8, 0.55, now);
+            playVoiceNote(padVoice, chord[2], stepSec * 7.8, 0.35, now);
+          }
+          if (tr.pat === 'sustain') {
+            if (beat === 0) {
+              chord.slice(0, 4).forEach((m, i) => {
+                playVoiceNote(tr.voice, m, stepSec * 7.6, 0.55 - i * 0.06, now + i * 0.05);
+              });
+            }
+          } else if (tr.pat === 'arpMid') {
+            const midIdx = [0, 2, 4, 3, 1, 3, 4, 2][beat];
+            playVoiceNote(tr.voice, chord[midIdx], stepSec * 2.1, 0.56, now);
+          } else if (tr.pat === 'dream') {
+            if (beat === 0) {
+              playVoiceNote(tr.voice, chord[0], stepSec * 5.2, 0.68, now);
+              playVoiceNote(tr.voice, chord[2], stepSec * 4.8, 0.48, now + 0.04);
+            } else if (beat === 2 || beat === 5) {
+              const pick = chord[beat === 2 ? 3 : 4];
+              playVoiceNote(tr.voice, pick + (Math.random() < 0.4 ? 12 : 0), stepSec * 3.4, 0.52, now);
+            }
+          } else {
+            if (beat === 0 || beat === 2 || beat === 4 || beat === 6) {
+              const slowIdx = [0, 2, 3, 4][beat / 2];
+              playVoiceNote(tr.voice, chord[slowIdx], stepSec * 3.2, 0.58, now);
+            } else if (beat === 5 && Math.random() < 0.5) {
+              playVoiceNote(tr.voice, chord[4] + 12, stepSec * 2.4, 0.42, now);
+            }
+          }
+          if (tr.tex === 'crackle' && Math.random() < 0.55) {
+            playWoodPop(now + Math.random() * 0.25);
+          }
+        }
       }
-      return true;
+
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const done = buf => { if (!settled) { settled = true; resolve(buf); } };
+        c.oncomplete = ev => { if (ev && ev.renderedBuffer) done(ev.renderedBuffer); };
+        try {
+          const p = c.startRendering();
+          if (p && typeof p.then === 'function') p.then(done).catch(reject);
+        } catch (err) {
+          reject(err);
+        }
+      }).then(rendered => {
+        // Fold reverb tail into the beginning for a seamless zero-click infinite loop
+        const loopSamples = Math.floor(loopSec * sr);
+        const outBuf = c.createBuffer(2, loopSamples, sr);
+        const tailSamples = Math.min(rendered.length - loopSamples, Math.floor(tailSec * sr));
+        for (let ch = 0; ch < 2; ch++) {
+          const srcData = rendered.getChannelData(ch);
+          const dstData = outBuf.getChannelData(ch);
+          dstData.set(srcData.subarray(0, loopSamples));
+          for (let j = 0; j < tailSamples; j++) {
+            const v = dstData[j] + srcData[loopSamples + j];
+            dstData[j] = v > 1 ? 1 : (v < -1 ? -1 : v);
+          }
+        }
+        const url = audioBufferToWavUrl(outBuf);
+        this.wavCache[trackId] = url;
+        return url;
+      });
+    },
+
+    renderNapWav(kind) {
+      if (this.napCache[kind]) return Promise.resolve(this.napCache[kind]);
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) return Promise.reject(new Error('OAC unavailable'));
+      const sr = 22050;
+      const loopSec = 8;
+      const c = new OAC(2, sr * loopSec, sr);
+      if (kind === 'pad') {
+        const freqs = [174.61, 220.0, 261.63];
+        freqs.forEach((f, idx) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.value = idx === 0 ? 0.14 : 0.09;
+          o.connect(g); g.connect(c.destination);
+          o.start(0); o.stop(loopSec);
+        });
+      } else {
+        const buf = c.createBuffer(2, sr * loopSec, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = buf.getChannelData(ch);
+          let last = 0;
+          for (let i = 0; i < d.length; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.02 * w) / 1.02;
+            d[i] = kind === 'brown' ? last * 2.2 : w * 0.14;
+          }
+        }
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'lowpass';
+        filt.frequency.value = kind === 'brown' ? 380 : 1200;
+        const g = c.createGain(); g.gain.value = 0.55;
+        src.connect(filt); filt.connect(g); g.connect(c.destination);
+        src.start(0);
+      }
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const done = b => { if (!settled) { settled = true; resolve(b); } };
+        c.oncomplete = ev => { if (ev && ev.renderedBuffer) done(ev.renderedBuffer); };
+        try {
+          const p = c.startRendering();
+          if (p && typeof p.then === 'function') p.then(done).catch(reject);
+        } catch (err) { reject(err); }
+      }).then(rendered => {
+        const url = audioBufferToWavUrl(rendered);
+        this.napCache[kind] = url;
+        return url;
+      });
     },
 
     stop() {
       this.launchGen++;
-      this.bgmActive = null;
-      this.bgmMasterGain = null;
-      this.bgmTimers.forEach(t => { clearInterval(t); clearTimeout(t); });
-      this.bgmTimers = [];
-      this.bgmNodes.forEach(n => {
-        try { if (n.stop) n.stop(); } catch (e) {}
-        try { if (n.disconnect) n.disconnect(); } catch (e) {}
-      });
-      this.bgmNodes = [];
-      if (this.noiseNode) {
-        try { this.noiseNode.stop(); } catch (e) {}
-        try { this.noiseNode.disconnect(); } catch (e) {}
-        this.noiseNode = null;
-      }
       this.mode = null;
+      this.activeId = null;
       state.bgmPlaying = false;
+      if (this.audioEl) {
+        try {
+          this.audioEl.pause();
+          this.audioEl.currentTime = 0;
+        } catch (e) {}
+      }
+      try {
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+      } catch (e) {}
       updateAudioUI();
     },
 
@@ -2268,292 +2621,51 @@
         showToast('無音（本番）モードに設定しました');
         return;
       }
-      this.stop();
-      if (!this.ensureCtx()) return;
       const myGen = ++this.launchGen;
-      const c = this.ctx;
-      const isK02 = trackId === 'sparkle';
+      this.mode = 'bgm';
+      this.activeId = trackId;
+      state.bgmPlaying = true;
+      updateAudioUI();
 
-      const launch = () => {
-        if (myGen !== this.launchGen) return;
-        this.bgmActive = trackId;
-        this.mode = 'bgm';
-        state.bgmPlaying = true;
-        updateAudioUI();
+      // Synchronously unlock iOS <audio> inside the tap event so background playback is permitted
+      this.primeIosAudio();
 
-        const warmLP = c.createBiquadFilter();
-        warmLP.type = 'lowpass';
-        warmLP.frequency.value = isK02 ? 4600 : 3600;
-        warmLP.Q.value = 0.5;
-
-        const dryGain = c.createGain();
-        dryGain.gain.value = isK02 ? 0.68 : 0.74;
-        const wetGain = c.createGain();
-        wetGain.gain.value = isK02 ? 0.54 : 0.42;
-
-        const conv = c.createConvolver();
-        conv.buffer = v41GetReverbIR(c, 2.6);
-
-        const comp = c.createDynamicsCompressor();
-        comp.threshold.value = -16;
-        comp.knee.value = 22;
-        comp.ratio.value = 3.2;
-
-        const master = c.createGain();
-        master.gain.value = state.bgmVol * 1.45;
-        this.bgmMasterGain = master;
-
-        warmLP.connect(dryGain);
-        warmLP.connect(conv);
-        conv.connect(wetGain);
-        dryGain.connect(comp);
-        wetGain.connect(comp);
-        comp.connect(master);
-        master.connect(c.destination);
-        this.bgmNodes.push(warmLP, dryGain, wetGain, conv, comp, master);
-
-        const connectOut = (out, midi) => {
-          if (typeof midi === 'number' && c.createStereoPanner) {
-            const pan = c.createStereoPanner();
-            pan.pan.value = Math.max(-0.52, Math.min(0.52, (midi - 60) / 34));
-            out.connect(pan);
-            pan.connect(warmLP);
-          } else {
-            out.connect(warmLP);
-          }
-        };
-
-        const playVoiceNote = (voice, midi, dur, vel, startTime) => {
-          if (!this.ctx || this.bgmActive !== trackId) return;
-          const now = startTime || c.currentTime;
-          const hz = v41MidiToHz(midi);
-          const out = c.createGain();
-          const flt = c.createBiquadFilter();
-          flt.type = 'lowpass';
-          flt.connect(out);
-          connectOut(out, (voice === 'felt' || voice === 'crystal' || voice === 'harp') ? midi : null);
-          const g = Math.max(0.01, vel);
-
-          if (voice === 'felt' || voice === 'crystal') {
-            const o1 = c.createOscillator(), o2 = c.createOscillator(), o3 = c.createOscillator();
-            const g2 = c.createGain(), g3 = c.createGain();
-            o1.type = 'triangle'; o1.frequency.setValueAtTime(hz, now);
-            o2.type = 'sine'; o2.frequency.setValueAtTime(hz * 2, now); o2.detune.value = 1.6;
-            o3.type = 'sine'; o3.frequency.setValueAtTime(hz * 3, now); o3.detune.value = -1.4;
-            g2.gain.value = voice === 'felt' ? 0.22 : 0.36;
-            g3.gain.value = voice === 'felt' ? 0.06 : 0.18;
-
-            flt.frequency.setValueAtTime(voice === 'felt' ? 1400 : 3800, now);
-            flt.frequency.exponentialRampToValueAtTime(voice === 'felt' ? 420 : 950, now + Math.min(dur, 2.0));
-
-            out.gain.setValueAtTime(0.0001, now);
-            out.gain.linearRampToValueAtTime(g * 0.28, now + (voice === 'felt' ? 0.018 : 0.011));
-            out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.75);
-
-            o1.connect(flt); o2.connect(g2); g2.connect(flt); o3.connect(g3); g3.connect(flt);
-            [o1, o2, o3].forEach(o => { o.start(now); o.stop(now + dur + 0.8); });
-          } else if (voice === 'harp') {
-            const h1 = c.createOscillator(), h2 = c.createOscillator(), hg2 = c.createGain();
-            h1.type = 'triangle'; h1.frequency.setValueAtTime(hz, now);
-            h2.type = 'sine'; h2.frequency.setValueAtTime(hz * 2, now);
-            hg2.gain.value = 0.3;
-            flt.frequency.setValueAtTime(1950, now);
-            flt.frequency.exponentialRampToValueAtTime(480, now + Math.min(dur, 1.1));
-            out.gain.setValueAtTime(0.0001, now);
-            out.gain.linearRampToValueAtTime(g * 0.24, now + 0.008);
-            out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.45);
-            h1.connect(flt); h2.connect(hg2); hg2.connect(flt);
-            h1.start(now); h2.start(now);
-            h1.stop(now + dur + 0.5); h2.stop(now + dur + 0.5);
-          } else {
-            const s1 = c.createOscillator(), s2 = c.createOscillator(), sg2 = c.createGain();
-            s1.type = 'triangle';
-            s2.type = (voice === 'strings' || voice === 'cello') ? 'sawtooth' : 'triangle';
-            s1.frequency.setValueAtTime(hz, now);
-            s2.frequency.setValueAtTime(hz, now);
-            s2.detune.value = 7;
-            sg2.gain.value = (voice === 'strings' || voice === 'cello') ? 0.22 : 0.5;
-            const cutoff = voice === 'cello' ? 680 : 950;
-            flt.frequency.setValueAtTime(cutoff * 0.65, now);
-            flt.frequency.linearRampToValueAtTime(cutoff, now + Math.min(1.4, dur * 0.5));
-            flt.frequency.linearRampToValueAtTime(cutoff * 0.6, now + dur + 0.8);
-            out.gain.setValueAtTime(0.0001, now);
-            out.gain.linearRampToValueAtTime(g * 0.16, now + Math.min(1.1, dur * 0.4));
-            out.gain.setValueAtTime(g * 0.15, now + Math.max(0.2, dur - 0.3));
-            out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 1.2);
-            s1.connect(flt); s2.connect(sg2); sg2.connect(flt);
-            s1.start(now); s2.start(now);
-            s1.stop(now + dur + 1.3); s2.stop(now + dur + 1.3);
-          }
-        };
-
-        const playWoodPop = now => {
-          if (!this.ctx || this.bgmActive !== trackId) return;
-          const o = c.createOscillator(), g = c.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(280 + Math.random() * 340, now);
-          o.frequency.exponentialRampToValueAtTime(90, now + 0.018);
-          g.gain.setValueAtTime(0.045, now);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
-          o.connect(g); g.connect(warmLP);
-          o.start(now); o.stop(now + 0.03);
-        };
-
-        if (tr.tex === 'alpha10' || tr.tex === 'theta6') {
-          const diff = tr.tex === 'alpha10' ? 10 : 6;
-          const carrier = 144;
-          const merger = c.createChannelMerger(2);
-          const oL = c.createOscillator(), oR = c.createOscillator();
-          const gL = c.createGain(), gR = c.createGain();
-          oL.type = 'sine'; oR.type = 'sine';
-          oL.frequency.value = carrier;
-          oR.frequency.value = carrier + diff;
-          gL.gain.value = 0.032; gR.gain.value = 0.032;
-          oL.connect(gL); gL.connect(merger, 0, 0);
-          oR.connect(gR); gR.connect(merger, 0, 1);
-          merger.connect(warmLP);
-          oL.start(); oR.start();
-          this.bgmNodes.push(oL, oR, gL, gR, merger);
-        }
-
-        const prog = BGM_CHORDS[tr.prog] || BGM_CHORDS.cmaj9;
-        const stepMs = Math.round((60000 / tr.bpm) / 2);
-        const beatSec = stepMs / 1000;
-        let step = 0;
-
-        const tick = () => {
-          if (!this.ctx || myGen !== this.launchGen || this.bgmActive !== trackId) return;
-          if (c.state !== 'running') { try { c.resume(); } catch (e) {} }
-          const rubato = isK02 ? (Math.random() * 0.014) : 0;
-          const now = c.currentTime + 0.02 + rubato;
-          const barIdx = Math.floor(step / 8) % prog.length;
-          const beat = step % 8;
-          const chord = prog[barIdx];
-
-          if (tr.pat === 'sparkle') {
-            const ostiNote = tr.osti[step % tr.osti.length];
-            const dyn = (beat % 2 === 0 ? 0.56 : 0.40) * (0.9 + Math.random() * 0.14);
-            playVoiceNote('crystal', ostiNote, beatSec * 1.9, dyn, now);
-            if (beat === 0) {
-              playVoiceNote('crystal', chord[0], beatSec * 6.5, 0.72, now);
-              playVoiceNote('crystal', chord[1], beatSec * 5.8, 0.52, now + 0.03);
-              playVoiceNote('crystal', chord[2], beatSec * 5.2, 0.45, now + 0.06);
-            } else if (beat === 4) {
-              playVoiceNote('crystal', chord[3], beatSec * 3.5, 0.44, now);
-            }
-          } else {
-            if (beat === 0 && tr.pad !== 'none') {
-              const padVoice = tr.pad === 'cello' ? 'cello' : (tr.pad === 'strings' ? 'strings' : 'pad');
-              playVoiceNote(padVoice, chord[0] - (tr.pad === 'cello' ? 12 : 0), beatSec * 7.8, 0.55, now);
-              playVoiceNote(padVoice, chord[2], beatSec * 7.8, 0.35, now);
-            }
-            if (tr.pat === 'sustain') {
-              if (beat === 0) {
-                chord.slice(0, 4).forEach((m, i) => {
-                  playVoiceNote(tr.voice, m, beatSec * 7.6, 0.55 - i * 0.06, now + i * 0.05);
-                });
-              }
-            } else if (tr.pat === 'arpMid') {
-              const midIdx = [0, 2, 4, 3, 1, 3, 4, 2][beat];
-              playVoiceNote(tr.voice, chord[midIdx], beatSec * 2.1, 0.56, now);
-            } else if (tr.pat === 'dream') {
-              if (beat === 0) {
-                playVoiceNote(tr.voice, chord[0], beatSec * 5.2, 0.68, now);
-                playVoiceNote(tr.voice, chord[2], beatSec * 4.8, 0.48, now + 0.04);
-              } else if (beat === 2 || beat === 5) {
-                const pick = chord[beat === 2 ? 3 : 4];
-                playVoiceNote(tr.voice, pick + (Math.random() < 0.4 ? 12 : 0), beatSec * 3.4, 0.52, now);
-              }
-            } else {
-              if (beat === 0 || beat === 2 || beat === 4 || beat === 6) {
-                const slowIdx = [0, 2, 3, 4][beat / 2];
-                playVoiceNote(tr.voice, chord[slowIdx], beatSec * 3.2, 0.58, now);
-              } else if (beat === 5 && Math.random() < 0.5) {
-                playVoiceNote(tr.voice, chord[4] + 12, beatSec * 2.4, 0.42, now);
-              }
-            }
-            if (tr.tex === 'crackle' && Math.random() < 0.55) {
-              playWoodPop(now + Math.random() * 0.25);
-            }
-          }
-          step++;
-        };
-
-        tick();
-        this.bgmTimers.push(setInterval(tick, stepMs));
-      };
-
-      if (c.state !== 'running') {
-        c.resume().then(launch).catch(launch);
-      } else {
-        launch();
-      }
+      this.renderV41TrackWav(trackId).then(url => {
+        if (myGen !== this.launchGen || this.mode !== 'bgm') return;
+        const el = this.ensureAudioEl();
+        el.volume = Math.max(0, Math.min(1, state.bgmVol));
+        el.src = url;
+        el.loop = true;
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        this.updateMediaSession(tr.name);
+      }).catch(() => {});
     },
 
     playNapSound(kind) {
-      this.stop();
-      if (kind === 'none') return;
-      if (!this.ensureCtx()) return;
+      if (kind === 'none') { this.stop(); return; }
       const myGen = ++this.launchGen;
-      const c = this.ctx;
       this.mode = 'nap';
-      const master = c.createGain();
-      master.gain.value = state.bgmVol * 0.65;
-      master.connect(c.destination);
-      this.bgmMasterGain = master;
-      this.bgmNodes.push(master);
-
-      if (kind === 'pad') {
-        let idx = 0;
-        const freqs = [174.61, 220.0, 261.63];
-        const pulse = () => {
-          if (this.launchGen !== myGen || this.mode !== 'nap') return;
-          const now = c.currentTime;
-          const osc = c.createOscillator(), g = c.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freqs[idx % freqs.length];
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.exponentialRampToValueAtTime(0.22, now + 0.6);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-          osc.connect(g); g.connect(master);
-          osc.start(now); osc.stop(now + 3.3);
-          idx++;
-        };
-        pulse();
-        this.bgmTimers.push(setInterval(pulse, 2600));
-      } else {
-        const bufferSize = c.sampleRate * 2;
-        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-        const data = buffer.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          lastOut = (lastOut + (0.02 * white)) / 1.02;
-          data[i] = kind === 'brown' ? lastOut * 2.5 : white * 0.14;
-        }
-        const src = c.createBufferSource();
-        src.buffer = buffer;
-        src.loop = true;
-        const filt = c.createBiquadFilter();
-        filt.type = 'lowpass';
-        filt.frequency.value = kind === 'brown' ? 380 : 1200;
-        const g = c.createGain();
-        g.gain.value = 0.45;
-        src.connect(filt); filt.connect(g); g.connect(master);
-        src.start();
-        this.noiseNode = src;
-      }
+      this.activeId = kind;
+      state.bgmPlaying = false;
       updateAudioUI();
+      this.primeIosAudio();
+
+      this.renderNapWav(kind).then(url => {
+        if (myGen !== this.launchGen || this.mode !== 'nap') return;
+        const el = this.ensureAudioEl();
+        el.volume = Math.max(0, Math.min(1, state.bgmVol));
+        el.src = url;
+        el.loop = true;
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        this.updateMediaSession('パワーナップ・サウンド');
+      }).catch(() => {});
     },
 
     setVolume(v) {
       state.bgmVol = v;
-      if (this.bgmMasterGain && this.ctx) {
-        try {
-          const scale = this.mode === 'bgm' ? 1.45 : 0.65;
-          this.bgmMasterGain.gain.setTargetAtTime(v * scale, this.ctx.currentTime, 0.03);
-        } catch (e) {}
-      }
+      if (this.audioEl) this.audioEl.volume = Math.max(0, Math.min(1, v));
     }
   };
 
@@ -3898,13 +4010,13 @@
     if (ms) ms.textContent = `未送信ログ: ${pendingLogs.length}件`;
     if (!gasApiUrl) {
       lbl.textContent = 'GAS設定';
-      sub.textContent = 'v108 r17・ローカル保存';
+      sub.textContent = 'v108 r18・ローカル保存';
     } else if (pendingLogs.length > 0) {
       lbl.textContent = `未送信 ${pendingLogs.length}`;
       sub.textContent = `GAS同期待機 (${pendingLogs.length}件)`;
     } else {
       lbl.textContent = 'GAS同期';
-      sub.textContent = 'v108 r17・GAS同期OK';
+      sub.textContent = 'v108 r18・GAS同期OK';
     }
   }
 
