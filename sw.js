@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-v108-r18';
+const CACHE_NAME = 'task-timer-v109-r3';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,9 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
   );
   self.clients.claim();
 });
@@ -27,16 +29,17 @@ self.addEventListener('fetch', (e) => {
   }
   const isNav = e.request.mode === 'navigate' || url.endsWith('/') || url.indexOf('index.html') !== -1;
   if (isNav) {
-    // Stale-While-Revalidate: serve cached app in 0ms, update in background
     e.respondWith(
       caches.match('./index.html').then((cached) => {
-        const netFetch = fetch(e.request).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
-          }
-          return res;
-        }).catch(() => cached);
+        const netFetch = fetch(e.request)
+          .then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
+            }
+            return res;
+          })
+          .catch(() => cached);
         return cached || netFetch;
       })
     );
