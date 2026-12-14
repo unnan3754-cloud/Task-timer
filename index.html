@@ -2084,6 +2084,175 @@
     gap: 8px;
   }
 
+  /* v110 Hybrid: Next 3 Moves Modal & Event-Driven Replan Checkpoint */
+  .next-move-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+
+  .next-move-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .next-move-card {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border: var(--bw) solid var(--border);
+    border-left: 4px solid var(--sub-math);
+    border-radius: var(--r-inner);
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    transition: transform 130ms ease, background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .next-move-card:hover { background: var(--bg-hover); }
+  .next-move-card:active { transform: scale(0.985); }
+  .next-move-card:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+
+  .next-move-card.role-main {
+    background: var(--accent-yellow-soft);
+    border-color: #ca8a04;
+  }
+
+  body.dark-eye .next-move-card.role-main {
+    background: #2b2714;
+    border-color: #eab308;
+  }
+
+  .next-move-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .next-move-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .move-role-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--r-pill);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .move-role-pill.role-main { background: #1d4ed8; color: #ffffff; }
+  .move-role-pill.role-switch { background: #047857; color: #ffffff; }
+  .move-role-pill.role-quick { background: #6d28d9; color: #ffffff; }
+
+  .next-move-title {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.32;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+
+  .next-move-reason {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .replan-checkpoint {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: var(--r-inner);
+    background: #fffbeb;
+    border: 1px solid #d97706;
+    color: #78350f;
+  }
+
+  .replan-checkpoint.show { display: flex; }
+
+  body.dark-eye .replan-checkpoint {
+    background: #2e1f08;
+    border-color: #d97706;
+    color: #fde68a;
+  }
+
+  .replan-cp-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .replan-cp-reason {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .replan-cp-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .replan-cp-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 8px;
+  }
+
+  .replan-cp-actions .neo-btn {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 480px) {
+    .replan-cp-actions {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  .next-move-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
   /* GAS Log List */
   .gas-log-list {
     display: flex;
@@ -2419,6 +2588,79 @@
     #taskPickerModal .task-item-title {
       font-size: 13.5px;
       line-height: 1.28;
+    }
+
+    #nextMoveModal .modal-card {
+      max-width: 800px;
+      padding: 8px 14px;
+    }
+
+    #nextMoveModal .modal-head {
+      margin-bottom: 4px;
+    }
+
+    #nextMoveModal .next-move-sub {
+      margin-bottom: 6px;
+      font-size: 11.5px;
+    }
+
+    #nextMoveModal .next-move-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    #nextMoveModal .next-move-card {
+      min-height: 58px;
+      padding: 7px 10px;
+      gap: 3px;
+      justify-content: space-between;
+    }
+
+    #nextMoveModal .next-move-title {
+      font-size: 13px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    #nextMoveModal .replan-checkpoint.show {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    #nextMoveModal .replan-cp-reason {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #nextMoveModal .replan-cp-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    #nextMoveModal .replan-cp-actions .neo-btn {
+      width: auto;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    #nextMoveModal .next-move-footer {
+      padding-top: 6px;
+    }
+
+    #nextMoveModal .next-move-footer .neo-btn {
+      min-height: 44px !important;
     }
 
     .nap-layout {
@@ -2811,6 +3053,10 @@
     <div class="modal-head">
       <div class="modal-title">タスクを選択</div>
       <div style="display:flex;gap:8px;align-items:center;">
+        <button class="icon-sq-btn" id="btnPickerNextMoves" type="button" aria-label="次の3択を開く">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>3択</span>
+        </button>
         <button class="icon-sq-btn accent" id="btnPickerAddTask" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>追加</span>
@@ -3159,6 +3405,42 @@
   </div>
 </div>
 
+<!-- v110 Hybrid: Next 3 Moves Modal (Instant Offline 3-Option Picker) -->
+<div class="modal-backdrop" id="nextMoveModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>次の1手を選ぶ</span>
+      </div>
+      <button class="close-x" data-close="nextMoveModal" type="button" aria-label="閉じる">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="next-move-sub" id="nextMoveSub">今の流れに合わせた3候補です。タップで即セットして開始します。</p>
+    <div class="next-move-grid" id="nextMoveGrid"></div>
+
+    <div class="replan-checkpoint" id="nextMoveCheckpoint" role="region" aria-label="Task 2 再編成チェックポイント">
+      <div class="replan-cp-info">
+        <div class="replan-cp-head">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Task 2 再編成チェックポイント</span>
+        </div>
+        <div class="replan-cp-reason" id="nextMoveCpReason">--</div>
+      </div>
+      <div class="replan-cp-actions">
+        <button class="neo-btn btn-secondary" id="btnCpCopyPrompt" type="button" style="min-height:44px;font-size:12.5px;">Task 2再編成プロンプトをコピー</button>
+        <button class="neo-btn btn-start" id="btnCpGasSync" type="button" style="min-height:44px;font-size:12.5px;">GAS再同期</button>
+      </div>
+    </div>
+
+    <div class="next-move-footer">
+      <button class="neo-btn btn-secondary" id="btnNextMovePicker" type="button" style="min-height:46px;">一覧から選ぶ</button>
+      <button class="neo-btn btn-secondary" id="btnNextMoveAdd" type="button" style="min-height:46px;">自由に追加</button>
+    </div>
+  </div>
+</div>
+
 <!-- GAS Sync & Log Modal (Unified Single Action Button) -->
 <div class="modal-backdrop" id="gasModal">
   <div class="modal-card">
@@ -3174,6 +3456,14 @@
     <input class="form-input" id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:8px;">
     <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:10px;" id="gasModalStatus">未送信ログ: 0件</div>
     <button class="neo-btn btn-start" id="btnGasSave" type="button" style="width:100%;">同期する（URL変更時は自動保存）</button>
+    <div class="replan-checkpoint" id="gasCheckpoint" style="margin-top:10px;margin-bottom:0;" role="region" aria-label="Task 2 再編成チェックポイント">
+      <div class="replan-cp-head">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Task 2 再編成チェックポイント</span>
+      </div>
+      <div class="replan-cp-reason" id="gasCpReason">--</div>
+    </div>
+    <button class="neo-btn btn-secondary" id="btnGasCopyReplan" type="button" style="width:100%;margin-top:8px;min-height:44px;font-size:12.5px;">今の状況でTask 2再編成プロンプトをコピー</button>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
       <span style="font-size:13px;font-weight:800;">シート送信ログ</span>
       <span style="font-size:12px;font-weight:700;color:var(--ink-muted);" id="gasLogCountLabel">0件</span>
@@ -3378,7 +3668,12 @@
     breakEndAtMs: null,
     breakRunning: false,
     receiptTab: 'today',
-    minimized: false
+    minimized: false,
+    lastCompletedSub: null,
+    lastOvertimeSec: 0,
+    lastGradeInfo: null,
+    cumActualSec: 0,
+    cumTargetSec: 0
   };
 
   let timerInterval = null;
@@ -4044,7 +4339,7 @@
       closeModal('breakModal');
       renderStatusStrip();
       saveProductionState();
-      showToast('休憩が完了しました');
+      openNextMoveModal();
     }
   }
 
@@ -4785,11 +5080,288 @@
     saveProductionState();
     flushPendingLogs();
 
+    state.lastCompletedSub = t.sub;
+    state.lastOvertimeSec = Math.max(0, actualSec - (t.targetMin * 60));
+    state.cumActualSec += actualSec;
+    state.cumTargetSec += (t.dbMin || t.targetMin) * 60;
+    if (gradeInfo) {
+      state.lastGradeInfo = { score: Number(gradeInfo.score), reason: gradeInfo.reason, title: t.title };
+    }
+    saveProductionState();
+
     if (breakMin > 0) {
       openAutoBreak(breakMin, state.continuousFocusMin);
     } else {
-      showToast(`完了！次をセット（連続${state.continuousFocusMin}分）`);
+      openNextMoveModal(t.title);
     }
+  }
+
+  // ===== v110 Hybrid: Instant 3-Move Picker & Event-Driven Replan Checkpoint =====
+  function getClosingRemainMinutes() {
+    const now = new Date();
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), state.closingHour, state.closingMin, 0);
+    return Math.round((target.getTime() - now.getTime()) / 60000);
+  }
+
+  function extractMoveReason(t, role, effMin, isSr) {
+    if (isSr) return `${t.due || '忘却曲線'}・${effMin}分で1問回収`;
+    const instr = String((t && t.instruction) || '');
+    const mNew = instr.match(/\[P\d+:[SABC]:[^:\]]+:([^\]]+)\]/i);
+    if (mNew && mNew[1].trim()) return mNew[1].trim();
+    const mOld = instr.match(/\[[SABC]:[^:\]]+:([^\]]+)\]/i);
+    if (mOld && mOld[1].trim()) return mOld[1].trim();
+    const pCode = PRIORITY_META[t && t.priority] ? t.priority : parsePriorityFromTask(t, 0).priority;
+    if (role === 'main') return pCode === 'S' ? 'S級最優先・伸ばし幅最大' : '優先度トップ・今日押さえる本命';
+    if (role === 'switch') return '別教科へ切り替えて脳をリフレッシュ';
+    return `${effMin}分で1本回収してリズム維持`;
+  }
+
+  function pickNextThreeMoves() {
+    const undone = sortTasksByMode(state.tasks.filter(x => !x.done), 'priority');
+    const pickedIds = new Set();
+    const moves = [];
+    const closingRem = getClosingRemainMinutes();
+    const isTight = closingRem <= 45 || state.lastOvertimeSec > 0;
+
+    if (undone.length > 0) {
+      const m1 = undone[0];
+      pickedIds.add(m1.id);
+      const effMin = getEffectiveTaskMin(m1);
+      moves.push({
+        role: 'main',
+        roleLabel: '本命・最優先',
+        task: m1,
+        isSr: false,
+        effMin,
+        reason: extractMoveReason(m1, 'main', effMin, false)
+      });
+    }
+
+    const firstSub = moves[0] ? moves[0].task.sub : null;
+    const sw = undone.find(x => !pickedIds.has(x.id) && x.sub !== state.lastCompletedSub && x.sub !== firstSub)
+      || undone.find(x => !pickedIds.has(x.id) && x.sub !== firstSub)
+      || undone.find(x => !pickedIds.has(x.id));
+    if (sw) {
+      pickedIds.add(sw.id);
+      const effMin = getEffectiveTaskMin(sw);
+      moves.push({
+        role: 'switch',
+        roleLabel: '教科チェンジ',
+        task: sw,
+        isSr: false,
+        effMin,
+        reason: extractMoveReason(sw, 'switch', effMin, false)
+      });
+    }
+
+    const shortUndone = undone
+      .filter(x => !pickedIds.has(x.id) && getEffectiveTaskMin(x) <= 20)
+      .sort((a, b) => getEffectiveTaskMin(a) - getEffectiveTaskMin(b));
+
+    if (isTight && SR_QUEUE.length > 0 && shortUndone.length === 0) {
+      const sr = SR_QUEUE[0];
+      moves.push({
+        role: 'quick',
+        roleLabel: 'サクッと復習',
+        task: sr,
+        isSr: true,
+        effMin: sr.targetMin,
+        reason: extractMoveReason(sr, 'quick', sr.targetMin, true)
+      });
+    } else if (shortUndone.length > 0) {
+      const q = shortUndone[0];
+      pickedIds.add(q.id);
+      const effMin = getEffectiveTaskMin(q);
+      moves.push({
+        role: 'quick',
+        roleLabel: 'サクッと1本',
+        task: q,
+        isSr: false,
+        effMin,
+        reason: extractMoveReason(q, 'quick', effMin, false)
+      });
+    } else if (SR_QUEUE.length > 0) {
+      const sr = SR_QUEUE[0];
+      moves.push({
+        role: 'quick',
+        roleLabel: 'サクッと復習',
+        task: sr,
+        isSr: true,
+        effMin: sr.targetMin,
+        reason: extractMoveReason(sr, 'quick', sr.targetMin, true)
+      });
+    } else {
+      const fallback = undone.find(x => !pickedIds.has(x.id));
+      if (fallback) {
+        const effMin = getEffectiveTaskMin(fallback);
+        moves.push({
+          role: 'quick',
+          roleLabel: 'サクッと1本',
+          task: fallback,
+          isSr: false,
+          effMin,
+          reason: extractMoveReason(fallback, 'quick', effMin, false)
+        });
+      }
+    }
+    return moves;
+  }
+
+  function evaluateReplanCheckpoint(nowOverride) {
+    const reasons = [];
+    const undone = state.tasks.filter(x => !x.done);
+    const totalUndoneMin = undone.reduce((s, t) => s + getEffectiveTaskMin(t), 0);
+    const closingRem = getClosingRemainMinutes();
+
+    const driftMin = Math.round((state.cumActualSec - state.cumTargetSec) / 60);
+    if (Math.abs(driftMin) >= 45) {
+      reasons.push(driftMin > 0 ? `予定より +${driftMin}分 押しています` : `予定より ${Math.abs(driftMin)}分 巻いています`);
+    } else if (undone.length > 0 && (closingRem - totalUndoneMin) < -45) {
+      reasons.push(`退館目標(${pad2(state.closingHour)}:${pad2(state.closingMin)})に対し残り ${Math.abs(closingRem - totalUndoneMin)}分 超過見込み`);
+    }
+
+    if (state.lastGradeInfo && Number(state.lastGradeInfo.score) <= 55) {
+      reasons.push(`直近の共テ自己採点が ${state.lastGradeInfo.score}点（${state.lastGradeInfo.reason}）`);
+    }
+
+    const now = nowOverride instanceof Date ? nowOverride : new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    if (nowMin >= (15 * 60 + 50) && nowMin <= (16 * 60 + 30) && undone.length > 0) {
+      reasons.push('16:00放課後チェックポイント（夜の優先順位を微調整できます）');
+    }
+
+    if (reasons.length === 0) return null;
+    return { triggered: true, reason: reasons.join(' ／ ') };
+  }
+
+  function buildTask2ReplanPrompt() {
+    const now = new Date();
+    const hm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    const doneTasks = state.tasks.filter(x => x.done);
+    const undoneTasks = sortTasksByMode(state.tasks.filter(x => !x.done), 'priority');
+    const totalUndoneMin = undoneTasks.reduce((s, t) => s + getEffectiveTaskMin(t), 0);
+    const driftMin = Math.round((state.cumActualSec - state.cumTargetSec) / 60);
+    const closingRem = getClosingRemainMinutes();
+    const lines = [
+      `【Task 2 再編成リクエスト（${todayISO()} ${hm}現在）】`,
+      `・退館目標: ${pad2(state.closingHour)}:${pad2(state.closingMin)}（残り約${Math.max(0, closingRem)}分）`,
+      `・今日の累計実測ズレ: ${driftMin >= 0 ? '+' : ''}${driftMin}分`,
+      state.lastGradeInfo ? `・直近共テ自己採点: ${state.lastGradeInfo.title} → ${state.lastGradeInfo.score}点（${state.lastGradeInfo.reason}）` : null,
+      `・完了済み (${doneTasks.length}件): ${doneTasks.map(x => x.title).join(' / ') || 'なし'}`,
+      `・未完了 (${undoneTasks.length}件・計${formatDurationSummary(totalUndoneMin)}):`,
+      ...undoneTasks.map(x => `  - [${formatPriorityLabel(x, true)}] ${SUBJECTS[x.sub]?.name || ''} ${x.title} (${getEffectiveTaskMin(x)}分)`),
+      '上記の実況を踏まえ、残り時間で得点期待値が最大になるよう今日のタスクと優先順位（[P1:S:...]）を再編成してスプレッドシートを更新してください。'
+    ].filter(Boolean);
+    return lines.join('\n');
+  }
+
+  function copyTask2ReplanPrompt() {
+    const txt = buildTask2ReplanPrompt();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('Task 2再編成プロンプトをコピー')).catch(() => fallbackCopyText(txt));
+    } else {
+      fallbackCopyText(txt);
+    }
+  }
+
+  function fallbackCopyText(txt) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Task 2再編成プロンプトをコピー');
+    } catch (e) {
+      showToast('コピー準備完了');
+    }
+  }
+
+  function updateGasCheckpointUI() {
+    const cp = evaluateReplanCheckpoint();
+    const box = $('gasCheckpoint');
+    if (!box) return;
+    if (cp) {
+      $('gasCpReason').textContent = cp.reason;
+      box.classList.add('show');
+    } else {
+      box.classList.remove('show');
+    }
+  }
+
+  function openNextMoveModal(completedTitle, forceCheckpoint) {
+    const moves = pickNextThreeMoves();
+    const grid = $('nextMoveGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    $('nextMoveSub').textContent = completedTitle
+      ? `「${shortTitle(completedTitle, 16)}」完了！次の1手をタップで即開始します。`
+      : '今の流れに合わせた3候補です。タップで即セットして開始します。';
+
+    if (moves.length === 0) {
+      grid.innerHTML = '<div class="lap-empty">今日の予定タスクはすべて完了しました！</div>';
+    } else {
+      moves.forEach(m => {
+        const sub = SUBJECTS[m.task.sub] || SUBJECTS.math;
+        const pCode = m.isSr ? null : (PRIORITY_META[m.task.priority] ? m.task.priority : parsePriorityFromTask(m.task, 0).priority);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `next-move-card role-${m.role}`;
+        btn.style.borderLeftColor = sub.color;
+        btn.innerHTML = `
+          <span class="next-move-top">
+            <span class="next-move-badges">
+              <span class="move-role-pill role-${m.role}">${m.roleLabel}</span>
+              <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
+              ${pCode ? `<span class="prio-badge prio-${pCode}">${formatPriorityLabel(m.task, true)}</span>` : ''}
+            </span>
+            <span class="task-time-pill">${m.effMin}分</span>
+          </span>
+          <span class="next-move-title">${m.task.title}</span>
+          <span class="next-move-reason">${m.reason}</span>
+        `;
+        btn.addEventListener('click', () => {
+          let targetId = m.task.id;
+          if (m.isSr) {
+            targetId = 'sr_' + Date.now();
+            state.tasks.unshift({
+              id: targetId,
+              sub: m.task.sub,
+              title: m.task.title,
+              dbMin: m.task.targetMin,
+              factor: 1.0,
+              targetMin: m.task.targetMin,
+              isKyote: false,
+              priority: 'A',
+              priorityRank: 1,
+              order: 1,
+              done: false
+            });
+          }
+          closeModal('nextMoveModal');
+          loadTaskIntoTimer(targetId);
+          startTimer();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast(`開始: ${shortTitle(m.task.title, 18)}`);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    const cp = forceCheckpoint || evaluateReplanCheckpoint();
+    const cpBox = $('nextMoveCheckpoint');
+    if (cpBox) {
+      if (cp) {
+        $('nextMoveCpReason').textContent = cp.reason;
+        cpBox.classList.add('show');
+      } else {
+        cpBox.classList.remove('show');
+      }
+    }
+    openModal('nextMoveModal');
   }
 
   function openAutoBreak(minutes, focusTotal) {
@@ -5343,6 +5915,11 @@
         laps: state.laps,
         todayTotalMin: state.todayTotalMin,
         continuousFocusMin: state.continuousFocusMin,
+        lastCompletedSub: state.lastCompletedSub,
+        lastOvertimeSec: state.lastOvertimeSec,
+        lastGradeInfo: state.lastGradeInfo,
+        cumActualSec: state.cumActualSec,
+        cumTargetSec: state.cumTargetSec,
         closingHour: state.closingHour,
         closingMin: state.closingMin,
         bgmTrack: state.bgmTrack,
@@ -5428,6 +6005,11 @@
         if (isToday) {
           if (typeof saved.todayTotalMin === 'number') state.todayTotalMin = saved.todayTotalMin;
           if (typeof saved.continuousFocusMin === 'number') state.continuousFocusMin = saved.continuousFocusMin;
+          if (saved.lastCompletedSub) state.lastCompletedSub = saved.lastCompletedSub;
+          if (typeof saved.lastOvertimeSec === 'number') state.lastOvertimeSec = saved.lastOvertimeSec;
+          if (saved.lastGradeInfo) state.lastGradeInfo = saved.lastGradeInfo;
+          if (typeof saved.cumActualSec === 'number') state.cumActualSec = saved.cumActualSec;
+          if (typeof saved.cumTargetSec === 'number') state.cumTargetSec = saved.cumTargetSec;
           if (typeof saved.elapsedSec === 'number') {
             state.elapsedSec = saved.elapsedSec;
             state.baseElapsedSec = typeof saved.baseElapsedSec === 'number' ? saved.baseElapsedSec : saved.elapsedSec;
@@ -5632,6 +6214,7 @@
   $('btnOpenGas').addEventListener('click', () => {
     $('gasUrlInput').value = gasApiUrl;
     updateGasUI();
+    updateGasCheckpointUI();
     renderGasLogList();
     openModal('gasModal');
   });
@@ -5954,7 +6537,7 @@
     closeModal('breakModal');
     saveProductionState();
     renderStatusStrip();
-    showToast('休憩をスキップしました');
+    openNextMoveModal();
   });
 
   // Add Task Controls
@@ -5977,6 +6560,43 @@
     });
   }
   window.__applySheetPayload = applySheetPayload;
+  window.__openNextMoveModal = openNextMoveModal;
+  window.__evaluateReplanCheckpoint = evaluateReplanCheckpoint;
+  window.__buildTask2ReplanPrompt = buildTask2ReplanPrompt;
+
+  if ($('btnPickerNextMoves')) {
+    $('btnPickerNextMoves').addEventListener('click', () => {
+      closeModal('taskPickerModal');
+      openNextMoveModal();
+    });
+  }
+  if ($('btnNextMovePicker')) {
+    $('btnNextMovePicker').addEventListener('click', () => {
+      closeModal('nextMoveModal');
+      openTaskPickerModal();
+    });
+  }
+  if ($('btnNextMoveAdd')) {
+    $('btnNextMoveAdd').addEventListener('click', () => {
+      closeModal('nextMoveModal');
+      openAddTaskModal();
+    });
+  }
+  if ($('btnCpCopyPrompt')) $('btnCpCopyPrompt').addEventListener('click', copyTask2ReplanPrompt);
+  if ($('btnGasCopyReplan')) $('btnGasCopyReplan').addEventListener('click', copyTask2ReplanPrompt);
+  if ($('btnCpGasSync')) {
+    $('btnCpGasSync').addEventListener('click', () => {
+      closeModal('nextMoveModal');
+      if (gasApiUrl) loadTasksFromGAS(true);
+      else {
+        $('gasUrlInput').value = gasApiUrl;
+        updateGasUI();
+        updateGasCheckpointUI();
+        renderGasLogList();
+        openModal('gasModal');
+      }
+    });
+  }
   $('btnAddOnly').addEventListener('click', () => submitWheelTask(false));
   $('btnAddStart').addEventListener('click', () => submitWheelTask(true));
   $('btnManualKyote').addEventListener('click', () => {
