@@ -3548,15 +3548,39 @@
   };
 
   const BGM_TRACKS = [
-    { id: 'sparkle', name: '星屑スパークル', bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78,73,75,73,78,73,80,73] },
-    { id: 'felt',    name: 'フェルトピアノ', bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
-    { id: 'strings', name: '弦楽カルテット', bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
-    { id: 'harp',    name: 'ガラスのハープ', bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
-    { id: 'cello',   name: '暖炉＋チェロ',   bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
-    { id: 'sakura',  name: '夜桜ピアノ',     bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
-    { id: 'nordic',  name: '10Hz北欧パッド', bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
-    { id: 'theta6',  name: '6Hz記憶定着',    bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' },
-    { id: 'silent',  name: '無音 (本番)',    bpm: 0 }
+    { id: 'sparkle',      name: '星屑スパークル',         bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78,73,75,73,78,73,80,73] },
+    { id: 'felt',         name: 'フェルトピアノ',         bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
+    { id: 'strings',      name: '弦楽カルテット',         bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
+    { id: 'harp',         name: 'ガラスのハープ',         bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
+    { id: 'cello',        name: '暖炉＋チェロ',           bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
+    { id: 'sakura',       name: '夜桜ピアノ',             bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
+    { id: 'nordic',       name: '10Hz北欧パッド',         bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
+    { id: 'theta6',       name: '6Hz記憶定着',            bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' },
+    {
+      id: 'rainy_rhodes', name: '雨音のローズピアノ', shortName: '雨音ローズ', bpm: 66, hd: true, style: 'rhodes_rain',
+      prog: [[53,60,64,67,69],[52,59,62,67,71],[50,57,60,64,67],[48,55,59,62,64],[53,60,64,67,72],[52,59,64,67,71],[50,57,60,64,69],[43,53,57,59,64]]
+    },
+    {
+      id: 'vinyl_lofi', name: '深夜のローファイ・ビート', shortName: '深夜ローファイ', bpm: 72, hd: true, style: 'lofi_beat',
+      prog: [[45,52,55,59,64],[41,48,52,55,60],[48,55,59,62,67],[43,50,53,57,62],[45,52,55,59,67],[41,48,52,57,64],[50,57,60,64,69],[43,50,55,59,62]]
+    },
+    {
+      id: 'deep_ocean', name: '深海アンビエント', shortName: '深海アンビ', bpm: 48, hd: true, style: 'ocean',
+      prog: [[40,47,52,55,59],[36,43,48,52,55],[38,45,50,53,57],[40,47,52,54,59],[40,47,52,55,62],[36,43,48,52,59],[38,45,50,53,60],[35,42,47,50,54]]
+    },
+    {
+      id: 'aurora_drone', name: '静寂のオーロラ', shortName: '静寂オーロラ', bpm: 50, hd: true, style: 'aurora',
+      prog: [[46,53,58,62,65],[41,48,53,57,60],[44,51,56,60,63],[43,50,55,58,62],[46,53,58,62,69],[41,48,53,57,65],[44,51,56,60,67],[43,50,55,58,65]]
+    },
+    {
+      id: 'midnight_jazz', name: '深夜のカフェ・ジャズ', shortName: 'カフェジャズ', bpm: 62, hd: true, style: 'jazz',
+      prog: [[50,57,60,64,67],[43,53,57,59,64],[48,55,59,62,64],[45,55,58,61,64],[50,57,60,64,69],[43,53,57,60,64],[48,55,59,62,67],[45,55,57,61,64]]
+    },
+    {
+      id: 'gamma_brown', name: '深層ブラウン＋40Hz集中', shortName: '40Hzブラウン', bpm: 52, hd: true, style: 'gamma_brown',
+      prog: [[43,50,55,59,62],[40,47,52,55,59],[45,52,57,60,64],[42,49,54,57,61],[43,50,55,59,66],[40,47,52,55,62],[45,52,57,60,67],[42,49,54,57,64]]
+    },
+    { id: 'silent',       name: '無音 (本番)',            bpm: 0 }
   ];
 
   const MY_MATERIALS = [
@@ -4135,6 +4159,50 @@
     return URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
   }
 
+  function buildTapeCurve(drive) {
+    const n = 1024;
+    const curve = new Float32Array(n);
+    const k = drive || 1.35;
+    const norm = Math.tanh(k);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / (n - 1) - 1;
+      curve[i] = Math.tanh(x * k) / norm;
+    }
+    return curve;
+  }
+
+  function buildHallReverbIR(ctx, sec, rng) {
+    const sr = ctx.sampleRate;
+    const len = Math.floor(sr * sec);
+    const buf = ctx.createBuffer(2, len, sr);
+    const erTapsL = [0.017, 0.029, 0.043, 0.058, 0.074];
+    const erTapsR = [0.021, 0.034, 0.049, 0.063, 0.081];
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      let lp1 = 0, lp2 = 0;
+      const erTaps = ch === 0 ? erTapsL : erTapsR;
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        const env = Math.pow(1 - t, 2.85);
+        const w = (rng() * 2 - 1) * env;
+        const a1 = 0.14 * (1 - 0.55 * t);
+        const a2 = 0.10 * (1 - 0.5 * t);
+        lp1 += a1 * (w - lp1);
+        lp2 += a2 * (lp1 - lp2);
+        d[i] = lp2 * 2.0;
+      }
+      erTaps.forEach((secTap, idx) => {
+        const pos = Math.floor(secTap * sr);
+        if (pos < len) {
+          const gain = 0.24 * Math.pow(0.76, idx) * (idx % 2 === 0 ? 1 : -1);
+          d[pos] += gain;
+          if (pos + 1 < len) d[pos + 1] += gain * 0.5;
+        }
+      });
+    }
+    return buf;
+  }
+
   const AudioEngine = {
     ctx: null,
     masterGain: null,
@@ -4144,11 +4212,13 @@
     audioEl: null,
     silentWavUrl: null,
     bufferCache: {},
+    renderPromises: {},
     napBufferCache: {},
     wavCache: {},
     napCache: {},
     mode: null,
     activeId: null,
+    loadingId: null,
     activeTrackName: '',
     effectiveVol: null,
     fallbackActive: false,
@@ -4275,7 +4345,7 @@
         } catch (e) {}
       }
 
-      this.fadeOutCurrentSource(0.028);
+      this.fadeOutCurrentSource(0.030);
 
       const now = ctx.currentTime;
       const src = ctx.createBufferSource();
@@ -4286,7 +4356,7 @@
       src.loopEnd = buf.duration;
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(1.0, now + 0.028);
+      gain.gain.linearRampToValueAtTime(1.0, now + 0.030);
 
       src.connect(gain);
       gain.connect(this.masterGain);
@@ -4396,11 +4466,457 @@
       } catch (e) {}
     },
 
+    preloadTrack(trackId) {
+      this.getSilentWavUrl();
+      this.ensureAudioEl();
+      if (!trackId || trackId === 'silent' || this.bufferCache[trackId] || this.renderPromises[trackId]) return;
+      this.renderV41TrackBuffer(trackId).catch(() => {});
+    },
+
+    renderHdTrackBuffer(tr) {
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC || !tr || !tr.bpm) return Promise.reject(new Error('OAC unavailable'));
+      const sr = 32000;
+      const bars = 8;
+      const stepSec = (60 / tr.bpm) / 2;
+      const barSec = stepSec * 8;
+      const loopSamples = Math.round(barSec * bars * sr);
+      const loopSec = loopSamples / sr;
+      const tailSec = barSec + 1.2;
+      const totalSec = loopSec * 2 + tailSec;
+      const c = new OAC(2, Math.ceil(totalSec * sr), sr);
+      const rng = createPrng(hashSeedStr('hd:' + tr.id));
+
+      const busIn = c.createGain();
+      busIn.gain.value = 1.0;
+
+      const hpf = c.createBiquadFilter();
+      hpf.type = 'highpass';
+      hpf.frequency.value = 32;
+
+      const warmLP = c.createBiquadFilter();
+      warmLP.type = 'lowpass';
+      warmLP.frequency.value = tr.style === 'lofi_beat' ? 4200 : ((tr.style === 'ocean' || tr.style === 'gamma_brown') ? 3600 : 12500);
+      warmLP.Q.value = 0.55;
+
+      const eqLow = c.createBiquadFilter();
+      eqLow.type = 'lowshelf';
+      eqLow.frequency.value = 160;
+      eqLow.gain.value = 1.8;
+
+      const eqMid = c.createBiquadFilter();
+      eqMid.type = 'peaking';
+      eqMid.frequency.value = 2800;
+      eqMid.Q.value = 1.4;
+      eqMid.gain.value = -2.2;
+
+      const eqAir = c.createBiquadFilter();
+      eqAir.type = 'highshelf';
+      eqAir.frequency.value = 9200;
+      eqAir.gain.value = tr.style === 'lofi_beat' ? 0.6 : 2.3;
+
+      const dry = c.createGain();
+      dry.gain.value = (tr.style === 'ocean' || tr.style === 'aurora') ? 0.50 : 0.74;
+      const wet = c.createGain();
+      wet.gain.value = (tr.style === 'ocean' || tr.style === 'aurora') ? 0.72 : 0.48;
+
+      const conv = c.createConvolver();
+      conv.buffer = buildHallReverbIR(c, 2.2, createPrng(hashSeedStr('hd_ir:' + tr.id)));
+
+      const sat = c.createWaveShaper();
+      sat.curve = buildTapeCurve(tr.style === 'lofi_beat' ? 1.55 : 1.25);
+      sat.oversample = 'none';
+
+      const comp = c.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.knee.value = 24;
+      comp.ratio.value = 2.4;
+      comp.attack.value = 0.018;
+      comp.release.value = 0.18;
+
+      const master = c.createGain();
+      master.gain.value = 1.16;
+
+      busIn.connect(hpf);
+      hpf.connect(warmLP);
+      warmLP.connect(eqLow);
+      eqLow.connect(eqMid);
+      eqMid.connect(eqAir);
+      eqAir.connect(dry);
+      eqAir.connect(conv);
+      conv.connect(wet);
+      dry.connect(sat);
+      wet.connect(sat);
+      sat.connect(comp);
+      comp.connect(master);
+      master.connect(c.destination);
+
+      const connectPan = (node, panVal) => {
+        if (c.createStereoPanner) {
+          const p = c.createStereoPanner();
+          p.pan.value = Math.max(-0.58, Math.min(0.58, panVal));
+          node.connect(p);
+          p.connect(busIn);
+        } else {
+          node.connect(busIn);
+        }
+      };
+
+      const addContinuousNoise = (type, level, cutoff, lfoRate) => {
+        const len = Math.ceil(totalSec * sr);
+        const nb = c.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = nb.getChannelData(ch);
+          let b0 = 0, b1 = 0, b2 = 0, last = 0;
+          for (let i = 0; i < len; i++) {
+            const w = rng() * 2 - 1;
+            if (type === 'brown') {
+              last = (last + 0.02 * w) / 1.02;
+              d[i] = last * 2.1;
+            } else if (type === 'vinyl') {
+              b0 = 0.992 * b0 + w * 0.025;
+              const pop = rng() < 0.00014 ? (rng() * 2 - 1) * 0.28 : 0;
+              d[i] = b0 * 0.45 + pop;
+            } else {
+              b0 = 0.997 * b0 + w * 0.029;
+              b1 = 0.985 * b1 + w * 0.032;
+              b2 = 0.950 * b2 + w * 0.048;
+              d[i] = (b0 + b1 + b2 + w * 0.018) * 0.52;
+            }
+          }
+        }
+        const s = c.createBufferSource();
+        s.buffer = nb;
+        const f = c.createBiquadFilter();
+        f.type = type === 'vinyl' ? 'bandpass' : 'lowpass';
+        f.frequency.value = type === 'pink' ? cutoff * 1.45 : cutoff;
+        const g = c.createGain();
+        g.gain.value = level;
+        if (lfoRate) {
+          const lfo = c.createOscillator();
+          const lfoG = c.createGain();
+          lfo.frequency.value = Math.round(lfoRate * loopSec) / loopSec;
+          lfoG.gain.value = level * 0.34;
+          lfo.connect(lfoG);
+          lfoG.connect(g.gain);
+          lfo.start(0);
+          lfo.stop(totalSec);
+        }
+        s.connect(f);
+        f.connect(g);
+        g.connect(busIn);
+        s.start(0);
+      };
+
+      const playRhodes = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const out = c.createGain();
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.24, t + 0.012);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.72);
+        const car = c.createOscillator();
+        const mod = c.createOscillator();
+        const modG = c.createGain();
+        const sub = c.createOscillator();
+        const subG = c.createGain();
+        car.type = 'sine'; car.frequency.setValueAtTime(hz, t);
+        mod.type = 'sine'; mod.frequency.setValueAtTime(hz * 14, t);
+        modG.gain.setValueAtTime(hz * 0.22 * vel, t);
+        modG.gain.exponentialRampToValueAtTime(0.01, t + 0.095);
+        sub.type = 'triangle'; sub.frequency.setValueAtTime(hz * 2, t);
+        subG.gain.setValueAtTime(0.14, t);
+        subG.gain.exponentialRampToValueAtTime(0.005, t + Math.min(0.55, dur));
+        mod.connect(modG); modG.connect(car.frequency);
+        car.connect(out); sub.connect(subG); subG.connect(out);
+        if (c.createStereoPanner) {
+          const p = c.createStereoPanner();
+          const panBase = Math.max(-0.4, Math.min(0.4, (midi - 60) / 36));
+          p.pan.setValueAtTime(panBase, t);
+          const lfo = c.createOscillator(), lfoG = c.createGain();
+          lfo.frequency.value = Math.round(1.6 * loopSec) / loopSec;
+          lfoG.gain.value = 0.22;
+          lfo.connect(lfoG); lfoG.connect(p.pan);
+          out.connect(p); p.connect(busIn);
+          lfo.start(t); lfo.stop(t + dur + 0.8);
+        } else {
+          out.connect(busIn);
+        }
+        car.start(t); mod.start(t); sub.start(t);
+        car.stop(t + dur + 0.78); mod.stop(t + 0.14); sub.stop(t + dur + 0.78);
+      };
+
+      const hammerLen = Math.floor(sr * 0.024);
+      const hammerBuf = c.createBuffer(1, hammerLen, sr);
+      {
+        const kd = hammerBuf.getChannelData(0);
+        for (let i = 0; i < hammerLen; i++) kd[i] = (rng() * 2 - 1) * Math.pow(1 - i / hammerLen, 2.6);
+      }
+
+      const playFeltPiano = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const out = c.createGain();
+        const flt = c.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(1850 + vel * 1400, t);
+        flt.frequency.exponentialRampToValueAtTime(520, t + Math.min(dur, 2.2));
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.22, t + 0.014);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.85);
+        flt.connect(out);
+        connectPan(out, (midi - 60) / 34);
+        [-4.2, 0, 4.8].forEach(dt => {
+          const o = c.createOscillator();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(hz, t);
+          o.detune.value = dt;
+          o.connect(flt);
+          o.start(t);
+          o.stop(t + dur + 0.9);
+        });
+        const h2 = c.createOscillator(), g2 = c.createGain();
+        h2.type = 'sine';
+        h2.frequency.setValueAtTime(hz * 2.0012, t);
+        g2.gain.value = 0.24;
+        h2.connect(g2); g2.connect(flt);
+        h2.start(t); h2.stop(t + dur + 0.85);
+
+        const ks = c.createBufferSource(); ks.buffer = hammerBuf;
+        const kf = c.createBiquadFilter(); kf.type = 'bandpass'; kf.frequency.value = 460; kf.Q.value = 1.2;
+        const kg = c.createGain(); kg.gain.value = vel * 0.11;
+        ks.connect(kf); kf.connect(kg); kg.connect(out);
+        ks.start(t);
+      };
+
+      const playPad = (midi, dur, vel, t, shimmer) => {
+        const hz = v41MidiToHz(midi);
+        const flt = c.createBiquadFilter(), out = c.createGain();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(480, t);
+        flt.frequency.linearRampToValueAtTime(shimmer ? 1750 : 1050, t + dur * 0.5);
+        flt.frequency.linearRampToValueAtTime(460, t + dur + 1.1);
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.11, t + Math.min(1.5, dur * 0.45));
+        out.gain.setValueAtTime(vel * 0.105, t + Math.max(0.4, dur - 0.4));
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.5);
+        flt.connect(out);
+        connectPan(out, (midi - 56) / 38);
+        [
+          { type: 'triangle', mult: 1, dt: -7 },
+          { type: 'triangle', mult: 1, dt: 7 },
+          { type: 'sine', mult: shimmer ? 1.5 : 2, dt: 3.5 }
+        ].forEach(v => {
+          const o = c.createOscillator();
+          o.type = v.type;
+          o.frequency.setValueAtTime(hz * v.mult, t);
+          o.detune.value = v.dt;
+          o.connect(flt);
+          o.start(t);
+          o.stop(t + dur + 1.6);
+        });
+      };
+
+      const playSoftKick = t => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(116, t);
+        o.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+        g.gain.setValueAtTime(0.24, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+        o.connect(g); g.connect(busIn);
+        o.start(t); o.stop(t + 0.26);
+      };
+
+      const snareLen = Math.floor(sr * 0.12);
+      const snareBuf = c.createBuffer(1, snareLen, sr);
+      {
+        const sd = snareBuf.getChannelData(0);
+        for (let i = 0; i < snareLen; i++) sd[i] = (rng() * 2 - 1) * Math.pow(1 - i / snareLen, 2.3);
+      }
+
+      const playBrushSnare = t => {
+        const s = c.createBufferSource(); s.buffer = snareBuf;
+        const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2100; f.Q.value = 0.8;
+        const g = c.createGain(); g.gain.value = 0.08;
+        s.connect(f); f.connect(g); g.connect(busIn);
+        s.start(t);
+      };
+
+      const playBass = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi - 12);
+        const o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(hz * 1.005, t);
+        o.frequency.exponentialRampToValueAtTime(hz, t + 0.035);
+        flt.type = 'lowpass'; flt.frequency.value = 420;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vel * 0.28, t + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(flt); flt.connect(g); g.connect(busIn);
+        o.start(t); o.stop(t + dur + 0.06);
+      };
+
+      if (tr.style === 'rhodes_rain') addContinuousNoise('pink', 0.11, 1500, 0);
+      if (tr.style === 'lofi_beat') addContinuousNoise('vinyl', 0.07, 2200, 0);
+      if (tr.style === 'ocean') addContinuousNoise('brown', 0.20, 420, 0.18);
+      if (tr.style === 'gamma_brown') {
+        addContinuousNoise('brown', 0.25, 380, 0);
+        const carrier = Math.round(160 * loopSec) / loopSec;
+        const rightHz = Math.round((160 + 40) * loopSec) / loopSec;
+        const m = c.createChannelMerger(2);
+        const oL = c.createOscillator(), oR = c.createOscillator();
+        const gL = c.createGain(), gR = c.createGain();
+        oL.type = 'sine'; oR.type = 'sine';
+        oL.frequency.value = carrier; oR.frequency.value = rightHz;
+        gL.gain.value = 0.016; gR.gain.value = 0.016;
+        oL.connect(gL); gL.connect(m, 0, 0);
+        oR.connect(gR); gR.connect(m, 0, 1);
+        m.connect(busIn);
+        oL.start(0); oR.start(0);
+        oL.stop(totalSec); oR.stop(totalSec);
+      }
+
+      const stepsPerLoop = bars * 8;
+      const stepSeeds = [];
+      for (let s = 0; s < stepsPerLoop; s++) stepSeeds.push(rng());
+
+      // 2 full steady-state passes + 1st bar of pass 2 for optimal flat-envelope seam search
+      for (let pass = 0; pass < 3; pass++) {
+        const stepLimit = pass < 2 ? stepsPerLoop : 8;
+        for (let step = 0; step < stepLimit; step++) {
+          const rv = stepSeeds[step];
+          const micro = (rv - 0.5) * 0.014;
+          const t = Math.max(0, pass * loopSec + step * stepSec + micro);
+          const barIdx = Math.floor(step / 8) % bars;
+          const beat = step % 8;
+          const chord = tr.prog[barIdx % tr.prog.length];
+          const isB = barIdx >= 4;
+
+          if (tr.style === 'rhodes_rain') {
+            if (beat === 0) {
+              chord.slice(0, 4).forEach((m, i) => playRhodes(m, stepSec * 6.8, (0.54 - i * 0.05) * (0.94 + rv * 0.12), t + i * 0.045));
+            } else if (beat === 4 || beat === 6) {
+              playRhodes(chord[beat === 4 ? 4 : 3] + (isB && beat === 4 ? 12 : 0), stepSec * 3.0, isB ? 0.36 : 0.42, t);
+            }
+          } else if (tr.style === 'lofi_beat') {
+            if (beat === 0) {
+              chord.slice(0, 4).forEach((m, i) => playRhodes(m, stepSec * 6.2, 0.46 - i * 0.04, t + i * 0.032));
+              playSoftKick(t);
+            }
+            if (beat === 2 || beat === 6) playBrushSnare(t + 0.014);
+            if (beat === 5) playSoftKick(t);
+            if ((beat === 3 || (isB && beat === 7)) && rv > 0.32) playRhodes(chord[4], stepSec * 2.4, 0.33, t);
+          } else if (tr.style === 'ocean') {
+            if (beat === 0) {
+              playPad(chord[0], stepSec * 7.8, 0.65, t, false);
+              playPad(chord[2], stepSec * 7.8, 0.45, t + 0.16, isB);
+            }
+            if (beat === 4 && rv > 0.28) playRhodes(chord[4] + 12, stepSec * 4.2, 0.24, t);
+          } else if (tr.style === 'aurora') {
+            if (beat === 0) {
+              playPad(chord[0], stepSec * 7.9, 0.54, t, true);
+              playPad(chord[1], stepSec * 7.9, 0.40, t + 0.22, false);
+              playPad(chord[isB ? 4 : 3], stepSec * 7.6, 0.34, t + 0.38, true);
+            }
+          } else if (tr.style === 'jazz') {
+            if (beat === 0) {
+              chord.slice(1, 5).forEach((m, i) => playFeltPiano(m, stepSec * 5.4, 0.50 - i * 0.04, t + i * 0.036));
+              playBass(chord[0], stepSec * 3.6, 0.72, t);
+            } else if (beat === 4) {
+              playBass(chord[isB ? 2 : 1], stepSec * 3.2, 0.58, t);
+            } else if (beat === 6 || (isB && beat === 3)) {
+              playFeltPiano(chord[4], stepSec * 2.2, 0.36, t);
+            }
+          } else if (tr.style === 'gamma_brown') {
+            if (beat === 0) {
+              playPad(chord[0], stepSec * 7.8, 0.44, t, false);
+              playPad(chord[isB ? 3 : 2], stepSec * 7.8, 0.34, t + 0.12, isB);
+            }
+          }
+        }
+      }
+
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const done = buf => { if (!settled) { settled = true; resolve(buf); } };
+        c.oncomplete = ev => { if (ev && ev.renderedBuffer) done(ev.renderedBuffer); };
+        try {
+          const p = c.startRendering();
+          if (p && typeof p.then === 'function') p.then(done).catch(reject);
+        } catch (err) {
+          reject(err);
+        }
+      }).then(rendered => {
+        const outBuf = c.createBuffer(2, loopSamples, sr);
+        const xf = Math.min(Math.floor(0.012 * sr), Math.floor(loopSamples / 10));
+        const rmsWin = Math.floor(0.05 * sr);
+        const maxOffset = Math.min(Math.floor(barSec * sr), rendered.length - 2 * loopSamples - xf - rmsWin - 1);
+        const ch0 = rendered.getChannelData(0);
+        const ch1 = rendered.getChannelData(1);
+
+        const prefixSq = [new Float64Array(rendered.length + 1), new Float64Array(rendered.length + 1)];
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ch === 0 ? ch0 : ch1;
+          const ps = prefixSq[ch];
+          let acc = 0;
+          for (let i = 0; i < rendered.length; i++) {
+            acc += d[i] * d[i];
+            ps[i + 1] = acc;
+          }
+        }
+        let bestOffset = Math.max(0, Math.min(Math.floor(stepSec * 0.68 * sr), maxOffset));
+        let bestScore = Infinity;
+        for (let off = 0; off <= maxOffset; off += 256) {
+          const idxA = loopSamples + off;
+          const idxB = 2 * loopSamples + off;
+          let maxDb = 0;
+          let maxStep = 0;
+          for (let ch = 0; ch < 2; ch++) {
+            const d = ch === 0 ? ch0 : ch1;
+            const ps = prefixSq[ch];
+            const stepDiff = Math.abs(d[idxB - 1] - d[idxB]);
+            if (stepDiff > maxStep) maxStep = stepDiff;
+            const sTail = ps[idxB] - ps[idxB - rmsWin];
+            const sHead = ps[idxA + rmsWin] - ps[idxA];
+            const db = Math.abs(20 * Math.log10((Math.sqrt(Math.max(0, sHead) / rmsWin) + 1e-9) / (Math.sqrt(Math.max(0, sTail) / rmsWin) + 1e-9)));
+            if (db > maxDb) maxDb = db;
+          }
+          const score = maxDb + maxStep * 20;
+          if (score < bestScore) {
+            bestScore = score;
+            bestOffset = off;
+          }
+        }
+
+        const startA = loopSamples + bestOffset;
+        const startB = 2 * loopSamples + bestOffset;
+        for (let ch = 0; ch < 2; ch++) {
+          const srcData = rendered.getChannelData(ch);
+          const dstData = outBuf.getChannelData(ch);
+          dstData.set(srcData.subarray(startA, startA + loopSamples));
+          for (let j = 0; j < xf; j++) {
+            const w = 0.5 - 0.5 * Math.cos((j / xf) * Math.PI);
+            dstData[j] = srcData[startB + j] * (1 - w) + srcData[startA + j] * w;
+          }
+        }
+        outBuf._beat0Offset = bestOffset > 0 ? ((loopSamples - bestOffset) / sr) : 0;
+        this.bufferCache[tr.id] = outBuf;
+        return outBuf;
+      });
+    },
+
     renderV41TrackBuffer(trackId) {
       if (this.bufferCache[trackId]) return Promise.resolve(this.bufferCache[trackId]);
+      if (this.renderPromises[trackId]) return this.renderPromises[trackId];
       const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
       const tr = BGM_TRACKS.find(t => t.id === trackId);
       if (!OAC || !tr || !tr.bpm) return Promise.reject(new Error('OAC unavailable'));
+      if (tr.hd) {
+        const p = this.renderHdTrackBuffer(tr).finally(() => {
+          delete this.renderPromises[trackId];
+        });
+        this.renderPromises[trackId] = p;
+        return p;
+      }
 
       const isK02 = trackId === 'sparkle';
       const prog = BGM_CHORDS[tr.prog] || BGM_CHORDS.cmaj9;
@@ -4611,7 +5127,7 @@
         }
       }
 
-      return new Promise((resolve, reject) => {
+      const legacyPromise = new Promise((resolve, reject) => {
         let settled = false;
         const done = buf => { if (!settled) { settled = true; resolve(buf); } };
         c.oncomplete = ev => { if (ev && ev.renderedBuffer) done(ev.renderedBuffer); };
@@ -4676,7 +5192,11 @@
         outBuf._beat0Offset = bestOffset > 0 ? ((loopSamples - bestOffset) / sr) : 0;
         this.bufferCache[trackId] = outBuf;
         return outBuf;
+      }).finally(() => {
+        delete this.renderPromises[trackId];
       });
+      this.renderPromises[trackId] = legacyPromise;
+      return legacyPromise;
     },
 
     renderV41TrackWav(trackId) {
@@ -4848,6 +5368,7 @@
       clearTimeout(this.bgCheckTimer);
       this.mode = null;
       this.activeId = null;
+      this.loadingId = null;
       this.activeTrackName = '';
       this.currentBuffer = null;
       this.fallbackActive = false;
@@ -4880,14 +5401,33 @@
       this.effectiveVol = Math.max(0, Math.min(1, state.bgmVol));
       state.bgmPlaying = true;
       state.bgmMuted = false;
+      this.primeIosAudio();
+
+      const cached = this.bufferCache[trackId];
+      if (cached) {
+        this.loadingId = null;
+        this.startBufferPlayback(cached, tr.name);
+        updateAudioUI();
+        renderBgm();
+        return;
+      }
+
+      this.loadingId = trackId;
       updateAudioUI();
       renderBgm();
-      this.primeIosAudio();
 
       this.renderV41TrackBuffer(trackId).then(buf => {
         if (myGen !== this.launchGen || this.mode !== 'bgm') return;
+        this.loadingId = null;
         this.startBufferPlayback(buf, tr.name);
-      }).catch(() => {});
+        updateAudioUI();
+        renderBgm();
+      }).catch(() => {
+        if (myGen === this.launchGen) {
+          this.loadingId = null;
+          updateAudioUI();
+        }
+      });
     },
 
     playNapSound(kind) {
@@ -4939,6 +5479,7 @@
 
     if (curName) {
       if (AudioEngine.mode === 'nap') curName.textContent = '仮眠サウンド再生中';
+      else if (AudioEngine.loadingId && AudioEngine.loadingId === state.bgmTrack) curName.textContent = `${tr ? tr.name : ''}・準備中...`;
       else if (isPlaying) curName.textContent = `${tr ? tr.name : ''}・再生中`;
       else if (isMuted) curName.textContent = `${tr ? tr.name : '無音'}・ミュート`;
       else curName.textContent = tr ? tr.name : '無音 (本番)';
@@ -5433,10 +5974,12 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'bgm-btn' + (isSelected ? ' active' : '') + (isSelected && !isPlaying && isMuted ? ' is-muted' : '');
+      const label = tr.shortName || tr.name;
+      btn.title = tr.name;
       if (isSelected && isPlaying && tr.id !== 'silent') {
-        btn.innerHTML = `<span class="bgm-state-dot" aria-hidden="true"></span><span>${tr.name}</span>`;
+        btn.innerHTML = `<span class="bgm-state-dot" aria-hidden="true"></span><span>${label}</span>`;
       } else {
-        btn.textContent = tr.name;
+        btn.textContent = label;
       }
       btn.addEventListener('click', () => {
         state.bgmTrack = tr.id;
@@ -7480,6 +8023,16 @@
   syncThemeColorMeta();
   initAccordionResponsive();
   renderAll();
+  const scheduleBgmPreload = () => {
+    if (state.bgmTrack && state.bgmTrack !== 'silent') {
+      AudioEngine.preloadTrack(state.bgmTrack);
+    }
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(scheduleBgmPreload, { timeout: 1200 });
+  } else {
+    setTimeout(scheduleBgmPreload, 700);
+  }
   if (gasApiUrl) {
     loadTasksFromGAS(false);
     flushPendingLogs();
