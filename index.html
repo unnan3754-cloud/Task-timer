@@ -33,13 +33,16 @@
     --accent-amber: #9a4408;
     --accent-amber-bg: #fffbeb;
 
-    /* 6 Subject Color Codes (All WCAG AA >= 4.5:1 on white & light tint) */
-    --sub-math: #1d4ed8; --sub-math-bg: #eff6ff;
-    --sub-phys: #9a4408; --sub-phys-bg: #fffbeb;
-    --sub-chem: #047857; --sub-chem-bg: #ecfdf5;
-    --sub-koku: #be123c; --sub-koku-bg: #fff1f2;
-    --sub-eng:  #6d28d9; --sub-eng-bg:  #f5f3ff;
-    --sub-word: #4338ca; --sub-word-bg: #eef2ff;
+    /* 9 Subject Color Codes (All WCAG AA >= 4.5:1 on white & light tint) */
+    --sub-math:  #1d4ed8; --sub-math-bg:  #eff6ff;
+    --sub-phys:  #9a4408; --sub-phys-bg:  #fffbeb;
+    --sub-chem:  #047857; --sub-chem-bg:  #ecfdf5;
+    --sub-koku:  #be123c; --sub-koku-bg:  #fff1f2;
+    --sub-eng:   #6d28d9; --sub-eng-bg:   #f5f3ff;
+    --sub-word:  #4338ca; --sub-word-bg:  #eef2ff;
+    --sub-geo:   #0f766e; --sub-geo-bg:   #f0fdfa;
+    --sub-info:  #0369a1; --sub-info-bg:  #f0f9ff;
+    --sub-other: #475569; --sub-other-bg: #f1f5f9;
 
     /* Unified Radius & Delicate Elevation Tokens (outer = inner + padding) */
     --r-card: 18px;
@@ -566,11 +569,6 @@
     gap: 8px;
   }
 
-  .clock-surface.state-running .adjust-row,
-  .clock-surface.state-overtime .adjust-row {
-    display: none;
-  }
-
   .adj-btn {
     min-width: 44px;
     min-height: 44px;
@@ -1005,7 +1003,7 @@
   .subject-pill {
     min-width: 44px;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: var(--r-btn);
     border: var(--bw) solid var(--border);
     background: var(--bg-surface);
@@ -1618,6 +1616,43 @@
     border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
 
+  .lap-pad-last {
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lap-pad-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .lap-pad-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    background: #0369a1;
+    color: #ffffff;
+    border-color: #38bdf8;
+  }
+
+  .lap-pad-toggle-btn.is-running {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+
   .tap-ripple {
     position: absolute;
     width: 90px;
@@ -1668,6 +1703,20 @@
     z-index: 1040;
   }
 
+  /* Background Scroll Lock (iOS Safari + All Modals/Overlays) */
+  html.modal-scroll-locked,
+  body.modal-scroll-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+
+  body.modal-scroll-locked {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
   /* Modals */
   .modal-backdrop {
     position: fixed;
@@ -1677,6 +1726,8 @@
     display: none;
     align-items: center;
     justify-content: center;
+    overscroll-behavior: none;
+    touch-action: none;
     padding: calc(var(--safe-t) + 12px) calc(var(--safe-r) + 12px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 12px);
   }
 
@@ -1688,12 +1739,21 @@
     max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 24px);
     overflow-y: auto;
     overscroll-behavior: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
     background: var(--bg-surface);
     color: var(--ink);
     border: var(--bw) solid var(--border);
     border-radius: var(--r-card);
     padding: 16px;
     box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+  }
+
+  .modal-card .task-list,
+  .modal-card .gas-log-list {
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .modal-head {
@@ -2306,7 +2366,8 @@
       position: sticky;
       top: 12px;
     }
-    .subject-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .subject-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    #addSubGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .preset-min-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
 
@@ -2424,41 +2485,19 @@
       flex-shrink: 0;
     }
 
-    .clock-surface.state-running .dial-stage,
-    .clock-surface.state-overtime .dial-stage {
-      width: 184px;
-      height: 184px;
-    }
-
     .dial-center { width: 106px; }
     .dial-time { font-size: 28px; }
     .dial-time.long-text { font-size: 22px; }
     .dial-time.xlong-text { font-size: 18px; }
     .dial-sub { font-size: 10px; }
-    .dial-hint { display: none; }
+    .dial-hint, .dial-tap-hint { display: none; }
 
-    .clock-surface.state-running .dial-center,
-    .clock-surface.state-overtime .dial-center { width: 142px; }
-    .clock-surface.state-running .dial-time,
-    .clock-surface.state-overtime .dial-time { font-size: 38px; }
-    .clock-surface.state-running .dial-time.long-text,
-    .clock-surface.state-overtime .dial-time.long-text { font-size: 29px; }
-    .clock-surface.state-running .dial-time.xlong-text,
-    .clock-surface.state-overtime .dial-time.xlong-text { font-size: 24px; }
-    .clock-surface.state-running .dial-sub,
-    .clock-surface.state-overtime .dial-sub { font-size: 11px; }
-
-    /* Landscape Compact Time Adjust (Idle / Paused only) */
+    /* Landscape Compact Time Adjust (Always visible) */
     .ls-adjust-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       width: 100%;
-    }
-
-    .clock-surface.state-running .ls-adjust-row,
-    .clock-surface.state-overtime .ls-adjust-row {
-      display: none;
     }
 
     .ls-progress-line {
@@ -2723,7 +2762,7 @@
   </header>
 
   <!-- Active Task Strip (Full-Width 2-Line Title, Single Switch Button) -->
-  <section class="active-task-strip portrait-only blur-target" id="activeTaskStrip" aria-label="現在のタスク">
+  <section class="active-task-strip portrait-only" id="activeTaskStrip" aria-label="現在のタスク">
     <div class="active-task-info">
       <div class="active-task-top">
         <span class="badge-pill" id="stripSubBadge">--</span>
@@ -3033,8 +3072,14 @@
     <div class="lap-pad-hint" id="lapPadHint">画面をタップして計測開始 / 2回タップでラップ記録</div>
   </div>
   <div class="lap-pad-dock">
-    <span style="font-size:13px;font-weight:700;" id="lapPadLastText">直近ラップ: なし</span>
-    <button class="mini-step-btn" id="btnLapPadUndo" type="button" style="background:#fde047;color:#18181b;border-color:#ca8a04;">直前を取消</button>
+    <span class="lap-pad-last" id="lapPadLastText">直近ラップ: なし</span>
+    <div class="lap-pad-actions">
+      <button class="mini-step-btn lap-pad-toggle-btn" id="btnLapPadToggle" type="button" aria-label="タイマーを開始">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>開始</span>
+      </button>
+      <button class="mini-step-btn" id="btnLapPadUndo" type="button" style="background:#fde047;color:#18181b;border-color:#ca8a04;white-space:nowrap;">直前を取消</button>
+    </div>
   </div>
 </div>
 
@@ -3481,12 +3526,15 @@
   'use strict';
 
   const SUBJECTS = {
-    math: { name: '数学', color: '#1d4ed8', bg: '#eff6ff' },
-    phys: { name: '物理', color: '#9a4408', bg: '#fffbeb' },
-    chem: { name: '化学', color: '#047857', bg: '#ecfdf5' },
-    koku: { name: '国語', color: '#be123c', bg: '#fff1f2' },
-    eng:  { name: '英語', color: '#6d28d9', bg: '#f5f3ff' },
-    word: { name: '単語', color: '#4338ca', bg: '#eef2ff' }
+    math:  { name: '数学',     color: '#1d4ed8', bg: '#eff6ff' },
+    phys:  { name: '物理',     color: '#9a4408', bg: '#fffbeb' },
+    chem:  { name: '化学',     color: '#047857', bg: '#ecfdf5' },
+    koku:  { name: '国語',     color: '#be123c', bg: '#fff1f2' },
+    eng:   { name: '英語',     color: '#6d28d9', bg: '#f5f3ff' },
+    word:  { name: '単語',     color: '#4338ca', bg: '#eef2ff' },
+    geo:   { name: '地理',     color: '#0f766e', bg: '#f0fdfa' },
+    info:  { name: '情報',     color: '#0369a1', bg: '#f0f9ff' },
+    other: { name: '復習・他', color: '#475569', bg: '#f1f5f9' }
   };
 
   const BGM_CHORDS = {
@@ -3632,6 +3680,177 @@
     '見直し', 'その他'
   ];
 
+  function extractProblemLapLabels(task) {
+    if (!task) return [];
+    const candidates = [];
+    if (typeof task === 'string') {
+      candidates.push(task);
+    } else {
+      if (task.range && String(task.range).trim()) candidates.push(String(task.range).trim());
+      if (task.title && String(task.title).trim()) candidates.push(String(task.title).trim());
+    }
+
+    const parseText = (rawText) => {
+      let s = String(rawText || '')
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[Ａ-Ｚａ-ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/．/g, '.')
+        .replace(/／/g, '/')
+        .replace(/[－−―–—]/g, '-');
+
+      // Mask absolute-exclusion tokens
+      s = s.replace(/\bvol\.?\s*\d+(?:\s*[〜~～\-]\s*\d+)?/gi, ' ');
+      s = s.replace(/\b(?:Section|Sec\.?|Part|Unit|Chapter|Chap\.?)\s*\d+(?:\s*[〜~～\-]\s*\d+)?/gi, ' ');
+      s = s.replace(/20\d{2}\s*[〜~～\-]\s*20\d{2}/g, ' ');
+      s = s.replace(/20\d{2}(?:年度|年|追試|本試)?/g, ' ');
+      s = s.replace(/第\s*\d+\s*回/g, ' ');
+      s = s.replace(/(?:厳選|頻出|文法|演習|確認|必須)\s*\d+\s*(?:問|語)/g, ' ');
+      s = s.replace(/単語\s*\d+/g, ' ');
+      s = s.replace(/\d+\s*(?:語|分|秒|割|回|日|時間|ページ|[pP](?![A-Za-z0-9]))/g, ' ');
+      s = s.replace(/(?:^|[\s＋+・\/（(])700(?=$|[\s\/＋+・音読精読単語）)])/g, ' ');
+      s = s.replace(/数\s*[IⅠⅡⅢ123ABC]+/g, ' ');
+      s = s.replace(/情報\s*[IⅠ1]/g, ' ');
+      s = s.replace(/\b0\.\d+\b/g, ' ');
+      s = s.replace(/\d{1,2}\s*月\s*\d{1,2}\s*日/g, ' ');
+
+      const out = [];
+      const pushUnique = (lbl) => {
+        if (lbl && !out.includes(lbl)) out.push(lbl);
+      };
+
+      // 1. 共テ・大問指定 (e.g. 第5・6問, 第5〜7問)
+      const daimonRe = /第\s*(\d{1,2})\s*((?:[・,、\/]\s*\d{1,2})+|[〜~～\-]\s*\d{1,2})\s*問/g;
+      let m;
+      while ((m = daimonRe.exec(s)) !== null) {
+        const first = parseInt(m[1], 10);
+        const rest = m[2];
+        if (/^[〜~～\-]/.test(rest.trim())) {
+          const end = parseInt(rest.replace(/^[〜~～\-\s]+/, ''), 10);
+          if (first >= 1 && end >= first && end - first <= 19) {
+            for (let n = first; n <= end; n++) pushUnique(`大問${n}`);
+          }
+        } else {
+          pushUnique(`大問${first}`);
+          const nums = rest.match(/\d{1,2}/g) || [];
+          nums.forEach(n => pushUnique(`大問${parseInt(n, 10)}`));
+        }
+      }
+      if (out.length) return out;
+
+      // 2. Prefixed dotted problem IDs (e.g. 例題C2.50/51/53, A1.12-14, C2.50)
+      const prefRe = /([A-Za-z]\d+\.)(\d{1,3})((?:\s*[\/,、・\.〜~～\-]\s*\d{1,3})*)/g;
+      while ((m = prefRe.exec(s)) !== null) {
+        const prefix = m[1];
+        const firstNum = parseInt(m[2], 10);
+        const tail = m[3] || '';
+        pushUnique(`${prefix}${firstNum}`);
+        if (tail) {
+          let prev = firstNum;
+          const tokRe = /([\/,、・\.〜~～\-])\s*(\d{1,3})/g;
+          let tm;
+          while ((tm = tokRe.exec(tail)) !== null) {
+            const sep = tm[1];
+            const val = parseInt(tm[2], 10);
+            if (/[〜~～\-]/.test(sep) && val > prev && val - prev <= 19) {
+              for (let n = prev + 1; n <= val; n++) pushUnique(`${prefix}${n}`);
+            } else {
+              pushUnique(`${prefix}${val}`);
+            }
+            prev = val;
+          }
+        }
+      }
+      if (out.length) return out;
+
+      // 3. Prefixed multiple items (e.g. 問題52・問題53・問題66)
+      const multiPrefRe = /(?:問題|例題|問|No\.?|#)\s*(\d{1,3})/gi;
+      const multiPrefHits = [];
+      while ((m = multiPrefRe.exec(s)) !== null) {
+        const n = parseInt(m[1], 10);
+        if (n >= 1 && n <= 999) multiPrefHits.push(String(n));
+      }
+      if (multiPrefHits.length >= 2) {
+        multiPrefHits.forEach(pushUnique);
+        return out;
+      }
+
+      // 4 & 5. Explicit enumeration & range (e.g. 良問108.109, 108.109-111, 74, 75, 78, 例題124-127, 平衡 82-85)
+      const enumRe = /(?:^|[^A-Za-z0-9.])(\d{1,3})((?:\s*(?:[.,、\/・&＋+]|[〜~～\-])\s*\d{1,3})+)(?=$|[^A-Za-z0-9.])/g;
+      while ((m = enumRe.exec(s)) !== null) {
+        const firstNum = parseInt(m[1], 10);
+        const tail = m[2];
+        if (firstNum < 1 || firstNum > 999) continue;
+        const tokRe = /([.,、\/・&＋+〜~～\-])\s*(\d{1,3})/g;
+        const tokens = [];
+        let tm;
+        while ((tm = tokRe.exec(tail)) !== null) {
+          tokens.push({ sep: tm[1], val: parseInt(tm[2], 10) });
+        }
+        let valid = true;
+        let prev = firstNum;
+        const local = [String(firstNum)];
+        for (const tk of tokens) {
+          if (tk.val < 1 || tk.val > 999) { valid = false; break; }
+          if (/[〜~～\-]/.test(tk.sep)) {
+            if (tk.val > prev && tk.val - prev <= 19) {
+              for (let n = prev + 1; n <= tk.val; n++) local.push(String(n));
+            } else {
+              valid = false;
+              break;
+            }
+          } else {
+            local.push(String(tk.val));
+          }
+          prev = tk.val;
+        }
+        if (valid && local.length >= 2) {
+          local.forEach(pushUnique);
+        }
+      }
+      if (out.length) return out;
+
+      // 6. Single prefixed problem number (e.g. 問題39, 重問 74, 良問 108, 例題88)
+      const singlePrefRe = /(?:問題|例題|問|No\.?|#|重問|良問)\s*(\d{1,3})(?![0-9])/i;
+      const sm = s.match(singlePrefRe);
+      if (sm) {
+        const n = parseInt(sm[1], 10);
+        if (n >= 1 && n <= 999) pushUnique(String(n));
+      }
+      return out;
+    };
+
+    for (const text of candidates) {
+      const found = parseText(text);
+      if (found.length) return found;
+    }
+    return [];
+  }
+
+  function getTaskLapOptions(task, currentLabel) {
+    const probs = extractProblemLapLabels(task);
+    const rawOpts = probs.length
+      ? [...probs, '見直し', 'その他', ...LAP_LABELS.filter(x => x.startsWith('大問'))]
+      : [...LAP_LABELS];
+    const uniq = [];
+    rawOpts.forEach(x => { if (x && !uniq.includes(x)) uniq.push(x); });
+    if (currentLabel && !uniq.includes(currentLabel)) uniq.unshift(currentLabel);
+    return uniq;
+  }
+
+  function getNextLapLabel(task, laps) {
+    const arr = Array.isArray(laps) ? laps : [];
+    const probs = extractProblemLapLabels(task);
+    if (probs.length) {
+      const used = new Set(arr.map(l => l.label));
+      for (const p of probs) {
+        if (!used.has(p)) return p;
+      }
+      if (!used.has('見直し')) return '見直し';
+      return 'その他';
+    }
+    return arr.length < 12 ? `大問${arr.length + 1}` : '見直し';
+  }
+
   const state = {
     tasks: DEFAULT_TASKS.map(t => ({ ...t })),
     activeTaskId: 't1',
@@ -3718,15 +3937,89 @@
     el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
+  let lockedScrollY = 0;
+  let modalScrollLocked = false;
+  let modalTouchStartY = 0;
+
+  function syncModalScrollLock() {
+    const hasOpen = Boolean(
+      document.querySelector('.modal-backdrop.open, #lapPadOverlay.open, #wakeFlashOverlay.open')
+    );
+    if (hasOpen) {
+      if (!modalScrollLocked) {
+        lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        modalScrollLocked = true;
+        document.documentElement.classList.add('modal-scroll-locked');
+        document.body.classList.add('modal-scroll-locked');
+        document.body.style.top = `-${lockedScrollY}px`;
+      }
+    } else if (modalScrollLocked) {
+      modalScrollLocked = false;
+      document.documentElement.classList.remove('modal-scroll-locked');
+      document.body.classList.remove('modal-scroll-locked');
+      document.body.style.top = '';
+      window.scrollTo(0, lockedScrollY);
+    }
+  }
+
+  document.addEventListener('touchstart', (e) => {
+    if (!modalScrollLocked || !e.touches || !e.touches.length) return;
+    modalTouchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!modalScrollLocked) return;
+    const target = e.target;
+    if (target && target.closest && target.closest('input[type="range"], select, textarea')) return;
+
+    const card = target && target.closest ? target.closest('.modal-card, #lapPadOverlay') : null;
+    if (!card) {
+      e.preventDefault();
+      return;
+    }
+
+    let scroller = null;
+    let el = target;
+    while (el && el !== document.body) {
+      if (el.scrollHeight > el.clientHeight + 1) {
+        const oy = window.getComputedStyle(el).overflowY;
+        if (oy === 'auto' || oy === 'scroll' || oy === 'overlay') {
+          scroller = el;
+          break;
+        }
+      }
+      if (el === card) break;
+      el = el.parentElement;
+    }
+
+    if (!scroller) {
+      e.preventDefault();
+      return;
+    }
+
+    if (e.touches && e.touches.length) {
+      const curY = e.touches[0].clientY;
+      const dy = curY - modalTouchStartY;
+      modalTouchStartY = curY;
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if ((atTop && dy > 0) || (atBottom && dy < 0)) {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+
   function openModal(id) {
     hideToast();
     const el = $(id);
     if (el) el.classList.add('open');
+    syncModalScrollLock();
   }
 
   function closeModal(id) {
     const el = $(id);
     if (el) el.classList.remove('open');
+    syncModalScrollLock();
   }
 
   function syncThemeColorMeta() {
@@ -4764,6 +5057,7 @@
         showToast('仮眠完了！やさしい音でお知らせしました');
       } else {
         $('wakeFlashOverlay').classList.add('open');
+        syncModalScrollLock();
       }
       saveProductionState();
     }
@@ -4849,7 +5143,7 @@
   function renderActiveTask() {
     const t = getActiveTask();
     if (!t) return;
-    const sub = SUBJECTS[t.sub] || SUBJECTS.math;
+    const sub = SUBJECTS[t.sub] || SUBJECTS.other;
     const fi = getLearnedFactorInfo(t.sub, t.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
     const effMin = Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
@@ -4911,7 +5205,7 @@
 
   function renderClock() {
     const t = getActiveTask();
-    const sub = SUBJECTS[t ? t.sub : 'phys'] || SUBJECTS.math;
+    const sub = SUBJECTS[t ? t.sub : 'phys'] || SUBJECTS.other;
     const remSec = state.targetSec - state.elapsedSec;
     const isOver = remSec < 0;
     const isDark = document.body.classList.contains('dark-eye');
@@ -4988,10 +5282,23 @@
 
     $('lapPadClock').textContent = shown;
     $('lapPadTaskLabel').textContent = t ? t.title : '';
-    const nextLbl = state.laps.length < 12 ? `大問${state.laps.length + 1}` : '見直し';
+    const nextLbl = getNextLapLabel(t, state.laps);
     $('lapPadHint').textContent = state.running
       ? `画面を2回タップで「${nextLbl}」を記録`
-      : '画面をタップして計測を開始';
+      : (state.elapsedSec > 0 ? '画面をタップして計測を再開' : '画面をタップして計測を開始');
+    const lpBtn = $('btnLapPadToggle');
+    if (lpBtn) {
+      if (state.running) {
+        lpBtn.classList.add('is-running');
+        lpBtn.setAttribute('aria-label', 'タイマーを一時停止');
+        lpBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>一時停止</span>';
+      } else {
+        const resume = state.elapsedSec > 0;
+        lpBtn.classList.remove('is-running');
+        lpBtn.setAttribute('aria-label', resume ? 'タイマーを再開' : 'タイマーを開始');
+        lpBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>${resume ? '再開' : '開始'}</span>`;
+      }
+    }
   }
 
   function renderStatusStrip() {
@@ -5064,7 +5371,7 @@
       const sel = document.createElement('select');
       sel.className = 'lap-select';
       sel.setAttribute('aria-label', `ラップ${idx + 1}の大問番号`);
-      LAP_LABELS.forEach(opt => {
+      getTaskLapOptions(getActiveTask(), lap.label).forEach(opt => {
         const o = document.createElement('option');
         o.value = opt;
         o.textContent = opt;
@@ -5163,7 +5470,7 @@
   }
 
   function buildTaskItemEl(t, closePickerAfter) {
-    const sub = SUBJECTS[t.sub] || SUBJECTS.math;
+    const sub = SUBJECTS[t.sub] || SUBJECTS.other;
     const effMin = getEffectiveTaskMin(t);
     const isCur = t.id === state.activeTaskId;
     const item = document.createElement('button');
@@ -5205,7 +5512,7 @@
   }
 
   function buildSrItemEl(itemData, closePickerAfter) {
-    const sub = SUBJECTS[itemData.sub] || SUBJECTS.math;
+    const sub = SUBJECTS[itemData.sub] || SUBJECTS.other;
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'task-item';
@@ -5380,7 +5687,7 @@
     const prevCum = state.laps.length ? state.laps[state.laps.length - 1].cumSec : 0;
     const cum = Math.max(prevCum + 1, state.elapsedSec);
     const split = cum - prevCum;
-    const label = state.laps.length < 12 ? `大問${state.laps.length + 1}` : '見直し';
+    const label = getNextLapLabel(getActiveTask(), state.laps);
     state.laps.push({ label, splitSec: split, cumSec: cum });
     saveProductionState();
     renderLaps(true);
@@ -5438,7 +5745,7 @@
       loggedAt: `${pad2(nowD.getHours())}:${pad2(nowD.getMinutes())}`,
       timeSlot: t.slot || '学習枠',
       order: t.order || 1,
-      subject: t.subjectRaw || SUBJECTS[t.sub].name,
+      subject: t.subjectRaw || (SUBJECTS[t.sub] || SUBJECTS.other).name,
       materialName: t.materialName || t.title,
       range: t.range || '',
       purposeTag: t.purposeTag || (t.isKyote ? '【共テ演習】' : ''),
@@ -5696,7 +6003,7 @@
       grid.innerHTML = '<div class="lap-empty">今日の予定タスクはすべて完了しました！</div>';
     } else {
       moves.forEach(m => {
-        const sub = SUBJECTS[m.task.sub] || SUBJECTS.math;
+        const sub = SUBJECTS[m.task.sub] || SUBJECTS.other;
         const pCode = m.isSr ? null : (PRIORITY_META[m.task.priority] ? m.task.priority : parsePriorityFromTask(m.task, 0).priority);
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -5889,6 +6196,13 @@
         lastTap = now;
       }
     });
+    $('btnLapPadToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasRunning = state.running;
+      const hadElapsed = state.elapsedSec > 0;
+      toggleStartPause();
+      showToast(wasRunning ? 'タイマーを一時停止' : (hadElapsed ? 'タイマーを再開' : 'タイマーを開始'));
+    });
     $('btnLapPadUndo').addEventListener('click', () => {
       if (state.laps.length) {
         const rem = state.laps.pop();
@@ -5978,7 +6292,7 @@
         allGas.forEach(item => {
           const dMs = item.date ? Date.parse(item.date) : Date.now();
           if (isNaN(dMs) || dMs >= cutoffMs) {
-            const subKey = mapSubjectKey(item.subject);
+            const subKey = mapSubjectKey(item.subject, item.title || item.materialName || '', item.instruction || '');
             const min = Math.max(1, Math.round((item.actualSec || 0) / 60));
             addMin(SUBJECTS[subKey].name, min);
           }
@@ -6252,15 +6566,88 @@
     return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   }
 
-  function mapSubjectKey(raw) {
-    const s = String(raw || '');
-    if (s.includes('数')) return 'math';
-    if (s.includes('物')) return 'phys';
-    if (s.includes('化')) return 'chem';
-    if (s.includes('国') || s.includes('古') || s.includes('漢') || s.includes('現')) return 'koku';
-    if (s.includes('単') || s.includes('鉄壁')) return 'word';
-    if (s.includes('英')) return 'eng';
-    return 'math';
+  function mapSubjectKey(raw, title = '', instruction = '') {
+    const normRaw = String(raw || '').trim();
+    const rawUp = normRaw.toUpperCase();
+    const titleStr = String(title || '').trim();
+    const instrStr = String(instruction || '').trim();
+
+    // Step 1: Explicit raw subject
+    if (normRaw) {
+      if (/全科目|総合|復習|その他|複合|共通|ルーティン/.test(normRaw)) {
+        return 'other';
+      }
+      if (/単語|語彙|鉄壁|VOC|WORD/.test(rawUp) || /単語|語彙|鉄壁/.test(normRaw)) {
+        return 'word';
+      }
+      if (/理社|英数|英古|数物|物化/.test(normRaw)) {
+        return 'other';
+      }
+      const rawHits = new Set();
+      if (/MATH|M1A|M2B|M2BC|M3/.test(rawUp) || normRaw.includes('数')) rawHits.add('math');
+      if (/PHYS|PHY/.test(rawUp) || normRaw.includes('物')) rawHits.add('phys');
+      if (/CHEM|CHM/.test(rawUp) || normRaw.includes('化')) rawHits.add('chem');
+      if (/GEO/.test(rawUp) || /地|社会/.test(normRaw)) rawHits.add('geo');
+      if (/INFO|INF/.test(rawUp) || normRaw.includes('情')) rawHits.add('info');
+      if (/KOKU|KOB|KAN|JPN/.test(rawUp) || /[国古漢現]/.test(normRaw)) rawHits.add('koku');
+      if (/ENG/.test(rawUp) || normRaw.includes('英')) rawHits.add('eng');
+      if (rawHits.size > 1) return 'other';
+      if (rawHits.size === 1) return Array.from(rawHits)[0];
+    }
+
+    // Step 2: Unit ID inside instruction ([P1:S:REV-01:...], [P17:B:ENG-KOB:...], [GEO-01:...])
+    if (instrStr) {
+      let unitId = '';
+      const mNew = instrStr.match(/\[P\d+:[SABC]:([A-Za-z0-9_-]+)/i);
+      if (mNew) {
+        unitId = mNew[1].toUpperCase();
+      } else {
+        const mOld = instrStr.match(/\[(?:[SABC]:)?([A-Za-z0-9_-]+)(?::|\])/i);
+        if (mOld) unitId = mOld[1].toUpperCase();
+      }
+      if (unitId) {
+        if (/^(REV|MIX|ALL|OTHER)(?:-|$)/.test(unitId)) return 'other';
+        const parts = unitId.split('-').filter(Boolean);
+        const codeToSub = code => {
+          if (/^(VOC|WRD|WORD)$/.test(code)) return 'word';
+          if (/^(M1A|M2B|M2BC|M3|MATH)$/.test(code)) return 'math';
+          if (/^(PHY|PHYS)$/.test(code)) return 'phys';
+          if (/^(CHM|CHEM)$/.test(code)) return 'chem';
+          if (/^(GEO)$/.test(code)) return 'geo';
+          if (/^(INF|INFO)$/.test(code)) return 'info';
+          if (/^(KOKU|KOB|KAN|GEN|JPN)$/.test(code)) return 'koku';
+          if (/^(ENG)$/.test(code)) return 'eng';
+          return null;
+        };
+        const partSubs = new Set(parts.map(codeToSub).filter(Boolean));
+        if (partSubs.size > 1) return 'other';
+        if (partSubs.size === 1) return Array.from(partSubs)[0];
+      }
+    }
+
+    // Step 3: Title material & content keywords
+    if (titleStr) {
+      if (/朝復習シート|復習シート/.test(titleStr)) return 'other';
+      const hasEngBody = /英語|英L|英R|リスニング|リーディング|シャドーイング|音読|精読|英文解釈|長文/.test(titleStr);
+      const hasKokuBody = /国語|古文対話帖|古文文法|漢文|現代文|早覚え|対話帖/.test(titleStr);
+      if (/鉄壁|古文単語|英単語|英古単語|単語|ターゲット|シス単|1秒再テスト|1秒即答/.test(titleStr)) {
+        if (hasEngBody && hasKokuBody) return 'other';
+        return 'word';
+      }
+      const titleSubs = new Set();
+      if (/地理|系統地理|地誌|統計データ/.test(titleStr)) titleSubs.add('geo');
+      if (/情報I|情報Ⅰ|情報1|プログラミング/.test(titleStr)) titleSubs.add('info');
+      if (/物理|良問の風|名問の森|力学|電磁気|波動|熱力学|原子/.test(titleStr)) titleSubs.add('phys');
+      if (/化学|重要問題集|エクセル|理論化学|無機|有機/.test(titleStr)) titleSubs.add('chem');
+      if (/数学|Focus\s*Gold|フォーカスゴールド|数I|数A|数II|数B|数C|数III|数BC|数IA|数IIBC|数列|微積|確率|ベクトル|式と曲線|複素数|極限|積分|微分|三角関数/i.test(titleStr)) titleSubs.add('math');
+      if (/国語|古文|漢文|現代文|早覚え|対話帖/.test(titleStr)) titleSubs.add('koku');
+      if (hasEngBody) titleSubs.add('eng');
+      if (titleSubs.size > 1) return 'other';
+      if (titleSubs.size === 1) return Array.from(titleSubs)[0];
+      if (/厳選/.test(titleStr)) return 'other';
+    }
+
+    return 'other';
   }
 
   function parseMinFromInstruction(instr) {
@@ -6342,10 +6729,26 @@
       if (cRaw) {
         const parsed = JSON.parse(cRaw);
         if (Array.isArray(parsed) && parsed.length) {
+          let migrated = false;
           state.tasks = parsed.map((t, i) => {
             const p = parsePriorityFromTask(t, i);
-            return { ...t, priority: p.priority, priorityRank: p.priorityRank, order: t.order || (i + 1) };
+            let sub = t.sub;
+            let subjectRaw = t.subjectRaw;
+            const isSheetTask = String(t.id || '').startsWith('sh_');
+            if (isSheetTask || sub === 'math' || !SUBJECTS[sub]) {
+              const rawHint = (subjectRaw === '数学' && (t.title || t.instruction)) ? '' : (subjectRaw || '');
+              const fixedSub = mapSubjectKey(rawHint, t.title || '', t.instruction || '');
+              if (fixedSub !== sub) {
+                sub = fixedSub;
+                if (subjectRaw === '数学' || !subjectRaw) subjectRaw = (SUBJECTS[fixedSub] || SUBJECTS.other).name;
+                migrated = true;
+              }
+            }
+            return { ...t, sub, subjectRaw, priority: p.priority, priorityRank: p.priorityRank, order: t.order || (i + 1) };
           });
+          if (migrated) {
+            try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.tasks.slice(0, 60))); } catch (e) {}
+          }
         }
       }
 
@@ -6464,9 +6867,9 @@
     }
     if (Array.isArray(data.tasks) && data.tasks.length) {
       const sheetMapped = data.tasks.map((t, idx) => {
-        const subKey = mapSubjectKey(t.subject);
-        const min = parseMinFromInstruction(t.instruction);
         const title = [t.materialName, t.range].filter(Boolean).join(' ') || 'タスク';
+        const subKey = mapSubjectKey(t.subject, title, t.instruction);
+        const min = parseMinFromInstruction(t.instruction);
         const pm = String(t.instruction || '').match(/【[^】]+】/);
         const fi = getLearnedFactorInfo(subKey, 1.0);
         const calMin = Math.max(5, Math.round(min * fi.factor));
@@ -6486,7 +6889,7 @@
           slot: t.timeSlot || '学習枠',
           purposeTag: pm ? pm[0] : '',
           instruction: String(t.instruction || '').trim(),
-          subjectRaw: t.subject || SUBJECTS[subKey].name,
+          subjectRaw: String(t.subject || '').trim() || (SUBJECTS[subKey] || SUBJECTS.other).name,
           materialName: t.materialName || title,
           range: t.range || '',
           order: t.order || (idx + 1),
@@ -6675,14 +7078,20 @@
     showToast(`「${restoredLabel}」を元に戻しました`);
   });
 
-  // Time Adjust
+  // Time Adjust (Always usable in idle, paused, running, and overtime)
   document.querySelectorAll('.adj-btn').forEach(b => {
     b.addEventListener('click', () => {
+      syncTimerFromWallClock();
       const delta = Number(b.dataset.adj);
       state.targetSec = Math.max(60, state.targetSec + delta);
+      haptic(8);
       saveProductionState();
       renderClock();
-      showToast(`目安時間を ${delta > 0 ? '+' : ''}${delta}秒 調整しました`);
+      renderStatusStrip();
+      const sign = delta > 0 ? '+' : '-';
+      const abs = Math.abs(delta);
+      const label = (abs >= 60 && abs % 60 === 0) ? `${sign}${abs / 60}分` : `${sign}${abs}秒`;
+      showToast(`目標時間を ${label}`);
     });
   });
 
@@ -6747,14 +7156,18 @@
   $('btnOpenLapPad').addEventListener('click', () => {
     hideToast();
     $('lapPadOverlay').classList.add('open');
+    syncModalScrollLock();
     renderClock();
   });
   $('btnSetLapPad').addEventListener('click', () => {
-    closeModal('settingsModal');
     $('lapPadOverlay').classList.add('open');
+    closeModal('settingsModal');
     renderClock();
   });
-  $('btnCloseLapPad').addEventListener('click', () => $('lapPadOverlay').classList.remove('open'));
+  $('btnCloseLapPad').addEventListener('click', () => {
+    $('lapPadOverlay').classList.remove('open');
+    syncModalScrollLock();
+  });
 
   // Settings Modal Actions
   $('btnDarkEye').addEventListener('click', () => {
@@ -6767,25 +7180,25 @@
     saveProductionState();
   });
   $('btnSetAddTask').addEventListener('click', () => {
-    closeModal('settingsModal');
     openAddTaskModal();
+    closeModal('settingsModal');
   });
   $('btnOpenCalc').addEventListener('click', () => {
-    closeModal('settingsModal');
     openModal('calcModal');
+    closeModal('settingsModal');
   });
   $('btnOpenReceipt').addEventListener('click', () => {
-    closeModal('settingsModal');
     renderReceipt();
     openModal('receiptModal');
+    closeModal('settingsModal');
   });
   $('btnTestBreak').addEventListener('click', () => {
-    closeModal('settingsModal');
     openAutoBreak(10, Math.max(60, state.continuousFocusMin));
+    closeModal('settingsModal');
   });
   $('btnSetOpenGas').addEventListener('click', () => {
-    closeModal('settingsModal');
     $('btnOpenGas').click();
+    closeModal('settingsModal');
   });
 
   function adjustClosingMin(delta) {
@@ -6807,7 +7220,7 @@
     btn.addEventListener('click', () => closeModal(btn.dataset.close));
   });
   document.querySelectorAll('.modal-backdrop').forEach(bd => {
-    bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+    bd.addEventListener('click', e => { if (e.target === bd) closeModal(bd.id); });
   });
 
   // Power Nap Controls
@@ -6868,6 +7281,7 @@
   });
   $('wakeFlashOverlay').addEventListener('click', () => {
     $('wakeFlashOverlay').classList.remove('open');
+    syncModalScrollLock();
   });
 
   // Receipt Controls
@@ -6955,6 +7369,8 @@
   window.__evaluateReplanCheckpoint = evaluateReplanCheckpoint;
   window.__buildTask2ReplanPrompt = buildTask2ReplanPrompt;
   window.__AudioEngine = AudioEngine;
+  window.__mapSubjectKey = mapSubjectKey;
+  window.__extractProblemLapLabels = extractProblemLapLabels;
 
   if ($('btnPickerNextMoves')) {
     $('btnPickerNextMoves').addEventListener('click', () => {
