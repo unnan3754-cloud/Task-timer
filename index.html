@@ -3326,22 +3326,58 @@
     color: #bfdbfe;
   }
 
-  /* 7-Subject Responsive Grid (zero horizontal scroll across 390/768/844) */
+  /* v112-r3: 7-Subject Compact 2-Row Grid (4 cols on mobile -> 2 rows, zero孤立行, >=44px, gap 8px) */
   .pool-subj-row {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+  }
+  @media (min-width: 680px) {
+    .pool-subj-row {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
   }
   .pool-subj-btn {
-    min-height: 54px;
-    padding: 7px 9px;
+    min-height: 48px;
+    padding: 6px 6px;
     width: 100%;
     min-width: 0;
     overflow: hidden;
+    gap: 2px;
+  }
+  .pool-subj-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pool-subj-top > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .pool-subj-dot {
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+  }
+  .pool-subj-cnt {
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .pool-subj-meta {
     width: 100%;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3355,7 +3391,63 @@
   body.dark-eye .pool-subj-btn.active[data-subj="geo"] { border-color: #2dd4bf; background: rgba(15, 118, 110, 0.24); }
   body.dark-eye .pool-subj-btn.active[data-subj="info"] { border-color: #38bdf8; background: rgba(3, 105, 161, 0.24); }
 
-  /* Active unit chip WCAG AAA badge contrast in both light & dark modes */
+  /* Slim integrated hierarchy box & 2-stage 1-line chips */
+  .pool-hierarchy {
+    padding: 9px 10px;
+    margin-bottom: 8px;
+  }
+  .pool-hier-head {
+    margin-bottom: 7px;
+    gap: 6px;
+  }
+  .pool-hier-summary {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pool-group-chip, .pool-unit-chip {
+    min-height: 44px;
+    padding: 6px 10px;
+    white-space: nowrap;
+    max-width: 100%;
+    flex-shrink: 0;
+  }
+  .pool-group-chip .u-name, .pool-unit-chip .u-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .u-essence {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pool-group-chip .u-s-tag, .pool-unit-chip .u-s-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--accent-red-bg);
+    color: var(--accent-red);
+    border: 1px solid #fca5a5;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pool-group-chip.active .u-s-tag,
+  body.dark-eye .pool-group-chip.active .u-s-tag,
+  .pool-unit-chip.active .u-s-tag,
+  body.dark-eye .pool-unit-chip.active .u-s-tag {
+    background: #ffffff;
+    color: #991b1b;
+    border-color: #ffffff;
+  }
+  .pool-group-chip.active .u-essence,
+  body.dark-eye .pool-group-chip.active .u-essence,
+  .pool-unit-chip.active .u-essence,
+  body.dark-eye .pool-unit-chip.active .u-essence {
+    background: #fef9c3;
+    color: #713f12;
+    border-color: #fde047;
+  }
   .pool-unit-chip.active {
     background: var(--accent-blue);
     border-color: var(--accent-blue);
@@ -3371,20 +3463,33 @@
     background: #ffffff;
     color: #1e3a8a;
   }
-  .pool-unit-chip .u-s-tag {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 4px;
-    background: var(--accent-red-bg);
-    color: var(--accent-red);
-    border: 1px solid #fca5a5;
+  .pool-subunit-panel {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-strong);
   }
-  .pool-unit-chip.active .u-s-tag,
-  body.dark-eye .pool-unit-chip.active .u-s-tag {
-    background: #ffffff;
-    color: #991b1b;
-    border-color: #ffffff;
+  .pool-subunit-head {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .pool-wip-card.is-hidden {
+    display: none;
+  }
+  .pool-toolbar-row.pool-toolbar-top {
+    flex-wrap: nowrap;
+  }
+  .pool-toolbar-top .pool-select {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .pool-toolbar-top .icon-sq-btn {
+    flex-shrink: 0;
+    padding: 0 10px;
+    white-space: nowrap;
+    font-size: 12px;
   }
 
   .pool-card-meta-row {
@@ -3401,23 +3506,85 @@
     gap: 5px;
     flex-wrap: wrap;
   }
+  .pool-card-foot {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .pool-card-age {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .pool-card-actions {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .pool-card-actions .neo-btn {
+    white-space: nowrap;
   }
   .pool-nb-link {
     min-height: 44px;
-    padding: 6px 11px;
-    font-size: 12px;
+    padding: 6px 9px;
+    font-size: 11.5px;
     font-weight: 800;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 4px;
     white-space: nowrap;
+  }
+  @media (max-width: 420px) {
+    .pool-card-age { font-size: 11px; }
+    .pool-nb-link { padding: 6px 8px; font-size: 11px; }
+    .pool-card-actions [data-pool-act] { padding: 6px 10px !important; font-size: 11.5px !important; }
+  }
+  .pool-badge-mat {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border: 1px solid #7dd3fc;
+    font-weight: 800;
+  }
+  body.dark-eye .pool-badge-mat {
+    background: #0c4a6e;
+    color: #e0f2fe;
+    border-color: #38bdf8;
+  }
+  .pool-badge-mat.mat-jumon {
+    background: #ede9fe;
+    color: #4c1d95;
+    border-color: #c4b5fd;
+  }
+  body.dark-eye .pool-badge-mat.mat-jumon {
+    background: #4c1d95;
+    color: #ede9fe;
+    border-color: #a78bfa;
+  }
+  .pool-badge-mat.mat-pdf {
+    background: #fef3c7;
+    color: #78350f;
+    border-color: #fcd34d;
+  }
+  body.dark-eye .pool-badge-mat.mat-pdf {
+    background: #78350f;
+    color: #fef3c7;
+    border-color: #f59e0b;
+  }
+  .pool-mat-select {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: var(--r-btn);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    width: 100%;
+  }
+  .pool-mat-row.is-hidden {
+    display: none;
   }
   .pool-badge-uid {
     background: var(--bg-subtle);
@@ -3743,36 +3910,45 @@
         <div id="weakPoolPane" style="display:none;">
           <div class="pool-subj-row" id="poolSubjRow" role="group" aria-label="弱点プール全7科目切替"></div>
 
-          <div class="pool-wip-card" id="poolWipCard">
+          <div class="pool-wip-card is-hidden" id="poolWipCard">
             <div class="pool-wip-top">
-              <span id="poolWipLabel">数学 弱点プール: 0問（シート0 / ローカル0）</span>
+              <span id="poolWipLabel">数学ローカル上限ガード: 0 / 15問</span>
             </div>
             <div class="pool-wip-track"><div class="pool-wip-fill" id="poolWipFill" style="width:0%;"></div></div>
           </div>
 
           <div class="pool-hierarchy" id="poolHierarchy">
             <div class="pool-hier-head">
-              <span>単元で1タップ絞り込み（S優先が多い順）</span>
+              <span class="pool-hier-summary" id="poolHierSummary">数学: 未着手 0問（S優先順）</span>
               <span class="pool-breadcrumb" id="poolBreadcrumb">数学 › すべて</span>
             </div>
-            <div class="pool-unit-chips" id="poolUnitChips"></div>
+            <div class="pool-group-chips" id="poolGroupChips"></div>
+            <div class="pool-subunit-panel" id="poolSubUnitWrap" style="display:none;">
+              <div class="pool-subunit-head" id="poolSubUnitHead">単元でさらに絞り込み</div>
+              <div class="pool-unit-chips" id="poolUnitChips"></div>
+            </div>
           </div>
 
           <div class="pool-toolbar">
-            <div class="pool-toolbar-row">
+            <div class="pool-toolbar-row pool-toolbar-top">
               <select class="pool-select" id="poolSort" aria-label="弱点プールの並び替え">
-                <option value="priority">優先度順（放置→S→A→B）</option>
+                <option value="priority">優先度順</option>
                 <option value="time">短時間順</option>
-                <option value="newest">新しい順</option>
+                <option value="newest">新着順</option>
               </select>
               <button class="icon-sq-btn accent" id="btnOpenPoolAdd" type="button">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>類題を追加</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>類題追加</span>
               </button>
               <button class="icon-sq-btn" id="btnOpenPoolJson" type="button">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                <span>JSON一括</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>JSON</span>
               </button>
+            </div>
+            <div class="pool-toolbar-row pool-mat-row is-hidden" id="poolMatRow">
+              <select class="pool-mat-select" id="poolMatFilter" aria-label="教材で絞り込み">
+                <option value="all">教材: すべて</option>
+              </select>
             </div>
             <div class="pool-toolbar-row">
               <button class="pool-chip-btn" id="btnPoolOnlyEssence" type="button" aria-pressed="false">本質枠のみ</button>
@@ -8955,7 +9131,9 @@
   const poolUI = {
     tier: 'today',
     subj: 'math',
+    group: 'all',
     unit: 'all',
+    mat: 'all',
     sortBy: 'priority',
     onlyEssence: false,
     onlyNeglect: false,
@@ -8966,6 +9144,185 @@
 
   function escapePoolHtml(s) {
     return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function isPoolSummaryRow(raw) {
+    if (!raw || typeof raw !== 'object') return true;
+    const fields = [raw.unitName, raw.unit, raw.unitTitle, raw.title, raw.materialName, raw.unitId]
+      .map(v => String(v || '').trim())
+      .filter(Boolean);
+    if (fields.length === 0) return true;
+    const summaryPat = /^(?:全\s*\d+\s*行|合計|小計|総計|サマリー|summary|total)(?:[\s:：（(・/]|$)/i;
+    return fields.some(f => summaryPat.test(f) || /合計\s*\d+\s*[件問行]/.test(f));
+  }
+
+  function cleanShortUnitLabel(raw, maxLen) {
+    const limit = maxLen || 14;
+    let s = String(raw || '').trim();
+    if (!s) return '未分類';
+    s = s
+      .replace(/【[^】]*】/g, '')
+      .replace(/^第[\d０-９〜~\-・,、]+章\s*/, '')
+      .replace(/^[\d０-９]+[\.．、\s]+/, '')
+      .replace(/（[^）]*）/g, '')
+      .replace(/\([^)]*\)/g, '')
+      .replace(/^[：:・\-\s]+/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) return '未分類';
+    if (s.length > limit) return s.slice(0, limit - 1) + '…';
+    return s;
+  }
+
+  function classifyPoolItem(subj, unitName, title, origin) {
+    const rawUnit = String(unitName || '').trim();
+    const text = `${rawUnit} ${title || ''} ${origin || ''}`;
+
+    if (subj === 'phys') {
+      let group = '力学';
+      if (/熱力学|気体|p-V|状態変化|断熱|等温|ボイル|シャルル|熱機関|比熱|熱効率/i.test(text)) {
+        group = '熱力学';
+      } else if (/原子|光電効果|コンプトン|ボーア|X線|核反応|半減期|質量欠損|物質波/i.test(text)) {
+        group = '原子';
+      } else if (/波動|光の干渉|ヤング|回折|薄膜|ドップラー|音波|気柱|レンズ|屈折|反射|ニュートンリング|くさび/.test(text)) {
+        group = '波動';
+      } else if (/電磁気|電場|電位|コンデンサ|回路|RL|RC|磁場|電磁誘導|ローレンツ|ホール|交流|ダイオード|ガウス|電流|電子偏向|コイル|レンツ|右ねじ/i.test(text)) {
+        group = '電磁気';
+      } else if (/力学|相対速度|慣性力|床座標|動く台|万有引力|ケプラー|円運動|単振動|運動量|エネルギー|重心|剛体|モーメント|摩擦|ばね|斜面/.test(text)) {
+        group = '力学';
+      }
+
+      let unit = '';
+      if (group === '電磁気') {
+        if (/本質PDF|本質まとめ|総まとめ/.test(text)) unit = '電磁気・本質まとめ';
+        else if (/過渡|RL|RC|スイッチ|交流|ダイオード|回路/i.test(text)) unit = '回路・RL/RC過渡';
+        else if (/磁場|電磁誘導|直線電流|コイル|レンツ|右ねじ|ローレンツ|ホール|電子偏向|導体棒/.test(text)) unit = '磁場・電磁誘導';
+        else if (/電場|電位|コンデンサ|電荷|ガウス|極板|接地/.test(text)) unit = '電場・コンデンサー';
+        else unit = '電磁気・本質まとめ';
+      } else if (group === '力学') {
+        if (/本質PDF|本質まとめ|総まとめ/.test(text)) unit = '力学・本質まとめ';
+        else if (/相対速度|床座標|慣性力|動く台/.test(text)) unit = '相対速度・慣性力';
+        else if (/万有引力|ケプラー|円運動|単振動/.test(text)) unit = '万有引力・円運動';
+        else if (/運動量|エネルギー|衝突|保存則|仕事|重心|剛体|ばね|摩擦/.test(text)) unit = '運動量・エネルギー';
+        else unit = '力学・本質まとめ';
+      } else if (group === '波動') {
+        unit = /光|干渉|ヤング|回折|薄膜|レンズ/.test(text) ? '光の干渉' : '波・ドップラー';
+      } else if (group === '熱力学') {
+        unit = '気体・熱力学';
+      } else {
+        unit = '原子物理';
+      }
+      return { group, unit };
+    }
+
+    if (subj === 'math') {
+      if (/複素数平面|式と曲線|2次曲線|極座標|極方程式/.test(text)) return { group: '数C', unit: '複素数平面・式と曲線' };
+      if (/ベクトル/.test(text)) return { group: '数C', unit: 'ベクトル' };
+      if (/微分|積分/.test(text)) return { group: '数II', unit: '微分・積分' };
+      if (/図形と方程式|直線|円の方程式|軌跡|領域/.test(text)) return { group: '数II', unit: '図形と方程式' };
+      if (/三角関数/.test(text)) return { group: '数II', unit: '三角関数' };
+      if (/指数|対数/.test(text)) return { group: '数II', unit: '指数・対数' };
+      if (/式と証明|高次方程式|複素数と方程式/.test(text)) return { group: '数II', unit: '式と証明・方程式' };
+      if (/数列|漸化式|帰納法/.test(text)) return { group: '数B', unit: '数列' };
+      if (/統計的な推測|正規分布|仮説検定|信頼区間/.test(text)) return { group: '数B', unit: '統計的な推測' };
+      if (/図形の性質|チェバ|メネラウス|方べき|作図|空間図形/.test(text)) return { group: '数A', unit: '図形の性質' };
+      if (/場合の数|確率|順列|組合せ|条件付き/.test(text)) return { group: '数A', unit: '場合の数・確率' };
+      if (/整数|約数|倍数|合同式|不定方程式/.test(text)) return { group: '数A', unit: '整数' };
+      if (/数と式|集合と命題|集合|命題/.test(text)) return { group: '数I', unit: '数と式・集合' };
+      if (/2次関数|二次関数/.test(text)) return { group: '数I', unit: '2次関数' };
+      if (/図形と計量|三角比|正弦定理|余弦定理/.test(text)) return { group: '数I', unit: '図形と計量' };
+      if (/データの分析|分散|相関係数|箱ひげ/.test(text)) return { group: '数I', unit: 'データの分析' };
+      return { group: 'その他', unit: cleanShortUnitLabel(rawUnit, 14) };
+    }
+
+    if (subj === 'chem') {
+      if (/高分子|糖|アミノ酸|タンパク質|合成高分子|天然高分子|核酸/.test(text)) return { group: '有機・高分子', unit: '高分子化合物' };
+      if (/有機|脂肪族|芳香族|構造決定|異性体|アルコール|カルボン酸|エステル|ベンゼン|フェノール/.test(text)) return { group: '有機・高分子', unit: '有機（脂肪族・芳香族）' };
+      if (/無機|非金属|金属元素|金属イオン|沈殿|気体の製法|遷移元素|典型元素/.test(text)) return { group: '無機化学', unit: '無機（非金属・金属）' };
+      if (/反応速度|化学平衡|電離平衡|溶解度積|緩衝液|pH|平衡/i.test(text)) return { group: '理論化学', unit: '反応速度・平衡' };
+      if (/酸化還元|電池|電気分解|鉛蓄電池|燃料電池/.test(text)) return { group: '理論化学', unit: '酸化還元・電池' };
+      if (/物質の構成|酸塩基|酸と塩基|中和|滴定|結晶|結合|基本法則/.test(text)) return { group: '理論化学', unit: '物質の構成・酸塩基' };
+      if (/状態変化|気体|溶液|浸透圧|沸点上昇|凝固点降下|熱化学|エンタルピー|コロイド/.test(text)) return { group: '理論化学', unit: '状態変化・気体・溶液' };
+      return { group: '理論化学', unit: cleanShortUnitLabel(rawUnit, 14) };
+    }
+
+    if (subj === 'eng') {
+      let group = 'リーディング';
+      if (/共テ英語L|リスニング|シャドー|音声|聴解/i.test(text)) group = 'リスニング';
+      else if (/英作|和訳|記述|自由英作|要約/i.test(text)) group = '英作文・和訳';
+      else if (/文法|語法|単語|熟語|鉄壁|イディオム/i.test(text)) group = '文法・語彙';
+      return { group, unit: cleanShortUnitLabel(rawUnit, 14) };
+    }
+
+    if (subj === 'koku') {
+      let group = '現代文';
+      if (/古文|助動詞|敬語|和歌|古単/.test(text)) group = '古文';
+      else if (/漢文|句法|返り点|漢詩/.test(text)) group = '漢文';
+      return { group, unit: cleanShortUnitLabel(rawUnit, 14) };
+    }
+
+    if (subj === 'geo') {
+      let group = '系統地理';
+      if (/地誌|アジア|ヨーロッパ|アメリカ|アフリカ|統計|データ/.test(text)) group = '地誌・統計';
+      else if (/地形図|読図|地図|GIS/i.test(text)) group = '地図・読図';
+      return { group, unit: cleanShortUnitLabel(rawUnit, 14) };
+    }
+
+    if (subj === 'info') {
+      let group = 'プログラミング';
+      if (/データ|統計|相関|回帰|モデル|シミュレーション/.test(text)) group = 'データ活用';
+      else if (/ネットワーク|通信|セキュリティ|データベース|SQL|情報デザイン|2進/i.test(text)) group = 'ネットワーク・設計';
+      else if (/情報社会|法規|著作権|知的財産|モラル/.test(text)) group = '情報社会';
+      return { group, unit: cleanShortUnitLabel(rawUnit, 14) };
+    }
+
+    return { group: 'その他', unit: cleanShortUnitLabel(rawUnit, 14) };
+  }
+
+  function resolveMaterialTag(subj, materialName, materialKey, title, range, unitName) {
+    const sources = [materialName, materialKey, `${title || ''} ${range || ''} ${unitName || ''}`]
+      .map(v => String(v || '').trim())
+      .filter(Boolean);
+    for (const src of sources) {
+      if (/単元本質PDF|本質PDF/i.test(src)) return '単元本質PDF';
+      if (/エクセル|excel/i.test(src)) return (subj === 'chem' || /化学/.test(src)) ? '化学エクセル' : 'エクセル';
+      if (/重要問題集|重問/.test(src)) return '重要問題集';
+      if (/良問の風|良問/.test(src)) return '良問の風';
+      if (/物理のエッセンス|エッセンス/.test(src)) return '物理のエッセンス';
+      if (/名問の森|名問/.test(src)) return '名問の森';
+      if (/Focus\s*Gold|^FG/i.test(src)) return 'Focus Gold';
+      if (/青チャート/.test(src)) return '青チャート';
+      if (/1対1対応|一対一/.test(src)) return '1対1対応';
+      if (/やっておきたい\s*700|やておき\s*700/.test(src)) return 'やっておきたい700';
+      if (/鉄壁/.test(src)) return '鉄壁';
+      if (/共テ英語R|共テ.*英語R/i.test(src)) return '共テ英語R';
+      if (/共テ英語L|共テ.*英語L/i.test(src)) return '共テ英語L';
+      if (/漢文早覚え|早覚え/.test(src)) return '漢文早覚え';
+      if (/古文対話帖/.test(src)) return '古文対話帖';
+      if (/共テ国語/.test(src)) return '共テ国語';
+      if (/共テ過去問|共通テスト過去問/.test(src)) return '共テ過去問';
+      if (/駿台パック/.test(src)) return '駿台パック';
+      if (/河合パック/.test(src)) return '河合パック';
+      if (/Z会パック/i.test(src)) return 'Z会パック';
+      if (/マナビス/.test(src)) return 'マナビス';
+      if (/過去問/.test(src)) return '過去問';
+    }
+    const fallback = String(materialName || materialKey || '').trim();
+    if (fallback && fallback !== String(title || '').trim()) {
+      return cleanShortUnitLabel(fallback, 14);
+    }
+    if (fallback) {
+      const head = fallback.split(/[\s　:：・]/)[0] || fallback;
+      return cleanShortUnitLabel(head, 14);
+    }
+    return '';
+  }
+
+  function getMaterialBadgeClass(tag) {
+    if (!tag) return 'pool-badge-mat';
+    if (/重要問題集/.test(tag)) return 'pool-badge-mat mat-jumon';
+    if (/本質PDF/.test(tag)) return 'pool-badge-mat mat-pdf';
+    return 'pool-badge-mat';
   }
 
   function mapPoolSubjectKey(rawSubj, unitHint, titleHint) {
@@ -9027,6 +9384,7 @@
 
   function normalizePoolItem(raw, idx, forceSource) {
     if (!raw || typeof raw !== 'object') return null;
+    if (isPoolSummaryRow(raw)) return null;
     const unitName = String(raw.unitName || raw.unit || raw.unitTitle || '').trim() || '未分類';
     const materialName = String(raw.materialName || '').trim();
     const range = String(raw.range || '').trim();
@@ -9050,6 +9408,8 @@
       ? raw.essence
       : /本質|①/.test(`${raw.purposeTag || ''} ${unitName} ${origin} ${seenStatus}`);
 
+    const cls = classifyPoolItem(subj, unitName, title, origin);
+    const materialTag = resolveMaterialTag(subj, materialName, materialKey, title, range, unitName);
     const now = Date.now();
     const createdAt = Number(raw.createdAt) || (typeof raw.days === 'number' ? now - raw.days * 86400000 : now);
     const lastTouchedAt = Number(raw.lastTouchedAt) || createdAt;
@@ -9062,6 +9422,8 @@
       unitId,
       subj,
       unitName,
+      groupName: cls.group,
+      shortUnit: cls.unit,
       seenStatus,
       startPage,
       origin,
@@ -9070,6 +9432,7 @@
       notebookUrl,
       materialKey,
       materialName: materialName || title,
+      materialTag,
       range,
       essence,
       prio,
@@ -9115,6 +9478,7 @@
 
     const mergedSheet = [];
     rows.forEach((r, idx) => {
+      if (isPoolSummaryRow(r)) return;
       const norm = normalizePoolItem(r, idx, 'sheet');
       if (!norm) return;
       const prev = (norm.sheetRow > 0 && prevSheetByRow.get(norm.sheetRow)) || (norm.unitId && prevSheetByUid.get(norm.unitId)) || null;
@@ -9190,7 +9554,12 @@
     if (a) parts.push(`A${a}`);
     if (bp) parts.push(`B+${bp}`);
     if (b) parts.push(`B${b}`);
-    return { text: parts.length ? parts.join(' ') : '未着手なし', neg };
+    const compactParts = parts.slice(0, 2);
+    const fullText = parts.length ? parts.join(' ') : 'なし';
+    const compactText = neg > 0
+      ? `放置${neg}${s ? ` S${s}` : ''}`
+      : (compactParts.length ? compactParts.join(' ') : 'なし');
+    return { text: fullText, compact: compactText, neg };
   }
 
   function renderPoolSubjects() {
@@ -9208,13 +9577,15 @@
       btn.innerHTML = `
         <div class="pool-subj-top">
           <span><span class="pool-subj-dot" style="background:${meta.color}"></span>${meta.name}</span>
-          <span class="num" style="font-size:11.5px;">${active.length}問</span>
+          <span class="pool-subj-cnt num">${active.length}</span>
         </div>
-        <div class="pool-subj-meta${bd.neg > 0 ? ' hot' : ''}" title="${escapePoolHtml(bd.text)}">${bd.neg > 0 ? `放置${bd.neg} ・ ` : ''}${escapePoolHtml(bd.text)}</div>
+        <div class="pool-subj-meta${bd.neg > 0 ? ' hot' : ''}" title="${escapePoolHtml(bd.text)}">${escapePoolHtml(bd.compact)}</div>
       `;
       btn.addEventListener('click', () => {
         poolUI.subj = key;
+        poolUI.group = 'all';
         poolUI.unit = 'all';
+        poolUI.mat = 'all';
         renderWeakPool();
       });
       row.appendChild(btn);
@@ -9226,86 +9597,183 @@
     const activeAll = getActivePoolBySubj(poolUI.subj);
     const sheetCnt = activeAll.filter(it => it.source === 'sheet').length;
     const localCnt = activeAll.filter(it => it.source !== 'sheet').length;
+    const doneInSubj = weakPool.filter(it => it.subj === poolUI.subj && it.done).length;
     const card = $('poolWipCard');
+
+    if ($('poolHierSummary')) {
+      const detail = sheetCnt > 0
+        ? `シート${sheetCnt}${localCnt ? `+手動${localCnt}` : ''}${doneInSubj ? `・卒業${doneInSubj}` : ''}`
+        : (localCnt > 0 ? `手動${localCnt}/${POOL_WIP_CAP}` : '未着手なし');
+      $('poolHierSummary').textContent = `${meta.name} ${activeAll.length}問（${detail}）`;
+    }
+
     if (!card) return;
     card.classList.remove('warn', 'full');
-
-    if (sheetCnt > 0) {
-      const doneInSubj = weakPool.filter(it => it.subj === poolUI.subj && it.done).length;
-      const totalInSubj = activeAll.length + doneInSubj;
-      const donePct = totalInSubj > 0 ? Math.round((doneInSubj / totalInSubj) * 100) : 0;
-      if ($('poolWipLabel')) {
-        $('poolWipLabel').textContent = `${meta.name}プール: 未着手 ${activeAll.length}問（シート${sheetCnt}${localCnt ? ` / 手動${localCnt}` : ''}・卒業${doneInSubj}問）`;
-      }
-      if ($('poolWipFill')) $('poolWipFill').style.width = `${donePct}%`;
-    } else {
+    if (localCnt > 0 && sheetCnt === 0) {
+      card.classList.remove('is-hidden');
       const pct = Math.min(100, Math.round((localCnt / POOL_WIP_CAP) * 100));
       if (localCnt >= POOL_WIP_CAP) card.classList.add('full');
       else if (localCnt >= 12) card.classList.add('warn');
-      const statusMsg = localCnt >= POOL_WIP_CAP ? '上限到達（新規追加は入替制）' : (localCnt >= 12 ? '上限まであと少し' : '適正レンジ');
-      if ($('poolWipLabel')) $('poolWipLabel').textContent = `${meta.name}ローカル上限ガード: ${localCnt} / ${POOL_WIP_CAP}問（${statusMsg}）`;
+      const statusMsg = localCnt >= POOL_WIP_CAP ? '上限到達（入替制）' : (localCnt >= 12 ? '上限間近' : '適正');
+      if ($('poolWipLabel')) $('poolWipLabel').textContent = `${meta.name}ローカル上限: ${localCnt}/${POOL_WIP_CAP}問（${statusMsg}）`;
       if ($('poolWipFill')) $('poolWipFill').style.width = `${pct}%`;
+    } else {
+      card.classList.add('is-hidden');
     }
   }
 
   function renderPoolHierarchy() {
     const meta = POOL_SUBJECTS[poolUI.subj] || POOL_SUBJECTS.math;
     const active = getActivePoolBySubj(poolUI.subj);
+    const gWrap = $('poolGroupChips');
+    const subWrap = $('poolSubUnitWrap');
+    const subHead = $('poolSubUnitHead');
     const uWrap = $('poolUnitChips');
-    if (!uWrap) return;
+    if (!gWrap || !uWrap) return;
+    gWrap.innerHTML = '';
     uWrap.innerHTML = '';
 
-    // Aggregate dynamic unitName chips from active items in selected subject
-    const unitMap = new Map();
+    // Step 1: Aggregate 大分野 (groupName)
+    const groupMap = new Map();
     active.forEach(it => {
-      const uName = it.unitName || '未分類';
-      if (!unitMap.has(uName)) {
-        unitMap.set(uName, { name: uName, total: 0, sCount: 0, hasNeglect: false, hasEssence: false });
+      const gName = it.groupName || 'その他';
+      if (!groupMap.has(gName)) {
+        groupMap.set(gName, { name: gName, total: 0, sCount: 0, hasNeglect: false, hasEssence: false });
       }
-      const stat = unitMap.get(uName);
-      stat.total++;
+      const st = groupMap.get(gName);
+      st.total++;
       const isNeg = getPoolDaysElapsed(it) >= 7;
-      if (isNeg) stat.hasNeglect = true;
-      if (isNeg || it.prio === 'S') stat.sCount++;
-      if (it.essence) stat.hasEssence = true;
+      if (isNeg) st.hasNeglect = true;
+      if (isNeg || it.prio === 'S') st.sCount++;
+      if (it.essence) st.hasEssence = true;
     });
 
-    const sortedUnits = Array.from(unitMap.values()).sort((a, b) => {
+    const sortedGroups = Array.from(groupMap.values()).sort((a, b) => {
       if (b.sCount !== a.sCount) return b.sCount - a.sCount;
       if (b.total !== a.total) return b.total - a.total;
       return a.name.localeCompare(b.name, 'ja');
     });
 
-    if (poolUI.unit !== 'all' && !unitMap.has(poolUI.unit)) {
+    if (poolUI.group !== 'all' && !groupMap.has(poolUI.group)) {
+      poolUI.group = 'all';
       poolUI.unit = 'all';
     }
 
-    const allBtn = document.createElement('button');
-    allBtn.type = 'button';
-    allBtn.className = 'pool-unit-chip' + (poolUI.unit === 'all' ? ' active' : '');
-    allBtn.innerHTML = `<span>すべて</span><span class="u-cnt">${active.length}</span>`;
-    allBtn.addEventListener('click', () => { poolUI.unit = 'all'; renderWeakPool(); });
-    uWrap.appendChild(allBtn);
+    const allG = document.createElement('button');
+    allG.type = 'button';
+    allG.className = 'pool-group-chip' + (poolUI.group === 'all' ? ' active' : '');
+    allG.innerHTML = `<span class="u-name">すべて</span><span class="u-cnt">${active.length}</span>`;
+    allG.addEventListener('click', () => { poolUI.group = 'all'; poolUI.unit = 'all'; renderWeakPool(); });
+    gWrap.appendChild(allG);
 
-    sortedUnits.forEach(u => {
+    sortedGroups.forEach(g => {
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'pool-unit-chip' + (poolUI.unit === u.name ? ' active' : '');
+      chip.className = 'pool-group-chip' + (poolUI.group === g.name ? ' active' : '');
       chip.innerHTML = `
-        ${u.hasNeglect ? '<span class="u-alert" title="7日放置あり"></span>' : ''}
-        <span>${escapePoolHtml(u.name)}</span>
-        ${u.sCount > 0 ? `<span class="u-s-tag">S${u.sCount}</span>` : ''}
-        ${u.hasEssence ? '<span class="u-essence">本質</span>' : ''}
-        <span class="u-cnt">${u.total}</span>
+        ${g.hasNeglect ? '<span class="u-alert" title="7日放置あり"></span>' : ''}
+        <span class="u-name">${escapePoolHtml(g.name)}</span>
+        ${g.sCount > 0 ? `<span class="u-s-tag">S${g.sCount}</span>` : ''}
+        <span class="u-cnt">${g.total}</span>
       `;
-      chip.addEventListener('click', () => { poolUI.unit = u.name; renderWeakPool(); });
-      uWrap.appendChild(chip);
+      chip.addEventListener('click', () => {
+        poolUI.group = g.name;
+        poolUI.unit = 'all';
+        renderWeakPool();
+      });
+      gWrap.appendChild(chip);
     });
 
+    // Step 2: Show short specific unit chips ONLY when a group is selected
+    if (poolUI.group !== 'all') {
+      const inGroup = active.filter(it => (it.groupName || 'その他') === poolUI.group);
+      const unitMap = new Map();
+      inGroup.forEach(it => {
+        const uName = it.shortUnit || cleanShortUnitLabel(it.unitName, 14);
+        if (!unitMap.has(uName)) {
+          unitMap.set(uName, { name: uName, total: 0, sCount: 0, hasNeglect: false, hasEssence: false });
+        }
+        const st = unitMap.get(uName);
+        st.total++;
+        const isNeg = getPoolDaysElapsed(it) >= 7;
+        if (isNeg) st.hasNeglect = true;
+        if (isNeg || it.prio === 'S') st.sCount++;
+        if (it.essence) st.hasEssence = true;
+      });
+
+      const sortedUnits = Array.from(unitMap.values()).sort((a, b) => {
+        if (b.sCount !== a.sCount) return b.sCount - a.sCount;
+        if (b.total !== a.total) return b.total - a.total;
+        return a.name.localeCompare(b.name, 'ja');
+      });
+
+      if (poolUI.unit !== 'all' && !unitMap.has(poolUI.unit)) {
+        poolUI.unit = 'all';
+      }
+
+      if (sortedUnits.length > 1) {
+        if (subWrap) subWrap.style.display = 'block';
+        if (subHead) subHead.textContent = `${poolUI.group} の単元で絞り込み`;
+
+        const allU = document.createElement('button');
+        allU.type = 'button';
+        allU.className = 'pool-unit-chip' + (poolUI.unit === 'all' ? ' active' : '');
+        allU.innerHTML = `<span class="u-name">${escapePoolHtml(poolUI.group)}すべて</span><span class="u-cnt">${inGroup.length}</span>`;
+        allU.addEventListener('click', () => { poolUI.unit = 'all'; renderWeakPool(); });
+        uWrap.appendChild(allU);
+
+        sortedUnits.forEach(u => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'pool-unit-chip' + (poolUI.unit === u.name ? ' active' : '');
+          chip.innerHTML = `
+            ${u.hasNeglect ? '<span class="u-alert" title="7日放置あり"></span>' : ''}
+            <span class="u-name">${escapePoolHtml(u.name)}</span>
+            ${u.sCount > 0 ? `<span class="u-s-tag">S${u.sCount}</span>` : ''}
+            ${u.hasEssence ? '<span class="u-essence">本質</span>' : ''}
+            <span class="u-cnt">${u.total}</span>
+          `;
+          chip.addEventListener('click', () => { poolUI.unit = u.name; renderWeakPool(); });
+          uWrap.appendChild(chip);
+        });
+      } else {
+        if (subWrap) subWrap.style.display = 'none';
+      }
+    } else {
+      if (subWrap) subWrap.style.display = 'none';
+    }
+
+    // Slim material filter (shown only when 2+ materials exist in selected subject)
+    const matRow = $('poolMatRow');
+    const matSel = $('poolMatFilter');
+    if (matRow && matSel) {
+      const matMap = new Map();
+      active.forEach(it => {
+        const m = it.materialTag || '';
+        if (!m) return;
+        matMap.set(m, (matMap.get(m) || 0) + 1);
+      });
+      const mats = Array.from(matMap.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
+      if (mats.length >= 2) {
+        if (poolUI.mat !== 'all' && !matMap.has(poolUI.mat)) poolUI.mat = 'all';
+        matRow.classList.remove('is-hidden');
+        matSel.innerHTML = `<option value="all">教材: すべて（${active.length}問）</option>` +
+          mats.map(([name, cnt]) => `<option value="${escapePoolHtml(name)}">${escapePoolHtml(name)}（${cnt}問）</option>`).join('');
+        matSel.value = poolUI.mat;
+      } else {
+        poolUI.mat = 'all';
+        matRow.classList.add('is-hidden');
+      }
+    }
+
     if ($('poolBreadcrumb')) {
-      $('poolBreadcrumb').textContent = poolUI.unit === 'all'
-        ? `${meta.name} › すべて`
-        : `${meta.name} › ${poolUI.unit}`;
+      if (poolUI.group === 'all') {
+        $('poolBreadcrumb').textContent = `${meta.name} › すべて`;
+      } else if (poolUI.unit === 'all') {
+        $('poolBreadcrumb').textContent = `${meta.name} › ${poolUI.group}`;
+      } else {
+        $('poolBreadcrumb').textContent = `${meta.name} › ${poolUI.group} › ${poolUI.unit}`;
+      }
     }
   }
 
@@ -9316,7 +9784,9 @@
 
     let items = weakPool.filter(it => it.subj === poolUI.subj);
     if (!poolUI.showDone) items = items.filter(it => !it.done);
-    if (poolUI.unit !== 'all') items = items.filter(it => (it.unitName || '未分類') === poolUI.unit);
+    if (poolUI.group !== 'all') items = items.filter(it => (it.groupName || 'その他') === poolUI.group);
+    if (poolUI.unit !== 'all') items = items.filter(it => (it.shortUnit || cleanShortUnitLabel(it.unitName, 14)) === poolUI.unit);
+    if (poolUI.mat !== 'all') items = items.filter(it => (it.materialTag || '') === poolUI.mat);
     if (poolUI.onlyEssence) items = items.filter(it => it.essence);
     if (poolUI.onlyNeglect) items = items.filter(it => !it.done && getPoolDaysElapsed(it) >= 7);
 
@@ -9362,13 +9832,17 @@
       const pageLabel = formatStartPage(it.startPage);
       const lockText = [it.locationLock, it.completionRule].filter(Boolean).join(' / ');
       const hasNb = isSafeHttpsUrl(it.notebookUrl);
+      const badgeUnit = it.shortUnit && it.groupName && it.shortUnit !== it.groupName
+        ? `${it.groupName} ・ ${it.shortUnit}`
+        : (it.shortUnit || it.groupName || '未分類');
 
       card.innerHTML = `
         <div class="pool-card-top">
           <div class="pool-badges">
             ${it.done ? '<span class="pool-badge pool-badge-done">卒業済</span>' : `<span class="pool-badge ${prioClass}">${escapePoolHtml(prioLabel)}</span>`}
+            ${it.materialTag ? `<span class="pool-badge ${getMaterialBadgeClass(it.materialTag)}">${escapePoolHtml(it.materialTag)}</span>` : ''}
             ${it.unitId ? `<span class="pool-badge pool-badge-uid">${escapePoolHtml(it.unitId)}</span>` : ''}
-            <span class="pool-badge pool-badge-pat">${escapePoolHtml(it.unitName || '未分類')}</span>
+            <span class="pool-badge pool-badge-pat">${escapePoolHtml(badgeUnit)}</span>
             ${it.seenStatus ? `<span class="pool-badge pool-badge-seen">${escapePoolHtml(it.seenStatus)}</span>` : ''}
             ${pageLabel ? `<span class="pool-badge pool-badge-pat num">${escapePoolHtml(pageLabel)}</span>` : ''}
             ${it.essence ? '<span class="pool-badge pool-badge-ess">1本質</span>' : ''}
@@ -9392,7 +9866,7 @@
           ` : ''}
         </div>
         <div class="pool-card-foot">
-          <span class="pool-card-age${isEscalated ? ' hot' : ''}">${it.done ? '卒業済' : `${it.source === 'sheet' ? 'シート' : '手動'} ・ 経過 ${days}日`}</span>
+          <span class="pool-card-age${isEscalated ? ' hot' : ''}">${it.done ? '卒業済' : `${it.source === 'sheet' ? 'シート' : '手動'}・${days}日`}</span>
           <div class="pool-card-actions">
             ${hasNb ? `
               <a class="neo-btn btn-secondary pool-nb-link" href="${escapePoolHtml(it.notebookUrl.trim())}" target="_blank" rel="noopener noreferrer">
@@ -9695,6 +10169,7 @@
   }
   if ($('btnTierToday')) $('btnTierToday').addEventListener('click', () => switchTaskTier('today'));
   if ($('btnTierPool')) $('btnTierPool').addEventListener('click', () => switchTaskTier('pool'));
+  if ($('poolMatFilter')) $('poolMatFilter').addEventListener('change', e => { poolUI.mat = e.target.value || 'all'; renderPoolList(); });
   if ($('poolSort')) $('poolSort').addEventListener('change', e => { poolUI.sortBy = e.target.value; renderPoolList(); });
   if ($('btnPoolOnlyEssence')) $('btnPoolOnlyEssence').addEventListener('click', () => {
     poolUI.onlyEssence = !poolUI.onlyEssence;
@@ -9738,6 +10213,9 @@
       renderWeakPool();
     },
     syncFromSheet: syncWeakPoolFromSheet,
+    classifyItem: classifyPoolItem,
+    isSummaryRow: isPoolSummaryRow,
+    resolveMaterialTag,
     switchTier: switchTaskTier,
     render: renderWeakPool,
     openAddModal: openPoolAddModal,
