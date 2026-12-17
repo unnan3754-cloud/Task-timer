@@ -3586,6 +3586,233 @@
   .pool-mat-row.is-hidden {
     display: none;
   }
+  /* v113-r1: Per-Problem Review Judge UI & Partial-Clear Progress */
+  .pool-card-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    margin-top: 2px;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  body.dark-eye .pool-card-progress {
+    background: #064e3b;
+    color: #d1fae5;
+    border-color: #34d399;
+  }
+  .pool-judge-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .pool-judge-cleared {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: var(--r-pill);
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+  }
+  body.dark-eye .pool-judge-cleared {
+    background: #064e3b;
+    color: #d1fae5;
+    border-color: #34d399;
+  }
+  .pool-all-grad-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid #047857;
+    background: #047857;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  .pool-judge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    max-height: 44vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pool-judge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--r-inner);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+  }
+  .pool-judge-label {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--ink);
+    min-width: 56px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .pool-judge-prev {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .pool-judge-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .pool-jbtn {
+    min-height: 44px;
+    min-width: 56px;
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .pool-jbtn.is-active[data-val="grad"] {
+    background: #047857;
+    border-color: #047857;
+    color: #ffffff;
+  }
+  .pool-jbtn.is-active[data-val="retry"] {
+    background: #92400e;
+    border-color: #92400e;
+    color: #ffffff;
+  }
+  .pool-jbtn.is-active[data-val="miss"] {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+  }
+  body.dark-eye .pool-jbtn.is-active[data-val="grad"] {
+    background: #065f46;
+    border-color: #34d399;
+    color: #ffffff;
+  }
+  body.dark-eye .pool-jbtn.is-active[data-val="retry"] {
+    background: #92400e;
+    border-color: #fbbf24;
+    color: #ffffff;
+  }
+  body.dark-eye .pool-jbtn.is-active[data-val="miss"] {
+    background: #991b1b;
+    border-color: #f87171;
+    color: #ffffff;
+  }
+  .pool-judge-preview {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 11px;
+    border-radius: var(--r-inner);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .pool-judge-preview.is-grad {
+    background: #ecfdf5;
+    border-color: #34d399;
+    color: #065f46;
+  }
+  .pool-judge-preview.is-retry {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #78350f;
+  }
+  .pool-judge-preview.is-miss {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #991b1b;
+  }
+  body.dark-eye .pool-judge-preview.is-grad {
+    background: #064e3b;
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  body.dark-eye .pool-judge-preview.is-retry {
+    background: #78350f;
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  body.dark-eye .pool-judge-preview.is-miss {
+    background: #7f1d1d;
+    border-color: #f87171;
+    color: #fee2e2;
+  }
+  /* v113-r2: Landscape single-scroll #poolFinishModal (zero double scroll, preview & confirm always in view) */
+  @media (orientation: landscape) and (max-height: 520px) {
+    #poolFinishModal {
+      padding: 8px 12px;
+    }
+    #poolFinishModal .modal-card {
+      max-height: calc(100dvh - 16px);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #poolFinishModal .modal-head {
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    #poolFinishModal #poolFinishSub {
+      margin: 0 0 6px !important;
+      font-size: 11.5px !important;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+    #poolFinishModal .pool-judge-top {
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+    #poolFinishModal #poolJudgeList {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 120px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+    #poolFinishModal .pool-judge-preview {
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+    #poolFinishModal #btnPoolJudgeConfirm {
+      min-height: 44px !important;
+      flex-shrink: 0;
+    }
+  }
   .pool-badge-uid {
     background: var(--bg-subtle);
     color: var(--ink);
@@ -4580,31 +4807,47 @@
   </div>
 </div>
 
-<!-- v111-r1: Weak-Point Pool 3-Choice Completion Modal -->
+<!-- v113-r1: Weak-Point Pool & Multi-Problem Per-Problem Judge Modal -->
 <div class="modal-backdrop" id="poolFinishModal">
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>弱点類題の解答結果を選択</span>
+        <span id="poolFinishTitle">弱点類題の解答結果を選択</span>
       </div>
       <button class="close-x" data-close="poolFinishModal" type="button" aria-label="閉じる">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <p id="poolFinishSub" style="font-size:12.5px;font-weight:700;color:var(--ink-muted);margin:0 0 10px;"></p>
-    <button class="pool-choice-btn grad" id="btnPoolChoiceGrad" type="button">
-      <strong>完答（時間内・根拠明確）→ プールから卒業</strong>
-      <span>この類題を完了済みにし、残り枠を1つ空けます（GASログ同時記録）。</span>
-    </button>
-    <button class="pool-choice-btn retry" id="btnPoolChoiceRetry" type="button">
-      <strong>△・時間超過 → 経過日数をリセットしてA残留</strong>
-      <span>解けたが詰まった・時間オーバー。経過日数を0日に戻しA優先で再戦します。</span>
-    </button>
-    <button class="pool-choice-btn miss" id="btnPoolChoiceMiss" type="button">
-      <strong>0/3・本質不足 → S優先へ昇格して最上位に固定</strong>
-      <span>方針が立たず。S優先で最上位に固定し、単元本質とセットで最優先回収します。</span>
-    </button>
+
+    <div id="poolFinishSingleBox">
+      <button class="pool-choice-btn grad" id="btnPoolChoiceGrad" type="button">
+        <strong>完答（時間内・根拠明確）→ プールから卒業</strong>
+        <span>この類題を完了済みにし、残り枠を1つ空けます（GASログ同時記録）。</span>
+      </button>
+      <button class="pool-choice-btn retry" id="btnPoolChoiceRetry" type="button">
+        <strong>△・時間超過 → 経過日数をリセットしてA残留</strong>
+        <span>解けたが詰まった・時間オーバー。経過日数を0日に戻しA優先で再戦します。</span>
+      </button>
+      <button class="pool-choice-btn miss" id="btnPoolChoiceMiss" type="button">
+        <strong>0/3・本質不足 → S優先へ昇格して最上位に固定</strong>
+        <span>方針が立たず。S優先で最上位に固定し、単元本質とセットで最優先回収します。</span>
+      </button>
+    </div>
+
+    <div id="poolFinishMultiBox" style="display:none;">
+      <div class="pool-judge-top">
+        <span class="pool-judge-cleared" id="poolJudgeClearedBadge" style="display:none;"></span>
+        <button class="pool-all-grad-btn" id="btnPoolAllGrad" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>すべて完答</span>
+        </button>
+      </div>
+      <div class="pool-judge-list" id="poolJudgeList"></div>
+      <div class="pool-judge-preview" id="poolJudgePreview"></div>
+      <button class="neo-btn btn-done" id="btnPoolJudgeConfirm" type="button" style="width:100%;min-height:46px;">この判定で記録する</button>
+    </div>
   </div>
 </div>
 
@@ -7422,12 +7665,25 @@
     }
     if (t.isKyote) {
       openModal('gradeModal');
-    } else {
-      finalizeTaskCompletion(t, null);
+      return;
     }
+    const revProbs = extractProblemNumbersForReview(t, state.laps);
+    if (revProbs.length >= 2) {
+      openPoolFinishModal(t);
+      return;
+    }
+    finalizeTaskCompletion(t, null);
   }
 
-  function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta) {
+  function formatProblemResultsMemo(problemResults) {
+    if (!problemResults || typeof problemResults !== 'object') return '';
+    const entries = Object.entries(problemResults);
+    if (!entries.length) return '';
+    const lblMap = { grad: '完答', retry: '△', miss: '0/3' };
+    return '[問題別: ' + entries.map(([k, v]) => `${k}:${lblMap[v] || v}`).join(' / ') + ']';
+  }
+
+  function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta, problemResults) {
     haptic(18);
     const useTarget = pendingUseTargetFallback && state.elapsedSec === 0;
     const actualSec = useTarget ? (t.targetMin * 60) : Math.max(1, state.elapsedSec);
@@ -7436,7 +7692,10 @@
     const lapTxt = state.laps.length
       ? state.laps.map(l => `${l.label}:${fmtMMSS(l.splitSec)}`).join(', ')
       : `全体:${fmtMMSS(actualSec)}`;
-    const gradeTag = (gradeInfo ? ` [自己採点:${gradeInfo.score}点/${gradeInfo.reason}]` : '') + (extraOutcomeTag ? ` ${extraOutcomeTag}` : '');
+    const probMemo = formatProblemResultsMemo(problemResults);
+    const gradeTag = (gradeInfo ? ` [自己採点:${gradeInfo.score}点/${gradeInfo.reason}]` : '')
+      + (extraOutcomeTag ? ` ${extraOutcomeTag}` : '')
+      + (probMemo ? ` ${probMemo}` : '');
     const summary = `実測${fmtMMSS(actualSec)}/目標${t.dbMin || t.targetMin}:00 【Laps】${lapTxt}${gradeTag}`;
     recordFactorSample(t.sub, actualSec, (t.dbMin || t.targetMin) * 60);
 
@@ -7459,6 +7718,11 @@
       logEntry.sheetRow = Number((poolMeta && poolMeta.sheetRow) || t.sheetRow || 0) || 0;
       logEntry.unitId = String((poolMeta && poolMeta.unitId) || t.unitId || '');
       logEntry.materialKey = String((poolMeta && poolMeta.materialKey) || t.materialKey || '');
+    }
+    if (problemResults && typeof problemResults === 'object' && Object.keys(problemResults).length > 0) {
+      logEntry.problemResults = problemResults;
+      logEntry.note = probMemo;
+      logEntry.memo = probMemo;
     }
     pendingLogs.push(logEntry);
 
@@ -9440,6 +9704,8 @@
       mins,
       createdAt,
       lastTouchedAt,
+      clearedProblems: Array.isArray(raw.clearedProblems) ? raw.clearedProblems.map(String) : [],
+      problemResults: (raw.problemResults && typeof raw.problemResults === 'object' && !Array.isArray(raw.problemResults)) ? Object.assign({}, raw.problemResults) : {},
       localPrioOverride: Boolean(raw.localPrioOverride),
       done: Boolean(raw.done || raw.completed)
     };
@@ -9489,6 +9755,8 @@
         }
         if (prev.lastTouchedAt) norm.lastTouchedAt = prev.lastTouchedAt;
         if (prev.createdAt) norm.createdAt = prev.createdAt;
+        if (Array.isArray(prev.clearedProblems) && prev.clearedProblems.length) norm.clearedProblems = [...prev.clearedProblems];
+        if (prev.problemResults && Object.keys(prev.problemResults).length) norm.problemResults = Object.assign({}, prev.problemResults);
       }
       mergedSheet.push(norm);
     });
@@ -9851,6 +10119,13 @@
           <div class="pool-card-time num">${it.mins}分</div>
         </div>
         <div class="pool-card-title">${escapePoolHtml(it.title)}</div>
+        ${(() => {
+          if (it.done || !Array.isArray(it.clearedProblems) || !it.clearedProblems.length) return '';
+          const allP = extractProblemNumbersForReview(it);
+          const remP = allP.filter(p => !it.clearedProblems.includes(p));
+          if (!remP.length) return '';
+          return `<div class="pool-card-progress">残り: ${escapePoolHtml(remP.join('・'))}（完答済: ${escapePoolHtml(it.clearedProblems.join('・'))}）</div>`;
+        })()}
         <div class="pool-card-meta-row">
           ${it.origin ? `
             <div class="pool-card-origin">
@@ -9924,6 +10199,13 @@
 
     const launch = () => {
       let t = state.tasks.find(x => x.id === linkedTaskId);
+      const allItemProbs = extractProblemNumbersForReview(item);
+      const clearedSet = new Set(Array.isArray(item.clearedProblems) ? item.clearedProblems : []);
+      const remItemProbs = allItemProbs.filter(p => !clearedSet.has(p));
+      const activeRange = (clearedSet.size > 0 && remItemProbs.length > 0)
+        ? remItemProbs.join('.')
+        : (item.range || item.title);
+
       const taskData = {
         id: linkedTaskId,
         isPool: true,
@@ -9936,7 +10218,8 @@
         subjectRaw: subjName,
         title: item.title,
         materialName: item.materialName || item.title,
-        range: item.range || item.title,
+        range: activeRange,
+        allProblems: allItemProbs,
         slot: '弱点類題プール',
         order: 99,
         purposeTag: item.essence ? '【①本質】' : '【②パターン】',
@@ -9963,21 +10246,215 @@
     requestTaskSwitch(launch, item.title);
   }
 
+  function updatePoolJudgePreview() {
+    const prevEl = $('poolJudgePreview');
+    const jState = poolUI.judgeState;
+    if (!prevEl || !jState) return;
+    const { isPool, allProblems, clearedBefore, targetProblems, selections } = jState;
+
+    const newlyGrad = targetProblems.filter(p => selections[p] === 'grad');
+    const retries = targetProblems.filter(p => selections[p] === 'retry');
+    const misses = targetProblems.filter(p => selections[p] === 'miss');
+    const totalCleared = Array.from(new Set([...clearedBefore, ...newlyGrad]));
+    const remaining = allProblems.filter(p => !totalCleared.includes(p));
+
+    prevEl.classList.remove('is-grad', 'is-retry', 'is-miss');
+    if (isPool) {
+      if (remaining.length === 0) {
+        prevEl.classList.add('is-grad');
+        prevEl.textContent = `全${allProblems.length}問完答 → プール卒業`;
+      } else if (misses.length > 0) {
+        prevEl.classList.add('is-miss');
+        const parts = [];
+        if (totalCleared.length) parts.push(`完答: ${totalCleared.join(', ')}`);
+        if (retries.length) parts.push(`△: ${retries.join(', ')}`);
+        parts.push(`0/3: ${misses.join(', ')}`);
+        prevEl.textContent = `${parts.join(' ・ ')} → S優先・最上位固定`;
+      } else {
+        prevEl.classList.add('is-retry');
+        const parts = [];
+        if (totalCleared.length) parts.push(`完答: ${totalCleared.join(', ')}`);
+        parts.push(`残り: ${remaining.join(', ')}`);
+        prevEl.textContent = `${parts.join(' ・ ')} → △A残留`;
+      }
+    } else {
+      const parts = [];
+      if (newlyGrad.length) parts.push(`完答: ${newlyGrad.join(', ')}`);
+      if (retries.length) parts.push(`△: ${retries.join(', ')}`);
+      if (misses.length) parts.push(`0/3: ${misses.join(', ')}`);
+      if (misses.length) prevEl.classList.add('is-miss');
+      else if (retries.length) prevEl.classList.add('is-retry');
+      else prevEl.classList.add('is-grad');
+      prevEl.textContent = `${parts.join(' ・ ')}（問題別ログに記録）`;
+    }
+  }
+
+  function renderPoolJudgeRows() {
+    const listEl = $('poolJudgeList');
+    const jState = poolUI.judgeState;
+    if (!listEl || !jState) return;
+    listEl.innerHTML = '';
+
+    const clearedBadge = $('poolJudgeClearedBadge');
+    if (clearedBadge) {
+      if (jState.clearedBefore.length > 0) {
+        clearedBadge.style.display = 'inline-flex';
+        clearedBadge.textContent = `完答済: ${jState.clearedBefore.join('・')}`;
+      } else {
+        clearedBadge.style.display = 'none';
+      }
+    }
+
+    const prevMap = jState.prevResults || {};
+    const prevLblMap = { retry: '前回 △', miss: '前回 0/3' };
+
+    jState.targetProblems.forEach(prob => {
+      const row = document.createElement('div');
+      row.className = 'pool-judge-row';
+      const cur = jState.selections[prob] || 'grad';
+      const probTitle = /^(?:大問|例題|問)/.test(prob) ? prob : `問 ${prob}`;
+      const prevHint = prevLblMap[prevMap[prob]] || '';
+
+      row.innerHTML = `
+        <div class="pool-judge-label">${escapePoolHtml(probTitle)}${prevHint ? `<span class="pool-judge-prev">${prevHint}</span>` : ''}</div>
+        <div class="pool-judge-btns" role="group" aria-label="${escapePoolHtml(probTitle)}の判定">
+          <button type="button" class="pool-jbtn${cur === 'grad' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="grad">完答</button>
+          <button type="button" class="pool-jbtn${cur === 'retry' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="retry">△</button>
+          <button type="button" class="pool-jbtn${cur === 'miss' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="miss">0/3</button>
+        </div>
+      `;
+      listEl.appendChild(row);
+    });
+
+    listEl.querySelectorAll('.pool-jbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.prob;
+        const v = btn.dataset.val;
+        jState.selections[p] = v;
+        const siblings = btn.parentElement.querySelectorAll('.pool-jbtn');
+        siblings.forEach(s => s.classList.toggle('is-active', s === btn));
+        updatePoolJudgePreview();
+      });
+    });
+
+    updatePoolJudgePreview();
+  }
+
   function openPoolFinishModal(t) {
     poolUI.pendingFinishTask = t;
-    const item = weakPool.find(x => x.id === (t.poolItemId || t.poolId));
+    const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
     const subEl = $('poolFinishSub');
     if (subEl) {
       const elapsedStr = fmtMMSS(state.elapsedSec);
       const targetStr = `${t.targetMin}分`;
       subEl.textContent = `${item ? item.title : t.title}（実測 ${elapsedStr} / 目安 ${targetStr}）`;
     }
+
+    const allProblems = (item ? extractProblemNumbersForReview(item, state.laps) : extractProblemNumbersForReview(t, state.laps));
+    const clearedBefore = (item && Array.isArray(item.clearedProblems))
+      ? item.clearedProblems.filter(p => allProblems.includes(p))
+      : [];
+    const remaining = allProblems.filter(p => !clearedBefore.includes(p));
+    const useMulti = allProblems.length >= 2 && remaining.length >= 1;
+
+    const singleBox = $('poolFinishSingleBox');
+    const multiBox = $('poolFinishMultiBox');
+    const titleEl = $('poolFinishTitle');
+
+    if (useMulti) {
+      const targetProblems = remaining;
+      const selections = {};
+      targetProblems.forEach(p => { selections[p] = 'grad'; });
+      poolUI.judgeState = {
+        isPool: Boolean(t.isPool && item),
+        allProblems,
+        clearedBefore,
+        targetProblems,
+        selections,
+        prevResults: (item && item.problemResults) || {}
+      };
+      if (titleEl) titleEl.textContent = t.isPool ? '問題ごとの解答結果を判定' : '問題ごとの振り返り判定';
+      if (singleBox) singleBox.style.display = 'none';
+      if (multiBox) multiBox.style.display = 'block';
+      renderPoolJudgeRows();
+    } else {
+      poolUI.judgeState = null;
+      if (titleEl) titleEl.textContent = '弱点類題の解答結果を選択';
+      if (singleBox) singleBox.style.display = 'block';
+      if (multiBox) multiBox.style.display = 'none';
+    }
+
     openModal('poolFinishModal');
+  }
+
+  function applyPoolJudgeConfirm(forceAllGrad) {
+    const t = poolUI.pendingFinishTask;
+    const jState = poolUI.judgeState;
+    poolUI.pendingFinishTask = null;
+    poolUI.judgeState = null;
+    closeModal('poolFinishModal');
+    if (!t || !jState) return;
+
+    const selections = Object.assign({}, jState.selections);
+    if (forceAllGrad) {
+      jState.targetProblems.forEach(p => { selections[p] = 'grad'; });
+    }
+
+    const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
+    const newlyGrad = jState.targetProblems.filter(p => selections[p] === 'grad');
+    const misses = jState.targetProblems.filter(p => selections[p] === 'miss');
+    const totalCleared = Array.from(new Set([...jState.clearedBefore, ...newlyGrad]));
+    const remaining = jState.allProblems.filter(p => !totalCleared.includes(p));
+
+    if (item) {
+      item.lastTouchedAt = Date.now();
+      item.clearedProblems = totalCleared;
+      item.problemResults = Object.assign({}, item.problemResults || {}, selections);
+
+      let choice = 'grad';
+      let outcomeTag = '[弱点プール:完答卒業]';
+      if (remaining.length === 0) {
+        choice = 'grad';
+        item.done = true;
+        outcomeTag = '[弱点プール:完答卒業]';
+        showToast(`全${jState.allProblems.length}問完答・弱点プールから卒業しました`);
+      } else if (misses.length > 0) {
+        choice = 'miss';
+        item.done = false;
+        item.prio = 'S';
+        item.localPrioOverride = true;
+        outcomeTag = '[弱点プール:0/3・S固定]';
+        showToast(`残り${remaining.join('・')}をS優先で最上位固定しました`);
+      } else {
+        choice = 'retry';
+        item.done = false;
+        item.prio = 'A';
+        item.localPrioOverride = true;
+        outcomeTag = '[弱点プール:△A残留]';
+        showToast(`残り${remaining.join('・')}をA優先で残留しました`);
+      }
+      saveWeakPool();
+      renderWeakPool();
+
+      const poolMeta = {
+        poolOutcome: choice,
+        sheetRow: Number(t.sheetRow || item.sheetRow || 0) || 0,
+        unitId: String(t.unitId || item.unitId || ''),
+        materialKey: String(t.materialKey || item.materialKey || ''),
+        materialName: String(t.materialName || item.materialName || t.title),
+        range: String(t.range || item.range || '')
+      };
+      finalizeTaskCompletion(t, null, outcomeTag, poolMeta, selections);
+    } else {
+      showToast('問題別の振り返りを記録しました');
+      finalizeTaskCompletion(t, null, '', null, selections);
+    }
   }
 
   function applyPoolFinishChoice(choice) {
     const t = poolUI.pendingFinishTask;
     poolUI.pendingFinishTask = null;
+    poolUI.judgeState = null;
     closeModal('poolFinishModal');
     if (!t) return;
     const item = weakPool.find(x => x.id === (t.poolItemId || t.poolId));
@@ -10202,6 +10679,8 @@
   if ($('btnPoolChoiceGrad')) $('btnPoolChoiceGrad').addEventListener('click', () => applyPoolFinishChoice('grad'));
   if ($('btnPoolChoiceRetry')) $('btnPoolChoiceRetry').addEventListener('click', () => applyPoolFinishChoice('retry'));
   if ($('btnPoolChoiceMiss')) $('btnPoolChoiceMiss').addEventListener('click', () => applyPoolFinishChoice('miss'));
+  if ($('btnPoolAllGrad')) $('btnPoolAllGrad').addEventListener('click', () => applyPoolJudgeConfirm(true));
+  if ($('btnPoolJudgeConfirm')) $('btnPoolJudgeConfirm').addEventListener('click', () => applyPoolJudgeConfirm(false));
 
   window.__WeakPool = {
     WIP_CAP: POOL_WIP_CAP,
@@ -10235,6 +10714,22 @@
   window.__AudioEngine = AudioEngine;
   window.__mapSubjectKey = mapSubjectKey;
   window.__extractProblemLapLabels = extractProblemLapLabels;
+  function extractProblemNumbersForReview(task, laps) {
+    let probs = extractProblemLapLabels(task);
+    if ((!probs || probs.length === 0) && Array.isArray(laps) && laps.length > 0) {
+      const genericSet = new Set(['見直し', 'その他', '全体']);
+      const fromLaps = [];
+      laps.forEach(l => {
+        const lbl = String((l && l.label) || '').trim();
+        if (!lbl || genericSet.has(lbl) || /^大問\d+$/.test(lbl)) return;
+        if (!fromLaps.includes(lbl)) fromLaps.push(lbl);
+      });
+      if (fromLaps.length >= 2) probs = fromLaps;
+    }
+    return Array.isArray(probs) ? probs : [];
+  }
+  window.__extractProblemNumbersForReview = extractProblemNumbersForReview;
+
 
   if ($('btnPickerNextMoves')) {
     $('btnPickerNextMoves').addEventListener('click', () => {
