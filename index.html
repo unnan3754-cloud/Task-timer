@@ -505,6 +505,10 @@
     transform: rotate(-90deg);
   }
 
+  #ringProgress, #bubbleRing {
+    transition: stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.2s ease, stroke-opacity 0.16s ease;
+  }
+
   .dial-center {
     position: relative;
     z-index: 2;
@@ -3813,6 +3817,294 @@
       flex-shrink: 0;
     }
   }
+  /* v114-r1: Timer Max Lock & Per-Problem Timer UI */
+  .adj-btn:disabled,
+  .adj-btn.is-locked {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border-color: #cbd5e1 !important;
+    border-style: dashed !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+  }
+  body.dark-eye .adj-btn:disabled,
+  body.dark-eye .adj-btn.is-locked {
+    background: #1e293b !important;
+    color: #94a3b8 !important;
+    border-color: #475569 !important;
+  }
+  .active-task-prob-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .prob-progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: var(--r-pill);
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border: 1px solid #7dd3fc;
+    white-space: nowrap;
+  }
+  body.dark-eye .prob-progress-pill {
+    background: #0c4a6e;
+    color: #e0f2fe;
+    border-color: #38bdf8;
+  }
+  .prob-timer-btn {
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .prob-timer-btn.is-active {
+    background: #e0f2fe;
+    border-color: #0369a1;
+    color: #0c4a6e;
+  }
+  body.dark-eye .prob-timer-btn.is-active {
+    background: #0c4a6e;
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .neo-btn.btn-next-prob {
+    background: #0369a1;
+    border-color: #0369a1;
+    color: #ffffff;
+  }
+  body.dark-eye .neo-btn.btn-next-prob {
+    background: #0369a1;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .prob-setup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    max-height: 46vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prob-setup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--r-inner);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+  }
+  .prob-setup-lbl {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--ink);
+    min-width: 58px;
+    white-space: nowrap;
+  }
+  .prob-setup-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .prob-step-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .prob-min-input {
+    width: 64px;
+    min-height: 44px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 900;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+  }
+  .prob-setup-total {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 11px;
+    border-radius: var(--r-inner);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pool-judge-timing {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .pool-judge-timing.is-over {
+    color: #b91c1c;
+  }
+  body.dark-eye .pool-judge-timing.is-over {
+    color: #fca5a5;
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    #problemTimerModal {
+      padding: 8px 12px;
+    }
+    #problemTimerModal .modal-card {
+      max-height: calc(100dvh - 16px);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #problemTimerModal .modal-head {
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    #problemTimerModal #probTimerSub {
+      margin: 0 0 6px !important;
+      font-size: 11.5px !important;
+      flex-shrink: 0;
+    }
+    #problemTimerModal .prob-setup-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 130px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+    #problemTimerModal .prob-setup-total {
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    #problemTimerModal #btnStartProbTimer {
+      min-height: 44px !important;
+      flex-shrink: 0;
+    }
+  }
+  /* v114-r2: Landscape dial-sub clearance & Card Inline 1-Problem Pinpoint Chips */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .dial-sub {
+      font-size: 9.5px !important;
+      letter-spacing: -0.02em;
+      max-width: 68px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  .pool-prob-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .pool-prob-chip {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid #0369a1;
+    background: #e0f2fe;
+    color: #0c4a6e;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .pool-prob-chip .pp-min {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: var(--r-pill);
+    background: #ffffff;
+    color: #0c4a6e;
+  }
+  body.dark-eye .pool-prob-chip {
+    background: #0c4a6e;
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  body.dark-eye .pool-prob-chip .pp-min {
+    background: #082f49;
+    color: #e0f2fe;
+  }
+  .pool-prob-chip.is-cleared {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+  .pool-prob-chip.is-cleared .pp-min {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  body.dark-eye .pool-prob-chip.is-cleared {
+    background: #064e3b;
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  body.dark-eye .pool-prob-chip.is-cleared .pp-min {
+    background: #022c22;
+    color: #d1fae5;
+  }
+  .pool-prob-chip.is-suspended {
+    background: #fef3c7;
+    color: #78350f;
+    border-color: #d97706;
+  }
+  .pool-prob-chip.is-suspended .pp-min {
+    background: #fde68a;
+    color: #78350f;
+  }
+  body.dark-eye .pool-prob-chip.is-suspended {
+    background: #3b2a10;
+    color: #fef3c7;
+    border-color: #f59e0b;
+  }
+  body.dark-eye .pool-prob-chip.is-suspended .pp-min {
+    background: #78350f;
+    color: #fef3c7;
+  }
+  .badge-suspended, .pool-badge-suspended {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #d97706;
+  }
+  body.dark-eye .badge-suspended, body.dark-eye .pool-badge-suspended {
+    background: #3b2a10;
+    color: #fde68a;
+    border-color: #f59e0b;
+  }
   .pool-badge-uid {
     background: var(--bg-subtle);
     color: var(--ink);
@@ -3900,6 +4192,13 @@
         <span class="active-task-meta" id="stripTargetMeta">目安 --分</span>
       </div>
       <h1 class="active-task-title" id="stripTaskTitle">タスク読込中...</h1>
+      <div class="active-task-prob-row" id="activeTaskProbRow" style="display:none;">
+        <span class="prob-progress-pill" id="stripProbProgress" style="display:none;"></span>
+        <button class="prob-timer-btn" id="btnOpenProbTimer" type="button" aria-label="問題別タイマーを設定">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>
+          <span id="btnOpenProbTimerText">問題別時間</span>
+        </button>
+      </div>
     </div>
     <button class="icon-sq-btn" id="btnNextCandidate" type="button" aria-label="別のタスク候補に切替">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3919,6 +4218,7 @@
           <span class="badge-pill" id="lsSubBadge">--</span>
           <span class="prio-badge prio-S" id="lsPrioBadge">#1 S</span>
           <span class="ls-task-title" id="lsTaskTitle">--</span>
+          <button class="clock-mode-btn" id="btnLsProbTimer" type="button" aria-label="問題別タイマーを設定" style="display:none;">問題別</button>
           <button class="clock-mode-btn" id="btnLsSwitchTask" type="button" aria-label="タスク選択を開く">切替</button>
         </div>
 
@@ -4807,6 +5107,28 @@
   </div>
 </div>
 
+<!-- v114-r1: Per-Problem Timer Setup Modal -->
+<div class="modal-backdrop" id="problemTimerModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>
+        <span>問題別タイマー設定</span>
+      </div>
+      <button class="close-x" data-close="problemTimerModal" type="button" aria-label="閉じる">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p id="probTimerSub" style="font-size:12px;font-weight:700;color:var(--ink-muted);margin:0 0 10px;">各問題の目標時間（上限）を設定し、1問ずつ順番に計測します。</p>
+    <div class="prob-setup-list" id="probSetupList"></div>
+    <div class="prob-setup-total">
+      <span>配分合計</span>
+      <span class="num" id="probTimerTotalText">合計 0分</span>
+    </div>
+    <button class="neo-btn btn-start" id="btnStartProbTimer" type="button" style="width:100%;min-height:46px;">この配分で開始</button>
+  </div>
+</div>
+
 <!-- v113-r1: Weak-Point Pool & Multi-Problem Per-Problem Judge Modal -->
 <div class="modal-backdrop" id="poolFinishModal">
   <div class="modal-card">
@@ -5055,6 +5377,7 @@
         .replace(/[－−―–—]/g, '-');
 
       // Mask absolute-exclusion tokens
+      s = s.replace(/[（(]\s*\d{1,3}\s*(?:m|min|分)\s*[）)]/gi, ' ');
       s = s.replace(/\bvol\.?\s*\d+(?:\s*[〜~～\-]\s*\d+)?/gi, ' ');
       s = s.replace(/\b(?:Section|Sec\.?|Part|Unit|Chapter|Chap\.?)\s*\d+(?:\s*[〜~～\-]\s*\d+)?/gi, ' ');
       s = s.replace(/20\d{2}\s*[〜~～\-]\s*20\d{2}/g, ' ');
@@ -5197,9 +5520,24 @@
     const arr = Array.isArray(laps) ? laps : [];
     const probs = extractProblemLapLabels(task);
     if (probs.length) {
-      const used = new Set(arr.map(l => l.label));
+      const used = new Set();
+      const addUsed = (raw) => {
+        const s = String(raw || '').trim();
+        if (!s) return;
+        used.add(s);
+        const strippedQ = s.replace(/^問\s*/, '').trim();
+        if (strippedQ) used.add(strippedQ);
+        const strippedAll = s.replace(/^(?:問|例題|大問)\s*/, '').trim();
+        if (strippedAll) used.add(strippedAll);
+      };
+      arr.forEach(l => addUsed(l && l.label));
+      if (state.probTimer && task && state.probTimer.taskId === task.id && Array.isArray(state.probTimer.timings)) {
+        state.probTimer.timings.forEach(tm => addUsed(tm && tm.label));
+      }
       for (const p of probs) {
-        if (!used.has(p)) return p;
+        const pStr = String(p || '').trim();
+        const pNoQ = pStr.replace(/^問\s*/, '').trim();
+        if (!used.has(pStr) && !used.has(pNoQ)) return pStr;
       }
       if (!used.has('見直し')) return '見直し';
       return 'その他';
@@ -5215,6 +5553,9 @@
     taskSortMode: 'priority',
     interleave: true,
     targetSec: 29 * 60,
+    maxTargetSec: 29 * 60,
+    probTimer: null,
+    suspendedSessions: {},
     baseElapsedSec: 0,
     elapsedSec: 0,
     startedAtMs: null,
@@ -6946,15 +7287,80 @@
     syncNapFromWallClock();
   }
 
-  // ===== Safe Task Switch Guard =====
-  function requestTaskSwitch(actionFn, targetTitle) {
-    if (state.running && state.elapsedSec > 0) {
-      pendingSwitchAction = actionFn;
-      $('confirmSwitchMsg').textContent = `現在計測中です。リセットして「${shortTitle(targetTitle, 18)}」へ切り替えますか？`;
-      openModal('confirmSwitchModal');
-      return;
+  // ===== v114-r4: Suspend & Resume (途中中断＆途中から再開) =====
+  function getTaskSessionKey(task) {
+    if (!task) return '';
+    const pid = task.poolItemId || task.poolId || '';
+    if (pid && task.singleProblem && task.singleProblem.label) {
+      return `pool:${pid}::prob:${task.singleProblem.label}`;
     }
-    actionFn();
+    if (pid) return `pool:${pid}`;
+    return `task:${task.id}`;
+  }
+
+  function hasActiveTimerProgress() {
+    syncTimerFromWallClock();
+    return state.elapsedSec > 0
+      || (Array.isArray(state.laps) && state.laps.length > 0)
+      || !!(state.probTimer && state.probTimer.index > 0);
+  }
+
+  function clearSuspendedSession(key) {
+    if (key && state.suspendedSessions && state.suspendedSessions[key]) {
+      delete state.suspendedSessions[key];
+    }
+  }
+
+  function formatSuspendedBadge(snap) {
+    if (!snap) return '';
+    const rem = Math.max(0, (Number(snap.targetSec) || 0) - (Number(snap.elapsedSec) || 0));
+    if (snap.probTimer && Array.isArray(snap.probTimer.items) && snap.probTimer.items.length >= 2) {
+      return `途中 問${(snap.probTimer.index || 0) + 1}/${snap.probTimer.items.length}・${fmtMMSS(rem)}`;
+    }
+    return `途中 残り${fmtMMSS(rem)}`;
+  }
+
+  function suspendCurrentSession(targetSessionKey) {
+    const curTask = getActiveTask();
+    if (!curTask) return null;
+    const curKey = getTaskSessionKey(curTask);
+    if (!curKey || (targetSessionKey && curKey === targetSessionKey)) return null;
+    if (!hasActiveTimerProgress()) return null;
+    if (state.running) stopTimerInterval();
+    releaseWakeLock();
+    state.baseElapsedSec = state.elapsedSec;
+    state.startedAtMs = null;
+    state.paused = true;
+    if (!state.suspendedSessions || typeof state.suspendedSessions !== 'object') state.suspendedSessions = {};
+    const snap = {
+      sessionKey: curKey,
+      taskId: curTask.id,
+      poolId: curTask.poolItemId || curTask.poolId || '',
+      singleProblem: curTask.singleProblem ? JSON.parse(JSON.stringify(curTask.singleProblem)) : null,
+      title: curTask.title,
+      subject: curTask.sub,
+      targetSec: state.targetSec,
+      maxTargetSec: state.maxTargetSec,
+      elapsedSec: state.elapsedSec,
+      laps: JSON.parse(JSON.stringify(state.laps || [])),
+      probTimer: state.probTimer ? JSON.parse(JSON.stringify(state.probTimer)) : null,
+      savedAt: Date.now()
+    };
+    state.suspendedSessions[curKey] = snap;
+    saveProductionState();
+    return snap;
+  }
+
+  // ===== Safe Task Switch Guard (v114-r4: Auto-Suspend & Seamless Switch) =====
+  let lastSuspendedNoticeTitle = '';
+  function requestTaskSwitch(actionFn, targetTitle, targetSessionKey) {
+    const suspended = suspendCurrentSession(targetSessionKey || '');
+    lastSuspendedNoticeTitle = suspended ? suspended.title : '';
+    actionFn(suspended);
+    if (suspended && lastSuspendedNoticeTitle) {
+      showToast(`「${shortTitle(suspended.title, 14)}」を途中保存しました`);
+      lastSuspendedNoticeTitle = '';
+    }
   }
 
   // ===== Renderers =====
@@ -6993,27 +7399,85 @@
     }
   }
 
-  function loadTaskIntoTimer(taskId) {
+  function loadTaskIntoTimer(taskId, opts) {
     if (state.running) stopTimerInterval();
     const task = state.tasks.find(t => t.id === taskId);
-    if (!task) return;
+    if (!task) return { resumed: false };
     state.activeTaskId = task.id;
     state.selectedSub = task.sub;
     const fi = getLearnedFactorInfo(task.sub, task.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (task.factor || 1.0);
-    const effMin = Math.max(5, Math.round((task.dbMin || task.targetMin) * effFactor));
+    const effMin = task.singleProblem
+      ? Math.max(1, Number(task.singleProblem.min) || 1)
+      : Math.max(5, Math.round((task.dbMin || task.targetMin) * effFactor));
     task.targetMin = effMin;
-    state.targetSec = effMin * 60;
-    state.baseElapsedSec = 0;
-    state.elapsedSec = 0;
-    state.startedAtMs = null;
-    state.running = false;
-    state.paused = false;
-    state.laps = [];
+
+    const sessKey = getTaskSessionKey(task);
+    const skipResume = !!(opts && opts.skipResume);
+    const snap = (!skipResume && sessKey && state.suspendedSessions) ? state.suspendedSessions[sessKey] : null;
+    let resumed = false;
+
+    if (snap) {
+      resumed = true;
+      state.targetSec = Math.max(60, Number(snap.targetSec) || (effMin * 60));
+      state.maxTargetSec = Math.max(60, Number(snap.maxTargetSec) || state.targetSec);
+      state.elapsedSec = Math.max(0, Number(snap.elapsedSec) || 0);
+      state.baseElapsedSec = state.elapsedSec;
+      state.startedAtMs = null;
+      state.running = false;
+      state.paused = state.elapsedSec > 0;
+      state.laps = Array.isArray(snap.laps) ? JSON.parse(JSON.stringify(snap.laps)) : [];
+      if (snap.probTimer && typeof snap.probTimer === 'object') {
+        state.probTimer = JSON.parse(JSON.stringify(snap.probTimer));
+        state.probTimer.taskId = task.id;
+      } else {
+        state.probTimer = null;
+      }
+      if (snap.singleProblem && !task.singleProblem) {
+        task.singleProblem = JSON.parse(JSON.stringify(snap.singleProblem));
+      }
+      clearSuspendedSession(sessKey);
+    } else {
+      state.targetSec = effMin * 60;
+      state.maxTargetSec = effMin * 60;
+      state.probTimer = null;
+      if (!task.singleProblem) {
+        const autoProbs = getActiveTaskReviewProblems(task);
+        const poolItem = task.isPool ? weakPool.find(x => x.id === (task.poolItemId || task.poolId)) : null;
+        const hasClearedPartial = !!(poolItem && Array.isArray(poolItem.clearedProblems) && poolItem.clearedProblems.length > 0);
+        if (autoProbs.length >= 2) {
+          const plan = (Array.isArray(task.problemPlan) && task.problemPlan.length === autoProbs.length && task.problemPlan.every((x, i) => x.label === autoProbs[i]))
+            ? task.problemPlan.map(x => ({ label: x.label, min: Math.max(1, Math.min(120, Number(x.min) || 1)) }))
+            : buildDefaultProblemPlan(task, autoProbs);
+          task.problemPlan = plan.map(x => ({ label: x.label, min: x.min }));
+          state.probTimer = {
+            taskId: task.id,
+            items: plan.map(x => ({ label: x.label, targetSec: x.min * 60 })),
+            index: 0,
+            timings: []
+          };
+          state.targetSec = plan[0].min * 60;
+          state.maxTargetSec = plan[0].min * 60;
+        } else if (autoProbs.length === 1 && hasClearedPartial) {
+          const plan = buildDefaultProblemPlan(task, autoProbs);
+          const remMin = Math.max(1, Math.min(120, Number(plan[0]?.min) || effMin));
+          state.targetSec = remMin * 60;
+          state.maxTargetSec = remMin * 60;
+        }
+      }
+      state.baseElapsedSec = 0;
+      state.elapsedSec = 0;
+      state.startedAtMs = null;
+      state.running = false;
+      state.paused = false;
+      state.laps = [];
+    }
     lastDeletedLap = null;
     $('lapUndoBar').classList.remove('show');
     saveProductionState();
     renderAll();
+    if (typeof renderWeakPool === 'function') renderWeakPool();
+    return { resumed };
   }
 
   function renderActiveTask() {
@@ -7077,6 +7541,43 @@
     const cands = state.tasks.filter(x => x.sub === t.sub && !x.done);
     const idx = Math.max(0, cands.findIndex(x => x.id === t.id));
     $('candidateCountText').textContent = cands.length > 1 ? `切替 ${idx + 1}/${cands.length}` : '切替';
+
+    // v114-r1: Per-problem timer trigger & active problem indicator
+    const probs = getActiveTaskReviewProblems(t);
+    const ptActive = state.probTimer && state.probTimer.taskId === t.id ? state.probTimer : null;
+    const probRow = $('activeTaskProbRow');
+    const progPill = $('stripProbProgress');
+    const probBtn = $('btnOpenProbTimer');
+    const probBtnTxt = $('btnOpenProbTimerText');
+    const lsProbBtn = $('btnLsProbTimer');
+    if (probRow) probRow.style.display = probs.length >= 2 ? 'flex' : 'none';
+    if (lsProbBtn) lsProbBtn.style.display = probs.length >= 2 ? 'inline-flex' : 'none';
+    if (ptActive && ptActive.items && ptActive.items[ptActive.index]) {
+      const curP = ptActive.items[ptActive.index];
+      const maxMin = Math.round(curP.targetSec / 60);
+      const pLbl = /^(?:大問|例題|問)/.test(curP.label) ? curP.label : `問 ${curP.label}`;
+      if (progPill) {
+        progPill.style.display = 'inline-flex';
+        progPill.textContent = `${pLbl} (${ptActive.index + 1}/${ptActive.items.length})・上限${maxMin}分`;
+      }
+      if (probBtn) probBtn.classList.add('is-active');
+      if (probBtnTxt) probBtnTxt.textContent = '配分変更';
+      if ($('lsTaskTitle')) $('lsTaskTitle').textContent = `[${pLbl} ${ptActive.index + 1}/${ptActive.items.length}] ${t.title}`;
+    } else if (t.singleProblem) {
+      const spLbl = /^(?:大問|例題|問)/.test(t.singleProblem.label) ? t.singleProblem.label : `問 ${t.singleProblem.label}`;
+      if (probRow) probRow.style.display = 'flex';
+      if (progPill) {
+        progPill.style.display = 'inline-flex';
+        progPill.textContent = `${spLbl}・上限${t.singleProblem.min}分`;
+      }
+      if (probBtn) probBtn.style.display = 'none';
+      if (lsProbBtn) lsProbBtn.style.display = 'none';
+      if ($('lsTaskTitle')) $('lsTaskTitle').textContent = `[${spLbl}] ${t.title}`;
+    } else {
+      if (progPill) progPill.style.display = 'none';
+      if (probBtn) { probBtn.style.display = 'inline-flex'; probBtn.classList.remove('is-active'); }
+      if (probBtnTxt) probBtnTxt.textContent = '問題別時間';
+    }
   }
 
   function renderClock() {
@@ -7108,13 +7609,29 @@
     dialTimeEl.classList.toggle('long-text', shown.length === 6);
     dialTimeEl.classList.toggle('xlong-text', shown.length >= 7);
 
-    $('dialSubText').textContent = isOver
-      ? `目安 ${Math.round(state.targetSec / 60)}分 を超過`
-      : `目安 ${Math.round(state.targetSec / 60)}分・${state.displayMode === 'remaining' ? '残り' : '経過'}`;
+    const ptNow = (state.probTimer && t && state.probTimer.taskId === t.id && state.probTimer.items[state.probTimer.index])
+      ? state.probTimer.items[state.probTimer.index] : null;
+    const spNow = (!ptNow && t && t.singleProblem) ? t.singleProblem : null;
+    const activeProbLbl = ptNow
+      ? (/^(?:大問|例題|問)/.test(ptNow.label) ? ptNow.label : `問${ptNow.label}`)
+      : (spNow ? (/^(?:大問|例題|問)/.test(spNow.label) ? spNow.label : `問${spNow.label}`) : '');
+    const ringDenom = Math.max(1, Number(state.maxTargetSec) || Number(state.targetSec) || 60);
+    const minDisp = Math.max(1, Math.round(state.targetSec / 60));
+    const maxMinDisp = Math.max(1, Math.round(ringDenom / 60));
+    const isLsPhone = window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+    if (activeProbLbl) {
+      $('dialSubText').textContent = isOver
+        ? `${activeProbLbl}・超過`
+        : (isLsPhone ? `${activeProbLbl}・${maxMinDisp}分` : `${activeProbLbl}・上限${maxMinDisp}分`);
+    } else {
+      $('dialSubText').textContent = isOver
+        ? `目安 ${minDisp}分 を超過`
+        : `目安 ${minDisp}分・${state.displayMode === 'remaining' ? '残り' : '経過'}`;
+    }
     $('dialTapHint').textContent = state.running ? 'タップで一時停止' : (state.paused ? 'タップで再開' : 'タップで開始');
     $('btnToggleDisplayMode').textContent = state.displayMode === 'remaining' ? '残り ⇄ 経過' : '経過 ⇄ 残り';
 
-    // Progress Ring (Calm Precision Palette)
+    // Progress Ring (Calm Precision Palette — unified maxTargetSec denominator, strict [0, circ] clamp)
     const circ = 2 * Math.PI * 94;
     let ratio = 0;
     if (isOver) {
@@ -7122,13 +7639,17 @@
       const cycle = 600;
       const mod = overSec % cycle;
       ratio = mod === 0 ? 1 : Math.max(0.1, mod / cycle);
-    } else if (state.targetSec > 0) {
-      ratio = state.displayMode === 'remaining'
-        ? Math.max(0, Math.min(1, remSec / state.targetSec))
-        : Math.min(1, state.elapsedSec / state.targetSec);
+    } else if (ringDenom > 0) {
+      const rawRatio = state.displayMode === 'remaining'
+        ? (remSec / ringDenom)
+        : (state.elapsedSec / ringDenom);
+      ratio = Number.isFinite(rawRatio) ? Math.max(0, Math.min(1, rawRatio)) : 0;
     }
     const ring = $('ringProgress');
-    ring.style.strokeDashoffset = (circ * (1 - ratio)).toFixed(2);
+    const ringOffset = Math.max(0, Math.min(circ, circ * (1 - ratio)));
+    ring.style.strokeDasharray = circ.toFixed(2);
+    ring.style.strokeDashoffset = ringOffset.toFixed(2);
+    ring.style.strokeOpacity = ratio <= 0.0001 ? '0' : '1';
     if (isOver) {
       ring.style.stroke = isDark ? '#f87171' : '#dc2626';
     } else if (state.running) {
@@ -7154,10 +7675,32 @@
     $('bubbleSub').textContent = sub.name;
     $('floatBubble').classList.toggle('paused', !state.running);
     const bCirc = 2 * Math.PI * 34;
-    $('bubbleRing').style.strokeDashoffset = (bCirc * (1 - ratio)).toFixed(2);
+    const bRing = $('bubbleRing');
+    const bOffset = Math.max(0, Math.min(bCirc, bCirc * (1 - ratio)));
+    bRing.style.strokeDasharray = bCirc.toFixed(2);
+    bRing.style.strokeDashoffset = bOffset.toFixed(2);
+    bRing.style.strokeOpacity = ratio <= 0.0001 ? '0' : '1';
 
     $('lapPadClock').textContent = shown;
     $('lapPadTaskLabel').textContent = t ? t.title : '';
+
+    // v114-r1: Sync ±adjust upper-limit lock & Next-Problem button state
+    syncAdjustButtonsLock();
+    const lapBtn = $('btnRecordLap');
+    if (lapBtn) {
+      const pt = (state.probTimer && t && state.probTimer.taskId === t.id) ? state.probTimer : null;
+      if (pt && pt.index < pt.items.length - 1) {
+        const nextP = pt.items[pt.index + 1];
+        const nextLbl = /^(?:大問|例題|問)/.test(nextP.label) ? nextP.label : `問${nextP.label}`;
+        lapBtn.className = 'neo-btn btn-next-prob';
+        lapBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><span>次へ (${escapePoolHtml(nextLbl)})</span>`;
+        lapBtn.setAttribute('aria-label', `次の問題へ (${nextLbl})`);
+      } else {
+        lapBtn.className = 'neo-btn btn-lap';
+        lapBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>大問ラップ</span>`;
+        lapBtn.setAttribute('aria-label', '大問ラップを記録');
+      }
+    }
     const nextLbl = getNextLapLabel(t, state.laps);
     $('lapPadHint').textContent = state.running
       ? `画面を2回タップで「${nextLbl}」を記録`
@@ -7426,6 +7969,7 @@
           ${t.isKyote ? '<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ</span>' : ''}
           ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0369a1;">${t.slot}</span>` : ''}
           ${isCur ? '<span class="task-cur-badge">選択中</span>' : ''}
+          ${(!isCur && !t.done && state.suspendedSessions && state.suspendedSessions[getTaskSessionKey(t)]) ? `<span class="badge-pill badge-suspended">${escapePoolHtml(formatSuspendedBadge(state.suspendedSessions[getTaskSessionKey(t)]))}</span>` : ''}
           ${t.done ? `<span class="badge-pill" style="background:#ecfdf5;color:#047857;border-color:#047857;">${checkSvg}完了</span>` : ''}
         </span>
         <span class="task-item-title">${t.title}</span>
@@ -7439,12 +7983,19 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      requestTaskSwitch(() => {
-        loadTaskIntoTimer(t.id);
+      const targetKey = getTaskSessionKey(t);
+      requestTaskSwitch((suspended) => {
+        const res = loadTaskIntoTimer(t.id);
+        if (res.resumed) {
+          startTimer();
+          lastSuspendedNoticeTitle = '';
+          showToast(suspended ? `「${shortTitle(suspended.title, 10)}」を途中保存・途中から再開しました` : '途中から再開しました');
+        } else if (!suspended) {
+          showToast(`セット: ${shortTitle(t.title, 18)}`);
+        }
         if (closePickerAfter) closeModal('taskPickerModal');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(`セット: ${shortTitle(t.title, 18)}`);
-      }, t.title);
+      }, t.title, targetKey);
     });
     return item;
   }
@@ -7683,19 +8234,41 @@
     return '[問題別: ' + entries.map(([k, v]) => `${k}:${lblMap[v] || v}`).join(' / ') + ']';
   }
 
-  function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta, problemResults) {
+  function fmtDurCompact(sec) {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    if (m > 0 && r > 0) return `${m}m${r}s`;
+    if (m > 0) return `${m}m`;
+    return `${r}s`;
+  }
+
+  function formatProblemTimingsMemo(timings) {
+    if (!Array.isArray(timings) || !timings.length) return '';
+    return '[問題別計測: ' + timings.map(tm => {
+      const overStr = tm.overSec > 0 ? `(+${fmtDurCompact(tm.overSec)})` : '';
+      return `${tm.label}:${fmtDurCompact(tm.actualSec)}/${fmtDurCompact(tm.targetSec)}${overStr}`;
+    }).join(' / ') + ']';
+  }
+
+  function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta, problemResults, problemTimings) {
     haptic(18);
     const useTarget = pendingUseTargetFallback && state.elapsedSec === 0;
-    const actualSec = useTarget ? (t.targetMin * 60) : Math.max(1, state.elapsedSec);
+    const hasTimings = Array.isArray(problemTimings) && problemTimings.length > 0;
+    const sumTimingSec = hasTimings ? problemTimings.reduce((acc, x) => acc + Math.max(1, Number(x.actualSec) || 0), 0) : 0;
+    const actualSec = hasTimings ? sumTimingSec : (useTarget ? (t.targetMin * 60) : Math.max(1, state.elapsedSec));
     pendingUseTargetFallback = false;
+    state.probTimer = null;
 
     const lapTxt = state.laps.length
       ? state.laps.map(l => `${l.label}:${fmtMMSS(l.splitSec)}`).join(', ')
       : `全体:${fmtMMSS(actualSec)}`;
     const probMemo = formatProblemResultsMemo(problemResults);
+    const timingMemo = formatProblemTimingsMemo(problemTimings);
+    const combinedNote = [probMemo, timingMemo].filter(Boolean).join(' ');
     const gradeTag = (gradeInfo ? ` [自己採点:${gradeInfo.score}点/${gradeInfo.reason}]` : '')
       + (extraOutcomeTag ? ` ${extraOutcomeTag}` : '')
-      + (probMemo ? ` ${probMemo}` : '');
+      + (combinedNote ? ` ${combinedNote}` : '');
     const summary = `実測${fmtMMSS(actualSec)}/目標${t.dbMin || t.targetMin}:00 【Laps】${lapTxt}${gradeTag}`;
     recordFactorSample(t.sub, actualSec, (t.dbMin || t.targetMin) * 60);
 
@@ -7721,12 +8294,18 @@
     }
     if (problemResults && typeof problemResults === 'object' && Object.keys(problemResults).length > 0) {
       logEntry.problemResults = problemResults;
-      logEntry.note = probMemo;
-      logEntry.memo = probMemo;
+    }
+    if (hasTimings) {
+      logEntry.problemTimings = problemTimings;
+    }
+    if (combinedNote) {
+      logEntry.note = combinedNote;
+      logEntry.memo = combinedNote;
     }
     pendingLogs.push(logEntry);
 
     t.done = true;
+    clearSuspendedSession(getTaskSessionKey(t));
     const spentMin = Math.max(1, Math.round(actualSec / 60));
     state.todayTotalMin += spentMin;
     if (actualSec >= 60) {
@@ -7745,8 +8324,11 @@
     if (state.continuousFocusMin >= 90 || t.isKyote) breakMin = 15;
     else if (state.continuousFocusMin >= 60) breakMin = 10;
 
-    const nextTask = state.tasks.find(x => !x.done && (!state.interleave || x.sub !== t.sub)) || state.tasks.find(x => !x.done);
-    if (nextTask) loadTaskIntoTimer(nextTask.id);
+    const isUnsusp = x => !(state.suspendedSessions && state.suspendedSessions[getTaskSessionKey(x)]);
+    const nextTask = state.tasks.find(x => !x.done && isUnsusp(x) && (!state.interleave || x.sub !== t.sub))
+      || state.tasks.find(x => !x.done && isUnsusp(x))
+      || state.tasks.find(x => !x.done);
+    if (nextTask) loadTaskIntoTimer(nextTask.id, { skipResume: true });
     else renderAll();
 
     releaseWakeLock();
@@ -8477,6 +9059,7 @@
   const FACTORS_KEY = 'kt_factors_v108';
   const GAS_SENT_KEY = 'kt_gas_sent_logs_v108';
   const SESSION_KEY = 'kt_session_v108_r14';
+  const SUSPENDED_KEY = 'kt_suspended_sessions_v1';
 
   let gasApiUrl = '';
   let pendingLogs = [];
@@ -8660,6 +9243,9 @@
         selectedSub: state.selectedSub,
         interleave: state.interleave,
         targetSec: state.targetSec,
+        maxTargetSec: state.maxTargetSec,
+        probTimer: state.probTimer,
+        activeSingleProblem: (() => { const t = state.tasks.find(x => x.id === state.activeTaskId); return (t && t.singleProblem) ? t.singleProblem : null; })(),
         baseElapsedSec: state.baseElapsedSec,
         elapsedSec: state.elapsedSec,
         running: state.running,
@@ -8686,8 +9272,10 @@
         napSound: state.napSound,
         napWakeSound: state.napWakeSound,
         breakRunning: state.breakRunning,
-        breakEndAtMs: state.breakEndAtMs
+        breakEndAtMs: state.breakEndAtMs,
+        suspendedSessions: state.suspendedSessions || {}
       }));
+      localStorage.setItem(SUSPENDED_KEY, JSON.stringify(state.suspendedSessions || {}));
     } catch (e) {}
   }
 
@@ -8703,6 +9291,11 @@
       if (fRaw) factorHistory = JSON.parse(fRaw) || {};
       const gsRaw = localStorage.getItem(GAS_SENT_KEY);
       if (gsRaw) gasSentLogs = JSON.parse(gsRaw) || [];
+      const suspRaw = localStorage.getItem(SUSPENDED_KEY);
+      if (suspRaw) {
+        const parsedSusp = JSON.parse(suspRaw);
+        if (parsedSusp && typeof parsedSusp === 'object') state.suspendedSessions = parsedSusp;
+      }
 
       const cRaw = localStorage.getItem(CUSTOM_KEY);
       if (cRaw) {
@@ -8751,6 +9344,23 @@
           $('btnInterleave').textContent = state.interleave ? '教科交互 ON' : '教科交互 OFF';
         }
         if (typeof saved.targetSec === 'number' && saved.targetSec >= 60) state.targetSec = saved.targetSec;
+        if (typeof saved.maxTargetSec === 'number' && saved.maxTargetSec >= 60) {
+          state.maxTargetSec = saved.maxTargetSec;
+        } else {
+          state.maxTargetSec = state.targetSec;
+        }
+        if (saved.probTimer && typeof saved.probTimer === 'object' && saved.probTimer.taskId === state.activeTaskId) {
+          state.probTimer = saved.probTimer;
+        } else {
+          state.probTimer = null;
+        }
+        if (saved.activeSingleProblem && typeof saved.activeSingleProblem === 'object') {
+          const actT = state.tasks.find(t => t.id === state.activeTaskId);
+          if (actT && !actT.singleProblem) actT.singleProblem = saved.activeSingleProblem;
+        }
+        if ((!state.suspendedSessions || !Object.keys(state.suspendedSessions).length) && saved.suspendedSessions && typeof saved.suspendedSessions === 'object') {
+          state.suspendedSessions = saved.suspendedSessions;
+        }
         if (Array.isArray(saved.laps)) state.laps = saved.laps;
         if (typeof saved.closingHour === 'number') state.closingHour = saved.closingHour;
         if (typeof saved.closingMin === 'number') state.closingMin = saved.closingMin;
@@ -9060,7 +9670,14 @@
     renderClock();
   });
   $('btnStartPause').addEventListener('click', toggleStartPause);
-  $('btnRecordLap').addEventListener('click', recordLap);
+  $('btnRecordLap').addEventListener('click', () => {
+    const t = getActiveTask();
+    if (state.probTimer && t && state.probTimer.taskId === t.id && state.probTimer.index < state.probTimer.items.length - 1) {
+      advanceToNextProblem();
+      return;
+    }
+    recordLap();
+  });
   $('btnCompleteTask').addEventListener('click', triggerComplete);
   $('btnConfirmEarlyComplete').addEventListener('click', () => {
     closeModal('confirmCompleteModal');
@@ -9090,20 +9707,45 @@
     showToast(`「${restoredLabel}」を元に戻しました`);
   });
 
-  // Time Adjust (Always usable in idle, paused, running, and overtime)
+  function syncAdjustButtonsLock() {
+    const maxSec = Math.max(60, Number(state.maxTargetSec) || state.targetSec);
+    document.querySelectorAll('.adj-btn').forEach(b => {
+      const delta = Number(b.dataset.adj);
+      const locked = delta > 0 ? (state.targetSec >= maxSec) : (state.targetSec <= 60);
+      b.disabled = locked;
+      b.classList.toggle('is-locked', locked);
+      b.setAttribute('aria-disabled', String(locked));
+    });
+  }
+
+  // Time Adjust with Upper-Limit Lock (maxTargetSec)
   document.querySelectorAll('.adj-btn').forEach(b => {
     b.addEventListener('click', () => {
       syncTimerFromWallClock();
       const delta = Number(b.dataset.adj);
-      state.targetSec = Math.max(60, state.targetSec + delta);
+      const maxSec = Math.max(60, Number(state.maxTargetSec) || state.targetSec);
+      if (delta > 0 && state.targetSec >= maxSec) {
+        syncAdjustButtonsLock();
+        showToast('設定時間の上限です');
+        return;
+      }
+      const nextSec = delta > 0
+        ? Math.min(maxSec, state.targetSec + delta)
+        : Math.max(60, state.targetSec + delta);
+      const actualDelta = nextSec - state.targetSec;
+      state.targetSec = nextSec;
       haptic(8);
       saveProductionState();
       renderClock();
       renderStatusStrip();
-      const sign = delta > 0 ? '+' : '-';
-      const abs = Math.abs(delta);
+      if (actualDelta === 0) {
+        showToast(delta > 0 ? '設定時間の上限です' : '最小1分です');
+        return;
+      }
+      const sign = actualDelta > 0 ? '+' : '-';
+      const abs = Math.abs(actualDelta);
       const label = (abs >= 60 && abs % 60 === 0) ? `${sign}${abs / 60}分` : `${sign}${abs}秒`;
-      showToast(`目標時間を ${label}`);
+      showToast(delta > 0 && nextSec >= maxSec ? `目標時間を ${label}（上限到達）` : `目標時間を ${label}`);
     });
   });
 
@@ -10115,16 +10757,36 @@
             ${pageLabel ? `<span class="pool-badge pool-badge-pat num">${escapePoolHtml(pageLabel)}</span>` : ''}
             ${it.essence ? '<span class="pool-badge pool-badge-ess">1本質</span>' : ''}
             ${isEscalated ? `<span class="pool-badge pool-badge-neglect">放置 ${days}日</span>` : ''}
+            ${(!it.done && state.suspendedSessions && state.suspendedSessions['pool:' + it.id]) ? `<span class="pool-badge pool-badge-suspended">${escapePoolHtml(formatSuspendedBadge(state.suspendedSessions['pool:' + it.id]))}</span>` : ''}
           </div>
           <div class="pool-card-time num">${it.mins}分</div>
         </div>
         <div class="pool-card-title">${escapePoolHtml(it.title)}</div>
         ${(() => {
-          if (it.done || !Array.isArray(it.clearedProblems) || !it.clearedProblems.length) return '';
-          const allP = extractProblemNumbersForReview(it);
-          const remP = allP.filter(p => !it.clearedProblems.includes(p));
-          if (!remP.length) return '';
-          return `<div class="pool-card-progress">残り: ${escapePoolHtml(remP.join('・'))}（完答済: ${escapePoolHtml(it.clearedProblems.join('・'))}）</div>`;
+          const parsedProbs = parsePoolProblems(it);
+          const clearedArr = Array.isArray(it.clearedProblems) ? it.clearedProblems : [];
+          let progHtml = '';
+          if (!it.done && clearedArr.length > 0) {
+            const allP = parsedProbs.length ? parsedProbs.map(x => x.label) : extractProblemNumbersForReview(it);
+            const remP = allP.filter(p => !clearedArr.includes(p));
+            if (remP.length) {
+              progHtml = `<div class="pool-card-progress">残り: ${escapePoolHtml(remP.join('・'))}（完答済: ${escapePoolHtml(clearedArr.join('・'))}）</div>`;
+            }
+          }
+          let chipsHtml = '';
+          if (!it.done && parsedProbs.length >= 2) {
+            chipsHtml = '<div class="pool-prob-chips">' + parsedProbs.map(p => {
+              const isCleared = clearedArr.includes(p.label);
+              const isProbSusp = !isCleared && !!(state.suspendedSessions && state.suspendedSessions['pool:' + it.id + '::prob:' + p.label]);
+              const chkSvg = isCleared
+                ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+                : '';
+              const chipCls = isCleared ? ' is-cleared' : (isProbSusp ? ' is-suspended' : '');
+              const chipTag = isProbSusp ? '途中' : `${p.min}m`;
+              return `<button type="button" class="pool-prob-chip${chipCls}" data-pool-prob-start="${escapePoolHtml(it.id)}" data-prob-label="${escapePoolHtml(p.label)}" data-prob-min="${p.min}">${chkSvg}<span>${escapePoolHtml(p.label)}</span><span class="pp-min num">${chipTag}</span></button>`;
+            }).join('') + '</div>';
+          }
+          return progHtml + chipsHtml;
         })()}
         <div class="pool-card-meta-row">
           ${it.origin ? `
@@ -10151,7 +10813,7 @@
             ` : ''}
             ${it.done
               ? `<button type="button" class="neo-btn btn-secondary" data-pool-act="reopen" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 12px;font-size:12px;">プールへ戻す</button>`
-              : `<button type="button" class="neo-btn btn-start" data-pool-act="start" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 14px;font-size:12.5px;">今すぐ解く</button>`
+              : `<button type="button" class="neo-btn btn-start" data-pool-act="start" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 14px;font-size:12.5px;">${(state.suspendedSessions && state.suspendedSessions['pool:' + it.id]) ? '続きから再開' : '今すぐ解く'}</button>`
             }
           </div>
         </div>
@@ -10164,6 +10826,14 @@
         const id = btn.dataset.id;
         if (btn.dataset.poolAct === 'start') startPoolItemInTimer(id);
         else reopenPoolItem(id);
+      });
+    });
+    list.querySelectorAll('[data-pool-prob-start]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.poolProbStart;
+        const lbl = btn.dataset.probLabel;
+        const min = Math.max(1, parseInt(btn.dataset.probMin, 10) || 8);
+        startPoolSingleProblem(id, lbl, min);
       });
     });
   }
@@ -10188,6 +10858,61 @@
     saveWeakPool();
     renderWeakPool();
     showToast('弱点プールへ戻しました');
+  }
+
+  function startPoolSingleProblem(poolId, probLabel, probMin) {
+    const item = weakPool.find(x => x.id === poolId);
+    if (!item) return;
+    const isEscalated = getPoolDaysElapsed(item) >= 7;
+    const linkedTaskId = 'pool_' + item.id;
+    const subjName = (POOL_SUBJECTS[item.subj] || POOL_SUBJECTS.math).name;
+    const parsedProbs = parsePoolProblems(item);
+    const allProbs = parsedProbs.length ? parsedProbs.map(x => x.label) : extractProblemNumbersForReview(item);
+    const minVal = Math.max(1, Math.min(120, Number(probMin) || 8));
+
+    const launch = () => {
+      let t = state.tasks.find(x => x.id === linkedTaskId);
+      const taskData = {
+        id: linkedTaskId,
+        isPool: true,
+        poolId: item.id,
+        poolItemId: item.id,
+        sheetRow: item.sheetRow || 0,
+        unitId: item.unitId || '',
+        materialKey: item.materialKey || '',
+        sub: item.subj,
+        subjectRaw: subjName,
+        title: `${item.materialName || item.title} ${probLabel}`.trim(),
+        materialName: item.materialName || item.title,
+        range: probLabel,
+        allProblems: allProbs,
+        singleProblem: { label: probLabel, min: minVal, allProblems: allProbs },
+        slot: '弱点類題プール',
+        order: 99,
+        purposeTag: item.essence ? '【①本質】' : '【②パターン】',
+        instruction: `[弱点プール単問:${item.unitName || '未分類'}] ${item.origin || ''}`.trim(),
+        priority: isEscalated ? 'S' : (item.prio === 'B+' ? 'B' : item.prio),
+        priorityRank: isEscalated ? 1 : (item.prio === 'S' ? 2 : item.prio === 'A' ? 5 : 10),
+        dbMin: minVal,
+        targetMin: minVal,
+        factor: 1.0,
+        isKyote: false,
+        done: false
+      };
+      if (t) Object.assign(t, taskData);
+      else state.tasks.unshift(taskData);
+      const res = loadTaskIntoTimer(linkedTaskId);
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (res.resumed) {
+        lastSuspendedNoticeTitle = '';
+        showToast('途中から再開しました');
+      } else if (!lastSuspendedNoticeTitle) {
+        showToast(`${probLabel}（上限${minVal}分）を単問開始`);
+      }
+    };
+
+    requestTaskSwitch(launch, `${item.materialName || item.title} ${probLabel}`, `pool:${item.id}::prob:${probLabel}`);
   }
 
   function startPoolItemInTimer(poolId) {
@@ -10220,6 +10945,7 @@
         materialName: item.materialName || item.title,
         range: activeRange,
         allProblems: allItemProbs,
+        singleProblem: null,
         slot: '弱点類題プール',
         order: 99,
         purposeTag: item.essence ? '【①本質】' : '【②パターン】',
@@ -10237,13 +10963,18 @@
       } else {
         state.tasks.unshift(taskData);
       }
-      loadTaskIntoTimer(linkedTaskId);
+      const res = loadTaskIntoTimer(linkedTaskId);
       startTimer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`弱点類題を開始: ${shortTitle(item.title, 18)}`);
+      if (res.resumed) {
+        lastSuspendedNoticeTitle = '';
+        showToast('途中から再開しました');
+      } else if (!lastSuspendedNoticeTitle) {
+        showToast(`弱点類題を開始: ${shortTitle(item.title, 18)}`);
+      }
     };
 
-    requestTaskSwitch(launch, item.title);
+    requestTaskSwitch(launch, item.title, `pool:${item.id}`);
   }
 
   function updatePoolJudgePreview() {
@@ -10315,8 +11046,12 @@
       const probTitle = /^(?:大問|例題|問)/.test(prob) ? prob : `問 ${prob}`;
       const prevHint = prevLblMap[prevMap[prob]] || '';
 
+      const tm = jState.timingsMap && jState.timingsMap[prob];
+      const tmHtml = tm
+        ? `<span class="pool-judge-timing${tm.overSec > 0 ? ' is-over' : ''}">${fmtMMSS(tm.actualSec)} / ${fmtMMSS(tm.targetSec)}${tm.overSec > 0 ? ` (+${fmtMMSS(tm.overSec)})` : ''}</span>`
+        : '';
       row.innerHTML = `
-        <div class="pool-judge-label">${escapePoolHtml(probTitle)}${prevHint ? `<span class="pool-judge-prev">${prevHint}</span>` : ''}</div>
+        <div class="pool-judge-label">${escapePoolHtml(probTitle)}${tmHtml}${prevHint ? `<span class="pool-judge-prev">${prevHint}</span>` : ''}</div>
         <div class="pool-judge-btns" role="group" aria-label="${escapePoolHtml(probTitle)}の判定">
           <button type="button" class="pool-jbtn${cur === 'grad' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="grad">完答</button>
           <button type="button" class="pool-jbtn${cur === 'retry' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="retry">△</button>
@@ -10350,30 +11085,72 @@
       subEl.textContent = `${item ? item.title : t.title}（実測 ${elapsedStr} / 目安 ${targetStr}）`;
     }
 
-    const allProblems = (item ? extractProblemNumbersForReview(item, state.laps) : extractProblemNumbersForReview(t, state.laps));
+    const sp = t.singleProblem || null;
+    const allProblems = sp && Array.isArray(sp.allProblems) && sp.allProblems.length
+      ? sp.allProblems
+      : (item ? extractProblemNumbersForReview(item, state.laps) : extractProblemNumbersForReview(t, state.laps));
     const clearedBefore = (item && Array.isArray(item.clearedProblems))
       ? item.clearedProblems.filter(p => allProblems.includes(p))
       : [];
     const remaining = allProblems.filter(p => !clearedBefore.includes(p));
-    const useMulti = allProblems.length >= 2 && remaining.length >= 1;
+    const useMulti = Boolean(sp) || (allProblems.length >= 2 && remaining.length >= 1);
 
     const singleBox = $('poolFinishSingleBox');
     const multiBox = $('poolFinishMultiBox');
     const titleEl = $('poolFinishTitle');
+    const allGradBtn = $('btnPoolAllGrad');
+
+    // Finalize current active problem timing if per-problem timer or single-problem mode was running
+    let finalizedTimings = [];
+    if (state.probTimer && state.probTimer.taskId === t.id) {
+      syncTimerFromWallClock();
+      const pt = state.probTimer;
+      finalizedTimings = pt.timings.slice();
+      const curP = pt.items[pt.index];
+      if (curP && !finalizedTimings.some(x => x.label === curP.label)) {
+        const aSec = Math.max(1, state.elapsedSec);
+        finalizedTimings.push({
+          label: curP.label,
+          targetSec: curP.targetSec,
+          actualSec: aSec,
+          overSec: Math.max(0, aSec - curP.targetSec)
+        });
+      }
+    } else if (sp) {
+      syncTimerFromWallClock();
+      const tSec = Math.max(60, sp.min * 60);
+      const aSec = Math.max(1, state.elapsedSec);
+      finalizedTimings.push({
+        label: sp.label,
+        targetSec: tSec,
+        actualSec: aSec,
+        overSec: Math.max(0, aSec - tSec)
+      });
+    }
+    const timingsMap = {};
+    finalizedTimings.forEach(tm => { timingsMap[tm.label] = tm; });
 
     if (useMulti) {
-      const targetProblems = remaining;
+      const targetProblems = sp ? [sp.label] : remaining;
       const selections = {};
       targetProblems.forEach(p => { selections[p] = 'grad'; });
       poolUI.judgeState = {
         isPool: Boolean(t.isPool && item),
+        isSingleProblem: Boolean(sp),
         allProblems,
         clearedBefore,
         targetProblems,
         selections,
+        timings: finalizedTimings,
+        timingsMap,
         prevResults: (item && item.problemResults) || {}
       };
-      if (titleEl) titleEl.textContent = t.isPool ? '問題ごとの解答結果を判定' : '問題ごとの振り返り判定';
+      if (titleEl) {
+        titleEl.textContent = sp
+          ? `${sp.label} の解答結果を判定`
+          : (t.isPool ? '問題ごとの解答結果を判定' : '問題ごとの振り返り判定');
+      }
+      if (allGradBtn) allGradBtn.style.display = targetProblems.length >= 2 ? 'inline-flex' : 'none';
       if (singleBox) singleBox.style.display = 'none';
       if (multiBox) multiBox.style.display = 'block';
       renderPoolJudgeRows();
@@ -10444,10 +11221,10 @@
         materialName: String(t.materialName || item.materialName || t.title),
         range: String(t.range || item.range || '')
       };
-      finalizeTaskCompletion(t, null, outcomeTag, poolMeta, selections);
+      finalizeTaskCompletion(t, null, outcomeTag, poolMeta, selections, jState.timings);
     } else {
       showToast('問題別の振り返りを記録しました');
-      finalizeTaskCompletion(t, null, '', null, selections);
+      finalizeTaskCompletion(t, null, '', null, selections, jState.timings);
     }
   }
 
@@ -10682,6 +11459,183 @@
   if ($('btnPoolAllGrad')) $('btnPoolAllGrad').addEventListener('click', () => applyPoolJudgeConfirm(true));
   if ($('btnPoolJudgeConfirm')) $('btnPoolJudgeConfirm').addEventListener('click', () => applyPoolJudgeConfirm(false));
 
+  // ===== v114-r1: Per-Problem Timer Setup & Sequential Execution =====
+  function getActiveTaskReviewProblems(t) {
+    if (!t) return [];
+    const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
+    const allP = item ? extractProblemNumbersForReview(item) : extractProblemNumbersForReview(t);
+    if (item && Array.isArray(item.clearedProblems) && item.clearedProblems.length) {
+      const rem = allP.filter(p => !item.clearedProblems.includes(p));
+      if (rem.length > 0) return rem;
+    }
+    return allP;
+  }
+
+  function buildDefaultProblemPlan(t, probs) {
+    const item = t && t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
+    const parsed = parsePoolProblems(item || t);
+    if (parsed.length && parsed.some(x => x.hasExplicitMin)) {
+      const mapMin = new Map(parsed.map(x => [x.label, x.min]));
+      return probs.map(label => ({ label, min: mapMin.get(label) || 8 }));
+    }
+    const totalMin = Math.max(probs.length, Number(t.targetMin || t.dbMin) || (probs.length * 10));
+    const base = Math.max(1, Math.floor(totalMin / probs.length));
+    let rem = Math.max(0, totalMin - base * probs.length);
+    return probs.map(label => {
+      const extra = rem > 0 ? 1 : 0;
+      if (rem > 0) rem--;
+      return { label, min: Math.min(120, base + extra) };
+    });
+  }
+
+  let probModalDraft = [];
+
+  function updateProbModalTotal() {
+    const sum = probModalDraft.reduce((acc, x) => acc + Math.max(1, Math.min(120, Number(x.min) || 1)), 0);
+    if ($('probTimerTotalText')) $('probTimerTotalText').textContent = `合計 ${sum}分（${probModalDraft.length}問）`;
+  }
+
+  function renderProbModalRows() {
+    const list = $('probSetupList');
+    if (!list) return;
+    list.innerHTML = '';
+    probModalDraft.forEach((entry, idx) => {
+      const row = document.createElement('div');
+      row.className = 'prob-setup-row';
+      const lbl = /^(?:大問|例題|問)/.test(entry.label) ? entry.label : `問 ${entry.label}`;
+      row.innerHTML = `
+        <span class="prob-setup-lbl">${escapePoolHtml(lbl)}</span>
+        <div class="prob-setup-ctrl">
+          <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="-1" aria-label="${escapePoolHtml(lbl)}を1分減らす">-1分</button>
+          <input type="number" class="prob-min-input num" data-pidx="${idx}" min="1" max="120" value="${entry.min}" aria-label="${escapePoolHtml(lbl)}の目標分">
+          <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="1" aria-label="${escapePoolHtml(lbl)}を1分増やす">+1分</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+    list.querySelectorAll('.prob-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.pidx);
+        const step = Number(btn.dataset.pstep);
+        const cur = Number(probModalDraft[i].min) || 1;
+        probModalDraft[i].min = Math.max(1, Math.min(120, cur + step));
+        const inp = list.querySelector(`.prob-min-input[data-pidx="${i}"]`);
+        if (inp) inp.value = String(probModalDraft[i].min);
+        updateProbModalTotal();
+      });
+    });
+    list.querySelectorAll('.prob-min-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const i = Number(inp.dataset.pidx);
+        const v = parseInt(inp.value, 10);
+        probModalDraft[i].min = isNaN(v) ? 1 : Math.max(1, Math.min(120, v));
+        updateProbModalTotal();
+      });
+    });
+    updateProbModalTotal();
+  }
+
+  function openProblemTimerModal() {
+    const t = getActiveTask();
+    if (!t) return;
+    const probs = getActiveTaskReviewProblems(t);
+    if (probs.length < 2) {
+      showToast('2問以上あるタスクで設定できます');
+      return;
+    }
+    if (Array.isArray(t.problemPlan) && t.problemPlan.length === probs.length && t.problemPlan.every((x, i) => x.label === probs[i])) {
+      probModalDraft = t.problemPlan.map(x => ({ label: x.label, min: x.min }));
+    } else {
+      probModalDraft = buildDefaultProblemPlan(t, probs);
+    }
+    if ($('probTimerSub')) {
+      $('probTimerSub').textContent = `${t.title} — 各問の目標時間（上限）を設定して1問ずつ計測します。`;
+    }
+    renderProbModalRows();
+    openModal('problemTimerModal');
+  }
+
+  function startPerProblemTimerFromModal() {
+    const t = getActiveTask();
+    if (!t || !probModalDraft.length) return;
+    const items = probModalDraft.map(x => {
+      const m = Math.max(1, Math.min(120, parseInt(x.min, 10) || 1));
+      return { label: x.label, targetSec: m * 60, min: m };
+    });
+    t.problemPlan = items.map(x => ({ label: x.label, min: x.min }));
+    if (state.running) stopTimerInterval();
+
+    state.probTimer = {
+      taskId: t.id,
+      items: items.map(x => ({ label: x.label, targetSec: x.targetSec })),
+      index: 0,
+      timings: []
+    };
+    state.targetSec = items[0].targetSec;
+    state.maxTargetSec = items[0].targetSec;
+    state.baseElapsedSec = 0;
+    state.elapsedSec = 0;
+    state.startedAtMs = null;
+    state.running = false;
+    state.paused = false;
+    state.laps = [];
+    closeModal('problemTimerModal');
+    startTimer();
+    renderAll();
+    saveProductionState();
+    const firstLbl = /^(?:大問|例題|問)/.test(items[0].label) ? items[0].label : `問${items[0].label}`;
+    showToast(`${firstLbl}（上限${items[0].min}分）から計測開始`);
+  }
+
+  function advanceToNextProblem() {
+    const t = getActiveTask();
+    const pt = state.probTimer;
+    if (!t || !pt || pt.taskId !== t.id || pt.index >= pt.items.length - 1) return;
+    syncTimerFromWallClock();
+    const cur = pt.items[pt.index];
+    const actualSec = Math.max(1, state.elapsedSec);
+    const overSec = Math.max(0, actualSec - cur.targetSec);
+    pt.timings.push({ label: cur.label, targetSec: cur.targetSec, actualSec, overSec });
+
+    const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
+    const totalBefore = state.laps.reduce((a, b) => a + b.splitSec, 0);
+    state.laps.push({
+      id: Date.now() + Math.random(),
+      label: curLbl,
+      splitSec: actualSec,
+      cumSec: totalBefore + actualSec
+    });
+
+    pt.index += 1;
+    const next = pt.items[pt.index];
+    state.targetSec = next.targetSec;
+    state.maxTargetSec = next.targetSec;
+    state.baseElapsedSec = 0;
+    state.elapsedSec = 0;
+    state.startedAtMs = Date.now();
+    state.running = true;
+    state.paused = false;
+    if (!timerInterval) startTimerInterval();
+    haptic(14);
+    saveProductionState();
+    renderAll();
+    const nextLbl = /^(?:大問|例題|問)/.test(next.label) ? next.label : `問${next.label}`;
+    showToast(`${curLbl}を記録 → ${nextLbl}（上限${Math.round(next.targetSec / 60)}分）開始`);
+  }
+
+  if ($('btnOpenProbTimer')) $('btnOpenProbTimer').addEventListener('click', openProblemTimerModal);
+  if ($('btnLsProbTimer')) $('btnLsProbTimer').addEventListener('click', openProblemTimerModal);
+  if ($('btnStartProbTimer')) $('btnStartProbTimer').addEventListener('click', startPerProblemTimerFromModal);
+
+  window.__ProbTimer = {
+    openModal: openProblemTimerModal,
+    startFromModal: startPerProblemTimerFromModal,
+    advance: advanceToNextProblem,
+    getState: () => state.probTimer,
+    getMaxTargetSec: () => state.maxTargetSec,
+    getTargetSec: () => state.targetSec
+  };
+
   window.__WeakPool = {
     WIP_CAP: POOL_WIP_CAP,
     SUBJECTS: POOL_SUBJECTS,
@@ -10699,12 +11653,19 @@
     render: renderWeakPool,
     openAddModal: openPoolAddModal,
     startItem: startPoolItemInTimer,
+    startSingleProblem: startPoolSingleProblem,
+    parseProblems: parsePoolProblems,
     getPendingLogs: () => pendingLogs.slice(),
     getDailyState: () => ({
       dailyTargetMin: state.dailyTargetMin,
       dailyTotalSec: getEffectiveDailySec(),
       dailyAchievementPct: getDailyAchievementPct()
-    })
+    }),
+    getSuspendedSessions: () => JSON.parse(JSON.stringify(state.suspendedSessions || {})),
+    getLaps: () => JSON.parse(JSON.stringify(state.laps || [])),
+    getElapsedSec: () => state.elapsedSec,
+    setElapsedSec: (s) => { state.elapsedSec = s; state.baseElapsedSec = s; if (state.running) state.startedAtMs = Date.now(); saveProductionState(); renderClock(); },
+    recordLap: () => recordLap()
   };
 
   window.__applySheetPayload = applySheetPayload;
@@ -10714,7 +11675,50 @@
   window.__AudioEngine = AudioEngine;
   window.__mapSubjectKey = mapSubjectKey;
   window.__extractProblemLapLabels = extractProblemLapLabels;
+  function parseExplicitTimedProblems(task) {
+    if (!task) return [];
+    const candidates = typeof task === 'string'
+      ? [task]
+      : [task.range, task.title].map(v => String(v || '').trim()).filter(Boolean);
+    for (const raw of candidates) {
+      if (!/[（(]\s*\d{1,3}\s*(?:m|min|分)\s*[）)]/i.test(raw)) continue;
+      const parts = raw.split(/[,、，・\/]+/).map(x => x.trim()).filter(Boolean);
+      const parsed = [];
+      const seen = new Set();
+      parts.forEach(part => {
+        const m = part.match(/^(.+?)\s*[（(]\s*(\d{1,3})\s*(?:m|min|分)\s*[）)]$/i);
+        if (!m) return;
+        const label = m[1].replace(/[（(]\s*\d{1,3}\s*(?:m|min|分)\s*[）)]/gi, '').trim();
+        const min = Math.max(1, Math.min(120, parseInt(m[2], 10) || 1));
+        if (label && !seen.has(label)) {
+          seen.add(label);
+          parsed.push({ label, min, hasExplicitMin: true });
+        }
+      });
+      if (parsed.length >= 2) return parsed;
+    }
+    return [];
+  }
+
+  function parsePoolProblems(item) {
+    if (!item) return [];
+    const explicit = parseExplicitTimedProblems(item);
+    if (explicit.length >= 2) return explicit;
+    const labels = extractProblemLapLabels(item);
+    if (!labels || labels.length < 2) return [];
+    const totalMin = Math.max(labels.length, Number(item.mins || item.targetMin || item.dbMin) || (labels.length * 8));
+    const base = Math.max(1, Math.floor(totalMin / labels.length));
+    let rem = Math.max(0, totalMin - base * labels.length);
+    return labels.map(label => {
+      const extra = rem > 0 ? 1 : 0;
+      if (rem > 0) rem--;
+      return { label, min: Math.min(120, base + extra), hasExplicitMin: false };
+    });
+  }
+
   function extractProblemNumbersForReview(task, laps) {
+    const explicit = parseExplicitTimedProblems(task);
+    if (explicit.length >= 2) return explicit.map(x => x.label);
     let probs = extractProblemLapLabels(task);
     if ((!probs || probs.length === 0) && Array.isArray(laps) && laps.length > 0) {
       const genericSet = new Set(['見直し', 'その他', '全体']);
@@ -10728,6 +11732,7 @@
     }
     return Array.isArray(probs) ? probs : [];
   }
+  window.__parsePoolProblems = parsePoolProblems;
   window.__extractProblemNumbersForReview = extractProblemNumbersForReview;
 
 
@@ -10821,11 +11826,13 @@
   }
   function onViewportChange() {
     initAccordionResponsive();
+    renderClock();
     const list = $('lapList');
     if (list && state.laps.length > 0) list.scrollTop = 0;
   }
   window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 150));
   window.addEventListener('resize', () => {
+    renderClock();
     const list = $('lapList');
     if (list && state.laps.length > 0) list.scrollTop = 0;
   });
