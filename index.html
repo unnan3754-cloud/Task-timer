@@ -171,12 +171,13 @@
     width: 34px;
     height: 34px;
     border-radius: var(--r-btn);
-    background: var(--accent-yellow);
-    color: var(--accent-yellow-ink);
-    border: var(--bw) solid var(--border-strong);
+    background: #0f172a;
+    color: #ffffff;
+    border: var(--bw) solid #1e293b;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
   }
 
   .brand-title {
@@ -4142,8 +4143,10 @@
   <header class="top-header blur-target">
     <div class="brand-compact">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6.2 8.8A7 7 0 0 1 17.8 8.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <rect x="4.5" y="10.7" width="15" height="2.6" rx="1.3" fill="#fde047"/>
+          <path d="M17.8 15.2A7 7 0 0 1 6.2 15.2" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
       <span class="brand-title">タスクタイマー</span>
@@ -5570,6 +5573,7 @@
     serverAchievementPct: null,
     continuousFocusMin: 0,
     dateStr: '',
+    activeDayKey: '',
     serverDailySec: 0,
     closingHour: 21,
     closingMin: 30,
@@ -7155,14 +7159,15 @@
 
     if (curName) {
       if (AudioEngine.mode === 'nap') curName.textContent = '仮眠サウンド再生中';
-      else if (AudioEngine.loadingId && AudioEngine.loadingId === state.bgmTrack) curName.textContent = `${tr ? tr.name : ''}・準備中...`;
-      else if (isPlaying) curName.textContent = `${tr ? tr.name : ''}・再生中`;
-      else if (isMuted) curName.textContent = `${tr ? tr.name : '無音'}・ミュート`;
-      else curName.textContent = tr ? tr.name : '無音 (本番)';
+      else if (isMuted) curName.textContent = '音OFF';
+      else if (AudioEngine.loadingId && AudioEngine.loadingId === state.bgmTrack && state.running) curName.textContent = `${tr ? tr.name : ''}・準備中...`;
+      else if (isPlaying && state.running) curName.textContent = `${tr ? tr.name : ''}・再生中`;
+      else curName.textContent = `${tr ? tr.name : '無音'}・開始で再生`;
     }
 
-    btn.classList.toggle('audio-playing', isPlaying);
-    if (isPlaying) {
+    const activeBgm = isPlaying && (AudioEngine.mode === 'nap' || state.running);
+    btn.classList.toggle('audio-playing', activeBgm);
+    if (activeBgm) {
       lbl.textContent = '音ON';
       icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
     } else if (isMuted) {
@@ -7281,6 +7286,7 @@
   }
 
   function syncAllTimersFromWallClock() {
+    ensureTodayRollover();
     syncTimerFromWallClock();
     renderClock();
     syncBreakFromWallClock();
@@ -7803,21 +7809,24 @@
     closeDate.setHours(state.closingHour, state.closingMin, 0, 0);
     let diffMin = Math.round((closeDate - now) / 60000);
     if (diffMin < 0) diffMin += 24 * 60;
-    const remTasksMin = state.tasks.filter(t => !t.done).reduce((a, b) => a + b.targetMin, 0);
-    const margin = diffMin - remTasksMin;
+    const remTasksMin = state.tasks.filter(t => !t.done).reduce((a, b) => a + safeTaskMin(b), 0);
+    const safeRemMin = Number.isFinite(remTasksMin) ? Math.max(0, Math.round(remTasksMin)) : 0;
+    const margin = Number.isFinite(diffMin - safeRemMin) ? Math.round(diffMin - safeRemMin) : 0;
 
     const closeStr = `${pad2(state.closingHour)}:${pad2(state.closingMin)}`;
     $('closingTimeText').textContent = closeStr;
     if ($('setClosingVal')) $('setClosingVal').textContent = closeStr;
-    const absDiff = Math.max(0, diffMin);
+    const absDiff = Math.max(0, Number.isFinite(diffMin) ? diffMin : 0);
     const remainStr = `${Math.floor(absDiff / 60)}h ${pad2(absDiff % 60)}m`;
     $('closingRemainText').textContent = remainStr;
     if ($('lsProgressLine')) {
       $('lsProgressLine').textContent = `今日 ${totalStr} (${achPct}%/${targetHStr}) ・ 退館(${closeStr})まで ${remainStr}`;
     }
 
-    const etaDate = new Date(now.getTime() + remTasksMin * 60000);
-    $('etaText').textContent = `${pad2(etaDate.getHours())}:${pad2(etaDate.getMinutes())}`;
+    const etaDate = new Date(now.getTime() + safeRemMin * 60000);
+    $('etaText').textContent = Number.isFinite(etaDate.getTime())
+      ? `${pad2(etaDate.getHours())}:${pad2(etaDate.getMinutes())}`
+      : '--:--';
 
     const card = $('closingCard');
     const badge = $('closingStatusBadge');
@@ -7921,15 +7930,25 @@
       }
       btn.addEventListener('click', () => {
         state.bgmTrack = tr.id;
-        saveProductionState();
         if (tr.id === 'silent') {
           state.bgmMuted = true;
-          AudioEngine.stop();
+          if (AudioEngine.mode === 'bgm') AudioEngine.stop();
+          saveProductionState();
+          renderBgm();
+          updateAudioUI();
           showToast('無音 (本番) に切替');
         } else {
           state.bgmMuted = false;
-          AudioEngine.playBgm(tr.id);
-          showToast(`BGM: ${tr.name}`);
+          saveProductionState();
+          if (state.running) {
+            AudioEngine.playBgm(tr.id);
+            showToast(`BGM: ${tr.name}`);
+          } else {
+            if (AudioEngine.mode === 'bgm') AudioEngine.stop();
+            showToast(`BGM選択: ${tr.name}（開始で再生）`);
+          }
+          renderBgm();
+          updateAudioUI();
         }
       });
       grid.appendChild(btn);
@@ -7937,10 +7956,20 @@
     updateAudioUI();
   }
 
+  function safeTaskMin(t) {
+    if (!t) return 30;
+    const tm = Number(t.targetMin);
+    if (Number.isFinite(tm) && tm > 0) return Math.round(tm);
+    const dm = Number(t.dbMin);
+    if (Number.isFinite(dm) && dm > 0) return Math.round(dm);
+    return 30;
+  }
+
   function getEffectiveTaskMin(t) {
     const fi = getLearnedFactorInfo(t.sub, t.factor);
-    const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
-    return Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
+    const effFactor = fi.count >= 3 ? fi.factor : (Number.isFinite(Number(t.factor)) && Number(t.factor) > 0 ? Number(t.factor) : 1.0);
+    const baseMin = (Number.isFinite(Number(t.dbMin)) && Number(t.dbMin) > 0) ? Number(t.dbMin) : safeTaskMin(t);
+    return Math.max(5, Math.round(baseMin * effFactor));
   }
 
   function formatDurationSummary(totalMin) {
@@ -8118,13 +8147,14 @@
   // ===== Timer Core (Wall-Clock Accurate + Haptics) =====
   function startTimer() {
     if (state.running) return;
+    ensureTodayRollover();
     haptic(12);
     state.running = true;
     state.paused = false;
     state.baseElapsedSec = state.elapsedSec;
     state.startedAtMs = Date.now();
 
-    if (state.bgmTrack !== 'silent' && !state.bgmMuted && !state.bgmPlaying) {
+    if (state.bgmTrack && state.bgmTrack !== 'silent' && !state.bgmMuted && AudioEngine.mode !== 'bgm') {
       AudioEngine.playBgm(state.bgmTrack);
     }
     clearInterval(timerInterval);
@@ -8135,6 +8165,7 @@
     acquireWakeLock();
     saveProductionState();
     renderClock();
+    updateAudioUI();
   }
 
   function pauseTimer() {
@@ -8148,6 +8179,7 @@
     releaseWakeLock();
     saveProductionState();
     renderClock();
+    updateAudioUI();
   }
 
   function stopTimerInterval() {
@@ -8156,6 +8188,10 @@
       timerInterval = null;
     }
     state.running = false;
+    if (AudioEngine.mode === 'bgm') {
+      AudioEngine.stop();
+    }
+    updateAudioUI();
   }
 
   function toggleStartPause() {
@@ -8253,6 +8289,7 @@
 
   function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta, problemResults, problemTimings) {
     haptic(18);
+    if (AudioEngine.mode === 'bgm') AudioEngine.stop();
     const useTarget = pendingUseTargetFallback && state.elapsedSec === 0;
     const hasTimings = Array.isArray(problemTimings) && problemTimings.length > 0;
     const sumTimingSec = hasTimings ? problemTimings.reduce((acc, x) => acc + Math.max(1, Number(x.actualSec) || 0), 0) : 0;
@@ -9209,10 +9246,59 @@
   }
 
   function parseMinFromInstruction(instr) {
-    const matches = String(instr || '').match(/(\d+)\s*分/g);
+    const cleaned = String(instr || '').replace(/[\[［]?\s*日次目標\s*[:：]?\s*\d+\s*分\s*[\]］]?/g, ' ');
+    const explicitRe = /(?:[\[［]\s*(?:目標|目安)\s*[:：]?\s*(\d+)\s*分\s*[\]］]|(?:目標|目安)\s*[:：]?\s*(\d+)\s*分)/g;
+    let explicitSum = 0;
+    let em;
+    while ((em = explicitRe.exec(cleaned)) !== null) {
+      explicitSum += parseInt(em[1] || em[2], 10) || 0;
+    }
+    if (explicitSum > 0) {
+      return Math.max(5, Math.min(180, explicitSum));
+    }
+    const matches = cleaned.match(/(\d+)\s*分/g);
     if (!matches) return 30;
     const sum = matches.reduce((a, m) => a + (parseInt(m, 10) || 0), 0);
     return Math.max(5, Math.min(180, sum || 30));
+  }
+
+  function normalizeDateKey(d) {
+    const s = String(d || '').trim();
+    const m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (!m) return '';
+    return `${m[1]}-${String(Number(m[2])).padStart(2, '0')}-${String(Number(m[3])).padStart(2, '0')}`;
+  }
+
+  function resetDailyCountersForNewDay(newDay) {
+    const today = newDay || todayISO();
+    state.activeDayKey = today;
+    state.dateStr = today;
+    state.todayTotalMin = 0;
+    state.dailyTotalSec = 0;
+    state.serverDailySec = 0;
+    state.continuousFocusMin = 0;
+    state.serverAchievementPct = null;
+    state.lastCompletedSub = null;
+    state.lastOvertimeSec = 0;
+    state.lastGradeInfo = null;
+    state.cumActualSec = 0;
+    state.cumTargetSec = 0;
+    state.completedLogs = (Array.isArray(state.completedLogs) ? state.completedLogs : [])
+      .filter(l => l && normalizeDateKey(l.date) === today);
+  }
+
+  function ensureTodayRollover() {
+    const today = todayISO();
+    if (!state.activeDayKey) {
+      state.activeDayKey = today;
+      return false;
+    }
+    if (state.activeDayKey !== today) {
+      resetDailyCountersForNewDay(today);
+      if (typeof renderStatusStrip === 'function') renderStatusStrip();
+      return true;
+    }
+    return false;
   }
 
   async function acquireWakeLock() {
@@ -9230,6 +9316,7 @@
 
   function saveProductionState() {
     try {
+      ensureTodayRollover();
       syncTimerFromWallClock();
       const today = todayISO();
       localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.tasks.slice(0, 60)));
@@ -9316,7 +9403,20 @@
                 migrated = true;
               }
             }
-            return { ...t, sub, subjectRaw, priority: p.priority, priorityRank: p.priorityRank, order: t.order || (i + 1) };
+            let dbMin = (Number.isFinite(Number(t.dbMin)) && Number(t.dbMin) > 0) ? Math.round(Number(t.dbMin)) : null;
+            let targetMin = (Number.isFinite(Number(t.targetMin)) && Number(t.targetMin) > 0) ? Math.round(Number(t.targetMin)) : null;
+            const fac = (Number.isFinite(Number(t.factor)) && Number(t.factor) > 0) ? Number(t.factor) : 1.0;
+            if (t.instruction && /日次目標/.test(String(t.instruction))) {
+              const repairedDb = parseMinFromInstruction(t.instruction);
+              if (repairedDb !== dbMin) {
+                dbMin = repairedDb;
+                targetMin = Math.max(5, Math.round(repairedDb * fac));
+                migrated = true;
+              }
+            }
+            if (!dbMin) { dbMin = targetMin || 30; migrated = true; }
+            if (!targetMin) { targetMin = Math.max(5, Math.round(dbMin * fac)); migrated = true; }
+            return { ...t, sub, subjectRaw, dbMin, targetMin, factor: fac, priority: p.priority, priorityRank: p.priorityRank, order: t.order || (i + 1) };
           });
           if (migrated) {
             try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.tasks.slice(0, 60))); } catch (e) {}
@@ -9324,10 +9424,18 @@
         }
       }
 
+      const todayKey = todayISO();
+      state.activeDayKey = todayKey;
       const lRaw = localStorage.getItem(LOGS_KEY);
       if (lRaw) {
         const parsedLogs = JSON.parse(lRaw);
-        if (Array.isArray(parsedLogs)) state.completedLogs = parsedLogs;
+        if (Array.isArray(parsedLogs)) {
+          const todayOnly = parsedLogs.filter(l => l && normalizeDateKey(l.date) === todayKey);
+          state.completedLogs = todayOnly;
+          if (todayOnly.length !== parsedLogs.length) {
+            try { localStorage.setItem(LOGS_KEY, JSON.stringify(todayOnly)); } catch (e) {}
+          }
+        }
       }
 
       const sRaw = localStorage.getItem(SESSION_KEY);
@@ -9428,6 +9536,23 @@
             breakInterval = setInterval(syncBreakFromWallClock, 500);
             syncBreakFromWallClock();
           }
+          // Self-heal rollover-polluted localStorage (0 today completedLogs & 0 today pendingLogs, yet >0 stale totals)
+          const todayPendingCount = pendingLogs.filter(l => l && normalizeDateKey(l.date) === todayKey).length;
+          if (state.completedLogs.length === 0 && todayPendingCount === 0 && (state.todayTotalMin > 0 || state.dailyTotalSec > 0)) {
+            state.todayTotalMin = 0;
+            state.dailyTotalSec = 0;
+            state.continuousFocusMin = 0;
+            state.cumActualSec = 0;
+            state.cumTargetSec = 0;
+          }
+        } else {
+          resetDailyCountersForNewDay(todayKey);
+        }
+        // If active task had 日次目標 bug repaired while idle at 00:00, sync timer targetSec/maxTargetSec
+        const actTaskRestored = state.tasks.find(x => x.id === state.activeTaskId);
+        if (actTaskRestored && actTaskRestored.instruction && /日次目標/.test(String(actTaskRestored.instruction)) && !state.running && state.elapsedSec === 0 && !state.probTimer && !actTaskRestored.singleProblem) {
+          state.targetSec = safeTaskMin(actTaskRestored) * 60;
+          state.maxTargetSec = state.targetSec;
         }
       }
     } catch (e) {}
@@ -9449,20 +9574,32 @@
 
   function applySheetPayload(data) {
     if (!data || data.error) return;
-    state.dateStr = data.date || todayISO();
+    ensureTodayRollover();
+    const today = todayISO();
+    const payloadDate = normalizeDateKey(data.date);
+    const isPayloadToday = !payloadDate || payloadDate === today;
+    state.dateStr = today;
     if (typeof data.dailyTargetMin === 'number' && !isNaN(data.dailyTargetMin) && data.dailyTargetMin > 0) {
       setDailyTargetMin(data.dailyTargetMin, true);
     }
-    if (typeof data.dailyTotalSec === 'number' && !isNaN(data.dailyTotalSec)) {
-      state.serverDailySec = Math.max(0, Math.floor(data.dailyTotalSec));
-      if (state.serverDailySec > (Number(state.dailyTotalSec) || 0)) {
-        state.dailyTotalSec = state.serverDailySec;
+    if (isPayloadToday) {
+      if (typeof data.dailyTotalSec === 'number' && !isNaN(data.dailyTotalSec)) {
+        state.serverDailySec = Math.max(0, Math.floor(data.dailyTotalSec));
+        const todayPendingCount = pendingLogs.filter(l => l && normalizeDateKey(l.date) === today).length;
+        if (todayPendingCount === 0 && state.completedLogs.length === 0) {
+          state.dailyTotalSec = state.serverDailySec;
+          state.todayTotalMin = Math.round(state.serverDailySec / 60);
+        } else {
+          if (state.serverDailySec > (Number(state.dailyTotalSec) || 0)) {
+            state.dailyTotalSec = state.serverDailySec;
+          }
+          const serverMin = Math.round(state.serverDailySec / 60);
+          if (serverMin > state.todayTotalMin) state.todayTotalMin = serverMin;
+        }
       }
-      const serverMin = Math.round(state.serverDailySec / 60);
-      if (serverMin > state.todayTotalMin) state.todayTotalMin = serverMin;
-    }
-    if (typeof data.dailyAchievementPct === 'number' && !isNaN(data.dailyAchievementPct)) {
-      state.serverAchievementPct = Math.min(100, Math.max(0, Math.round(data.dailyAchievementPct)));
+      if (typeof data.dailyAchievementPct === 'number' && !isNaN(data.dailyAchievementPct)) {
+        state.serverAchievementPct = Math.min(100, Math.max(0, Math.round(data.dailyAchievementPct)));
+      }
     }
     if (Array.isArray(data.weaknessPool)) {
       syncWeakPoolFromSheet(data.weaknessPool);
@@ -9607,18 +9744,25 @@
 
   // ===== Event Bindings =====
   $('btnHeaderAudio').addEventListener('click', () => {
-    if (AudioEngine.mode) {
+    const currentlyMuted = state.bgmMuted || state.bgmTrack === 'silent';
+    if (!currentlyMuted) {
       state.bgmMuted = true;
-      AudioEngine.stop();
+      if (AudioEngine.mode === 'bgm') AudioEngine.stop();
       saveProductionState();
+      updateAudioUI();
       showToast('音声を停止（音OFF）');
     } else {
       state.bgmMuted = false;
-      if (state.bgmTrack === 'silent') state.bgmTrack = 'felt';
-      AudioEngine.playBgm(state.bgmTrack);
+      if (!state.bgmTrack || state.bgmTrack === 'silent') state.bgmTrack = 'felt';
       saveProductionState();
       const tr = BGM_TRACKS.find(x => x.id === state.bgmTrack);
-      showToast(`BGM再生: ${tr ? tr.name : ''}`);
+      if (state.running) {
+        AudioEngine.playBgm(state.bgmTrack);
+        showToast(`BGM再生: ${tr ? tr.name : ''}`);
+      } else {
+        showToast(`音ON: ${tr ? tr.name : ''}（開始で再生）`);
+      }
+      updateAudioUI();
     }
   });
 
@@ -11665,7 +11809,13 @@
     getLaps: () => JSON.parse(JSON.stringify(state.laps || [])),
     getElapsedSec: () => state.elapsedSec,
     setElapsedSec: (s) => { state.elapsedSec = s; state.baseElapsedSec = s; if (state.running) state.startedAtMs = Date.now(); saveProductionState(); renderClock(); },
-    recordLap: () => recordLap()
+    recordLap: () => recordLap(),
+    parseMinFromInstruction: (s) => parseMinFromInstruction(s),
+    ensureTodayRollover: () => ensureTodayRollover(),
+    setActiveDayKey: (k) => { state.activeDayKey = k; },
+    getCompletedLogs: () => state.completedLogs.slice(),
+    getAudioState: () => ({ mode: AudioEngine.mode, muted: state.bgmMuted, track: state.bgmTrack, running: state.running, label: $('bgmCurrentName')?.textContent?.trim(), hdrLabel: $('hdrAudioLabel')?.textContent?.trim() }),
+    injectRawTask: (t) => { state.tasks.push(t); renderStatusStrip(); }
   };
 
   window.__applySheetPayload = applySheetPayload;
