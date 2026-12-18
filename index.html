@@ -5905,6 +5905,8 @@
     pausedByMediaSession: false,
     bgCheckTimer: null,
     launchGen: 0,
+    gestureResumeBound: false,
+    gestureResumeHandler: null,
 
     getTargetVol() {
       const base = this.effectiveVol !== null ? this.effectiveVol : state.bgmVol;
@@ -5912,7 +5914,13 @@
     },
 
     ensureContext() {
-      if (this.ctx) return this.ctx;
+      if (this.ctx && this.ctx.state !== 'closed') return this.ctx;
+      if (this.ctx && this.ctx.state === 'closed') {
+        this.ctx = null;
+        this.masterGain = null;
+        this.currentSource = null;
+        this.currentGain = null;
+      }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try {
@@ -5922,10 +5930,139 @@
         master.connect(ctx.destination);
         this.ctx = ctx;
         this.masterGain = master;
+        ctx.onstatechange = () => {
+          if (this.ctx !== ctx) return;
+          if (ctx.state === 'running') {
+            this.disarmGestureRecovery();
+          } else if (this.mode && !this.pausedByMediaSession && document.visibilityState === 'visible') {
+            this.armGestureRecovery();
+          }
+          if (typeof updateAudioUI === 'function') updateAudioUI();
+        };
         return ctx;
       } catch (e) {
         return null;
       }
+    },
+
+    armGestureRecovery() {
+      if (this.gestureResumeBound) return;
+      this.gestureResumeBound = true;
+      const events = ['touchstart', 'pointerdown', 'click', 'keydown'];
+      const handler = () => {
+        this.disarmGestureRecovery();
+        this.recoverAudio(true);
+      };
+      this.gestureResumeHandler = handler;
+      events.forEach(ev => window.addEventListener(ev, handler, { capture: true, passive: true }));
+    },
+
+    disarmGestureRecovery() {
+      if (!this.gestureResumeBound || !this.gestureResumeHandler) return;
+      const events = ['touchstart', 'pointerdown', 'click', 'keydown'];
+      const handler = this.gestureResumeHandler;
+      events.forEach(ev => window.removeEventListener(ev, handler, { capture: true }));
+      this.gestureResumeBound = false;
+      this.gestureResumeHandler = null;
+    },
+
+    recreateContextAndReplay() {
+      const oldCtx = this.ctx;
+      this.fadeOutCurrentSource(0.01);
+      this.currentSource = null;
+      this.currentGain = null;
+      this.masterGain = null;
+      this.ctx = null;
+      if (oldCtx && oldCtx.state !== 'closed') {
+        try { oldCtx.close().catch(() => {}); } catch (e) {}
+      }
+      const newCtx = this.ensureContext();
+      if (!newCtx) return;
+      if (this.currentBuffer) {
+        this.startBufferPlayback(this.currentBuffer, this.activeTrackName);
+      } else if (this.mode === 'bgm' && state.bgmTrack && state.bgmTrack !== 'silent' && !state.bgmMuted) {
+        this.playBgm(state.bgmTrack);
+      }
+    },
+
+    recoverAudio(fromGesture) {
+      if (this.pausedByMediaSession) {
+        this.disarmGestureRecovery();
+        return;
+      }
+      const shouldPlayBgm = Boolean(state.running && !state.bgmMuted && state.bgmTrack && state.bgmTrack !== 'silent' && this.mode !== 'nap');
+      if (!this.mode) {
+        if (shouldPlayBgm) {
+          this.playBgm(state.bgmTrack);
+          if (this.ctx && this.ctx.state !== 'running' && !fromGesture) {
+            this.armGestureRecovery();
+          }
+        } else {
+          this.disarmGestureRecovery();
+        }
+        return;
+      }
+      if (this.mode === 'bgm' && (!state.running || state.bgmMuted || state.bgmTrack === 'silent')) {
+        this.stop();
+        this.disarmGestureRecovery();
+        return;
+      }
+      if (this.fallbackActive && this.currentBuffer) {
+        this.startBufferPlayback(this.currentBuffer, this.activeTrackName);
+      }
+      if (!this.ctx || this.ctx.state === 'closed') {
+        this.recreateContextAndReplay();
+        if (this.ctx && this.ctx.state !== 'running' && !fromGesture) {
+          this.armGestureRecovery();
+        }
+        return;
+      }
+      if (this.ctx.state !== 'running') {
+        try {
+          const rp = this.ctx.resume();
+          if (rp && typeof rp.then === 'function') {
+            rp.then(() => {
+              if (!this.mode || this.pausedByMediaSession) return;
+              if (this.ctx && this.ctx.state === 'running') {
+                this.disarmGestureRecovery();
+                if (!this.currentSource && this.currentBuffer) {
+                  this.startBufferPlayback(this.currentBuffer, this.activeTrackName);
+                }
+                if (typeof updateAudioUI === 'function') updateAudioUI();
+              } else if (fromGesture) {
+                this.recreateContextAndReplay();
+              } else {
+                this.armGestureRecovery();
+              }
+            }).catch(() => {
+              if (fromGesture) {
+                this.recreateContextAndReplay();
+              } else {
+                this.armGestureRecovery();
+              }
+            });
+          } else if (this.ctx.state !== 'running') {
+            if (fromGesture) this.recreateContextAndReplay();
+            else this.armGestureRecovery();
+          }
+        } catch (e) {
+          if (fromGesture) this.recreateContextAndReplay();
+          else this.armGestureRecovery();
+        }
+        if (!fromGesture) this.armGestureRecovery();
+      } else {
+        this.disarmGestureRecovery();
+        if (!this.currentSource && this.currentBuffer) {
+          this.startBufferPlayback(this.currentBuffer, this.activeTrackName);
+        }
+      }
+      if (this.audioEl && this.audioEl.paused && !this.fallbackActive) {
+        try {
+          const p = this.audioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) {}
+      }
+      if (typeof updateAudioUI === 'function') updateAudioUI();
     },
 
     getSilentWavUrl() {
@@ -5951,7 +6088,7 @@
 
     primeIosAudio() {
       const ctx = this.ensureContext();
-      if (ctx && ctx.state === 'suspended') {
+      if (ctx && ctx.state !== 'running') {
         try {
           const rp = ctx.resume();
           if (rp && typeof rp.catch === 'function') rp.catch(() => {});
@@ -6048,11 +6185,12 @@
       this.currentGain = gain;
       this.fallbackActive = false;
 
-      if (ctx.state === 'suspended') {
+      if (ctx.state !== 'running') {
         try {
           const rp = ctx.resume();
           if (rp && typeof rp.catch === 'function') rp.catch(() => {});
         } catch (e) {}
+        if (ctx.state !== 'running') this.armGestureRecovery();
       }
       this.updateMediaSession(this.activeTrackName);
     },
@@ -6082,8 +6220,9 @@
 
     handleVisibilityChange() {
       clearTimeout(this.bgCheckTimer);
-      if (!this.mode || this.pausedByMediaSession) return;
+      if (this.pausedByMediaSession) return;
       if (document.visibilityState === 'hidden') {
+        if (!this.mode) return;
         this.bgCheckTimer = setTimeout(() => {
           if (document.visibilityState !== 'hidden' || !this.mode || this.pausedByMediaSession) return;
           if (!this.fallbackActive && this.currentBuffer && (!this.ctx || this.ctx.state !== 'running')) {
@@ -6091,14 +6230,7 @@
           }
         }, 180);
       } else {
-        if (this.fallbackActive && this.currentBuffer) {
-          this.startBufferPlayback(this.currentBuffer, this.activeTrackName);
-        } else if (this.ctx && this.ctx.state === 'suspended') {
-          try {
-            const rp = this.ctx.resume();
-            if (rp && typeof rp.catch === 'function') rp.catch(() => {});
-          } catch (e) {}
-        }
+        this.recoverAudio(false);
       }
     },
 
@@ -7405,6 +7537,42 @@
     }
   }
 
+  function ensureAutoProbTimerIfNeeded(task) {
+    if (!task || task.singleProblem) return false;
+    if (state.probTimer && state.probTimer.taskId === task.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length > 0) return false;
+    if (state.running || state.elapsedSec > 0) return false;
+    const fi = getLearnedFactorInfo(task.sub, task.factor);
+    const effFactor = fi.count >= 3 ? fi.factor : (Number.isFinite(Number(task.factor)) && Number(task.factor) > 0 ? Number(task.factor) : 1.0);
+    const baseMin = (Number.isFinite(Number(task.dbMin)) && Number(task.dbMin) > 0) ? Number(task.dbMin) : safeTaskMin(task);
+    const effMin = Math.max(5, Math.round(baseMin * effFactor));
+    task.targetMin = effMin;
+    const autoProbs = getActiveTaskReviewProblems(task);
+    const poolItem = task.isPool ? weakPool.find(x => x.id === (task.poolItemId || task.poolId)) : null;
+    const hasClearedPartial = !!(poolItem && Array.isArray(poolItem.clearedProblems) && poolItem.clearedProblems.length > 0);
+    if (autoProbs.length >= 2) {
+      const hasCustomPlan = Boolean(task.problemPlanCustom && Array.isArray(task.problemPlan) && task.problemPlan.length === autoProbs.length && task.problemPlan.every((x, i) => x.label === autoProbs[i]));
+      const plan = hasCustomPlan
+        ? task.problemPlan.map(x => ({ label: x.label, min: Math.max(1, Math.min(120, Number(x.min) || 1)) }))
+        : buildDefaultProblemPlan(task, autoProbs);
+      state.probTimer = {
+        taskId: task.id,
+        items: plan.map(x => ({ label: x.label, targetSec: x.min * 60 })),
+        index: 0,
+        timings: []
+      };
+      state.targetSec = plan[0].min * 60;
+      state.maxTargetSec = plan[0].min * 60;
+      return true;
+    } else if (autoProbs.length === 1 && hasClearedPartial) {
+      const plan = buildDefaultProblemPlan(task, autoProbs);
+      const remMin = Math.max(1, Math.min(120, Number(plan[0]?.min) || effMin));
+      state.targetSec = remMin * 60;
+      state.maxTargetSec = remMin * 60;
+      return true;
+    }
+    return false;
+  }
+
   function loadTaskIntoTimer(taskId, opts) {
     if (state.running) stopTimerInterval();
     const task = state.tasks.find(t => t.id === taskId);
@@ -7447,36 +7615,13 @@
       state.targetSec = effMin * 60;
       state.maxTargetSec = effMin * 60;
       state.probTimer = null;
-      if (!task.singleProblem) {
-        const autoProbs = getActiveTaskReviewProblems(task);
-        const poolItem = task.isPool ? weakPool.find(x => x.id === (task.poolItemId || task.poolId)) : null;
-        const hasClearedPartial = !!(poolItem && Array.isArray(poolItem.clearedProblems) && poolItem.clearedProblems.length > 0);
-        if (autoProbs.length >= 2) {
-          const plan = (Array.isArray(task.problemPlan) && task.problemPlan.length === autoProbs.length && task.problemPlan.every((x, i) => x.label === autoProbs[i]))
-            ? task.problemPlan.map(x => ({ label: x.label, min: Math.max(1, Math.min(120, Number(x.min) || 1)) }))
-            : buildDefaultProblemPlan(task, autoProbs);
-          task.problemPlan = plan.map(x => ({ label: x.label, min: x.min }));
-          state.probTimer = {
-            taskId: task.id,
-            items: plan.map(x => ({ label: x.label, targetSec: x.min * 60 })),
-            index: 0,
-            timings: []
-          };
-          state.targetSec = plan[0].min * 60;
-          state.maxTargetSec = plan[0].min * 60;
-        } else if (autoProbs.length === 1 && hasClearedPartial) {
-          const plan = buildDefaultProblemPlan(task, autoProbs);
-          const remMin = Math.max(1, Math.min(120, Number(plan[0]?.min) || effMin));
-          state.targetSec = remMin * 60;
-          state.maxTargetSec = remMin * 60;
-        }
-      }
       state.baseElapsedSec = 0;
       state.elapsedSec = 0;
       state.startedAtMs = null;
       state.running = false;
       state.paused = false;
       state.laps = [];
+      ensureAutoProbTimerIfNeeded(task);
     }
     lastDeletedLap = null;
     $('lapUndoBar').classList.remove('show');
@@ -7631,8 +7776,8 @@
         : (isLsPhone ? `${activeProbLbl}・${maxMinDisp}分` : `${activeProbLbl}・上限${maxMinDisp}分`);
     } else {
       $('dialSubText').textContent = isOver
-        ? `目安 ${minDisp}分 を超過`
-        : `目安 ${minDisp}分・${state.displayMode === 'remaining' ? '残り' : '経過'}`;
+        ? (isLsPhone ? `目安${minDisp}分・超過` : `目安 ${minDisp}分 を超過`)
+        : (isLsPhone ? `目安 ${minDisp}分` : `目安 ${minDisp}分・${state.displayMode === 'remaining' ? '残り' : '経過'}`);
     }
     $('dialTapHint').textContent = state.running ? 'タップで一時停止' : (state.paused ? 'タップで再開' : 'タップで開始');
     $('btnToggleDisplayMode').textContent = state.displayMode === 'remaining' ? '残り ⇄ 経過' : '経過 ⇄ 残り';
@@ -8148,14 +8293,23 @@
   function startTimer() {
     if (state.running) return;
     ensureTodayRollover();
+    if (state.elapsedSec === 0 && !state.probTimer) {
+      if (ensureAutoProbTimerIfNeeded(getActiveTask())) {
+        renderActiveTask();
+      }
+    }
     haptic(12);
     state.running = true;
     state.paused = false;
     state.baseElapsedSec = state.elapsedSec;
     state.startedAtMs = Date.now();
 
-    if (state.bgmTrack && state.bgmTrack !== 'silent' && !state.bgmMuted && AudioEngine.mode !== 'bgm') {
-      AudioEngine.playBgm(state.bgmTrack);
+    if (state.bgmTrack && state.bgmTrack !== 'silent' && !state.bgmMuted) {
+      if (AudioEngine.mode !== 'bgm') {
+        AudioEngine.playBgm(state.bgmTrack);
+      } else if (!AudioEngine.ctx || AudioEngine.ctx.state !== 'running' || !AudioEngine.currentSource) {
+        AudioEngine.recoverAudio(true);
+      }
     }
     clearInterval(timerInterval);
     timerInterval = setInterval(() => {
@@ -9078,9 +9232,11 @@
     $('wheelTextInput').value = '';
 
     if (startImmediately) {
-      loadTaskIntoTimer(newTask.id);
-      startTimer();
-      showToast(`開始: ${shortTitle(newTask.title, 18)}`);
+      requestTaskSwitch(() => {
+        loadTaskIntoTimer(newTask.id);
+        startTimer();
+        showToast(`開始: ${shortTitle(newTask.title, 18)}`);
+      }, newTask.title, getTaskSessionKey(newTask));
     } else {
       renderAll();
       showToast(`追加: ${shortTitle(newTask.title, 18)}`);
@@ -9516,6 +9672,9 @@
               syncTimerFromWallClock();
               renderClock();
             }, 500);
+            if (!state.bgmMuted && state.bgmTrack && state.bgmTrack !== 'silent') {
+              AudioEngine.armGestureRecovery();
+            }
             showToast('タイマーを再開');
           } else if (saved.paused && state.elapsedSec > 0) {
             state.paused = true;
@@ -9555,6 +9714,8 @@
           state.maxTargetSec = state.targetSec;
         }
       }
+      // Auto-allocate per-problem timer on fresh boot or restored idle multi-problem task
+      ensureAutoProbTimerIfNeeded(getActiveTask());
     } catch (e) {}
     updateGasUI();
   }
@@ -9646,6 +9807,8 @@
       state.tasks = [...sheetMapped, ...existingCustom];
       if (!state.tasks.some(x => x.id === state.activeTaskId) && state.tasks.length) {
         loadTaskIntoTimer(state.tasks[0].id);
+      } else if (!state.running && state.elapsedSec === 0 && !state.probTimer) {
+        ensureAutoProbTimerIfNeeded(getActiveTask());
       }
       saveProductionState();
       renderAll();
@@ -11246,21 +11409,25 @@
 
     // Finalize current active problem timing if per-problem timer or single-problem mode was running
     let finalizedTimings = [];
+    const isZeroElapsedTargetFallback = Boolean(pendingUseTargetFallback && state.elapsedSec === 0);
     if (state.probTimer && state.probTimer.taskId === t.id) {
       syncTimerFromWallClock();
       const pt = state.probTimer;
-      finalizedTimings = pt.timings.slice();
-      const curP = pt.items[pt.index];
-      if (curP && !finalizedTimings.some(x => x.label === curP.label)) {
-        const aSec = Math.max(1, state.elapsedSec);
-        finalizedTimings.push({
-          label: curP.label,
-          targetSec: curP.targetSec,
-          actualSec: aSec,
-          overSec: Math.max(0, aSec - curP.targetSec)
-        });
+      const hasRecordedTimings = Array.isArray(pt.timings) && pt.timings.length > 0;
+      if (!(isZeroElapsedTargetFallback && !hasRecordedTimings)) {
+        finalizedTimings = pt.timings.slice();
+        const curP = pt.items[pt.index];
+        if (curP && !finalizedTimings.some(x => x.label === curP.label)) {
+          const aSec = Math.max(1, state.elapsedSec);
+          finalizedTimings.push({
+            label: curP.label,
+            targetSec: curP.targetSec,
+            actualSec: aSec,
+            overSec: Math.max(0, aSec - curP.targetSec)
+          });
+        }
       }
-    } else if (sp) {
+    } else if (sp && !isZeroElapsedTargetFallback) {
       syncTimerFromWallClock();
       const tSec = Math.max(60, sp.min * 60);
       const aSec = Math.max(1, state.elapsedSec);
@@ -11707,6 +11874,7 @@
       return { label: x.label, targetSec: m * 60, min: m };
     });
     t.problemPlan = items.map(x => ({ label: x.label, min: x.min }));
+    t.problemPlanCustom = true;
     if (state.running) stopTimerInterval();
 
     state.probTimer = {
@@ -11735,6 +11903,9 @@
     const t = getActiveTask();
     const pt = state.probTimer;
     if (!t || !pt || pt.taskId !== t.id || pt.index >= pt.items.length - 1) return;
+    const nowMs = Date.now();
+    if (nowMs - lastLapAtMs < 400) return;
+    lastLapAtMs = nowMs;
     syncTimerFromWallClock();
     const cur = pt.items[pt.index];
     const actualSec = Math.max(1, state.elapsedSec);
@@ -11752,16 +11923,17 @@
 
     pt.index += 1;
     const next = pt.items[pt.index];
+    clearInterval(timerInterval);
+    timerInterval = null;
     state.targetSec = next.targetSec;
     state.maxTargetSec = next.targetSec;
     state.baseElapsedSec = 0;
     state.elapsedSec = 0;
-    state.startedAtMs = Date.now();
-    state.running = true;
+    state.startedAtMs = null;
+    state.running = false;
     state.paused = false;
-    if (!timerInterval) startTimerInterval();
     haptic(14);
-    saveProductionState();
+    startTimer();
     renderAll();
     const nextLbl = /^(?:大問|例題|問)/.test(next.label) ? next.label : `問${next.label}`;
     showToast(`${curLbl}を記録 → ${nextLbl}（上限${Math.round(next.targetSec / 60)}分）開始`);
@@ -11814,6 +11986,8 @@
     ensureTodayRollover: () => ensureTodayRollover(),
     setActiveDayKey: (k) => { state.activeDayKey = k; },
     getCompletedLogs: () => state.completedLogs.slice(),
+    getAudioEngine: () => AudioEngine,
+    getPendingLogs: () => pendingLogs.slice(),
     getAudioState: () => ({ mode: AudioEngine.mode, muted: state.bgmMuted, track: state.bgmTrack, running: state.running, label: $('bgmCurrentName')?.textContent?.trim(), hdrLabel: $('hdrAudioLabel')?.textContent?.trim() }),
     injectRawTask: (t) => { state.tasks.push(t); renderStatusStrip(); }
   };
@@ -11954,8 +12128,14 @@
     }
     AudioEngine.handleVisibilityChange();
   });
-  window.addEventListener('pageshow', syncAllTimersFromWallClock);
-  window.addEventListener('focus', syncAllTimersFromWallClock);
+  window.addEventListener('pageshow', () => {
+    syncAllTimersFromWallClock();
+    AudioEngine.recoverAudio(false);
+  });
+  window.addEventListener('focus', () => {
+    syncAllTimersFromWallClock();
+    AudioEngine.recoverAudio(false);
+  });
   window.addEventListener('pagehide', saveProductionState);
   window.addEventListener('online', flushPendingLogs);
 
