@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" id="metaThemeColor" content="#e8f4fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" id="metaStatusBarStyle" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="タスクタイマー">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -13,6 +13,7 @@
 <title>タスクタイマー</title>
 <style>
   :root {
+    color-scheme: light;
     --bg: #e8f4fd;
     --bg-surface: #ffffff;
     --bg-subtle: #f4f8fc;
@@ -62,7 +63,9 @@
     --safe-l: env(safe-area-inset-left, 0px);
   }
 
+  html.dark-eye,
   body.dark-eye {
+    color-scheme: dark;
     --bg: #0f172a;
     --bg-surface: #1e293b;
     --bg-subtle: #263449;
@@ -85,6 +88,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html.dark-eye {
+    background: #0f172a;
+  }
+
   html, body {
     margin: 0;
     padding: 0;
@@ -96,6 +103,18 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     touch-action: manipulation;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--safe-t);
+    background: var(--bg);
+    z-index: 900;
+    pointer-events: none;
   }
 
   button, a, select, input, [role="button"] {
@@ -136,7 +155,7 @@
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
-    padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 12px) calc(var(--safe-b) + 72px) calc(var(--safe-l) + 12px);
+    padding: calc(var(--safe-t) + 12px) calc(var(--safe-r) + 12px) calc(var(--safe-b) + 72px) calc(var(--safe-l) + 12px);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -267,6 +286,7 @@
     padding: 10px 12px;
     box-shadow: var(--shadow-card);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
   }
@@ -3225,10 +3245,10 @@
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent-blue);
     border-radius: var(--r-inner);
-    padding: 11px 12px;
+    padding: 8px 10px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }
   .pool-card.escalated {
     border-left-color: var(--accent-red-ring);
@@ -3240,9 +3260,85 @@
   }
   .pool-card-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .pool-card-top:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+  .pool-card-top-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pool-card-chevron {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+  .pool-card.is-expanded .pool-card-chevron {
+    transform: rotate(180deg);
+  }
+  .pool-badge-unit {
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pool-card-body-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pool-card-body-row .pool-prob-chips {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .pool-card-title-clamp {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
+  }
+  .pool-start-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .pool-card-details {
+    display: none;
+    padding-top: 8px;
+    margin-top: 2px;
+    border-top: 1px solid var(--border);
+  }
+  .pool-card.is-expanded .pool-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .pool-details-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pool-details-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .pool-badges {
     display: flex;
@@ -3812,10 +3908,10 @@
   }
   .pool-judge-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 9px 10px;
     border-radius: var(--r-inner);
     border: 1px solid var(--border-strong);
     background: var(--bg-subtle);
@@ -3824,28 +3920,34 @@
     font-size: 13px;
     font-weight: 900;
     color: var(--ink);
-    min-width: 56px;
-    flex-shrink: 0;
-    white-space: nowrap;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pool-judge-label-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .pool-judge-prev {
-    display: block;
-    font-size: 10px;
+    display: inline-block;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--ink-muted);
   }
   .pool-judge-btns {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
     gap: 8px;
-    flex: 1;
-    justify-content: flex-end;
+    width: 100%;
   }
   .pool-jbtn {
     min-height: 44px;
-    min-width: 56px;
-    flex: 1;
-    padding: 6px 8px;
+    min-width: 44px;
+    padding: 6px 4px;
     border-radius: var(--r-btn);
     border: 1.5px solid var(--border-strong);
     background: var(--bg-surface);
@@ -3854,6 +3956,7 @@
     font-weight: 800;
     white-space: nowrap;
     text-align: center;
+    cursor: pointer;
   }
   .pool-jbtn.is-active[data-val="grad"] {
     background: #047857;
@@ -3870,6 +3973,11 @@
     border-color: #b91c1c;
     color: #ffffff;
   }
+  .pool-jbtn.is-active[data-val="skip"] {
+    background: #334155;
+    border-color: #334155;
+    color: #ffffff;
+  }
   body.dark-eye .pool-jbtn.is-active[data-val="grad"] {
     background: #065f46;
     border-color: #34d399;
@@ -3884,6 +3992,15 @@
     background: #991b1b;
     border-color: #f87171;
     color: #ffffff;
+  }
+  body.dark-eye .pool-jbtn.is-active[data-val="skip"] {
+    background: #475569;
+    border-color: #94a3b8;
+    color: #ffffff;
+  }
+  #btnPoolJudgeConfirm:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
   }
   .pool-judge-preview {
     font-size: 12px;
@@ -4537,35 +4654,72 @@
     border-color: #f59e0b;
     color: #fde68a;
   }
+  @keyframes undoSnackSlideUp {
+    from { opacity: 0; transform: translate(-50%, 14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  @keyframes undoSnackSlideUpLs {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .timer-reset-undo {
+    position: fixed;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100vw - 24px), 360px);
+    z-index: 950;
     display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin: 6px 0 2px;
-    padding: 7px 10px;
-    border-radius: var(--r-inner);
-    background: #fffbeb;
-    border: 1px solid #d97706;
-    color: #92400e;
-    font-size: 12px;
+    gap: 10px;
+    margin: 0;
+    padding: 6px 8px 6px 14px;
+    border-radius: 14px;
+    background: #0f172a;
+    border: 1.5px solid #38bdf8;
+    color: #f8fafc;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.34);
+    font-size: 12.5px;
     font-weight: 800;
   }
   .timer-reset-undo.show {
     display: flex;
+    animation: undoSnackSlideUp 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   body.dark-eye .timer-reset-undo {
-    background: #3b2a10;
-    border-color: #f59e0b;
-    color: #fef3c7;
+    background: #1e293b;
+    border-color: #60a5fa;
+    color: #f8fafc;
+  }
+  .timer-reset-undo-lead {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .timer-reset-undo-lead svg {
+    color: #38bdf8;
+    flex-shrink: 0;
+  }
+  body.dark-eye .timer-reset-undo-lead svg {
+    color: #60a5fa;
   }
   .timer-reset-undo .mini-step-btn {
     min-height: 44px;
     min-width: 44px;
-    padding: 0 12px;
-    background: var(--bg-surface);
-    color: var(--ink);
+    padding: 0 14px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #60a5fa;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: transform 0.1s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timer-reset-undo.show { animation: none; }
   }
 
   /* Last-Minute Amber Phase (.state-ending) */
@@ -4895,17 +5049,110 @@
 
   /* ===== v117-r1 Additions: Roadmap Strip, Landscape Out-of-Flow Break Banner, Topbar Nap Fit & Tactile Polish ===== */
   .prob-step-strip {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: visible;
+    margin-top: 2px;
+    padding-bottom: 0;
+    max-width: 100%;
+  }
+  @keyframes timeUpSoftPulse {
+    0% { box-shadow: var(--shadow-card), 0 0 0 0 rgba(217, 119, 6, 0.55); }
+    45% { box-shadow: var(--shadow-card), 0 0 0 10px rgba(217, 119, 6, 0.22); }
+    100% { box-shadow: var(--shadow-card), 0 0 0 0 rgba(217, 119, 6, 0); }
+  }
+  .clock-surface.is-timeup-flash {
+    animation: timeUpSoftPulse 1.2s ease-out 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clock-surface.is-timeup-flash { animation: none; }
+  }
+  .prob-timeup-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    border-radius: var(--r-inner);
+    border: 1.5px solid #d97706;
+    background: #fffbeb;
+    color: #78350f;
+  }
+  body.dark-eye .prob-timeup-bar {
+    background: #271c0a;
+    border-color: #f59e0b;
+    color: #fde68a;
+  }
+  .prob-timeup-bar.show {
+    display: flex;
+  }
+  .prob-timeup-text {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+  .prob-timeup-actions {
     display: flex;
     align-items: center;
     gap: 8px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin-top: 8px;
-    padding-bottom: 2px;
-    max-width: 100%;
+    flex-wrap: wrap;
   }
-  .prob-step-strip::-webkit-scrollbar { display: none; }
+  .prob-timeup-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid transparent;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prob-timeup-btn.is-next {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  body.dark-eye .prob-timeup-btn.is-next {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .prob-timeup-btn.is-done {
+    background: #047857;
+    border-color: #047857;
+    color: #ffffff;
+  }
+  body.dark-eye .prob-timeup-btn.is-done {
+    background: #065f46;
+    border-color: #34d399;
+    color: #ffffff;
+  }
+  .prob-timeup-dismiss {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
   .prob-step-chip {
     flex: 0 0 auto;
     min-height: 44px;
@@ -4986,13 +5233,28 @@
     }
     .timer-reset-undo {
       position: fixed;
-      bottom: max(10px, env(safe-area-inset-bottom));
+      bottom: max(8px, env(safe-area-inset-bottom));
       right: 12px;
       left: auto;
-      z-index: 60;
+      transform: none;
+      width: auto;
+      z-index: 950;
       margin: 0;
-      padding: 5px 10px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      padding: 6px 8px 6px 14px;
+      max-width: calc(100vw - 24px);
+    }
+    .timer-reset-undo.show {
+      animation: undoSnackSlideUpLs 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .prob-timeup-bar {
+      position: fixed;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      right: 12px;
+      left: auto;
+      z-index: 46;
+      margin: 0;
+      padding: 6px 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.32);
       max-width: calc(100vw - 24px);
     }
   }
@@ -5102,7 +5364,6 @@
           <span id="btnOpenProbTimerText">問題別時間</span>
         </button>
       </div>
-      <div class="prob-step-strip" id="probStepStrip" style="display:none;" aria-label="問題別ロードマップ"></div>
     </div>
     <button class="icon-sq-btn" id="btnNextCandidate" type="button" aria-label="別のタスク候補に切替">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -5110,6 +5371,7 @@
       </svg>
       <span id="candidateCountText">切替</span>
     </button>
+    <div class="prob-step-strip" id="probStepStrip" style="display:none;" aria-label="問題別ロードマップ"></div>
   </section>
 
   <!-- Main Cockpit (2-Pane in Landscape, Vertical Flow in Portrait) -->
@@ -5143,8 +5405,21 @@
           </div>
         </div>
         <div class="timer-reset-undo" id="timerResetUndoBar" role="status" aria-live="polite">
-          <span id="timerResetUndoText">計測をリセットしました</span>
+          <span class="timer-reset-undo-lead">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            <span id="timerResetUndoText">計測をリセットしました</span>
+          </span>
           <button class="mini-step-btn" id="btnUndoTimerReset" type="button">元に戻す</button>
+        </div>
+        <div class="prob-timeup-bar" id="probTimeUpBar" role="status" aria-live="polite">
+          <span class="prob-timeup-text" id="probTimeUpText">時間になりました</span>
+          <div class="prob-timeup-actions">
+            <button class="prob-timeup-btn is-next" id="btnTimeUpNext" type="button" style="display:none;">次の問題へ</button>
+            <button class="prob-timeup-btn is-done" id="btnTimeUpComplete" type="button">完了・記録</button>
+            <button class="prob-timeup-dismiss" id="btnTimeUpDismiss" type="button" aria-label="通知を閉じる">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
         </div>
 
         <!-- 60-Tick Precision Watch Dial -->
@@ -5422,6 +5697,7 @@
               <button class="pool-chip-btn" id="btnPoolOnlyEssence" type="button" aria-pressed="false">本質枠のみ</button>
               <button class="pool-chip-btn" id="btnPoolOnlyNeglect" type="button" aria-pressed="false">7日放置のみ</button>
               <button class="pool-chip-btn" id="btnPoolShowDone" type="button" aria-pressed="false">卒業済み表示</button>
+              <button class="pool-chip-btn" id="btnPoolExpandAll" type="button" aria-pressed="false">詳細表示</button>
             </div>
           </div>
 
@@ -6590,6 +6866,7 @@
     maxTargetSec: 29 * 60,
     probTimer: null,
     suspendedSessions: {},
+    timeUpNotifiedKey: '',
     baseElapsedSec: 0,
     elapsedSec: 0,
     startedAtMs: null,
@@ -6772,9 +7049,15 @@
   }
 
   function syncThemeColorMeta() {
+    const isDark = document.body.classList.contains('dark-eye');
+    const bgHex = isDark ? '#0f172a' : '#e8f4fd';
+    document.documentElement.classList.toggle('dark-eye', isDark);
+    document.documentElement.style.backgroundColor = bgHex;
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     const meta = $('metaThemeColor');
-    if (!meta) return;
-    meta.setAttribute('content', document.body.classList.contains('dark-eye') ? '#0f172a' : '#e8f4fd');
+    if (meta) meta.setAttribute('content', bgHex);
+    const sbMeta = $('metaStatusBarStyle');
+    if (sbMeta) sbMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
   }
 
   // ===== Audio Engine (v110-r3 Gapless Web Audio Loop Engine + 2-Pass Steady-State Render + iOS Sync Unlock) =====
@@ -8815,6 +9098,82 @@
       if (this.fileAudio) {
         this.fileAudio.volume = clamped;
       }
+    },
+
+    playTimeUpChime() {
+      if (state.bgmMuted || state.bgmTrack === 'silent') return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      const t0 = ctx.currentTime + 0.02;
+      const baseVol = this.getTargetVol();
+      const duckVol = Math.max(0.05, baseVol * 0.45);
+      if (this.mode === 'bgm') {
+        if (this.masterGain) {
+          try {
+            const g = this.masterGain.gain;
+            g.cancelScheduledValues(t0);
+            g.setValueAtTime(Math.max(0.01, g.value), t0);
+            g.linearRampToValueAtTime(duckVol, t0 + 0.08);
+            g.setValueAtTime(duckVol, t0 + 0.85);
+            g.linearRampToValueAtTime(baseVol, t0 + 1.12);
+          } catch (e) {}
+        }
+        if (this.fileAudio && this.fileAudioActive) {
+          try { this.fileAudio.volume = duckVol; } catch (e) {}
+        }
+        if (this.audioEl && this.fallbackActive) {
+          try { this.audioEl.volume = duckVol; } catch (e) {}
+        }
+        clearTimeout(this._duckTimer);
+        this._duckTimer = setTimeout(() => {
+          if (this.mode === 'bgm' && !state.bgmMuted) {
+            const restoreVol = this.getTargetVol();
+            if (this.fileAudio && this.fileAudioActive) {
+              try { this.fileAudio.volume = restoreVol; } catch (e) {}
+            }
+            if (this.audioEl && this.fallbackActive) {
+              try { this.audioEl.volume = restoreVol; } catch (e) {}
+            }
+          }
+        }, 920);
+      }
+
+      const playBellNote = (freq, startTime, dur, peakGain) => {
+        try {
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain1 = ctx.createGain();
+          const gain2 = ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, startTime);
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+          gain1.gain.setValueAtTime(0.0001, startTime);
+          gain1.gain.linearRampToValueAtTime(peakGain, startTime + 0.015);
+          gain1.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+          gain2.gain.setValueAtTime(0.0001, startTime);
+          gain2.gain.linearRampToValueAtTime(peakGain * 0.25, startTime + 0.012);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, startTime + dur * 0.65);
+
+          osc1.connect(gain1);
+          osc2.connect(gain2);
+          gain1.connect(ctx.destination);
+          gain2.connect(ctx.destination);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(startTime + dur + 0.04);
+          osc2.stop(startTime + dur + 0.04);
+        } catch (e) {}
+      };
+      // Warm 2-note chime: C5 (523.25Hz) -> G5 (783.99Hz), ~0.75s
+      playBellNote(523.25, t0, 0.42, 0.22);
+      playBellNote(783.99, t0 + 0.18, 0.56, 0.24);
     }
   };
 
@@ -8913,6 +9272,80 @@
     if (state.running && state.startedAtMs) {
       const delta = Math.max(0, Math.floor((Date.now() - state.startedAtMs) / 1000));
       state.elapsedSec = state.baseElapsedSec + delta;
+    }
+  }
+
+  function getCurrentTimeUpKey() {
+    const t = getActiveTask();
+    if (!t) return '';
+    const pt = (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items))
+      ? state.probTimer : null;
+    if (pt && pt.items[pt.index]) return `${t.id}:${pt.items[pt.index].label}`;
+    return `${t.id}:single`;
+  }
+
+  function hideTimeUpBar(clearKey) {
+    const bar = $('probTimeUpBar');
+    if (bar) bar.classList.remove('show');
+    if (clearKey) state.timeUpNotifiedKey = '';
+  }
+
+  function findNextUnmeasuredProblemIndex() {
+    const t = getActiveTask();
+    const pt = (state.probTimer && t && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items))
+      ? state.probTimer : null;
+    if (!pt || pt.items.length < 2) return -1;
+    const measuredSet = new Set(
+      (pt.timings || []).filter(tm => Number(tm.actualSec) > 0).map(tm => tm.label)
+    );
+    const len = pt.items.length;
+    for (let offset = 1; offset < len; offset++) {
+      const idx = (pt.index + offset) % len;
+      if (!measuredSet.has(pt.items[idx].label)) return idx;
+    }
+    return -1;
+  }
+
+  function triggerTimeUpEffect() {
+    haptic([30, 60, 30]);
+    if (!state.bgmMuted && state.bgmTrack !== 'silent') {
+      AudioEngine.playTimeUpChime();
+    }
+    const surface = $('clockSurface');
+    if (surface) {
+      surface.classList.remove('is-timeup-flash');
+      void surface.offsetWidth;
+      surface.classList.add('is-timeup-flash');
+      clearTimeout(surface._tuFlashT);
+      surface._tuFlashT = setTimeout(() => {
+        surface.classList.remove('is-timeup-flash');
+      }, 1250);
+    }
+    const bar = $('probTimeUpBar');
+    const txt = $('probTimeUpText');
+    const nextBtn = $('btnTimeUpNext');
+    if (bar && txt) {
+      const t = getActiveTask();
+      const pt = (state.probTimer && t && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items))
+        ? state.probTimer : null;
+      if (pt && pt.items[pt.index]) {
+        const cur = pt.items[pt.index];
+        const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
+        txt.textContent = `${curLbl}（${Math.round(cur.targetSec / 60)}分）が終了しました`;
+      } else {
+        txt.textContent = `目安時間（${Math.round(state.targetSec / 60)}分）に達しました`;
+      }
+      if (nextBtn) {
+        const nextIdx = findNextUnmeasuredProblemIndex();
+        if (nextIdx >= 0) {
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.dataset.nextIdx = String(nextIdx);
+        } else {
+          nextBtn.style.display = 'none';
+          delete nextBtn.dataset.nextIdx;
+        }
+      }
+      bar.classList.add('show');
     }
   }
 
@@ -9169,6 +9602,7 @@
   }
 
   function loadTaskIntoTimer(taskId, opts) {
+    hideTimeUpBar(true);
     if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
     if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
     if (state.running) stopTimerInterval();
@@ -9413,6 +9847,15 @@
     const sub = SUBJECTS[t ? t.sub : 'phys'] || SUBJECTS.other;
     const remSec = state.targetSec - state.elapsedSec;
     const isOver = remSec < 0;
+    const tuKey = getCurrentTimeUpKey();
+    if (remSec > 0) {
+      if (state.timeUpNotifiedKey && state.timeUpNotifiedKey === tuKey) {
+        hideTimeUpBar(true);
+      }
+    } else if (state.running && tuKey && state.timeUpNotifiedKey !== tuKey) {
+      state.timeUpNotifiedKey = tuKey;
+      triggerTimeUpEffect();
+    }
     const isDark = document.body.classList.contains('dark-eye');
 
     const surface = $('clockSurface');
@@ -10179,6 +10622,7 @@
     state.baseElapsedSec = state.elapsedSec;
     state.startedAtMs = null;
     state.paused = true;
+    hideTimeUpBar(false);
     releaseWakeLock();
     saveProductionState();
     renderClock();
@@ -10298,7 +10742,8 @@
     }).join(' / ') + ']';
   }
 
-  function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta, problemResults, problemTimings) {
+  function finalizeTaskCompletion(t, gradeInfo, extraOutcomeTag, poolMeta, problemResults, problemTimings, opts) {
+    hideTimeUpBar(true);
     haptic(18);
     if (AudioEngine.mode === 'bgm') AudioEngine.stop();
     const useTarget = pendingUseTargetFallback && state.elapsedSec === 0;
@@ -10352,7 +10797,12 @@
     }
     pendingLogs.push(logEntry);
 
-    t.done = true;
+    const isPartialKeep = Boolean(opts && opts.keepTaskActivePartial);
+    if (!isPartialKeep) {
+      t.done = true;
+    } else {
+      t.done = false;
+    }
     clearSuspendedSession(getTaskSessionKey(t));
     const spentMin = Math.max(1, Math.round(actualSec / 60));
     state.todayTotalMin += spentMin;
@@ -10366,6 +10816,52 @@
       title: t.title + (gradeInfo ? ` (${gradeInfo.score}点)` : ''),
       min: spentMin
     });
+
+    if (isPartialKeep) {
+      const remProbs = (Array.isArray(opts.remainingProblems) && opts.remainingProblems.length)
+        ? opts.remainingProblems
+        : getActiveTaskReviewProblems(t);
+      clearInterval(timerInterval);
+      timerInterval = null;
+      state.elapsedSec = 0;
+      state.baseElapsedSec = 0;
+      state.startedAtMs = null;
+      state.running = false;
+      state.paused = false;
+      state.laps = [];
+      if (remProbs.length >= 2) {
+        const plan = buildDefaultProblemPlan(t, remProbs);
+        state.probTimer = {
+          taskId: t.id,
+          items: plan.map(x => ({ label: x.label, targetSec: x.min * 60 })),
+          index: 0,
+          timings: [],
+          segmentStartElapsed: 0
+        };
+        state.targetSec = plan[0].min * 60;
+        state.maxTargetSec = plan[0].min * 60;
+      } else if (remProbs.length === 1) {
+        state.probTimer = null;
+        const plan = buildDefaultProblemPlan(t, remProbs);
+        const remSec = Math.max(60, ((plan[0] && plan[0].min) || getEffectiveTaskMin(t)) * 60);
+        state.targetSec = remSec;
+        state.maxTargetSec = remSec;
+      } else {
+        state.probTimer = null;
+      }
+      state.cumActualSec += actualSec;
+      releaseWakeLock();
+      saveProductionState();
+      flushPendingLogs();
+      renderAll();
+      const recStr = (Array.isArray(opts.recordedLabels) && opts.recordedLabels.length)
+        ? opts.recordedLabels.join('・')
+        : '選択問題';
+      const remStr = remProbs.length ? `（残り: ${remProbs.join('・')}）` : '';
+      showToast(`${recStr}を記録しました${remStr}`);
+      return;
+    }
+
     launchGeometricConfetti();
 
     let breakMin = 0;
@@ -11562,8 +12058,8 @@
           $('btnDarkEye').classList.add('on');
           $('btnDarkEye').textContent = 'ON';
           $('btnDarkEye').setAttribute('aria-pressed', 'true');
-          syncThemeColorMeta();
         }
+        syncThemeColorMeta();
         if (saved.displayMode === 'elapsed' || saved.displayMode === 'remaining') state.displayMode = saved.displayMode;
         if (typeof saved.napMin === 'number') {
           state.napMin = saved.napMin;
@@ -12113,6 +12609,7 @@
         : Math.max(60, state.targetSec + delta);
       const actualDelta = nextSec - state.targetSec;
       state.targetSec = nextSec;
+      if (state.targetSec - state.elapsedSec > 0) hideTimeUpBar(true);
       haptic(8);
       saveProductionState();
       renderClock();
@@ -12595,6 +13092,7 @@
       if (sessKey && stashedSusp) {
         clearSuspendedSession(sessKey);
       }
+      hideTimeUpBar(true);
       state.elapsedSec = 0;
       state.baseElapsedSec = 0;
       state.startedAtMs = null;
@@ -12736,6 +13234,8 @@
     onlyEssence: false,
     onlyNeglect: false,
     showDone: false,
+    expandAll: false,
+    expandedIds: new Set(),
     addTab: 'single',
     pendingFinishTask: null
   };
@@ -13421,11 +13921,14 @@
     }
 
     list.innerHTML = '';
+    const visibleIds = items.map(x => x.id);
     items.forEach(it => {
       const days = getPoolDaysElapsed(it);
       const isEscalated = !it.done && days >= 7;
+      const isExpanded = Boolean(poolUI.expandAll || (poolUI.expandedIds && poolUI.expandedIds.has(it.id)));
       const card = document.createElement('article');
-      card.className = 'pool-card' + (isEscalated ? ' escalated' : '') + (it.done ? ' done' : '');
+      card.className = 'pool-card' + (isEscalated ? ' escalated' : '') + (it.done ? ' done' : '') + (isExpanded ? ' is-expanded' : '');
+      card.dataset.poolCardId = it.id;
       if (!isEscalated && !it.done) card.style.borderLeftColor = meta.color;
 
       const prioClass = (it.prio === 'S' || isEscalated) ? 'pool-badge-s'
@@ -13434,57 +13937,68 @@
       const pageLabel = formatStartPage(it.startPage);
       const lockText = [it.locationLock, it.completionRule].filter(Boolean).join(' / ');
       const hasNb = isSafeHttpsUrl(it.notebookUrl);
-      const badgeUnit = it.shortUnit && it.groupName && it.shortUnit !== it.groupName
-        ? `${it.groupName} ・ ${it.shortUnit}`
-        : (it.shortUnit || it.groupName || '未分類');
+      const badgeUnit = it.shortUnit || cleanShortUnitLabel(it.unitName, 14) || it.groupName || '未分類';
+
+      const parsedProbs = parsePoolProblems(it);
+      const clearedArr = Array.isArray(it.clearedProblems) ? it.clearedProblems : [];
+      const isMultiProb = !it.done && parsedProbs.length >= 2;
+      let progHtml = '';
+      if (!it.done && clearedArr.length > 0) {
+        const allP = parsedProbs.length ? parsedProbs.map(x => x.label) : extractProblemNumbersForReview(it);
+        const remP = allP.filter(p => !clearedArr.includes(p));
+        if (remP.length) {
+          progHtml = `<div class="pool-card-progress">残り: ${escapePoolHtml(remP.join('・'))}（完答済: ${escapePoolHtml(clearedArr.join('・'))}）</div>`;
+        }
+      }
+      let chipsHtml = '';
+      if (isMultiProb) {
+        const curActTask = getActiveTask();
+        const curSingleId = (curActTask && curActTask.poolId === it.id && curActTask.singleProblem)
+          ? curActTask.singleProblem.label : '';
+        chipsHtml = '<div class="pool-prob-chips">' + parsedProbs.map(p => {
+          const isCleared = clearedArr.includes(p.label);
+          const isNow = curSingleId === p.label;
+          const isProbSusp = !isCleared && !isNow && !!(state.suspendedSessions && state.suspendedSessions['pool:' + it.id + '::prob:' + p.label]);
+          const chkSvg = isCleared
+            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+            : '';
+          const chipCls = isNow ? ' is-active-now' : (isCleared ? ' is-cleared' : (isProbSusp ? ' is-suspended' : ''));
+          const chipTag = isNow ? '計測中' : (isProbSusp ? '途中' : `${p.min}m`);
+          return `<button type="button" class="pool-prob-chip${chipCls}" data-pool-prob-start="${escapePoolHtml(it.id)}" data-prob-label="${escapePoolHtml(p.label)}" data-prob-min="${p.min}">${chkSvg}<span>${escapePoolHtml(p.label)}</span><span class="pp-min num">${chipTag}</span></button>`;
+        }).join('') + '</div>';
+      }
+      const actionBtnHtml = it.done
+        ? `<button type="button" class="neo-btn btn-secondary pool-start-btn" data-pool-act="reopen" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 12px;font-size:12px;">プールへ戻す</button>`
+        : `<button type="button" class="neo-btn btn-start pool-start-btn" data-pool-act="start" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 12px;font-size:12.5px;">${(state.suspendedSessions && state.suspendedSessions['pool:' + it.id]) ? '続きから再開' : '今すぐ解く'}</button>`;
 
       card.innerHTML = `
-        <div class="pool-card-top">
+        <div class="pool-card-top" role="button" tabindex="0" aria-expanded="${isExpanded ? 'true' : 'false'}" data-pool-toggle="${escapePoolHtml(it.id)}">
           <div class="pool-badges">
             ${it.done ? '<span class="pool-badge pool-badge-done">卒業済</span>' : `<span class="pool-badge ${prioClass}">${escapePoolHtml(prioLabel)}</span>`}
             ${it.materialTag ? `<span class="pool-badge ${getMaterialBadgeClass(it.materialTag)}">${escapePoolHtml(it.materialTag)}</span>` : ''}
-            ${it.unitId ? `<span class="pool-badge pool-badge-uid">${escapePoolHtml(it.unitId)}</span>` : ''}
-            <span class="pool-badge pool-badge-pat">${escapePoolHtml(badgeUnit)}</span>
-            ${it.seenStatus ? `<span class="pool-badge pool-badge-seen">${escapePoolHtml(it.seenStatus)}</span>` : ''}
-            ${pageLabel ? `<span class="pool-badge pool-badge-pat num">${escapePoolHtml(pageLabel)}</span>` : ''}
+            <span class="pool-badge pool-badge-pat pool-badge-unit">${escapePoolHtml(badgeUnit)}</span>
             ${it.essence ? '<span class="pool-badge pool-badge-ess">1本質</span>' : ''}
             ${isEscalated ? `<span class="pool-badge pool-badge-neglect">放置 ${days}日</span>` : ''}
             ${(!it.done && state.suspendedSessions && state.suspendedSessions['pool:' + it.id]) ? `<span class="pool-badge pool-badge-suspended">${escapePoolHtml(formatSuspendedBadge(state.suspendedSessions['pool:' + it.id]))}</span>` : ''}
           </div>
-          <div class="pool-card-time num">${it.mins}分</div>
+          <div class="pool-card-top-right">
+            <span class="pool-card-time num">${it.mins}分</span>
+            <svg class="pool-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
         </div>
-        <div class="pool-card-title">${escapePoolHtml(it.title)}</div>
-        ${(() => {
-          const parsedProbs = parsePoolProblems(it);
-          const clearedArr = Array.isArray(it.clearedProblems) ? it.clearedProblems : [];
-          let progHtml = '';
-          if (!it.done && clearedArr.length > 0) {
-            const allP = parsedProbs.length ? parsedProbs.map(x => x.label) : extractProblemNumbersForReview(it);
-            const remP = allP.filter(p => !clearedArr.includes(p));
-            if (remP.length) {
-              progHtml = `<div class="pool-card-progress">残り: ${escapePoolHtml(remP.join('・'))}（完答済: ${escapePoolHtml(clearedArr.join('・'))}）</div>`;
-            }
-          }
-          let chipsHtml = '';
-          if (!it.done && parsedProbs.length >= 2) {
-            const curActTask = getActiveTask();
-            const curSingleId = (curActTask && curActTask.poolId === it.id && curActTask.singleProblem)
-              ? curActTask.singleProblem.label : '';
-            chipsHtml = '<div class="pool-prob-chips">' + parsedProbs.map(p => {
-              const isCleared = clearedArr.includes(p.label);
-              const isNow = curSingleId === p.label;
-              const isProbSusp = !isCleared && !isNow && !!(state.suspendedSessions && state.suspendedSessions['pool:' + it.id + '::prob:' + p.label]);
-              const chkSvg = isCleared
-                ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
-                : '';
-              const chipCls = isNow ? ' is-active-now' : (isCleared ? ' is-cleared' : (isProbSusp ? ' is-suspended' : ''));
-              const chipTag = isNow ? '計測中' : (isProbSusp ? '途中' : `${p.min}m`);
-              return `<button type="button" class="pool-prob-chip${chipCls}" data-pool-prob-start="${escapePoolHtml(it.id)}" data-prob-label="${escapePoolHtml(p.label)}" data-prob-min="${p.min}">${chkSvg}<span>${escapePoolHtml(p.label)}</span><span class="pp-min num">${chipTag}</span></button>`;
-            }).join('') + '</div>';
-          }
-          return progHtml + chipsHtml;
-        })()}
-        <div class="pool-card-meta-row">
+        ${progHtml}
+        <div class="pool-card-body-row">
+          ${isMultiProb ? chipsHtml : `<div class="pool-card-title pool-card-title-clamp">${escapePoolHtml(it.title)}</div>`}
+          ${actionBtnHtml}
+        </div>
+        <div class="pool-card-details">
+          ${isMultiProb ? `<div class="pool-card-title">${escapePoolHtml(it.title)}</div>` : ''}
+          <div class="pool-details-meta">
+            ${it.unitId ? `<span class="pool-badge pool-badge-uid">${escapePoolHtml(it.unitId)}</span>` : ''}
+            ${it.seenStatus ? `<span class="pool-badge pool-badge-seen">${escapePoolHtml(it.seenStatus)}</span>` : ''}
+            ${pageLabel ? `<span class="pool-badge pool-badge-pat num">${escapePoolHtml(pageLabel)}</span>` : ''}
+            <span class="pool-card-age${isEscalated ? ' hot' : ''}">${it.done ? '卒業済' : `${it.source === 'sheet' ? 'シート' : '手動'}・${days}日`}</span>
+          </div>
           ${it.origin ? `
             <div class="pool-card-origin">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -13497,24 +14011,50 @@
               <span>${escapePoolHtml(lockText)}</span>
             </div>
           ` : ''}
-        </div>
-        <div class="pool-card-foot">
-          <span class="pool-card-age${isEscalated ? ' hot' : ''}">${it.done ? '卒業済' : `${it.source === 'sheet' ? 'シート' : '手動'}・${days}日`}</span>
-          <div class="pool-card-actions">
-            ${hasNb ? `
+          ${hasNb ? `
+            <div class="pool-details-actions">
               <a class="neo-btn btn-secondary pool-nb-link" href="${escapePoolHtml(it.notebookUrl.trim())}" target="_blank" rel="noopener noreferrer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 <span>Notebook</span>
               </a>
-            ` : ''}
-            ${it.done
-              ? `<button type="button" class="neo-btn btn-secondary" data-pool-act="reopen" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 12px;font-size:12px;">プールへ戻す</button>`
-              : `<button type="button" class="neo-btn btn-start" data-pool-act="start" data-id="${escapePoolHtml(it.id)}" style="min-height:44px;padding:6px 14px;font-size:12.5px;">${(state.suspendedSessions && state.suspendedSessions['pool:' + it.id]) ? '続きから再開' : '今すぐ解く'}</button>`
-            }
-          </div>
+            </div>
+          ` : ''}
         </div>
       `;
       list.appendChild(card);
+    });
+
+    const toggleCardDetails = (topEl) => {
+      const id = topEl.dataset.poolToggle;
+      const cardEl = topEl.closest('.pool-card');
+      if (!id || !cardEl) return;
+      if (!poolUI.expandedIds) poolUI.expandedIds = new Set();
+      if (poolUI.expandAll) {
+        poolUI.expandAll = false;
+        visibleIds.forEach(vid => { if (vid !== id) poolUI.expandedIds.add(vid); });
+        poolUI.expandedIds.delete(id);
+        if ($('btnPoolExpandAll')) {
+          $('btnPoolExpandAll').classList.remove('active');
+          $('btnPoolExpandAll').setAttribute('aria-pressed', 'false');
+        }
+        cardEl.classList.remove('is-expanded');
+        topEl.setAttribute('aria-expanded', 'false');
+      } else {
+        const nextOpen = !poolUI.expandedIds.has(id);
+        if (nextOpen) poolUI.expandedIds.add(id);
+        else poolUI.expandedIds.delete(id);
+        cardEl.classList.toggle('is-expanded', nextOpen);
+        topEl.setAttribute('aria-expanded', String(nextOpen));
+      }
+    };
+    list.querySelectorAll('[data-pool-toggle]').forEach(topEl => {
+      topEl.addEventListener('click', () => toggleCardDetails(topEl));
+      topEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCardDetails(topEl);
+        }
+      });
     });
 
     list.querySelectorAll('[data-pool-act]').forEach(btn => {
@@ -13675,17 +14215,37 @@
 
   function updatePoolJudgePreview() {
     const prevEl = $('poolJudgePreview');
+    const submitBtn = $('btnPoolJudgeConfirm');
     const jState = poolUI.judgeState;
     if (!prevEl || !jState) return;
     const { isPool, allProblems, clearedBefore, targetProblems, selections } = jState;
 
-    const newlyGrad = targetProblems.filter(p => selections[p] === 'grad');
-    const retries = targetProblems.filter(p => selections[p] === 'retry');
-    const misses = targetProblems.filter(p => selections[p] === 'miss');
+    const skipped = targetProblems.filter(p => selections[p] === 'skip');
+    const attempted = targetProblems.filter(p => selections[p] !== 'skip');
+    const newlyGrad = attempted.filter(p => selections[p] === 'grad');
+    const retries = attempted.filter(p => selections[p] === 'retry');
+    const misses = attempted.filter(p => selections[p] === 'miss');
     const totalCleared = Array.from(new Set([...clearedBefore, ...newlyGrad]));
     const remaining = allProblems.filter(p => !totalCleared.includes(p));
 
+    if (submitBtn) submitBtn.disabled = (attempted.length === 0);
+
     prevEl.classList.remove('is-grad', 'is-retry', 'is-miss');
+    if (attempted.length === 0) {
+      prevEl.classList.add('is-retry');
+      prevEl.textContent = '1問以上は完答・△・0/3を選択してください';
+      return;
+    }
+
+    if (skipped.length > 0) {
+      const lblMap = { grad: '完答', retry: '△', miss: '0/3' };
+      const recStr = attempted.map(p => `${p}(${lblMap[selections[p]] || selections[p]})`).join(', ');
+      if (misses.length > 0) prevEl.classList.add('is-miss');
+      else prevEl.classList.add('is-retry');
+      prevEl.textContent = `記録: ${recStr} ・ 未着手(残す): ${skipped.join(', ')}`;
+      return;
+    }
+
     if (isPool) {
       if (remaining.length === 0) {
         prevEl.classList.add('is-grad');
@@ -13746,12 +14306,16 @@
       const tmHtml = tm
         ? `<span class="pool-judge-timing${tm.overSec > 0 ? ' is-over' : ''}">${fmtMMSS(tm.actualSec)} / ${fmtMMSS(tm.targetSec)}${tm.overSec > 0 ? ` (+${fmtMMSS(tm.overSec)})` : ''}</span>`
         : '';
+      const metaHtml = (tmHtml || prevHint)
+        ? `<span class="pool-judge-label-meta">${tmHtml}${prevHint ? `<span class="pool-judge-prev">${prevHint}</span>` : ''}</span>`
+        : '';
       row.innerHTML = `
-        <div class="pool-judge-label">${escapePoolHtml(probTitle)}${tmHtml}${prevHint ? `<span class="pool-judge-prev">${prevHint}</span>` : ''}</div>
+        <div class="pool-judge-label"><span>${escapePoolHtml(probTitle)}</span>${metaHtml}</div>
         <div class="pool-judge-btns" role="group" aria-label="${escapePoolHtml(probTitle)}の判定">
           <button type="button" class="pool-jbtn${cur === 'grad' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="grad">完答</button>
           <button type="button" class="pool-jbtn${cur === 'retry' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="retry">△</button>
           <button type="button" class="pool-jbtn${cur === 'miss' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="miss">0/3</button>
+          <button type="button" class="pool-jbtn${cur === 'skip' ? ' is-active' : ''}" data-prob="${escapePoolHtml(prob)}" data-val="skip">未着手</button>
         </div>
       `;
       listEl.appendChild(row);
@@ -13774,12 +14338,6 @@
   function openPoolFinishModal(t) {
     poolUI.pendingFinishTask = t;
     const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
-    const subEl = $('poolFinishSub');
-    if (subEl) {
-      const elapsedStr = fmtMMSS(state.elapsedSec);
-      const targetStr = `${t.targetMin}分`;
-      subEl.textContent = `${item ? item.title : t.title}（実測 ${elapsedStr} / 目安 ${targetStr}）`;
-    }
 
     const sp = t.singleProblem || null;
     const allProblems = sp && Array.isArray(sp.allProblems) && sp.allProblems.length
@@ -13787,7 +14345,7 @@
       : (item ? extractProblemNumbersForReview(item, state.laps) : extractProblemNumbersForReview(t, state.laps));
     const clearedBefore = (item && Array.isArray(item.clearedProblems))
       ? item.clearedProblems.filter(p => allProblems.includes(p))
-      : [];
+      : (Array.isArray(t.clearedProblems) ? t.clearedProblems.filter(p => allProblems.includes(p)) : []);
     const remaining = allProblems.filter(p => !clearedBefore.includes(p));
     const useMulti = Boolean(sp) || (allProblems.length >= 2 && remaining.length >= 1);
 
@@ -13839,10 +14397,23 @@
     const timingsMap = {};
     finalizedTimings.forEach(tm => { timingsMap[tm.label] = tm; });
 
+    const totalMeasuredSec = finalizedTimings.length > 0
+      ? finalizedTimings.reduce((acc, x) => acc + Math.max(0, Number(x.actualSec) || 0), 0)
+      : state.elapsedSec;
+    const subEl = $('poolFinishSub');
+    if (subEl) {
+      const elapsedStr = fmtMMSS(totalMeasuredSec);
+      const targetStr = `${t.targetMin}分`;
+      subEl.textContent = `${item ? item.title : t.title}（実測 ${elapsedStr} / 目安 ${targetStr}）`;
+    }
+
     if (useMulti) {
       const targetProblems = sp ? [sp.label] : remaining;
       const selections = {};
-      targetProblems.forEach(p => { selections[p] = 'grad'; });
+      const hasMeasuredSubset = finalizedTimings.length > 0 && targetProblems.length >= 2;
+      targetProblems.forEach(p => {
+        selections[p] = hasMeasuredSubset ? (timingsMap[p] ? 'grad' : 'skip') : 'grad';
+      });
       poolUI.judgeState = {
         isPool: Boolean(t.isPool && item),
         isSingleProblem: Boolean(sp),
@@ -13876,30 +14447,59 @@
   function applyPoolJudgeConfirm(forceAllGrad) {
     const t = poolUI.pendingFinishTask;
     const jState = poolUI.judgeState;
-    poolUI.pendingFinishTask = null;
-    poolUI.judgeState = null;
-    closeModal('poolFinishModal');
-    if (!t || !jState) return;
+    if (!t || !jState) {
+      poolUI.pendingFinishTask = null;
+      poolUI.judgeState = null;
+      closeModal('poolFinishModal');
+      return;
+    }
 
     const selections = Object.assign({}, jState.selections);
     if (forceAllGrad) {
       jState.targetProblems.forEach(p => { selections[p] = 'grad'; });
     }
 
+    const skipped = jState.targetProblems.filter(p => selections[p] === 'skip');
+    const attempted = jState.targetProblems.filter(p => selections[p] !== 'skip');
+    if (attempted.length === 0) {
+      showToast('1問以上は完答・△・0/3を選択してください');
+      return;
+    }
+
+    poolUI.pendingFinishTask = null;
+    poolUI.judgeState = null;
+    closeModal('poolFinishModal');
+
+    const recordedSelections = {};
+    attempted.forEach(p => { recordedSelections[p] = selections[p]; });
+    const attemptedSet = new Set(attempted);
+    const recordedTimings = (jState.timings || []).filter(tm => attemptedSet.has(tm.label));
+
     const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
-    const newlyGrad = jState.targetProblems.filter(p => selections[p] === 'grad');
-    const misses = jState.targetProblems.filter(p => selections[p] === 'miss');
+    const newlyGrad = attempted.filter(p => selections[p] === 'grad');
+    const misses = attempted.filter(p => selections[p] === 'miss');
     const totalCleared = Array.from(new Set([...jState.clearedBefore, ...newlyGrad]));
     const remaining = jState.allProblems.filter(p => !totalCleared.includes(p));
+    const isPartialSkip = skipped.length > 0;
 
     if (item) {
       item.lastTouchedAt = Date.now();
       item.clearedProblems = totalCleared;
-      item.problemResults = Object.assign({}, item.problemResults || {}, selections);
+      item.problemResults = Object.assign({}, item.problemResults || {}, recordedSelections);
 
       let choice = 'grad';
       let outcomeTag = '[弱点プール:完答卒業]';
-      if (remaining.length === 0) {
+      if (isPartialSkip) {
+        item.done = (remaining.length === 0);
+        if (misses.length > 0) {
+          item.prio = 'S';
+          item.localPrioOverride = true;
+        }
+        choice = remaining.length === 0 ? 'grad' : (misses.length > 0 ? 'miss' : 'retry');
+        outcomeTag = remaining.length === 0
+          ? '[弱点プール:完答卒業]'
+          : (misses.length > 0 ? '[弱点プール:一部記録・S固定]' : '[弱点プール:一部記録]');
+      } else if (remaining.length === 0) {
         choice = 'grad';
         item.done = true;
         outcomeTag = '[弱点プール:完答卒業]';
@@ -13930,10 +14530,20 @@
         materialName: String(t.materialName || item.materialName || t.title),
         range: String(t.range || item.range || '')
       };
-      finalizeTaskCompletion(t, null, outcomeTag, poolMeta, selections, jState.timings);
+      finalizeTaskCompletion(
+        t, null, outcomeTag, poolMeta, recordedSelections, recordedTimings,
+        isPartialSkip ? { keepTaskActivePartial: true, remainingProblems: remaining, recordedLabels: attempted } : null
+      );
     } else {
-      showToast('問題別の振り返りを記録しました');
-      finalizeTaskCompletion(t, null, '', null, selections, jState.timings);
+      if (isPartialSkip) {
+        t.clearedProblems = totalCleared;
+      } else {
+        showToast('問題別の振り返りを記録しました');
+      }
+      finalizeTaskCompletion(
+        t, null, '', null, recordedSelections, recordedTimings,
+        isPartialSkip ? { keepTaskActivePartial: true, remainingProblems: remaining, recordedLabels: attempted } : null
+      );
     }
   }
 
@@ -14152,6 +14762,13 @@
     $('btnPoolShowDone').setAttribute('aria-pressed', String(poolUI.showDone));
     renderPoolList();
   });
+  if ($('btnPoolExpandAll')) $('btnPoolExpandAll').addEventListener('click', () => {
+    poolUI.expandAll = !poolUI.expandAll;
+    if (!poolUI.expandAll && poolUI.expandedIds) poolUI.expandedIds.clear();
+    $('btnPoolExpandAll').classList.toggle('active', poolUI.expandAll);
+    $('btnPoolExpandAll').setAttribute('aria-pressed', String(poolUI.expandAll));
+    renderPoolList();
+  });
   if ($('btnOpenPoolAdd')) $('btnOpenPoolAdd').addEventListener('click', () => openPoolAddModal('single'));
   if ($('btnOpenPoolJson')) $('btnOpenPoolJson').addEventListener('click', () => openPoolAddModal('json'));
   if ($('btnPoolAddTabSingle')) $('btnPoolAddTabSingle').addEventListener('click', () => switchPoolAddTab('single'));
@@ -14173,8 +14790,11 @@
     if (!t) return [];
     const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
     const allP = item ? extractProblemNumbersForReview(item) : extractProblemNumbersForReview(t);
-    if (item && Array.isArray(item.clearedProblems) && item.clearedProblems.length) {
-      const rem = allP.filter(p => !item.clearedProblems.includes(p));
+    const cleared = (item && Array.isArray(item.clearedProblems))
+      ? item.clearedProblems
+      : (Array.isArray(t.clearedProblems) ? t.clearedProblems : []);
+    if (cleared.length) {
+      const rem = allP.filter(p => !cleared.includes(p));
       if (rem.length > 0) return rem;
     }
     return allP;
@@ -14311,6 +14931,7 @@
     state.running = false;
     state.paused = false;
     state.laps = [];
+    hideTimeUpBar(true);
     closeModal('problemTimerModal');
     startTimer();
     renderAll();
@@ -14374,6 +14995,7 @@
       pt.timings.splice(nextExistIdx, 1);
     }
 
+    hideTimeUpBar(true);
     pt.index = targetIdx;
     pt.segmentStartElapsed = restoredElapsed;
     clearInterval(timerInterval);
@@ -14443,6 +15065,7 @@
       restoredElapsed = Math.max(0, Number(pt.timings[nextExistIdx].actualSec) || 0);
       pt.timings.splice(nextExistIdx, 1);
     }
+    hideTimeUpBar(true);
     pt.segmentStartElapsed = restoredElapsed;
     clearInterval(timerInterval);
     timerInterval = null;
@@ -14463,6 +15086,24 @@
   if ($('btnOpenProbTimer')) $('btnOpenProbTimer').addEventListener('click', openProblemTimerModal);
   if ($('btnLsProbTimer')) $('btnLsProbTimer').addEventListener('click', openProblemTimerModal);
   if ($('btnStartProbTimer')) $('btnStartProbTimer').addEventListener('click', startPerProblemTimerFromModal);
+  if ($('btnTimeUpNext')) {
+    $('btnTimeUpNext').addEventListener('click', () => {
+      const idx = Number($('btnTimeUpNext').dataset.nextIdx);
+      hideTimeUpBar(true);
+      if (Number.isInteger(idx) && idx >= 0) {
+        switchToProblem(idx, { skipGuard: true, autoStart: true });
+      }
+    });
+  }
+  if ($('btnTimeUpComplete')) {
+    $('btnTimeUpComplete').addEventListener('click', () => {
+      hideTimeUpBar(false);
+      triggerComplete();
+    });
+  }
+  if ($('btnTimeUpDismiss')) {
+    $('btnTimeUpDismiss').addEventListener('click', () => hideTimeUpBar(false));
+  }
   if ($('probPresetRow')) {
     $('probPresetRow').querySelectorAll('.prob-preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
