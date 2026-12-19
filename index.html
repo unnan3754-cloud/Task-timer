@@ -781,12 +781,14 @@
     font-size: 15px;
     font-weight: 800;
     color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
 
   .lap-cum {
     font-size: 11px;
     font-weight: 700;
     color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .lap-del {
@@ -869,11 +871,148 @@
     padding-top: 10px;
   }
 
+  .bgm-cat-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 6px;
+    margin-bottom: 4px;
+  }
+
+  .bgm-cat-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bgm-cat-tab {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: var(--bw) solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  }
+
+  .bgm-cat-tab:active {
+    transform: scale(0.97);
+  }
+
+  .bgm-cat-tab.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+  }
+
+  .bgm-cat-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+  }
+
+  body.dark-eye .bgm-cat-dot {
+    background: #38bdf8;
+  }
+
+  .bgm-cat-tab.active .bgm-cat-dot {
+    background: var(--accent-yellow);
+  }
+
+  .bgm-cat-desc {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    line-height: 1.35;
+    margin: 0 0 8px;
+  }
+
   .bgm-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .bgm-cache-row {
+    margin-bottom: 8px;
+  }
+
+  .bgm-cache-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-btn);
+    border: var(--bw) solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  }
+
+  .bgm-cache-btn:active {
+    transform: scale(0.985);
+  }
+
+  .bgm-cache-btn.is-cached {
+    background: #047857;
+    border-color: #047857;
+    color: #ffffff;
+  }
+
+  .bgm-cache-btn:disabled {
+    opacity: 0.72;
+  }
+
+  .bgm-silent-row {
     margin-bottom: 10px;
+  }
+
+  .bgm-silent-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-btn);
+    border: var(--bw) solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  }
+
+  .bgm-silent-btn:active {
+    transform: scale(0.985);
+  }
+
+  .bgm-silent-btn.active.is-muted {
+    background: #475569;
+    border-color: #475569;
+    color: #ffffff;
   }
 
   .bgm-btn {
@@ -1939,6 +2078,7 @@
     font-size: 28px;
     font-weight: 900;
     line-height: 1.15;
+    font-variant-numeric: tabular-nums;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2014,6 +2154,18 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  body.dark-eye .receipt-paper {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #475569;
+  }
+  body.dark-eye .receipt-paper .receipt-sub-meta {
+    color: #cbd5e1;
+  }
+  body.dark-eye .barcode span {
+    background: #cbd5e1;
   }
 
   .receipt-divider { border-top: 1px dashed #64748b; margin: 8px 0; }
@@ -3907,45 +4059,88 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 8px 8px;
     border-radius: var(--r-inner);
     border: 1px solid var(--border-strong);
     background: var(--bg-subtle);
   }
   .prob-setup-lbl {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
     color: var(--ink);
-    min-width: 58px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
   .prob-setup-ctrl {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
   }
   .prob-step-btn {
     min-width: 44px;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 6px;
     border-radius: var(--r-btn);
     border: 1.5px solid var(--border-strong);
     background: var(--bg-surface);
     color: var(--ink);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
   }
   .prob-min-input {
-    width: 64px;
+    width: 48px;
     min-height: 44px;
+    padding: 0 4px;
     text-align: center;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 900;
     border-radius: var(--r-btn);
     border: 1.5px solid var(--border-strong);
     background: var(--bg-surface);
     color: var(--ink);
+  }
+  .prob-jump-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid #1d4ed8;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.dark-eye .prob-jump-btn {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .prob-jump-btn:disabled,
+  .prob-jump-btn.is-current {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #334155;
+    opacity: 1;
+    cursor: default;
+  }
+  body.dark-eye .prob-jump-btn:disabled,
+  body.dark-eye .prob-jump-btn.is-current {
+    background: #1e293b;
+    border-color: #475569;
+    color: #cbd5e1;
+    opacity: 1;
+    cursor: default;
   }
   .prob-setup-total {
     font-size: 13px;
@@ -4012,12 +4207,51 @@
       flex-shrink: 0;
     }
   }
-  /* v114-r2: Landscape dial-sub clearance & Card Inline 1-Problem Pinpoint Chips */
+  /* v116-r1: Landscape dial-sub clearance & 2-Row Header */
   @media (orientation: landscape) and (max-height: 520px) {
-    .dial-sub {
-      font-size: 9.5px !important;
+    .dial-center .dial-sub {
+      font-size: 10px;
       letter-spacing: -0.02em;
-      max-width: 68px;
+      max-width: 96px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dial-wrap {
+      width: 116px;
+      height: 116px;
+    }
+    .landscape-task-summary {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+      padding: 4px 0 6px;
+    }
+    .ls-summary-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .ls-summary-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ls-summary-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .landscape-task-summary .ls-task-title {
+      display: block;
+      width: 100%;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -4133,6 +4367,658 @@
     border-color: rgba(129, 140, 248, 0.45);
   }
 
+  /* ===== v116-r1: Clean Integrated Upgrades ===== */
+  /* Semantic Dark-Eye WCAG AA Badges & Controls */
+  .badge-kyote, .badge-purpose, .badge-pending {
+    background: #fffbeb;
+    color: #9a4408;
+    border-color: #d97706;
+  }
+  body.dark-eye .badge-kyote,
+  body.dark-eye .badge-purpose,
+  body.dark-eye .badge-pending {
+    background: #3b2a10;
+    color: #fde68a;
+    border-color: #f59e0b;
+  }
+  .badge-slot {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border-color: #0369a1;
+  }
+  body.dark-eye .badge-slot {
+    background: #0c4a6e;
+    color: #e0f2fe;
+    border-color: #38bdf8;
+  }
+  .badge-done, .badge-sent {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #059669;
+  }
+  body.dark-eye .badge-done,
+  body.dark-eye .badge-sent {
+    background: #064e3b;
+    color: #a7f3d0;
+    border-color: #34d399;
+  }
+  .badge-sr-due {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #e11d48;
+  }
+  body.dark-eye .badge-sr-due {
+    background: #4c0519;
+    color: #fecdd3;
+    border-color: #fb7185;
+  }
+  body.dark-eye .const-chip {
+    background: #451a03;
+    border-color: #f59e0b;
+    color: #fde68a;
+  }
+  .lap-undo-btn {
+    background: var(--bg-surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  body.dark-eye .lap-undo-bar {
+    background: #3b2a10;
+    border-color: #f59e0b;
+    color: #fef3c7;
+  }
+  body.dark-eye .lap-undo-btn {
+    background: #1e293b;
+    color: #fef3c7;
+    border-color: #f59e0b;
+  }
+  body.dark-eye .btn-start {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+  body.dark-eye .btn-done {
+    background: #047857;
+    border-color: #047857;
+    color: #ffffff;
+  }
+  body.dark-eye .btn-pause {
+    background: #b45309;
+    border-color: #b45309;
+    color: #ffffff;
+  }
+
+  /* Active Nap Header Countdown */
+  .hdr-btn.nap-active {
+    background: #eef2ff;
+    border-color: #4f46e5;
+    color: #3730a3;
+  }
+  .hdr-btn.nap-active #napBtnLabel {
+    font-variant-numeric: tabular-nums;
+  }
+  body.dark-eye .hdr-btn.nap-active {
+    background: #1e1b4b;
+    border-color: #818cf8;
+    color: #e0e7ff;
+  }
+
+  /* Background Break Active Banner */
+  .bg-break-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    margin: 0 0 8px;
+    border-radius: var(--r-card);
+    background: #ecfdf5;
+    border: 1.5px solid #059669;
+    color: #065f46;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .bg-break-banner.show {
+    display: flex;
+  }
+  body.dark-eye .bg-break-banner {
+    background: #064e3b;
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  .bg-break-banner-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .bg-break-banner-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .bg-break-banner .mini-step-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 12px;
+    transition: transform 0.1s ease;
+  }
+
+  /* Clock Topbar Actions & Paused Reset + Undo Bar */
+  .clock-topbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .clock-reset-btn {
+    display: none;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1.5px solid #d97706;
+    background: #fffbeb;
+    color: #9a4408;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s ease;
+  }
+  .clock-reset-btn.show {
+    display: inline-flex;
+    align-items: center;
+  }
+  body.dark-eye .clock-reset-btn {
+    background: #3b2a10;
+    border-color: #f59e0b;
+    color: #fde68a;
+  }
+  .timer-reset-undo {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0 2px;
+    padding: 7px 10px;
+    border-radius: var(--r-inner);
+    background: #fffbeb;
+    border: 1px solid #d97706;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .timer-reset-undo.show {
+    display: flex;
+  }
+  body.dark-eye .timer-reset-undo {
+    background: #3b2a10;
+    border-color: #f59e0b;
+    color: #fef3c7;
+  }
+  .timer-reset-undo .mini-step-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    background: var(--bg-surface);
+    color: var(--ink);
+    transition: transform 0.1s ease;
+  }
+
+  /* Last-Minute Amber Phase (.state-ending) */
+  .clock-surface.state-ending {
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+  }
+  body.dark-eye .clock-surface.state-ending {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+  }
+  .clock-surface.state-ending .state-pill {
+    background: #fffbeb;
+    color: #9a4408;
+    border-color: #d97706;
+  }
+  body.dark-eye .clock-surface.state-ending .state-pill {
+    background: #451a03;
+    color: #fde68a;
+    border-color: #f59e0b;
+  }
+  .clock-surface.state-ending .pulse-dot {
+    background: #d97706;
+  }
+
+  /* BGM Live Equalizer, Volume Presets & iOS Recovery Hint */
+  .bgm-eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 13px;
+    margin-left: 2px;
+    flex-shrink: 0;
+  }
+  .bgm-eq-bars span {
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.4;
+    transition: height 0.2s ease, opacity 0.2s ease;
+  }
+  .bgm-eq-bars span:nth-child(1) { height: 5px; }
+  .bgm-eq-bars span:nth-child(2) { height: 9px; }
+  .bgm-eq-bars span:nth-child(3) { height: 6px; }
+  .bgm-eq-bars.is-playing span {
+    opacity: 1;
+    background: #1d4ed8;
+  }
+  body.dark-eye .bgm-eq-bars.is-playing span {
+    background: #60a5fa;
+  }
+  .bgm-eq-bars.is-playing span:nth-child(1) { animation: bgmEq1 0.85s ease-in-out infinite; }
+  .bgm-eq-bars.is-playing span:nth-child(2) { animation: bgmEq2 0.7s ease-in-out infinite; }
+  .bgm-eq-bars.is-playing span:nth-child(3) { animation: bgmEq3 0.95s ease-in-out infinite; }
+  @keyframes bgmEq1 { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+  @keyframes bgmEq2 { 0%, 100% { height: 12px; } 50% { height: 5px; } }
+  @keyframes bgmEq3 { 0%, 100% { height: 6px; } 50% { height: 13px; } }
+  .bgm-acc-current.is-recover-hint {
+    color: #9a4408;
+    font-weight: 800;
+  }
+  body.dark-eye .bgm-acc-current.is-recover-hint {
+    color: #fde68a;
+  }
+  .vol-preset-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .vol-preset-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .vol-preset-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  body.dark-eye .vol-preset-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+
+  /* Partial-Fill Hour Blocks & Remaining Daily Target */
+  .daily-remain-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin: 4px 0 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .daily-remain-label.is-achieved {
+    color: #047857;
+  }
+  body.dark-eye .daily-remain-label.is-achieved {
+    color: #34d399;
+  }
+  .hour-block.is-full {
+    border-color: rgba(29, 78, 216, 0.35);
+  }
+  .hour-block.is-partial {
+    border-color: rgba(29, 78, 216, 0.5);
+  }
+  body.dark-eye .hour-block.is-partial {
+    border-color: rgba(96, 165, 250, 0.65);
+  }
+
+  /* Collapsible Completed Tasks Toggle */
+  .done-tasks-toggle {
+    width: 100%;
+    min-height: 44px;
+    margin: 8px 0 4px;
+    padding: 0 12px;
+    border-radius: var(--r-btn);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .done-tasks-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  /* Per-Problem 1-Tap Presets */
+  .prob-preset-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .prob-preset-btn {
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .prob-preset-btn:hover {
+    border-color: #1d4ed8;
+  }
+  body.dark-eye .prob-preset-btn:hover {
+    border-color: #60a5fa;
+  }
+
+  /* Kyote 30-sec Grade Presets */
+  .grade-preset-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .grade-preset-btn {
+    min-height: 44px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .grade-preset-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  body.dark-eye .grade-preset-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+
+  /* Task Picker 3-Tab + Suspended Quick-Resume + Weak Pool Tab */
+  .picker-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .picker-tab-btn {
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .picker-tab-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  body.dark-eye .picker-tab-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .picker-pane {
+    display: none;
+  }
+  .picker-pane.active {
+    display: block;
+  }
+  .picker-suspended-box {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: var(--r-inner);
+    background: #fffbeb;
+    border: 1.5px solid #d97706;
+  }
+  .picker-suspended-box.show {
+    display: flex;
+  }
+  body.dark-eye .picker-suspended-box {
+    background: #3b2a10;
+    border-color: #f59e0b;
+  }
+  .picker-suspended-head {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  body.dark-eye .picker-suspended-head {
+    color: #fde68a;
+  }
+  .picker-suspended-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .picker-pool-subj-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .picker-pool-subj-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 11px;
+    border-radius: var(--r-btn);
+    border: 1.5px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .picker-pool-subj-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  body.dark-eye .picker-pool-subj-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .switch-susp-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #d97706;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Active Single-Problem Chip Highlight in Weak Pool */
+  .pool-prob-chip.is-active-now {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+  }
+  .pool-prob-chip.is-active-now .pp-min {
+    color: #dbeafe;
+  }
+  body.dark-eye .pool-prob-chip.is-active-now {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bgm-eq-bars.is-playing span { animation: none; }
+  }
+
+
+  /* ===== v117-r1 Additions: Roadmap Strip, Landscape Out-of-Flow Break Banner, Topbar Nap Fit & Tactile Polish ===== */
+  .prob-step-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-top: 8px;
+    padding-bottom: 2px;
+    max-width: 100%;
+  }
+  .prob-step-strip::-webkit-scrollbar { display: none; }
+  .prob-step-chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .prob-step-chip.is-done {
+    background: #ecfdf5;
+    border-color: #047857;
+    color: #065f46;
+  }
+  body.dark-eye .prob-step-chip.is-done {
+    background: #064e3b;
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+  .prob-step-chip.is-current {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+  }
+  body.dark-eye .prob-step-chip.is-current {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+
+  /* Ensure 4 top-bar buttons stay 1 row on 390px even when Nap shows 14:59 */
+  @media (max-width: 420px) {
+    .top-actions {
+      gap: 8px;
+    }
+    .hdr-btn {
+      padding: 0 7px;
+      gap: 4px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .hdr-btn.nap-active {
+      padding: 0 6px;
+      font-size: 11px;
+    }
+  }
+
+  /* Landscape phone: keep #bgBreakBanner & #timerResetUndoBar out-of-flow and right-aligned so ovY=0 and left-pane dial/controls never overlap */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .prob-step-strip { display: none !important; }
+    .bgm-cat-desc { display: none !important; }
+    .bgm-cat-tabs { padding: 0 0 4px; margin-bottom: 4px; }
+    .bgm-cache-row { margin-bottom: 8px; }
+    .bgm-silent-row { margin-bottom: 8px; }
+    .bg-break-banner {
+      position: fixed;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      right: 12px;
+      left: auto;
+      transform: none;
+      z-index: 950;
+      margin: 0;
+      padding: 4px 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      max-width: calc(100vw - 24px);
+    }
+    .timer-reset-undo {
+      position: fixed;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      right: 12px;
+      left: auto;
+      z-index: 60;
+      margin: 0;
+      padding: 5px 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      max-width: calc(100vw - 24px);
+    }
+  }
+
+  /* Cohesive tactile press feedback */
+  .prob-step-chip:active,
+  .bg-break-banner .mini-step-btn:active,
+  .timer-reset-undo .mini-step-btn:active,
+  .picker-tab-btn:active,
+  .picker-pool-subj-btn:active,
+  .grade-preset-btn:active,
+  .clock-reset-btn:active {
+    transform: scale(0.98);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .prob-step-chip:active,
+    .bg-break-banner .mini-step-btn:active,
+    .timer-reset-undo .mini-step-btn:active,
+    .picker-tab-btn:active,
+    .picker-pool-subj-btn:active,
+    .grade-preset-btn:active,
+    .clock-reset-btn:active {
+      transform: none !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -4165,7 +5051,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
         </svg>
-        <span>仮眠</span>
+        <span id="napBtnLabel">仮眠</span>
       </button>
 
       <button class="hdr-btn" id="btnOpenGas" type="button">
@@ -4185,13 +5071,27 @@
     </div>
   </header>
 
+  <!-- Background Break Active Banner -->
+  <div class="bg-break-banner" id="bgBreakBanner" role="status" aria-live="polite">
+    <div class="bg-break-banner-left">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+      <span>休憩中</span>
+      <strong class="num" id="bgBreakTime">10:00</strong>
+    </div>
+    <div class="bg-break-banner-actions">
+      <button class="mini-step-btn" id="btnReopenBreak" type="button">開く</button>
+      <button class="mini-step-btn" id="btnEndBgBreak" type="button">終了</button>
+    </div>
+  </div>
+
   <!-- Active Task Strip (Full-Width 2-Line Title, Single Switch Button) -->
   <section class="active-task-strip portrait-only" id="activeTaskStrip" aria-label="現在のタスク">
     <div class="active-task-info">
       <div class="active-task-top">
         <span class="badge-pill" id="stripSubBadge">--</span>
         <span class="prio-badge prio-S" id="stripPrioBadge">#1 最優先(S)</span>
-        <span class="badge-pill" id="stripKyoteBadge" style="display:none;background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ</span>
+        <span class="badge-pill badge-kyote" id="stripKyoteBadge" style="display:none;">共テ</span>
+        <span class="badge-pill badge-done" id="stripDoneBadge" style="display:none;">完了済</span>
         <span class="active-task-meta" id="stripTargetMeta">目安 --分</span>
       </div>
       <h1 class="active-task-title" id="stripTaskTitle">タスク読込中...</h1>
@@ -4202,6 +5102,7 @@
           <span id="btnOpenProbTimerText">問題別時間</span>
         </button>
       </div>
+      <div class="prob-step-strip" id="probStepStrip" style="display:none;" aria-label="問題別ロードマップ"></div>
     </div>
     <button class="icon-sq-btn" id="btnNextCandidate" type="button" aria-label="別のタスク候補に切替">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -4216,13 +5117,19 @@
     <!-- Left Pane: Single-Frame Chronometer -->
     <div class="cockpit-left">
       <section class="clock-surface state-idle" id="clockSurface" aria-label="タイマー計器">
-        <!-- Landscape-only Task Summary Row (1-Tap to Task Picker Drawer) -->
+        <!-- Landscape-only 2-Row Task Summary (Zero Title Squeezing) -->
         <div class="landscape-task-summary" id="lsTaskHeader">
-          <span class="badge-pill" id="lsSubBadge">--</span>
-          <span class="prio-badge prio-S" id="lsPrioBadge">#1 S</span>
+          <div class="ls-summary-row1">
+            <div class="ls-summary-badges">
+              <span class="badge-pill" id="lsSubBadge">--</span>
+              <span class="prio-badge prio-S" id="lsPrioBadge">#1 S</span>
+            </div>
+            <div class="ls-summary-btns">
+              <button class="clock-mode-btn" id="btnLsProbTimer" type="button" aria-label="問題別タイマーを設定" style="display:none;">問題別</button>
+              <button class="clock-mode-btn" id="btnLsSwitchTask" type="button" aria-label="タスク選択を開く">切替</button>
+            </div>
+          </div>
           <span class="ls-task-title" id="lsTaskTitle">--</span>
-          <button class="clock-mode-btn" id="btnLsProbTimer" type="button" aria-label="問題別タイマーを設定" style="display:none;">問題別</button>
-          <button class="clock-mode-btn" id="btnLsSwitchTask" type="button" aria-label="タスク選択を開く">切替</button>
         </div>
 
         <div class="clock-topbar">
@@ -4230,7 +5137,14 @@
             <span class="pulse-dot" aria-hidden="true"></span>
             <span id="clockStateText">待機中</span>
           </span>
-          <button class="clock-mode-btn" id="btnToggleDisplayMode" type="button">残り ⇄ 経過</button>
+          <div class="clock-topbar-actions">
+            <button class="clock-reset-btn" id="btnResetTimer" type="button" aria-label="計測をリセット">リセット</button>
+            <button class="clock-mode-btn" id="btnToggleDisplayMode" type="button">残り ⇄ 経過</button>
+          </div>
+        </div>
+        <div class="timer-reset-undo" id="timerResetUndoBar" role="status" aria-live="polite">
+          <span id="timerResetUndoText">計測をリセットしました</span>
+          <button class="mini-step-btn" id="btnUndoTimerReset" type="button">元に戻す</button>
         </div>
 
         <!-- 60-Tick Precision Watch Dial -->
@@ -4320,17 +5234,41 @@
             </svg>
             <span class="bgm-acc-title">集中BGM</span>
             <span class="bgm-acc-current" id="bgmCurrentName">フェルトピアノ</span>
+            <span class="bgm-eq-bars" id="bgmEqBars" aria-hidden="true"><span></span><span></span><span></span></span>
           </span>
           <svg class="bgm-acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </button>
         <div class="bgm-acc-body" id="bgmAccBody">
+          <div class="bgm-cat-tabs" id="bgmCategoryTabs" role="tablist" aria-label="BGMの系統を選択"></div>
+          <div class="bgm-cat-desc" id="bgmCatDesc"></div>
           <div class="bgm-grid" id="bgmGrid"></div>
+          <div class="bgm-cache-row" id="lyriaCacheRow" style="display:none;">
+            <button type="button" class="bgm-cache-btn" id="btnCacheLyriaAudio">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="btnCacheLyriaLabel">10曲をオフライン保存</span>
+            </button>
+          </div>
+          <div class="bgm-silent-row">
+            <button type="button" class="bgm-silent-btn" id="btnBgmSilent" data-track="silent">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+              <span>無音 (本番)</span>
+            </button>
+          </div>
           <div class="vol-row">
             <span>音量</span>
             <input type="range" id="bgmVolume" min="0" max="100" value="65" aria-label="BGM音量">
             <span id="bgmVolLabel">65%</span>
+          </div>
+          <div class="vol-preset-row" id="bgmVolPresets" role="group" aria-label="音量プリセット">
+            <button type="button" class="vol-preset-btn" data-vol="30">小 30%</button>
+            <button type="button" class="vol-preset-btn active" data-vol="65">中 65%</button>
+            <button type="button" class="vol-preset-btn" data-vol="90">大 90%</button>
           </div>
         </div>
       </section>
@@ -4348,7 +5286,7 @@
         </div>
         <div class="lap-undo-bar" id="lapUndoBar">
           <span id="lapUndoText">ラップを削除しました</span>
-          <button class="mini-step-btn" id="btnUndoLapDelete" type="button" style="background:#ffffff;">元に戻す</button>
+          <button class="mini-step-btn lap-undo-btn" id="btnUndoLapDelete" type="button">元に戻す</button>
         </div>
         <div class="lap-list" id="lapList">
           <div class="lap-empty">計測中に「大問ラップ」で記録できます</div>
@@ -4525,6 +5463,7 @@
             <span id="dailyTargetBtnLabel">目標 6h</span>
           </button>
         </div>
+        <div class="daily-remain-label" id="dailyRemainLabel">目標まであと 6h 00m</div>
         <div class="hour-blocks" id="hourBlocks" aria-label="1時間ごとの達成ブロック"></div>
       </div>
 
@@ -4618,14 +5557,37 @@
         </button>
       </div>
     </div>
-    <div class="subject-grid" id="pickerSubjectGrid"></div>
-    <div class="picker-group-head">
-      <div class="settings-group-label">今日のタスク</div>
-      <div class="tasks-summary num" id="pickerTaskSummary">残り 0件・計 0m</div>
+    <div class="picker-tabs" id="pickerTabs" role="tablist" aria-label="タスク選択カテゴリ">
+      <button class="picker-tab-btn active" data-ptab="today" type="button" role="tab" aria-selected="true">今日のタスク</button>
+      <button class="picker-tab-btn" data-ptab="pool" type="button" role="tab" aria-selected="false">弱点プール <span class="num" id="pickerPoolCount">0</span></button>
+      <button class="picker-tab-btn" data-ptab="sr" type="button" role="tab" aria-selected="false">再学習 <span class="num" id="pickerSrCount">0</span></button>
     </div>
-    <div class="task-list" id="pickerTaskList" style="margin-bottom:10px;"></div>
-    <div class="settings-group-label">再学習キュー</div>
-    <div class="task-list" id="pickerSrList"></div>
+
+    <div class="picker-pane active" id="pickerPaneToday">
+      <div class="picker-suspended-box" id="pickerSuspendedBox">
+        <div class="picker-suspended-head">
+          <span>途中中断中のタスク（タップで続きから再開）</span>
+          <span class="num" id="pickerSuspendedCount">0件</span>
+        </div>
+        <div class="picker-suspended-list" id="pickerSuspendedList"></div>
+      </div>
+      <div class="subject-grid" id="pickerSubjectGrid"></div>
+      <div class="picker-group-head">
+        <div class="settings-group-label">今日のタスク</div>
+        <div class="tasks-summary num" id="pickerTaskSummary">残り 0件・計 0m</div>
+      </div>
+      <div class="task-list" id="pickerTaskList" style="margin-bottom:10px;"></div>
+    </div>
+
+    <div class="picker-pane" id="pickerPanePool">
+      <div class="picker-pool-subj-bar" id="pickerPoolSubjBar"></div>
+      <div class="pool-list" id="pickerPoolList"></div>
+    </div>
+
+    <div class="picker-pane" id="pickerPaneSr">
+      <div class="settings-group-label">再学習キュー</div>
+      <div class="task-list" id="pickerSrList"></div>
+    </div>
   </div>
 </div>
 
@@ -4828,25 +5790,6 @@
   </div>
 </div>
 
-<!-- Confirm Switch Task While Running Modal -->
-<div class="modal-backdrop" id="confirmSwitchModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div class="modal-title">タスク切替の確認</div>
-      <button class="close-x" data-close="confirmSwitchModal" type="button" aria-label="閉じる">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 14px;" id="confirmSwitchMsg">
-      現在タイマーが計測中です。計測をリセットして別のタスクへ切り替えますか？
-    </p>
-    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:8px;">
-      <button class="neo-btn btn-secondary" data-close="confirmSwitchModal" type="button">今の計測を続ける</button>
-      <button class="neo-btn btn-start" id="btnConfirmSwitchTask" type="button">切り替える</button>
-    </div>
-  </div>
-</div>
-
 <!-- Conditional 30-Sec Self-Grading Modal (Vertical 1-Column -> Zero Clipping) -->
 <div class="modal-backdrop" id="gradeModal">
   <div class="modal-card">
@@ -4859,8 +5802,15 @@
     <p style="font-size:12px;font-weight:700;color:var(--ink-muted);margin:0 0 12px;">共テ演習・模試のみ表示されます（参考書・単語は1タップ即完了）。</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
       <div>
-        <label for="gradeScore" style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">自己採点（点）</label>
-        <input class="form-input" id="gradeScore" type="number" min="0" max="100" value="88">
+        <label for="gradeScore" style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">自己採点（0〜100点）</label>
+        <input class="form-input num" id="gradeScore" type="number" inputmode="numeric" min="0" max="100" value="88">
+        <div class="grade-preset-row" id="gradePresetRow" role="group" aria-label="点数のクイック入力">
+          <button class="grade-preset-btn num" data-gscore="90" type="button">90</button>
+          <button class="grade-preset-btn num" data-gscore="85" type="button">85</button>
+          <button class="grade-preset-btn num" data-gscore="80" type="button">80</button>
+          <button class="grade-preset-btn num" data-gscore="75" type="button">75</button>
+          <button class="grade-preset-btn num" data-gscore="70" type="button">70</button>
+        </div>
       </div>
       <div>
         <label for="gradeReason" style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">主な失点原因</label>
@@ -5123,6 +6073,12 @@
       </button>
     </div>
     <p id="probTimerSub" style="font-size:12px;font-weight:700;color:var(--ink-muted);margin:0 0 10px;">各問題の目標時間（上限）を設定し、1問ずつ順番に計測します。</p>
+    <div class="prob-preset-row" id="probPresetRow" role="group" aria-label="1タップ配分プリセット">
+      <button type="button" class="prob-preset-btn" data-preset="even">均等配分</button>
+      <button type="button" class="prob-preset-btn" data-preset="5">各5分</button>
+      <button type="button" class="prob-preset-btn" data-preset="10">各10分</button>
+      <button type="button" class="prob-preset-btn" data-preset="15">各15分</button>
+    </div>
     <div class="prob-setup-list" id="probSetupList"></div>
     <div class="prob-setup-total">
       <span>配分合計</span>
@@ -5183,16 +6139,25 @@
   'use strict';
 
   const SUBJECTS = {
-    math:  { name: '数学',     color: '#1d4ed8', bg: '#eff6ff' },
-    phys:  { name: '物理',     color: '#9a4408', bg: '#fffbeb' },
-    chem:  { name: '化学',     color: '#047857', bg: '#ecfdf5' },
-    koku:  { name: '国語',     color: '#be123c', bg: '#fff1f2' },
-    eng:   { name: '英語',     color: '#6d28d9', bg: '#f5f3ff' },
-    word:  { name: '単語',     color: '#4338ca', bg: '#eef2ff' },
-    geo:   { name: '地理',     color: '#0f766e', bg: '#f0fdfa' },
-    info:  { name: '情報',     color: '#0369a1', bg: '#f0f9ff' },
-    other: { name: '復習・他', color: '#475569', bg: '#f1f5f9' }
+    math:  { name: '数学',     color: '#1d4ed8', bg: '#eff6ff', darkColor: '#93c5fd', darkBg: '#1e3a8a' },
+    phys:  { name: '物理',     color: '#9a4408', bg: '#fffbeb', darkColor: '#fcd34d', darkBg: '#451a03' },
+    chem:  { name: '化学',     color: '#047857', bg: '#ecfdf5', darkColor: '#6ee7b7', darkBg: '#064e3b' },
+    koku:  { name: '国語',     color: '#be123c', bg: '#fff1f2', darkColor: '#fda4af', darkBg: '#4c0519' },
+    eng:   { name: '英語',     color: '#6d28d9', bg: '#f5f3ff', darkColor: '#c4b5fd', darkBg: '#2e1065' },
+    word:  { name: '単語',     color: '#4338ca', bg: '#eef2ff', darkColor: '#a5b4fc', darkBg: '#1e1b4b' },
+    geo:   { name: '地理',     color: '#0f766e', bg: '#f0fdfa', darkColor: '#5eead4', darkBg: '#134e4a' },
+    info:  { name: '情報',     color: '#0369a1', bg: '#f0f9ff', darkColor: '#7dd3fc', darkBg: '#0c4a6e' },
+    other: { name: '復習・他', color: '#475569', bg: '#f1f5f9', darkColor: '#cbd5e1', darkBg: '#334155' }
   };
+  function getSubStyle(subKey) {
+    const s = SUBJECTS[subKey] || SUBJECTS.other;
+    const isDark = document.body.classList.contains('dark-eye');
+    return {
+      name: s.name,
+      color: isDark ? (s.darkColor || s.color) : s.color,
+      bg: isDark ? (s.darkBg || s.bg) : s.bg
+    };
+  }
 
   const BGM_CHORDS = {
     cmaj9:   [[48,55,59,62,64],[45,52,55,59,60],[41,48,52,55,57],[43,50,53,57,59]],
@@ -5204,39 +6169,105 @@
     sparkle: [[47,54,59,63,66],[49,56,61,65,68],[46,53,58,61,65],[51,58,63,66,70]]
   };
 
+  const AUDIO_CACHE_NAME = 'task-timer-audio-v1';
+
+  const BGM_CATEGORIES = [
+    { id: 'lyria',    label: 'フル構成',       desc: 'Aメロ→Bメロ→サビで盛り上がる高音質インスト（10曲）' },
+    { id: 'classic',  label: 'クラシック',     desc: 'ピアノ・弦楽の澄んだ響きで安定集中' },
+    { id: 'lofi',     label: 'カフェ・Lo-Fi',  desc: '温かな揺らぎとビートで長時間の演習に' },
+    { id: 'synth',    label: 'シンセ・電子',   desc: '計算・演習のリズムづくりに' },
+    { id: 'acoustic', label: 'ギター・和音',   desc: 'アコースティックと和の響きで穏やかに集中' },
+    { id: 'nature',   label: '自然・環境音',   desc: 'メロディなし・読解や模試に' },
+    { id: 'ambient',  label: 'アンビ・集中波', desc: '深い没入感と周波数サポートで暗記・思考に' }
+  ];
+
   const BGM_TRACKS = [
-    { id: 'sparkle',      name: '星屑スパークル',         bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78,73,75,73,78,73,80,73] },
-    { id: 'felt',         name: 'フェルトピアノ',         bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
-    { id: 'strings',      name: '弦楽カルテット',         bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
-    { id: 'harp',         name: 'ガラスのハープ',         bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
-    { id: 'cello',        name: '暖炉＋チェロ',           bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
-    { id: 'sakura',       name: '夜桜ピアノ',             bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
-    { id: 'nordic',       name: '10Hz北欧パッド',         bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
-    { id: 'theta6',       name: '6Hz記憶定着',            bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' },
+    // 0. lyria (10 full-structure M4A tracks)
+    { id: 'lyria_01', cat: 'lyria', name: '朝の自習室・チルホップ',       shortName: '朝の自習室',     audioUrl: './audio/01_the_morning_margin.m4a' },
+    { id: 'lyria_02', cat: 'lyria', name: '放課後の夕暮れ・Lo-Fi',        shortName: '放課後の夕暮れ', audioUrl: './audio/02_sunset_at_the_desk.m4a' },
+    { id: 'lyria_03', cat: 'lyria', name: '始業前の朝・アコギポップ',     shortName: '始業前の朝',     audioUrl: './audio/03_before_the_first_bell.m4a' },
+    { id: 'lyria_04', cat: 'lyria', name: '夜9時の追い込み・シンセ',      shortName: '夜9時の追い込み', audioUrl: './audio/04_patterns_in_the_glass.m4a' },
+    { id: 'lyria_05', cat: 'lyria', name: '雨の図書室・弦楽＆雨音',       shortName: '雨の図書室',     audioUrl: './audio/05_beside_the_library_window.m4a' },
+    { id: 'lyria_06', cat: 'lyria', name: '冬の帰り道・シティポップ',     shortName: '冬の帰り道',     audioUrl: './audio/06_blurred_winter_lights.m4a' },
+    { id: 'lyria_07', cat: 'lyria', name: '放課後の屋上・邦ロック',       shortName: '放課後の屋上',   audioUrl: './audio/07_afternoons_on_the_roof.m4a' },
+    { id: 'lyria_08', cat: 'lyria', name: '模試前夜の決意・オーケストラ', shortName: '模試前夜の決意', audioUrl: './audio/08_candlelight_resolve.m4a' },
+    { id: 'lyria_09', cat: 'lyria', name: '春の桜並木・琴＆和モダン',     shortName: '春の桜並木',     audioUrl: './audio/09_petals_on_the_morning_path.m4a' },
+    { id: 'lyria_10', cat: 'lyria', name: '土曜朝のカフェ・ボサノバ',     shortName: '土曜朝のカフェ', audioUrl: './audio/10_sunlight_on_the_table.m4a' },
+    // 1. classic (6)
+    { id: 'sparkle',      cat: 'classic',  name: '星屑スパークル',         bpm: 88, voice: 'crystal', pad: 'none',    prog: 'sparkle', pat: 'sparkle', tex: 'none',    osti: [78,73,75,73,78,73,80,73] },
+    { id: 'felt',         cat: 'classic',  name: 'フェルトピアノ',         bpm: 64, voice: 'felt',    pad: 'none',    prog: 'cmaj9',   pat: 'arpSlow', tex: 'none' },
+    { id: 'strings',      cat: 'classic',  name: '弦楽カルテット',         bpm: 54, voice: 'strings', pad: 'cello',   prog: 'debussy', pat: 'sustain', tex: 'none' },
+    { id: 'harp',         cat: 'classic',  name: 'ガラスのハープ',         bpm: 68, voice: 'harp',    pad: 'warm',    prog: 'debussy', pat: 'arpMid',  tex: 'none' },
+    { id: 'cello',        cat: 'classic',  name: '暖炉＋チェロ',           bpm: 58, voice: 'cello',   pad: 'warm',    prog: 'heroic',  pat: 'sustain', tex: 'crackle' },
+    { id: 'sakura',       cat: 'classic',  name: '夜桜ピアノ',             bpm: 64, voice: 'felt',    pad: 'strings', prog: 'miyako',  pat: 'arpSlow', tex: 'none' },
+    // 2. lofi (3)
     {
-      id: 'rainy_rhodes', name: '雨音のローズピアノ', shortName: '雨音ローズ', bpm: 66, hd: true, style: 'rhodes_rain',
+      id: 'rainy_rhodes', cat: 'lofi', name: '雨音のローズピアノ', shortName: '雨音ローズ', bpm: 66, hd: true, style: 'rhodes_rain',
       prog: [[53,60,64,67,69],[52,59,62,67,71],[50,57,60,64,67],[48,55,59,62,64],[53,60,64,67,72],[52,59,64,67,71],[50,57,60,64,69],[43,53,57,59,64]]
     },
     {
-      id: 'vinyl_lofi', name: '深夜のローファイ・ビート', shortName: '深夜ローファイ', bpm: 72, hd: true, style: 'lofi_beat',
+      id: 'vinyl_lofi', cat: 'lofi', name: '深夜のローファイ・ビート', shortName: '深夜ローファイ', bpm: 72, hd: true, style: 'lofi_beat',
       prog: [[45,52,55,59,64],[41,48,52,55,60],[48,55,59,62,67],[43,50,53,57,62],[45,52,55,59,67],[41,48,52,57,64],[50,57,60,64,69],[43,50,55,59,62]]
     },
     {
-      id: 'deep_ocean', name: '深海アンビエント', shortName: '深海アンビ', bpm: 48, hd: true, style: 'ocean',
+      id: 'midnight_jazz', cat: 'lofi', name: '深夜のカフェ・ジャズ', shortName: 'カフェジャズ', bpm: 62, hd: true, style: 'jazz',
+      prog: [[50,57,60,64,67],[43,53,57,59,64],[48,55,59,62,64],[45,55,58,61,64],[50,57,60,64,69],[43,53,57,60,64],[48,55,59,62,67],[45,55,57,61,64]]
+    },
+    // 3. synth (3) - NEW
+    {
+      id: 'synthwave_chill', cat: 'synth', name: 'ネオン・シンセウェーブ', shortName: 'ネオンシンセ', bpm: 86, hd: true, style: 'synthwave_chill',
+      prog: [[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62],[45,52,57,60,67],[41,48,53,57,64],[50,57,62,65,69],[43,50,55,59,64]]
+    },
+    {
+      id: 'minimal_arp', cat: 'synth', name: 'ミニマル・アルペジオ', shortName: 'ミニマル電子', bpm: 96, hd: true, style: 'minimal_arp',
+      prog: [[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62],[48,55,60,64,71],[45,52,57,60,67],[50,57,62,65,69],[43,50,55,60,62]]
+    },
+    {
+      id: 'cyber_chill', cat: 'synth', name: 'サイバー・チル', shortName: 'サイバーチル', bpm: 78, hd: true, style: 'cyber_chill',
+      prog: [[44,51,56,59,63],[42,49,54,58,61],[39,46,51,54,58],[41,48,53,56,60],[44,51,56,61,63],[42,49,54,59,61],[47,54,59,63,66],[46,53,58,61,65]]
+    },
+    // 4. acoustic (3) - NEW
+    {
+      id: 'bossa_guitar', cat: 'acoustic', name: 'ボサノバ・ギター', shortName: 'ボサノバ', bpm: 84, hd: true, style: 'bossa_guitar',
+      prog: [[48,55,59,62,64],[45,52,55,59,62],[50,57,60,64,67],[43,53,57,59,64],[53,60,64,67,69],[52,59,62,67,71],[50,57,60,64,69],[43,53,57,60,64]]
+    },
+    {
+      id: 'koto_zen', cat: 'acoustic', name: '古都の琴＆笛', shortName: '古都の琴', bpm: 60, hd: true, style: 'koto_zen',
+      prog: [[50,55,57,62,63],[50,51,57,62,67],[45,50,55,58,62],[50,57,62,65,69],[50,55,58,62,67],[45,50,57,60,65],[43,50,55,58,62],[50,57,62,64,69]]
+    },
+    {
+      id: 'forest_kalimba', cat: 'acoustic', name: '森のカリンバ', shortName: '森のカリンバ', bpm: 72, hd: true, style: 'forest_kalimba',
+      prog: [[53,60,65,69,72],[55,62,67,71,74],[52,59,64,67,71],[45,52,57,60,64],[53,60,65,69,74],[55,62,67,71,76],[48,55,60,64,67],[50,57,62,65,69]]
+    },
+    // 5. nature (3) - NEW (no melody, pure environmental textures)
+    {
+      id: 'rain_library', cat: 'nature', name: '雨の図書室', shortName: '雨の図書室', bpm: 56, hd: true, style: 'rain_library',
+      prog: [[48,55,60,64,67]]
+    },
+    {
+      id: 'campfire_night', cat: 'nature', name: '静かな焚き火', shortName: '静かな焚き火', bpm: 52, hd: true, style: 'campfire_night',
+      prog: [[48,55,60,64,67]]
+    },
+    {
+      id: 'brook_stream', cat: 'nature', name: '小川のせせらぎ', shortName: '小川せせらぎ', bpm: 54, hd: true, style: 'brook_stream',
+      prog: [[48,55,60,64,67]]
+    },
+    // 6. ambient (5)
+    { id: 'nordic',       cat: 'ambient',  name: '10Hz北欧パッド',         bpm: 58, voice: 'pad',     pad: 'warm',    prog: 'nordic',  pat: 'sustain', tex: 'alpha10' },
+    { id: 'theta6',       cat: 'ambient',  name: '6Hz記憶定着',            bpm: 54, voice: 'felt',    pad: 'warm',    prog: 'calm60',  pat: 'dream',   tex: 'theta6' },
+    {
+      id: 'deep_ocean', cat: 'ambient', name: '深海アンビエント', shortName: '深海アンビ', bpm: 48, hd: true, style: 'ocean',
       prog: [[40,47,52,55,59],[36,43,48,52,55],[38,45,50,53,57],[40,47,52,54,59],[40,47,52,55,62],[36,43,48,52,59],[38,45,50,53,60],[35,42,47,50,54]]
     },
     {
-      id: 'aurora_drone', name: '静寂のオーロラ', shortName: '静寂オーロラ', bpm: 50, hd: true, style: 'aurora',
+      id: 'aurora_drone', cat: 'ambient', name: '静寂のオーロラ', shortName: '静寂オーロラ', bpm: 50, hd: true, style: 'aurora',
       prog: [[46,53,58,62,65],[41,48,53,57,60],[44,51,56,60,63],[43,50,55,58,62],[46,53,58,62,69],[41,48,53,57,65],[44,51,56,60,67],[43,50,55,58,65]]
     },
     {
-      id: 'midnight_jazz', name: '深夜のカフェ・ジャズ', shortName: 'カフェジャズ', bpm: 62, hd: true, style: 'jazz',
-      prog: [[50,57,60,64,67],[43,53,57,59,64],[48,55,59,62,64],[45,55,58,61,64],[50,57,60,64,69],[43,53,57,60,64],[48,55,59,62,67],[45,55,57,61,64]]
-    },
-    {
-      id: 'gamma_brown', name: '深層ブラウン＋40Hz集中', shortName: '40Hzブラウン', bpm: 52, hd: true, style: 'gamma_brown',
+      id: 'gamma_brown', cat: 'ambient', name: '深層ブラウン＋40Hz集中', shortName: '40Hzブラウン', bpm: 52, hd: true, style: 'gamma_brown',
       prog: [[43,50,55,59,62],[40,47,52,55,59],[45,52,57,60,64],[42,49,54,57,61],[43,50,55,59,66],[40,47,52,55,62],[45,52,57,60,67],[42,49,54,57,64]]
     },
+    // Dedicated silent option (always accessible via #btnBgmSilent)
     { id: 'silent',       name: '無音 (本番)',            bpm: 0 }
   ];
 
@@ -5606,7 +6637,7 @@
   let lastLapAtMs = 0;
   let lastDeletedLap = null;
   let lapUndoTimer = null;
-  let pendingSwitchAction = null;
+  let showDoneTodayTasks = false;
 
   const $ = id => document.getElementById(id);
   const pad2 = n => String(Math.floor(n)).padStart(2, '0');
@@ -5716,14 +6747,28 @@
   function openModal(id) {
     hideToast();
     const el = $(id);
-    if (el) el.classList.add('open');
+    if (el) {
+      el.classList.add('open');
+      const card = el.querySelector('.modal-card');
+      if (card) card.scrollTop = 0;
+      const body = el.querySelector('.modal-scroll-body');
+      if (body) body.scrollTop = 0;
+    }
     syncModalScrollLock();
+    if (typeof syncBgBreakBanner === 'function') syncBgBreakBanner();
   }
 
   function closeModal(id) {
     const el = $(id);
     if (el) el.classList.remove('open');
+    if (id === 'confirmCompleteModal') {
+      pendingUseTargetFallback = false;
+    }
+    if (id === 'poolFinishModal' && typeof poolUI !== 'undefined') {
+      poolUI.pendingFinishTask = null;
+    }
     syncModalScrollLock();
+    if (typeof syncBgBreakBanner === 'function') syncBgBreakBanner();
   }
 
   function syncThemeColorMeta() {
@@ -5890,6 +6935,9 @@
     currentGain: null,
     currentBuffer: null,
     audioEl: null,
+    fileAudio: null,
+    fileAudioActive: false,
+    fileAudioUrl: '',
     silentWavUrl: null,
     bufferCache: {},
     renderPromises: {},
@@ -5955,6 +7003,7 @@
       };
       this.gestureResumeHandler = handler;
       events.forEach(ev => window.addEventListener(ev, handler, { capture: true, passive: true }));
+      if (typeof updateAudioUI === 'function') updateAudioUI();
     },
 
     disarmGestureRecovery() {
@@ -5964,6 +7013,7 @@
       events.forEach(ev => window.removeEventListener(ev, handler, { capture: true }));
       this.gestureResumeBound = false;
       this.gestureResumeHandler = null;
+      if (typeof updateAudioUI === 'function') updateAudioUI();
     },
 
     recreateContextAndReplay() {
@@ -6005,6 +7055,30 @@
       if (this.mode === 'bgm' && (!state.running || state.bgmMuted || state.bgmTrack === 'silent')) {
         this.stop();
         this.disarmGestureRecovery();
+        return;
+      }
+      if (this.fileAudioActive && this.fileAudio) {
+        this.fileAudio.volume = this.getTargetVol();
+        if (this.fileAudio.paused) {
+          try {
+            const p = this.fileAudio.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                this.disarmGestureRecovery();
+                if (typeof updateAudioUI === 'function') updateAudioUI();
+              }).catch(() => {
+                if (!fromGesture) this.armGestureRecovery();
+                if (typeof updateAudioUI === 'function') updateAudioUI();
+              });
+            }
+          } catch (e) {
+            if (!fromGesture) this.armGestureRecovery();
+            if (typeof updateAudioUI === 'function') updateAudioUI();
+          }
+        } else {
+          this.disarmGestureRecovery();
+          if (typeof updateAudioUI === 'function') updateAudioUI();
+        }
         return;
       }
       if (this.fallbackActive && this.currentBuffer) {
@@ -6278,10 +7352,59 @@
       } catch (e) {}
     },
 
+    ensureFileAudio() {
+      if (this.fileAudio) return this.fileAudio;
+      const a = document.createElement('audio');
+      a.loop = true;
+      a.preload = 'auto';
+      a.playsInline = true;
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.addEventListener('playing', () => {
+        if (this.fileAudioActive) {
+          this.loadingId = null;
+          this.disarmGestureRecovery();
+          if (typeof updateAudioUI === 'function') updateAudioUI();
+          if (typeof renderBgm === 'function') renderBgm();
+        }
+      });
+      a.addEventListener('pause', () => {
+        if (this.fileAudioActive && this.mode === 'bgm' && state.running && !state.bgmMuted && !this.pausedByMediaSession && document.visibilityState === 'visible') {
+          this.armGestureRecovery();
+        }
+        if (typeof updateAudioUI === 'function') updateAudioUI();
+      });
+      a.addEventListener('error', () => {
+        if (this.fileAudioActive && this.mode === 'bgm') {
+          this.loadingId = null;
+          this.fileAudioActive = false;
+          this.mode = null;
+          state.bgmPlaying = false;
+          showToast('音声ファイルを読み込めません（オフライン未保存または未配置）');
+          if (typeof updateAudioUI === 'function') updateAudioUI();
+          if (typeof renderBgm === 'function') renderBgm();
+        }
+      });
+      this.fileAudio = a;
+      return a;
+    },
+
+    stopFileAudio() {
+      this.fileAudioActive = false;
+      if (this.fileAudio) {
+        try {
+          this.fileAudio.pause();
+          this.fileAudio.currentTime = 0;
+        } catch (e) {}
+      }
+    },
+
     preloadTrack(trackId) {
       this.getSilentWavUrl();
       this.ensureAudioEl();
       if (!trackId || trackId === 'silent' || this.bufferCache[trackId] || this.renderPromises[trackId]) return;
+      const tr = BGM_TRACKS.find(t => t.id === trackId);
+      if (!tr || tr.audioUrl) return;
       this.renderV41TrackBuffer(trackId).catch(() => {});
     },
 
@@ -6306,9 +7429,15 @@
       hpf.type = 'highpass';
       hpf.frequency.value = 32;
 
+      const isNatureStyle = tr.style === 'rain_library' || tr.style === 'campfire_night' || tr.style === 'brook_stream';
+      const isSynthStyle = tr.style === 'synthwave_chill' || tr.style === 'minimal_arp' || tr.style === 'cyber_chill';
       const warmLP = c.createBiquadFilter();
       warmLP.type = 'lowpass';
-      warmLP.frequency.value = tr.style === 'lofi_beat' ? 4200 : ((tr.style === 'ocean' || tr.style === 'gamma_brown') ? 3600 : 12500);
+      warmLP.frequency.value = tr.style === 'lofi_beat' ? 4200
+        : (tr.style === 'ocean' || tr.style === 'gamma_brown') ? 3600
+        : isNatureStyle ? 6800
+        : isSynthStyle ? 9800
+        : 12500;
       warmLP.Q.value = 0.55;
 
       const eqLow = c.createBiquadFilter();
@@ -6328,9 +7457,9 @@
       eqAir.gain.value = tr.style === 'lofi_beat' ? 0.6 : 2.3;
 
       const dry = c.createGain();
-      dry.gain.value = (tr.style === 'ocean' || tr.style === 'aurora') ? 0.50 : 0.74;
+      dry.gain.value = (tr.style === 'ocean' || tr.style === 'aurora') ? 0.50 : (isNatureStyle ? 0.82 : 0.74);
       const wet = c.createGain();
-      wet.gain.value = (tr.style === 'ocean' || tr.style === 'aurora') ? 0.72 : 0.48;
+      wet.gain.value = (tr.style === 'ocean' || tr.style === 'aurora') ? 0.72 : (isNatureStyle ? 0.24 : 0.48);
 
       const conv = c.createConvolver();
       conv.buffer = buildHallReverbIR(c, 2.2, createPrng(hashSeedStr('hd_ir:' + tr.id)));
@@ -6567,9 +7696,282 @@
         o.start(t); o.stop(t + dur + 0.06);
       };
 
+      // --- Additional HD Synth / Acoustic / Nature voices (v118-r1) ---
+      const playSynthPoly = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const flt = c.createBiquadFilter(), out = c.createGain();
+        flt.type = 'lowpass';
+        flt.Q.value = 1.6;
+        flt.frequency.setValueAtTime(520, t);
+        flt.frequency.linearRampToValueAtTime(1750, t + Math.min(0.45, dur * 0.35));
+        flt.frequency.exponentialRampToValueAtTime(560, t + dur + 0.45);
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.11, t + 0.06);
+        out.gain.setValueAtTime(vel * 0.095, t + Math.max(0.12, dur - 0.12));
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.55);
+        flt.connect(out);
+        connectPan(out, (midi - 58) / 34);
+        [{ type: 'sawtooth', mult: 1, dt: -8.5, g: 0.45 }, { type: 'sawtooth', mult: 1, dt: 8.5, g: 0.45 }, { type: 'sine', mult: 2, dt: 2, g: 0.18 }].forEach(v => {
+          const o = c.createOscillator(), vg = c.createGain();
+          o.type = v.type; o.frequency.setValueAtTime(hz * v.mult, t); o.detune.value = v.dt;
+          vg.gain.value = v.g;
+          o.connect(vg); vg.connect(flt);
+          o.start(t); o.stop(t + dur + 0.6);
+        });
+      };
+
+      const playMutedSynthBass = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi - 12);
+        const flt = c.createBiquadFilter(), out = c.createGain();
+        flt.type = 'lowpass'; flt.Q.value = 1.8;
+        flt.frequency.setValueAtTime(720, t);
+        flt.frequency.exponentialRampToValueAtTime(190, t + Math.min(0.18, dur));
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.24, t + 0.008);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.06);
+        const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+        o1.type = 'sawtooth'; o1.frequency.setValueAtTime(hz, t);
+        o2.type = 'sine'; o2.frequency.setValueAtTime(hz, t);
+        g2.gain.value = 0.65;
+        o1.connect(flt); o2.connect(g2); g2.connect(flt);
+        flt.connect(out); out.connect(busIn);
+        o1.start(t); o2.start(t);
+        o1.stop(t + dur + 0.09); o2.stop(t + dur + 0.09);
+      };
+
+      const playPluckArp = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const flt = c.createBiquadFilter(), out = c.createGain();
+        flt.type = 'lowpass'; flt.Q.value = 1.2;
+        flt.frequency.setValueAtTime(2600 + vel * 900, t);
+        flt.frequency.exponentialRampToValueAtTime(420, t + Math.min(0.24, dur));
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.20, t + 0.006);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.28);
+        const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+        o1.type = 'triangle'; o1.frequency.setValueAtTime(hz, t);
+        o2.type = 'sawtooth'; o2.frequency.setValueAtTime(hz, t); o2.detune.value = 5;
+        g2.gain.value = 0.36;
+        o1.connect(flt); o2.connect(g2); g2.connect(flt);
+        flt.connect(out);
+        connectPan(out, (midi - 62) / 28);
+        o1.start(t); o2.start(t);
+        o1.stop(t + dur + 0.32); o2.stop(t + dur + 0.32);
+      };
+
+      const playSubPulse = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi - 12);
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(hz, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vel * 0.25, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.14);
+        o.connect(g); g.connect(busIn);
+        o.start(t); o.stop(t + dur + 0.18);
+      };
+
+      const playFmBell = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const car = c.createOscillator(), mod = c.createOscillator();
+        const modG = c.createGain(), out = c.createGain();
+        car.type = 'sine'; car.frequency.setValueAtTime(hz, t);
+        mod.type = 'sine'; mod.frequency.setValueAtTime(hz * 3.0, t);
+        modG.gain.setValueAtTime(hz * 0.85 * vel, t);
+        modG.gain.exponentialRampToValueAtTime(0.01, t + Math.min(0.45, dur * 0.6));
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.16, t + 0.01);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.65);
+        mod.connect(modG); modG.connect(car.frequency);
+        car.connect(out);
+        connectPan(out, (midi - 58) / 30);
+        car.start(t); mod.start(t);
+        car.stop(t + dur + 0.7); mod.stop(t + Math.min(0.55, dur + 0.1));
+      };
+
+      const playElecClick = (t, vel) => {
+        const s = c.createBufferSource(); s.buffer = hammerBuf;
+        const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5000;
+        const g = c.createGain(); g.gain.value = vel * 0.045;
+        s.connect(f); f.connect(g);
+        connectPan(g, (rng() - 0.5) * 0.45);
+        s.start(t);
+      };
+
+      const playNylonGuitar = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const flt = c.createBiquadFilter(), out = c.createGain();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(1950 + vel * 950, t);
+        flt.frequency.exponentialRampToValueAtTime(480, t + Math.min(dur, 1.3));
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.24, t + 0.007);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.55);
+        const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+        o1.type = 'triangle'; o1.frequency.setValueAtTime(hz, t);
+        o2.type = 'sine'; o2.frequency.setValueAtTime(hz * 2, t);
+        g2.gain.setValueAtTime(0.32, t);
+        g2.gain.exponentialRampToValueAtTime(0.02, t + Math.min(0.5, dur));
+        o1.connect(flt); o2.connect(g2); g2.connect(flt);
+        const pl = c.createBufferSource(); pl.buffer = hammerBuf;
+        const pf = c.createBiquadFilter(); pf.type = 'bandpass'; pf.frequency.value = 820; pf.Q.value = 1.6;
+        const pg = c.createGain(); pg.gain.value = vel * 0.07;
+        pl.connect(pf); pf.connect(pg); pg.connect(out);
+        flt.connect(out);
+        connectPan(out, (midi - 58) / 34);
+        o1.start(t); o2.start(t); pl.start(t);
+        o1.stop(t + dur + 0.6); o2.stop(t + dur + 0.6);
+      };
+
+      const playShaker = (t, vel) => {
+        const s = c.createBufferSource(); s.buffer = snareBuf;
+        const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6400;
+        const g = c.createGain(); g.gain.value = vel * 0.032;
+        s.connect(f); f.connect(g);
+        connectPan(g, 0.28);
+        s.start(t);
+      };
+
+      const playKotoPluck = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const flt = c.createBiquadFilter(), out = c.createGain();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(3400 + vel * 1200, t);
+        flt.frequency.exponentialRampToValueAtTime(620, t + Math.min(dur, 1.4));
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.22, t + 0.005);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.72);
+        const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+        o1.type = 'sawtooth'; o1.frequency.setValueAtTime(hz * 1.014, t);
+        o1.frequency.exponentialRampToValueAtTime(hz, t + 0.032);
+        o2.type = 'triangle'; o2.frequency.setValueAtTime(hz * 3.0, t);
+        g2.gain.setValueAtTime(0.16, t); g2.gain.exponentialRampToValueAtTime(0.005, t + 0.22);
+        o1.connect(flt); o2.connect(g2); g2.connect(flt);
+        flt.connect(out);
+        connectPan(out, (midi - 60) / 28);
+        o1.start(t); o2.start(t);
+        o1.stop(t + dur + 0.78); o2.stop(t + 0.28);
+      };
+
+      const playBambooFlute = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const o = c.createOscillator(), vib = c.createOscillator(), vibG = c.createGain();
+        const out = c.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(hz, t);
+        vib.type = 'sine'; vib.frequency.value = Math.round(4.6 * loopSec) / loopSec;
+        vibG.gain.value = hz * 0.007;
+        vib.connect(vibG); vibG.connect(o.frequency);
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.13, t + Math.min(0.65, dur * 0.35));
+        out.gain.setValueAtTime(vel * 0.11, t + Math.max(0.3, dur - 0.4));
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6);
+        o.connect(out);
+        connectPan(out, -0.18);
+        o.start(t); vib.start(t);
+        o.stop(t + dur + 0.65); vib.stop(t + dur + 0.65);
+      };
+
+      const playKalimba = (midi, dur, vel, t) => {
+        const hz = v41MidiToHz(midi);
+        const out = c.createGain();
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.25, t + 0.004);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.62);
+        const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+        o1.type = 'sine'; o1.frequency.setValueAtTime(hz, t);
+        o2.type = 'sine'; o2.frequency.setValueAtTime(hz * 2.94, t);
+        g2.gain.setValueAtTime(0.24 * vel, t);
+        g2.gain.exponentialRampToValueAtTime(0.002, t + 0.085);
+        o1.connect(out); o2.connect(g2); g2.connect(out);
+        const tap = c.createBufferSource(); tap.buffer = hammerBuf;
+        const tf = c.createBiquadFilter(); tf.type = 'bandpass'; tf.frequency.value = 1150; tf.Q.value = 1.8;
+        const tg = c.createGain(); tg.gain.value = vel * 0.055;
+        tap.connect(tf); tf.connect(tg); tg.connect(out);
+        connectPan(out, (midi - 64) / 26);
+        o1.start(t); o2.start(t); tap.start(t);
+        o1.stop(t + dur + 0.66); o2.stop(t + 0.12);
+      };
+
+      const addNatureDroplets = (density, minHz, maxHz, gainVal, qVal) => {
+        const len = Math.ceil(totalSec * sr);
+        const nb = c.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = nb.getChannelData(ch);
+          let i = 0;
+          while (i < len) {
+            if (rng() < density) {
+              const amp = (0.18 + rng() * 0.65) * (rng() < 0.5 ? 1 : -1);
+              const decay = Math.floor((0.004 + rng() * 0.014) * sr);
+              for (let k = 0; k < decay && (i + k) < len; k++) {
+                d[i + k] += amp * Math.pow(1 - k / decay, 3.2) * (rng() * 2 - 1);
+              }
+              i += Math.max(8, Math.floor(decay * 0.5));
+            } else {
+              i += 1;
+            }
+          }
+        }
+        const s = c.createBufferSource(); s.buffer = nb;
+        const bp = c.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = (minHz + maxHz) * 0.5;
+        bp.Q.value = qVal;
+        const g = c.createGain(); g.gain.value = gainVal;
+        s.connect(bp); bp.connect(g); g.connect(busIn);
+        s.start(0);
+      };
+
+      const addBrookStreams = () => {
+        const len = Math.ceil(totalSec * sr);
+        const nb = c.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = nb.getChannelData(ch);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = rng() * 2 - 1;
+            b0 = 0.996 * b0 + w * 0.032;
+            b1 = 0.980 * b1 + w * 0.038;
+            b2 = 0.940 * b2 + w * 0.052;
+            d[i] = (b0 + b1 + b2 + w * 0.025) * 0.55;
+          }
+        }
+        const configs = [
+          { freq: 820, q: 1.5, pan: -0.35, lfoHz: 0.28, modRange: 260, level: 0.24 },
+          { freq: 1480, q: 1.8, pan: 0.35, lfoHz: 0.36, modRange: 380, level: 0.19 }
+        ];
+        configs.forEach(cfg => {
+          const s = c.createBufferSource(); s.buffer = nb;
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = cfg.freq; bp.Q.value = cfg.q;
+          const lfo = c.createOscillator(), lfoG = c.createGain();
+          lfo.frequency.value = Math.round(cfg.lfoHz * loopSec) / loopSec;
+          lfoG.gain.value = cfg.modRange;
+          lfo.connect(lfoG); lfoG.connect(bp.frequency);
+          const g = c.createGain(); g.gain.value = cfg.level;
+          s.connect(bp); bp.connect(g);
+          connectPan(g, cfg.pan);
+          s.start(0); lfo.start(0); lfo.stop(totalSec);
+        });
+      };
+
       if (tr.style === 'rhodes_rain') addContinuousNoise('pink', 0.11, 1500, 0);
       if (tr.style === 'lofi_beat') addContinuousNoise('vinyl', 0.07, 2200, 0);
       if (tr.style === 'ocean') addContinuousNoise('brown', 0.20, 420, 0.18);
+      if (tr.style === 'forest_kalimba') addContinuousNoise('pink', 0.045, 950, 0.12);
+      if (tr.style === 'rain_library') {
+        addContinuousNoise('pink', 0.20, 2100, 0.09);
+        addContinuousNoise('brown', 0.16, 290, 0.05);
+        addNatureDroplets(0.00055, 2200, 4600, 0.28, 1.3);
+      }
+      if (tr.style === 'campfire_night') {
+        addContinuousNoise('brown', 0.28, 240, 0.14);
+        addContinuousNoise('pink', 0.09, 640, 0.22);
+        addNatureDroplets(0.00042, 2600, 5200, 0.42, 1.6);
+      }
+      if (tr.style === 'brook_stream') {
+        addBrookStreams();
+        addContinuousNoise('pink', 0.09, 1150, 0.10);
+        addContinuousNoise('brown', 0.11, 280, 0.08);
+      }
       if (tr.style === 'gamma_brown') {
         addContinuousNoise('brown', 0.25, 380, 0);
         const carrier = Math.round(160 * loopSec) / loopSec;
@@ -6642,6 +8044,66 @@
             if (beat === 0) {
               playPad(chord[0], stepSec * 7.8, 0.44, t, false);
               playPad(chord[isB ? 3 : 2], stepSec * 7.8, 0.34, t + 0.12, isB);
+            }
+          } else if (tr.style === 'synthwave_chill') {
+            if (beat === 0) {
+              chord.slice(1, 5).forEach((m, i) => playSynthPoly(m, stepSec * 7.4, 0.48 - i * 0.04, t + i * 0.02));
+            }
+            playMutedSynthBass(chord[0], stepSec * 0.85, beat % 2 === 0 ? 0.56 : 0.36, t);
+            if (isB && (beat === 4 || beat === 6)) {
+              playFmBell(chord[4] + 12, stepSec * 2.2, 0.22, t);
+            }
+          } else if (tr.style === 'minimal_arp') {
+            const arpOrder = [1, 2, 3, 4, 3, 2, 4, 2];
+            const noteIdx = arpOrder[beat % arpOrder.length];
+            const octShift = (isB && (beat === 3 || beat === 6)) ? 12 : 0;
+            playPluckArp(chord[noteIdx] + octShift, stepSec * 1.4, beat % 2 === 0 ? 0.52 : 0.38, t);
+            if (beat === 0 || beat === 4) {
+              playSubPulse(chord[0], stepSec * 3.6, beat === 0 ? 0.64 : 0.46, t);
+            }
+          } else if (tr.style === 'cyber_chill') {
+            if (beat === 0) {
+              chord.slice(1, 4).forEach((m, i) => playFmBell(m, stepSec * 5.8, 0.44 - i * 0.05, t + i * 0.05));
+              playSubPulse(chord[0], stepSec * 7.2, 0.62, t);
+            } else if (beat === 3 || beat === 6) {
+              playFmBell(chord[4] + (isB && beat === 6 ? 12 : 0), stepSec * 2.8, 0.32, t);
+            }
+            if (beat === 2 || beat === 4 || beat === 7) {
+              playElecClick(t, beat === 4 ? 0.85 : 0.55);
+            }
+          } else if (tr.style === 'bossa_guitar') {
+            // Classic bossa nova syncopated comping: beats 0, 3, 6
+            if (beat === 0) {
+              playNylonGuitar(chord[0], stepSec * 3.4, 0.62, t);
+              chord.slice(1, 4).forEach((m, i) => playNylonGuitar(m, stepSec * 2.4, 0.44 - i * 0.03, t + 0.018 * i));
+            } else if (beat === 3 || beat === 6) {
+              chord.slice(1, 5).forEach((m, i) => playNylonGuitar(m, stepSec * 2.0, 0.40 - i * 0.03, t + 0.016 * i));
+            } else if (beat === 4) {
+              playNylonGuitar(chord[isB ? 2 : 1] - 12, stepSec * 3.0, 0.50, t);
+            }
+            playShaker(t, beat % 2 === 0 ? 0.72 : 0.44);
+          } else if (tr.style === 'koto_zen') {
+            if (beat === 0) {
+              playKotoPluck(chord[0], stepSec * 5.5, 0.52, t);
+              playKotoPluck(chord[2], stepSec * 4.5, 0.44, t + 0.08);
+              playBambooFlute(chord[isB ? 4 : 3], stepSec * 7.2, 0.46, t + 0.25);
+            } else if (beat === 3) {
+              playKotoPluck(chord[3], stepSec * 3.6, 0.40, t);
+            } else if (beat === 5 && rv > 0.25) {
+              playKotoPluck(chord[4], stepSec * 3.2, 0.36, t);
+            } else if (beat === 7 && isB) {
+              playKotoPluck(chord[1] + 12, stepSec * 2.6, 0.32, t);
+            }
+          } else if (tr.style === 'forest_kalimba') {
+            if (beat === 0) {
+              playKalimba(chord[0], stepSec * 4.2, 0.54, t);
+              playKalimba(chord[2], stepSec * 3.8, 0.46, t + stepSec * 0.5);
+            } else if (beat === 2) {
+              playKalimba(chord[3], stepSec * 3.4, 0.44, t);
+            } else if (beat === 4) {
+              playKalimba(chord[4], stepSec * 3.8, 0.48, t);
+            } else if (beat === 6) {
+              playKalimba(chord[isB ? 3 : 1] + (isB ? 12 : 0), stepSec * 3.0, 0.36, t);
             }
           }
         }
@@ -7187,6 +8649,7 @@
       this.pausedByMediaSession = false;
       state.bgmPlaying = false;
       this.fadeOutCurrentSource(0.025);
+      this.stopFileAudio();
       if (this.audioEl) {
         try {
           this.audioEl.pause();
@@ -7202,7 +8665,7 @@
 
     playBgm(trackId) {
       const tr = BGM_TRACKS.find(t => t.id === trackId);
-      if (!tr || !tr.bpm) {
+      if (!tr || (!tr.bpm && !tr.audioUrl)) {
         this.stop();
         showToast('無音 (本番) モード');
         return;
@@ -7210,9 +8673,80 @@
       const myGen = ++this.launchGen;
       this.mode = 'bgm';
       this.activeId = trackId;
+      this.activeTrackName = tr.name;
       this.effectiveVol = Math.max(0, Math.min(1, state.bgmVol));
       state.bgmPlaying = true;
       state.bgmMuted = false;
+
+      if (tr.audioUrl) {
+        this.fadeOutCurrentSource(0.02);
+        this.currentBuffer = null;
+        this.fallbackActive = false;
+        if (this.audioEl) {
+          try { this.audioEl.pause(); } catch (e) {}
+        }
+        const a = this.ensureFileAudio();
+        this.fileAudioActive = true;
+        this.loadingId = trackId;
+        a.volume = this.getTargetVol();
+        if (this.fileAudioUrl !== tr.audioUrl) {
+          this.fileAudioUrl = tr.audioUrl;
+          a.src = tr.audioUrl;
+          try { a.load(); } catch (e) {}
+        } else {
+          try { a.currentTime = 0; } catch (e) {}
+        }
+        try {
+          if ('mediaSession' in navigator) {
+            if (typeof MediaMetadata !== 'undefined') {
+              navigator.mediaSession.metadata = new MediaMetadata({
+                title: tr.name,
+                artist: 'Task Timer',
+                album: 'Task Timer BGM'
+              });
+            }
+            navigator.mediaSession.playbackState = 'playing';
+          }
+        } catch (e) {}
+        updateAudioUI();
+        renderBgm();
+        try {
+          const p = a.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (myGen !== this.launchGen || this.mode !== 'bgm') return;
+              this.loadingId = null;
+              this.disarmGestureRecovery();
+              updateAudioUI();
+              renderBgm();
+            }).catch(err => {
+              if (myGen !== this.launchGen) return;
+              this.loadingId = null;
+              if (err && err.name === 'NotAllowedError') {
+                this.armGestureRecovery();
+              } else {
+                this.fileAudioActive = false;
+                this.mode = null;
+                state.bgmPlaying = false;
+                showToast('音声を再生できませんでした（オフライン未保存または未配置）');
+              }
+              updateAudioUI();
+              renderBgm();
+            });
+          } else {
+            this.loadingId = null;
+            updateAudioUI();
+            renderBgm();
+          }
+        } catch (e) {
+          this.loadingId = null;
+          this.armGestureRecovery();
+          updateAudioUI();
+        }
+        return;
+      }
+
+      this.stopFileAudio();
       this.primeIosAudio();
 
       const cached = this.bufferCache[trackId];
@@ -7244,6 +8778,7 @@
 
     playNapSound(kind) {
       if (kind === 'none') { this.stop(); return; }
+      this.stopFileAudio();
       const myGen = ++this.launchGen;
       this.mode = 'nap';
       this.activeId = kind;
@@ -7277,6 +8812,9 @@
       if (this.audioEl && this.fallbackActive) {
         this.audioEl.volume = clamped;
       }
+      if (this.fileAudio) {
+        this.fileAudio.volume = clamped;
+      }
     }
   };
 
@@ -7289,13 +8827,28 @@
     const isPlaying = Boolean(AudioEngine.mode);
     const isMuted = state.bgmMuted || state.bgmTrack === 'silent';
 
+    const isAudioSuspended = AudioEngine.fileAudioActive
+      ? Boolean(AudioEngine.fileAudio && AudioEngine.fileAudio.paused)
+      : Boolean(AudioEngine.ctx && AudioEngine.ctx.state !== 'running');
+    const needsTapRecover = Boolean(
+      state.running && !isMuted && AudioEngine.mode !== 'nap' && state.bgmTrack && state.bgmTrack !== 'silent' &&
+      (AudioEngine.gestureResumeBound || !isPlaying || isAudioSuspended) &&
+      !(AudioEngine.loadingId && AudioEngine.loadingId === state.bgmTrack)
+    );
     if (curName) {
+      curName.classList.toggle('is-recover-hint', needsTapRecover);
       if (AudioEngine.mode === 'nap') curName.textContent = '仮眠サウンド再生中';
       else if (isMuted) curName.textContent = '音OFF';
+      else if (needsTapRecover) curName.textContent = 'タップでBGM再開';
       else if (AudioEngine.loadingId && AudioEngine.loadingId === state.bgmTrack && state.running) curName.textContent = `${tr ? tr.name : ''}・準備中...`;
       else if (isPlaying && state.running) curName.textContent = `${tr ? tr.name : ''}・再生中`;
       else curName.textContent = `${tr ? tr.name : '無音'}・開始で再生`;
     }
+    const eqBars = $('bgmEqBars');
+    if (eqBars) {
+      eqBars.classList.toggle('is-playing', Boolean(isPlaying && !needsTapRecover && (AudioEngine.mode === 'nap' || state.running)));
+    }
+    if (typeof syncVolPresetChips === 'function') syncVolPresetChips(Math.round((state.bgmVol || 0.65) * 100));
 
     const activeBgm = isPlaying && (AudioEngine.mode === 'nap' || state.running);
     btn.classList.toggle('audio-playing', activeBgm);
@@ -7363,17 +8916,57 @@
     }
   }
 
+  function syncBgBreakBanner() {
+    const banner = $('bgBreakBanner');
+    if (!banner) return;
+    const modalOpen = $('breakModal') && $('breakModal').classList.contains('open');
+    const show = Boolean(state.breakRunning && !modalOpen);
+    banner.classList.toggle('show', show);
+    if ($('bgBreakTime')) $('bgBreakTime').textContent = fmtMMSS(Math.max(0, state.breakSecLeft));
+  }
+
+  function syncNapHeaderIndicator() {
+    const btn = $('btnOpenNap');
+    const lbl = $('napBtnLabel');
+    if (!btn || !lbl) return;
+    if (state.napRunning) {
+      btn.classList.add('nap-active');
+      lbl.textContent = fmtMMSS(Math.max(0, state.napSecLeft));
+    } else {
+      btn.classList.remove('nap-active');
+      lbl.textContent = '仮眠';
+    }
+    document.querySelectorAll('#napDurSeg .nap-opt').forEach(b => {
+      b.disabled = Boolean(state.napRunning);
+    });
+  }
+
+  function syncNapOptionButtons() {
+    document.querySelectorAll('#napDurSeg [data-nap-min]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.napMin) === Number(state.napMin));
+    });
+    document.querySelectorAll('#napSoundGrid [data-nap-sound]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.napSound === state.napSound);
+    });
+    syncNapWakeButtons();
+  }
+
   function syncBreakFromWallClock() {
-    if (!state.breakRunning || !state.breakEndAtMs) return;
+    if (!state.breakRunning || !state.breakEndAtMs) {
+      syncBgBreakBanner();
+      return;
+    }
     const left = Math.max(0, Math.ceil((state.breakEndAtMs - Date.now()) / 1000));
     state.breakSecLeft = left;
     $('breakTimerText').textContent = fmtMMSS(left);
+    syncBgBreakBanner();
     if (left <= 0) {
       clearInterval(breakInterval);
       breakInterval = null;
       state.breakRunning = false;
       state.breakEndAtMs = null;
       state.continuousFocusMin = 0;
+      syncBgBreakBanner();
       closeModal('breakModal');
       renderStatusStrip();
       saveProductionState();
@@ -7440,7 +9033,8 @@
     syncTimerFromWallClock();
     return state.elapsedSec > 0
       || (Array.isArray(state.laps) && state.laps.length > 0)
-      || !!(state.probTimer && state.probTimer.index > 0);
+      || !!(state.probTimer && state.probTimer.index > 0)
+      || !!(state.probTimer && Array.isArray(state.probTimer.timings) && state.probTimer.timings.length > 0);
   }
 
   function clearSuspendedSession(key) {
@@ -7558,7 +9152,8 @@
         taskId: task.id,
         items: plan.map(x => ({ label: x.label, targetSec: x.min * 60 })),
         index: 0,
-        timings: []
+        timings: [],
+        segmentStartElapsed: 0
       };
       state.targetSec = plan[0].min * 60;
       state.maxTargetSec = plan[0].min * 60;
@@ -7574,6 +9169,8 @@
   }
 
   function loadTaskIntoTimer(taskId, opts) {
+    if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
+    if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
     if (state.running) stopTimerInterval();
     const task = state.tasks.find(t => t.id === taskId);
     if (!task) return { resumed: false };
@@ -7633,8 +9230,29 @@
 
   function renderActiveTask() {
     const t = getActiveTask();
-    if (!t) return;
-    const sub = SUBJECTS[t.sub] || SUBJECTS.other;
+    if (!t) {
+      const strip = $('activeTaskStrip');
+      if (strip) strip.style.borderLeftColor = 'var(--border-strong)';
+      const sb = $('stripSubBadge');
+      if (sb) { sb.textContent = '未選択'; sb.style.background = 'var(--bg-subtle)'; sb.style.color = 'var(--ink-muted)'; sb.style.borderColor = 'var(--border)'; }
+      if ($('stripPrioBadge')) $('stripPrioBadge').style.display = 'none';
+      if ($('stripKyoteBadge')) $('stripKyoteBadge').style.display = 'none';
+      if ($('stripDoneBadge')) $('stripDoneBadge').style.display = 'none';
+      if ($('stripTargetMeta')) $('stripTargetMeta').textContent = 'タスク0件';
+      if ($('stripTaskTitle')) $('stripTaskTitle').textContent = 'タスク未登録（「切替」または「追加」から登録）';
+      if ($('activeTaskProbRow')) $('activeTaskProbRow').style.display = 'none';
+      const lsb = $('lsSubBadge');
+      if (lsb) { lsb.textContent = '未選択'; lsb.style.background = 'var(--bg-subtle)'; lsb.style.color = 'var(--ink-muted)'; lsb.style.borderColor = 'var(--border)'; }
+      if ($('lsPrioBadge')) $('lsPrioBadge').style.display = 'none';
+      if ($('lsTaskTitle')) $('lsTaskTitle').textContent = 'タスク未登録';
+      if ($('btnLsProbTimer')) $('btnLsProbTimer').style.display = 'none';
+      if ($('activeTaskBadges')) $('activeTaskBadges').innerHTML = '';
+      if ($('activeTaskCalib')) $('activeTaskCalib').textContent = 'タスクを追加して計測を開始できます';
+      if ($('activeTaskInstr')) $('activeTaskInstr').style.display = 'none';
+      if ($('candidateCountText')) $('candidateCountText').textContent = '追加';
+      return;
+    }
+    const sub = getSubStyle(t.sub);
     const fi = getLearnedFactorInfo(t.sub, t.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
     const effMin = Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
@@ -7656,6 +9274,9 @@
       spb.textContent = formatPriorityLabel(t, false);
     }
     $('stripKyoteBadge').style.display = t.isKyote ? 'inline-flex' : 'none';
+    const db = $('stripDoneBadge');
+    if (db) db.style.display = t.done ? '' : 'none';
+    if ($('stripPrioBadge')) $('stripPrioBadge').style.display = '';
     $('stripTargetMeta').textContent = `目安 ${effMin}分`;
     $('stripTaskTitle').textContent = t.title;
 
@@ -7667,18 +9288,20 @@
     lsb.style.borderColor = sub.color;
     const lpb = $('lsPrioBadge');
     if (lpb) {
+      lpb.style.display = '';
       lpb.className = `prio-badge prio-${pCode}`;
       lpb.textContent = formatPriorityLabel(t, true);
     }
     $('lsTaskTitle').textContent = t.title;
 
-    // Detail box (No nested parentheses)
+    // Detail box (Semantic classes for Light & Dark-Eye WCAG AA)
     $('activeTaskBadges').innerHTML = `
       <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
       <span class="prio-badge prio-${pCode}">${formatPriorityLabel(t, false)}</span>
-      ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0369a1;">${t.slot}</span>` : ''}
-      ${t.purposeTag ? `<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">${t.purposeTag}</span>` : ''}
-      ${t.isKyote ? '<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ演習・30秒採点</span>' : ''}
+      ${t.slot ? `<span class="badge-pill badge-slot">${escapePoolHtml(t.slot)}</span>` : ''}
+      ${t.purposeTag ? `<span class="badge-pill badge-purpose">${escapePoolHtml(t.purposeTag)}</span>` : ''}
+      ${t.isKyote ? '<span class="badge-pill badge-kyote">共テ演習・30秒採点</span>' : ''}
+      ${t.done ? '<span class="badge-pill badge-done">完了済</span>' : ''}
     `;
     $('activeTaskCalib').textContent = `目安 ${effMin}分・標準${t.dbMin || t.targetMin}分 × ${effFactor.toFixed(2)}（${fNote}）`;
     const instrEl = $('activeTaskInstr');
@@ -7691,7 +9314,17 @@
 
     const cands = state.tasks.filter(x => x.sub === t.sub && !x.done);
     const idx = Math.max(0, cands.findIndex(x => x.id === t.id));
-    $('candidateCountText').textContent = cands.length > 1 ? `切替 ${idx + 1}/${cands.length}` : '切替';
+    const suspCnt = state.suspendedSessions ? Object.keys(state.suspendedSessions).length : 0;
+    const baseSwitchLbl = cands.length > 1 ? `切替 ${idx + 1}/${cands.length}` : '切替';
+    $('candidateCountText').innerHTML = suspCnt > 0
+      ? `${baseSwitchLbl} <span class="switch-susp-badge" title="途中保存中のタスク">${suspCnt}</span>`
+      : baseSwitchLbl;
+    const lsSwitchBtn = $('btnLsSwitchTask');
+    if (lsSwitchBtn) {
+      lsSwitchBtn.innerHTML = suspCnt > 0
+        ? `切替 <span class="switch-susp-badge" title="途中保存中のタスク">${suspCnt}</span>`
+        : '切替';
+    }
 
     // v114-r1: Per-problem timer trigger & active problem indicator
     const probs = getActiveTaskReviewProblems(t);
@@ -7711,7 +9344,10 @@
         progPill.style.display = 'inline-flex';
         progPill.textContent = `${pLbl} (${ptActive.index + 1}/${ptActive.items.length})・上限${maxMin}分`;
       }
-      if (probBtn) probBtn.classList.add('is-active');
+      if (probBtn) {
+        probBtn.style.display = 'inline-flex';
+        probBtn.classList.add('is-active');
+      }
       if (probBtnTxt) probBtnTxt.textContent = '配分変更';
       if ($('lsTaskTitle')) $('lsTaskTitle').textContent = `[${pLbl} ${ptActive.index + 1}/${ptActive.items.length}] ${t.title}`;
     } else if (t.singleProblem) {
@@ -7729,6 +9365,47 @@
       if (probBtn) { probBtn.style.display = 'inline-flex'; probBtn.classList.remove('is-active'); }
       if (probBtnTxt) probBtnTxt.textContent = '問題別時間';
     }
+
+    // v117-r1: Per-Problem Roadmap Strip (#probStepStrip)
+    const stepStrip = $('probStepStrip');
+    if (stepStrip) {
+      if (ptActive && Array.isArray(ptActive.items) && ptActive.items.length >= 2) {
+        stepStrip.style.display = 'flex';
+        stepStrip.innerHTML = '';
+        const checkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+        ptActive.items.forEach((item, i) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.dataset.probIdx = String(i);
+          const lbl = /^(?:大問|例題|問)/.test(item.label) ? item.label : `問${item.label}`;
+          const minVal = Math.round(item.targetSec / 60);
+          const doneTiming = (ptActive.timings || []).find(tm => tm.label === item.label);
+          const isDone = i !== ptActive.index && Boolean(doneTiming && doneTiming.actualSec > 0);
+          if (i === ptActive.index) {
+            chip.className = 'prob-step-chip is-current';
+            chip.setAttribute('aria-current', 'step');
+            chip.setAttribute('aria-label', `${lbl} 計測中（タップで時間設定）`);
+            chip.textContent = `${lbl} ${minVal}m`;
+            chip.addEventListener('click', openProblemTimerModal);
+          } else if (isDone) {
+            chip.className = 'prob-step-chip is-done';
+            const secStr = fmtMMSS(doneTiming.actualSec);
+            chip.setAttribute('aria-label', `${lbl} 計測済み ${secStr}（タップで移動）`);
+            chip.innerHTML = `${checkSvg}<span>${escapePoolHtml(lbl)} ${secStr}</span>`;
+            chip.addEventListener('click', () => switchToProblem(i));
+          } else {
+            chip.className = 'prob-step-chip is-pending';
+            chip.setAttribute('aria-label', `${lbl} 上限${minVal}分（タップで移動）`);
+            chip.textContent = `${lbl} ${minVal}m`;
+            chip.addEventListener('click', () => switchToProblem(i));
+          }
+          stepStrip.appendChild(chip);
+        });
+      } else {
+        stepStrip.style.display = 'none';
+        stepStrip.innerHTML = '';
+      }
+    }
   }
 
   function renderClock() {
@@ -7739,10 +9416,14 @@
     const isDark = document.body.classList.contains('dark-eye');
 
     const surface = $('clockSurface');
-    surface.classList.remove('state-idle', 'state-running', 'state-paused', 'state-overtime');
+    const isEnding = Boolean(state.running && state.displayMode === 'remaining' && remSec >= 1 && remSec <= 60);
+    surface.classList.remove('state-idle', 'state-running', 'state-paused', 'state-overtime', 'state-ending');
     if (isOver && (state.running || state.paused)) {
       surface.classList.add('state-overtime');
       $('clockStateText').textContent = state.paused ? '超過・一時停止' : '超過中';
+    } else if (isEnding) {
+      surface.classList.add('state-running', 'state-ending');
+      $('clockStateText').textContent = '残り1分';
     } else if (state.running) {
       surface.classList.add('state-running');
       $('clockStateText').textContent = '集中計測中';
@@ -7803,22 +9484,36 @@
     ring.style.strokeOpacity = ratio <= 0.0001 ? '0' : '1';
     if (isOver) {
       ring.style.stroke = isDark ? '#f87171' : '#dc2626';
+    } else if (isEnding) {
+      ring.style.stroke = isDark ? '#f59e0b' : '#d97706';
     } else if (state.running) {
       ring.style.stroke = isDark ? '#60a5fa' : '#1d4ed8';
     } else if (state.paused) {
       ring.style.stroke = isDark ? '#fbbf24' : '#9a4408';
     } else {
-      ring.style.stroke = sub.color;
+      const subStyle = getSubStyle(t ? t.sub : 'phys');
+      ring.style.stroke = subStyle.color;
     }
 
-    // Start / Pause button
+    // Show Reset button only when paused with progress
+    const resetBtn = $('btnResetTimer');
+    if (resetBtn) {
+      const canReset = !state.running && (state.elapsedSec > 0 || (Array.isArray(state.laps) && state.laps.length > 0) || !!(state.probTimer && Array.isArray(state.probTimer.timings) && state.probTimer.timings.length > 0));
+      resetBtn.classList.toggle('show', canReset);
+    }
+
+    // Start / Pause button (avoid 500ms innerHTML thrashing on iOS Safari)
     const btn = $('btnStartPause');
-    if (state.running) {
-      btn.className = 'neo-btn btn-pause';
-      btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>一時停止</span>`;
-    } else {
-      btn.className = 'neo-btn btn-start';
-      btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>${state.paused ? '再開' : '開始'}</span>`;
+    const spState = state.running ? 'running' : (state.paused ? 'paused' : 'idle');
+    if (btn && btn.dataset.btnState !== spState) {
+      btn.dataset.btnState = spState;
+      if (state.running) {
+        btn.className = 'neo-btn btn-pause';
+        btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>一時停止</span>`;
+      } else {
+        btn.className = 'neo-btn btn-start';
+        btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>${state.paused ? '再開' : '開始'}</span>`;
+      }
     }
 
     // Sync Bubble & Lap Pad
@@ -7843,13 +9538,20 @@
       if (pt && pt.index < pt.items.length - 1) {
         const nextP = pt.items[pt.index + 1];
         const nextLbl = /^(?:大問|例題|問)/.test(nextP.label) ? nextP.label : `問${nextP.label}`;
-        lapBtn.className = 'neo-btn btn-next-prob';
-        lapBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><span>次へ (${escapePoolHtml(nextLbl)})</span>`;
-        lapBtn.setAttribute('aria-label', `次の問題へ (${nextLbl})`);
+        const lapState = `next:${nextLbl}`;
+        if (lapBtn.dataset.btnState !== lapState) {
+          lapBtn.dataset.btnState = lapState;
+          lapBtn.className = 'neo-btn btn-next-prob';
+          lapBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><span>次へ (${escapePoolHtml(nextLbl)})</span>`;
+          lapBtn.setAttribute('aria-label', `次の問題へ (${nextLbl})`);
+        }
       } else {
-        lapBtn.className = 'neo-btn btn-lap';
-        lapBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>大問ラップ</span>`;
-        lapBtn.setAttribute('aria-label', '大問ラップを記録');
+        if (lapBtn.dataset.btnState !== 'lap') {
+          lapBtn.dataset.btnState = 'lap';
+          lapBtn.className = 'neo-btn btn-lap';
+          lapBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>大問ラップ</span>`;
+          lapBtn.setAttribute('aria-label', '大問ラップを記録');
+        }
       }
     }
     const nextLbl = getNextLapLabel(t, state.laps);
@@ -7858,15 +9560,19 @@
       : (state.elapsedSec > 0 ? '画面をタップして計測を再開' : '画面をタップして計測を開始');
     const lpBtn = $('btnLapPadToggle');
     if (lpBtn) {
-      if (state.running) {
-        lpBtn.classList.add('is-running');
-        lpBtn.setAttribute('aria-label', 'タイマーを一時停止');
-        lpBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>一時停止</span>';
-      } else {
-        const resume = state.elapsedSec > 0;
-        lpBtn.classList.remove('is-running');
-        lpBtn.setAttribute('aria-label', resume ? 'タイマーを再開' : 'タイマーを開始');
-        lpBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>${resume ? '再開' : '開始'}</span>`;
+      const lpState = state.running ? 'running' : (state.elapsedSec > 0 ? 'resume' : 'idle');
+      if (lpBtn.dataset.btnState !== lpState) {
+        lpBtn.dataset.btnState = lpState;
+        if (state.running) {
+          lpBtn.classList.add('is-running');
+          lpBtn.setAttribute('aria-label', 'タイマーを一時停止');
+          lpBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>一時停止</span>';
+        } else {
+          const resume = state.elapsedSec > 0;
+          lpBtn.classList.remove('is-running');
+          lpBtn.setAttribute('aria-label', resume ? 'タイマーを再開' : 'タイマーを開始');
+          lpBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>${resume ? '再開' : '開始'}</span>`;
+        }
       }
     }
   }
@@ -7939,13 +9645,27 @@
     const blockCount = Math.max(2, Math.min(10, Math.ceil(targetMin / 60)));
     blocks.style.gridTemplateColumns = `repeat(${blockCount}, minmax(0, 1fr))`;
     const totalExactMin = effSec / 60;
+    const remLabel = $('dailyRemainLabel');
+    if (remLabel) {
+      const remDailyMin = Math.max(0, targetMin - displayMin);
+      if (remDailyMin <= 0) {
+        remLabel.textContent = '本日の目標を達成';
+        remLabel.classList.add('is-achieved');
+      } else {
+        const rh = Math.floor(remDailyMin / 60);
+        const rm = remDailyMin % 60;
+        remLabel.textContent = `目標まであと ${rh}h ${pad2(rm)}m`;
+        remLabel.classList.remove('is-achieved');
+      }
+    }
     for (let i = 0; i < blockCount; i++) {
       const blockCap = Math.min(60, Math.max(1, targetMin - i * 60));
       const filledMin = Math.max(0, Math.min(blockCap, totalExactMin - i * 60));
       const pct = Math.min(100, (filledMin / blockCap) * 100);
       const div = document.createElement('div');
-      div.className = 'hour-block';
-      div.innerHTML = `<div class="hour-block-fill" style="width:${pct}%"></div>`;
+      div.className = 'hour-block' + (pct >= 100 ? ' is-full' : (pct > 0 ? ' is-partial' : ''));
+      div.title = `${i + 1}時間目: ${Math.round(filledMin)} / ${blockCap}分`;
+      div.innerHTML = `<div class="hour-block-fill" style="width:${pct.toFixed(1)}%"></div>`;
       blocks.appendChild(div);
     }
 
@@ -7985,6 +9705,17 @@
       card.classList.add('over');
       badge.textContent = `超過 ${margin}分`;
     }
+  }
+
+  function recalcLapSplits(laps) {
+    if (!Array.isArray(laps)) return;
+    let prevCum = 0;
+    laps.forEach(l => {
+      const cum = Math.max(prevCum + 1, Number(l.cumSec) || (prevCum + Math.max(1, Number(l.splitSec) || 1)));
+      l.cumSec = cum;
+      l.splitSec = Math.max(1, cum - prevCum);
+      prevCum = cum;
+    });
   }
 
   function renderLaps(autoScrollToLatest) {
@@ -8028,8 +9759,10 @@
       del.setAttribute('aria-label', `ラップ${idx + 1}を削除`);
       del.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
       del.addEventListener('click', () => {
+        const snapshot = JSON.parse(JSON.stringify(state.laps));
         const removed = state.laps.splice(idx, 1)[0];
-        lastDeletedLap = { item: removed, index: idx };
+        recalcLapSplits(state.laps);
+        lastDeletedLap = { item: removed, index: idx, snapshot };
         $('lapUndoText').textContent = `「${removed.label}」を削除しました`;
         $('lapUndoBar').classList.add('show');
         clearTimeout(lapUndoTimer);
@@ -8054,50 +9787,140 @@
     }
   }
 
+  let activeBgmCategory = null;
+  let lastNonSilentBgmCategory = 'classic';
+
+  function getCategoryForTrack(trackId) {
+    const tr = BGM_TRACKS.find(t => t.id === trackId);
+    if (tr && tr.cat) return tr.cat;
+    return lastNonSilentBgmCategory || 'classic';
+  }
+
+  function syncActiveBgmCategoryToTrack(scrollIntoView) {
+    const targetCat = getCategoryForTrack(state.bgmTrack);
+    activeBgmCategory = targetCat;
+    if (state.bgmTrack && state.bgmTrack !== 'silent') {
+      lastNonSilentBgmCategory = targetCat;
+    }
+    if (scrollIntoView) {
+      requestAnimationFrame(() => {
+        const tabs = $('bgmCategoryTabs');
+        const activeTab = tabs ? tabs.querySelector('.bgm-cat-tab.active') : null;
+        if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+          activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+    }
+  }
+
+  function selectBgmTrack(tr) {
+    if (!tr) return;
+    state.bgmTrack = tr.id;
+    if (tr.id === 'silent') {
+      state.bgmMuted = true;
+      if (AudioEngine.mode === 'bgm') AudioEngine.stop();
+      saveProductionState();
+      renderBgm();
+      updateAudioUI();
+      showToast('無音 (本番) に切替');
+    } else {
+      if (tr.cat) {
+        activeBgmCategory = tr.cat;
+        lastNonSilentBgmCategory = tr.cat;
+      }
+      state.bgmMuted = false;
+      saveProductionState();
+      if (state.running) {
+        AudioEngine.playBgm(tr.id);
+        showToast(`BGM: ${tr.name}`);
+      } else {
+        if (AudioEngine.mode === 'bgm') AudioEngine.stop();
+        showToast(`BGM選択: ${tr.name}（開始で再生）`);
+      }
+      renderBgm();
+      updateAudioUI();
+    }
+  }
+
   function renderBgm() {
     const grid = $('bgmGrid');
     if (!grid) return;
-    grid.innerHTML = '';
+    if (!activeBgmCategory) {
+      activeBgmCategory = getCategoryForTrack(state.bgmTrack);
+    }
     const isPlaying = AudioEngine.mode === 'bgm';
     const isMuted = state.bgmMuted || state.bgmTrack === 'silent';
+    const selectedTrack = BGM_TRACKS.find(t => t.id === state.bgmTrack);
+    const selectedTrackCat = selectedTrack && selectedTrack.cat ? selectedTrack.cat : null;
 
-    BGM_TRACKS.forEach(tr => {
+    // 1. Category tabs
+    const tabsWrap = $('bgmCategoryTabs');
+    if (tabsWrap) {
+      tabsWrap.innerHTML = '';
+      BGM_CATEGORIES.forEach(cat => {
+        const isTabActive = activeBgmCategory === cat.id;
+        const hasActiveTrack = selectedTrackCat === cat.id && state.bgmTrack !== 'silent';
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', String(isTabActive));
+        tab.dataset.cat = cat.id;
+        tab.className = 'bgm-cat-tab' + (isTabActive ? ' active' : '') + (hasActiveTrack ? ' has-active-track' : '');
+        if (hasActiveTrack) {
+          tab.innerHTML = `<span class="bgm-cat-dot" aria-hidden="true"></span><span>${cat.label}</span>`;
+        } else {
+          tab.textContent = cat.label;
+        }
+        tab.addEventListener('click', () => {
+          activeBgmCategory = cat.id;
+          lastNonSilentBgmCategory = cat.id;
+          renderBgm();
+        });
+        tabsWrap.appendChild(tab);
+      });
+    }
+
+    // 2. Category mood description
+    const descEl = $('bgmCatDesc');
+    if (descEl) {
+      const catMeta = BGM_CATEGORIES.find(c => c.id === activeBgmCategory);
+      descEl.textContent = catMeta ? catMeta.desc : '';
+    }
+
+    // 3. Track buttons for active category only
+    grid.innerHTML = '';
+    BGM_TRACKS.filter(tr => tr.cat === activeBgmCategory).forEach(tr => {
       const isSelected = state.bgmTrack === tr.id;
       const btn = document.createElement('button');
       btn.type = 'button';
+      btn.dataset.track = tr.id;
       btn.className = 'bgm-btn' + (isSelected ? ' active' : '') + (isSelected && !isPlaying && isMuted ? ' is-muted' : '');
       const label = tr.shortName || tr.name;
       btn.title = tr.name;
-      if (isSelected && isPlaying && tr.id !== 'silent') {
+      if (isSelected && isPlaying) {
         btn.innerHTML = `<span class="bgm-state-dot" aria-hidden="true"></span><span>${label}</span>`;
       } else {
         btn.textContent = label;
       }
-      btn.addEventListener('click', () => {
-        state.bgmTrack = tr.id;
-        if (tr.id === 'silent') {
-          state.bgmMuted = true;
-          if (AudioEngine.mode === 'bgm') AudioEngine.stop();
-          saveProductionState();
-          renderBgm();
-          updateAudioUI();
-          showToast('無音 (本番) に切替');
-        } else {
-          state.bgmMuted = false;
-          saveProductionState();
-          if (state.running) {
-            AudioEngine.playBgm(tr.id);
-            showToast(`BGM: ${tr.name}`);
-          } else {
-            if (AudioEngine.mode === 'bgm') AudioEngine.stop();
-            showToast(`BGM選択: ${tr.name}（開始で再生）`);
-          }
-          renderBgm();
-          updateAudioUI();
-        }
-      });
+      btn.addEventListener('click', () => selectBgmTrack(tr));
       grid.appendChild(btn);
     });
+
+    // 3.5. Lyria offline cache button (only visible in 'lyria' category)
+    const cacheRow = $('lyriaCacheRow');
+    if (cacheRow) {
+      cacheRow.style.display = activeBgmCategory === 'lyria' ? 'block' : 'none';
+    }
+
+    // 4. Dedicated 1-tap silent button
+    const silentBtn = $('btnBgmSilent');
+    if (silentBtn) {
+      const isSilentSelected = state.bgmTrack === 'silent';
+      silentBtn.classList.toggle('active', isSilentSelected);
+      silentBtn.classList.toggle('is-muted', isSilentSelected);
+      silentBtn.setAttribute('aria-pressed', String(isSilentSelected));
+    }
+
     updateAudioUI();
   }
 
@@ -8125,7 +9948,7 @@
   }
 
   function buildTaskItemEl(t, closePickerAfter) {
-    const sub = SUBJECTS[t.sub] || SUBJECTS.other;
+    const sub = getSubStyle(t.sub);
     const effMin = getEffectiveTaskMin(t);
     const isCur = t.id === state.activeTaskId;
     const item = document.createElement('button');
@@ -8140,11 +9963,11 @@
         <span class="task-item-meta">
           <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
           <span class="prio-badge prio-${pCode}">${formatPriorityLabel(t, false)}</span>
-          ${t.isKyote ? '<span class="badge-pill" style="background:#fffbeb;color:#9a4408;border-color:#9a4408;">共テ</span>' : ''}
-          ${t.slot ? `<span class="badge-pill" style="background:#e0f2fe;color:#0c4a6e;border-color:#0369a1;">${t.slot}</span>` : ''}
+          ${t.isKyote ? '<span class="badge-pill badge-kyote">共テ</span>' : ''}
+          ${t.slot ? `<span class="badge-pill badge-slot">${escapePoolHtml(t.slot)}</span>` : ''}
           ${isCur ? '<span class="task-cur-badge">選択中</span>' : ''}
           ${(!isCur && !t.done && state.suspendedSessions && state.suspendedSessions[getTaskSessionKey(t)]) ? `<span class="badge-pill badge-suspended">${escapePoolHtml(formatSuspendedBadge(state.suspendedSessions[getTaskSessionKey(t)]))}</span>` : ''}
-          ${t.done ? `<span class="badge-pill" style="background:#ecfdf5;color:#047857;border-color:#047857;">${checkSvg}完了</span>` : ''}
+          ${t.done ? `<span class="badge-pill badge-done">${checkSvg}完了</span>` : ''}
         </span>
         <span class="task-item-title">${t.title}</span>
         ${t.instruction ? `<span class="task-item-instr">${t.instruction}</span>` : ''}
@@ -8175,7 +9998,7 @@
   }
 
   function buildSrItemEl(itemData, closePickerAfter) {
-    const sub = SUBJECTS[itemData.sub] || SUBJECTS.other;
+    const sub = getSubStyle(itemData.sub);
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'task-item';
@@ -8184,7 +10007,7 @@
       <span class="task-item-main">
         <span class="task-item-meta">
           <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
-          <span class="badge-pill" style="background:#fff1f2;color:#be123c;border-color:#be123c;">${itemData.due}</span>
+          <span class="badge-pill badge-sr-due">${escapePoolHtml(itemData.due)}</span>
         </span>
         <span class="task-item-title">${itemData.title}</span>
       </span>
@@ -8246,11 +10069,28 @@
     }
     undoneTasks.forEach(t => container.appendChild(buildTaskItemEl(t, closePickerAfter)));
     if (doneTasks.length > 0) {
-      const div = document.createElement('div');
-      div.className = 'task-done-divider';
-      div.innerHTML = `<span>完了済み (${doneTasks.length}件)</span>`;
-      container.appendChild(div);
-      doneTasks.forEach(t => container.appendChild(buildTaskItemEl(t, closePickerAfter)));
+      if (!closePickerAfter) {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.id = 'btnToggleDoneTasks';
+        toggleBtn.className = 'done-tasks-toggle';
+        toggleBtn.setAttribute('aria-expanded', String(showDoneTodayTasks));
+        toggleBtn.innerHTML = `<span>完了済み ${doneTasks.length}件 を${showDoneTodayTasks ? '隠す' : '表示'}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+        toggleBtn.addEventListener('click', () => {
+          showDoneTodayTasks = !showDoneTodayTasks;
+          renderTaskLists();
+        });
+        container.appendChild(toggleBtn);
+        if (showDoneTodayTasks) {
+          doneTasks.forEach(t => container.appendChild(buildTaskItemEl(t, closePickerAfter)));
+        }
+      } else {
+        const div = document.createElement('div');
+        div.className = 'task-done-divider';
+        div.innerHTML = `<span>完了済み (${doneTasks.length}件)</span>`;
+        container.appendChild(div);
+        doneTasks.forEach(t => container.appendChild(buildTaskItemEl(t, closePickerAfter)));
+      }
     }
   }
 
@@ -8292,6 +10132,15 @@
   // ===== Timer Core (Wall-Clock Accurate + Haptics) =====
   function startTimer() {
     if (state.running) return;
+    if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
+    if (state.breakRunning) {
+      clearInterval(breakInterval);
+      breakInterval = null;
+      state.breakRunning = false;
+      state.breakEndAtMs = null;
+      if ($('breakModal') && $('breakModal').classList.contains('open')) closeModal('breakModal');
+      syncBgBreakBanner();
+    }
     ensureTodayRollover();
     if (state.elapsedSec === 0 && !state.probTimer) {
       if (ensureAutoProbTimerIfNeeded(getActiveTask())) {
@@ -8383,13 +10232,21 @@
     syncTimerFromWallClock();
     const t = getActiveTask();
     if (!t) return;
-    if (state.elapsedSec < 10) {
-      if (state.elapsedSec === 0) {
+    const pt = (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.timings))
+      ? state.probTimer : null;
+    const prevProbSec = pt ? pt.timings.reduce((acc, x) => acc + Math.max(0, Number(x.actualSec) || 0), 0) : 0;
+    const totalMeasuredSec = prevProbSec + state.elapsedSec;
+    if (t.done && totalMeasuredSec === 0) {
+      showToast('このタスクは完了済みです。別のタスクを選択してください');
+      return;
+    }
+    if (totalMeasuredSec < 10) {
+      if (totalMeasuredSec === 0) {
         pendingUseTargetFallback = true;
         $('confirmCompleteMsg').textContent = `未計測（00:00）です。目安時間（${t.targetMin}分）で完了記録しますか？`;
       } else {
         pendingUseTargetFallback = false;
-        $('confirmCompleteMsg').textContent = `現在の計測時間は ${fmtMMSS(state.elapsedSec)} です。このまま実測時間（${fmtMMSS(state.elapsedSec)}）で完了記録しますか？`;
+        $('confirmCompleteMsg').textContent = `現在の計測時間は ${fmtMMSS(totalMeasuredSec)} です。このまま実測時間（${fmtMMSS(totalMeasuredSec)}）で完了記録しますか？`;
       }
       openModal('confirmCompleteModal');
       return;
@@ -8710,19 +10567,20 @@
     }
   }
 
-  function fallbackCopyText(txt) {
+  function fallbackCopyText(txt, okMsg) {
     try {
       const ta = document.createElement('textarea');
       ta.value = txt;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('Task 2再編成プロンプトをコピー');
+      showToast(okMsg || 'コピーしました');
     } catch (e) {
-      showToast('コピー準備完了');
+      showToast('コピーできませんでした');
     }
   }
 
@@ -8747,11 +10605,29 @@
       ? `「${shortTitle(completedTitle, 16)}」完了！次の1手をタップで即開始します。`
       : '今の流れに合わせた3候補です。タップで即セットして開始します。';
 
+    const suspMap = state.suspendedSessions || {};
+    const suspEntries = Object.entries(suspMap).filter(([k, s]) => s && s.taskId && state.tasks.some(x => x.id === s.taskId && !x.done));
+    if (suspEntries.length > 0) {
+      const [, snap] = suspEntries[0];
+      const sTask = state.tasks.find(x => x.id === snap.taskId && !x.done);
+      if (sTask && !moves.some(m => m.task && m.task.id === sTask.id)) {
+        moves.unshift({
+          role: 'main',
+          roleLabel: '途中から再開',
+          task: sTask,
+          isSr: false,
+          effMin: getEffectiveTaskMin(sTask),
+          reason: `${formatSuspendedBadge(snap)} からそのまま続きを再開`
+        });
+        if (moves.length > 3) moves.pop();
+      }
+    }
+
     if (moves.length === 0) {
       grid.innerHTML = '<div class="lap-empty">今日の予定タスクはすべて完了しました！</div>';
     } else {
       moves.forEach(m => {
-        const sub = SUBJECTS[m.task.sub] || SUBJECTS.other;
+        const sub = getSubStyle(m.task.sub);
         const pCode = m.isSr ? null : (PRIORITY_META[m.task.priority] ? m.task.priority : parsePriorityFromTask(m.task, 0).priority);
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -8939,7 +10815,12 @@
       }
       if (now - lastTap < 380) {
         lastTap = 0;
-        recordLap();
+        const activeT = getActiveTask();
+        if (state.probTimer && activeT && state.probTimer.taskId === activeT.id && state.probTimer.index < state.probTimer.items.length - 1) {
+          advanceToNextProblem();
+        } else {
+          recordLap();
+        }
       } else {
         lastTap = now;
       }
@@ -8953,7 +10834,10 @@
     });
     $('btnLapPadUndo').addEventListener('click', () => {
       if (state.laps.length) {
+        const snapshot = JSON.parse(JSON.stringify(state.laps));
         const rem = state.laps.pop();
+        recalcLapSplits(state.laps);
+        lastDeletedLap = { item: rem, index: state.laps.length, snapshot };
         saveProductionState();
         renderLaps(false);
         renderClock();
@@ -8967,11 +10851,13 @@
     const wake = new Date(Date.now() + state.napSecLeft * 1000);
     $('napWakeTime').textContent = `${pad2(wake.getHours())}:${pad2(wake.getMinutes())}`;
     $('napCountdown').textContent = fmtMMSS(state.napSecLeft);
+    syncNapHeaderIndicator();
   }
 
   // ===== Physics/Chem Mini Calculator (with Backspace) =====
   function initCalculator() {
     let expr = '';
+    let justEvaluated = false;
     const renderCalc = (valText) => {
       $('calcExpr').textContent = expr;
       $('calcVal').textContent = valText;
@@ -8982,6 +10868,11 @@
     };
     document.querySelectorAll('.const-chip').forEach(btn => {
       btn.addEventListener('click', () => {
+        if ($('calcVal').textContent === 'Err' || justEvaluated) {
+          expr = '';
+          justEvaluated = false;
+        }
+        if (expr && /[0-9)]$/.test(expr)) expr += '*';
         expr += btn.dataset.const;
         renderCalc(expr);
       });
@@ -8990,8 +10881,13 @@
       const btn = e.target.closest('.calc-key');
       if (!btn) return;
       const k = btn.dataset.key;
-      if (k === 'C') { expr = ''; renderCalc('0'); return; }
+      if (k === 'C') { expr = ''; justEvaluated = false; renderCalc('0'); return; }
+      if ($('calcVal').textContent === 'Err' && k !== 'BS') {
+        expr = '';
+        justEvaluated = false;
+      }
       if (k === 'BS') {
+        justEvaluated = false;
         expr = expr.slice(0, -1);
         renderCalc(expr || '0');
         return;
@@ -8999,25 +10895,39 @@
       if (k === '=') {
         try {
           const r = safeEval(expr || '0');
-          expr = Number.isFinite(r) ? String(r) : '';
-          renderCalc(Number.isFinite(r) ? String(r) : 'Err');
-        } catch { renderCalc('Err'); }
+          if (Number.isFinite(r)) {
+            expr = String(r);
+            justEvaluated = true;
+            renderCalc(expr);
+          } else {
+            expr = '';
+            justEvaluated = false;
+            renderCalc('Err');
+          }
+        } catch { expr = ''; justEvaluated = false; renderCalc('Err'); }
         return;
       }
       if (k === 'nlog' || k === 'sqrt' || k === 'sig3') {
         try {
           const cur = safeEval(expr || $('calcVal').textContent || '0');
-          if (!Number.isFinite(cur)) { renderCalc('Err'); return; }
+          if (!Number.isFinite(cur)) { expr = ''; justEvaluated = false; renderCalc('Err'); return; }
           let res = cur;
           if (k === 'nlog') res = -Math.log10(cur);
           if (k === 'sqrt') res = Math.sqrt(cur);
           if (k === 'sig3') res = Number(cur.toPrecision(3));
+          if (!Number.isFinite(res)) { expr = ''; justEvaluated = false; renderCalc('Err'); return; }
           const formatted = k === 'sig3' ? cur.toPrecision(3) : Number(res.toPrecision(5)).toString();
           expr = formatted;
+          justEvaluated = true;
           renderCalc(formatted);
-        } catch { renderCalc('Err'); }
+        } catch { expr = ''; justEvaluated = false; renderCalc('Err'); }
         return;
       }
+      const isOperator = ['+', '-', '*', '/', 'e'].includes(k);
+      if (justEvaluated && !isOperator) {
+        expr = '';
+      }
+      justEvaluated = false;
       expr += k;
       renderCalc(expr);
     });
@@ -9255,11 +11165,22 @@
   const SUSPENDED_KEY = 'kt_suspended_sessions_v1';
 
   let gasApiUrl = '';
+  let lastGasSyncMs = 0;
   let pendingLogs = [];
   let gasSentLogs = [];
   let factorHistory = {};
   let isFlushing = false;
+  let isSyncingGas = false;
   let wakeLock = null;
+
+  function fetchWithTimeout(url, options, timeoutMs) {
+    const ms = timeoutMs || 15000;
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    const merged = Object.assign({}, options || {}, { signal: ctrl.signal });
+    return fetch(url, merged).finally(() => clearTimeout(timer));
+  }
 
   function getLearnedFactorInfo(subKey, fallback) {
     const arr = Array.isArray(factorHistory[subKey]) ? factorHistory[subKey] : [];
@@ -9509,6 +11430,7 @@
         bgmVol: state.bgmVol,
         bgmMuted: state.bgmMuted,
         darkEye: document.body.classList.contains('dark-eye'),
+        displayMode: state.displayMode,
         napRunning: state.napRunning,
         napEndAtMs: state.napEndAtMs,
         napMin: state.napMin,
@@ -9642,12 +11564,16 @@
           $('btnDarkEye').setAttribute('aria-pressed', 'true');
           syncThemeColorMeta();
         }
-        if (typeof saved.napMin === 'number') state.napMin = saved.napMin;
+        if (saved.displayMode === 'elapsed' || saved.displayMode === 'remaining') state.displayMode = saved.displayMode;
+        if (typeof saved.napMin === 'number') {
+          state.napMin = saved.napMin;
+          state.napSecLeft = saved.napMin * 60;
+        }
         if (saved.napSound) state.napSound = saved.napSound;
         if (typeof saved.napWakeSound === 'boolean') {
           state.napWakeSound = saved.napWakeSound;
-          syncNapWakeButtons();
         }
+        syncNapOptionButtons();
 
         if (isToday) {
           if (typeof saved.todayTotalMin === 'number') state.todayTotalMin = saved.todayTotalMin;
@@ -9686,6 +11612,11 @@
             clearInterval(napInterval);
             napInterval = setInterval(syncNapFromWallClock, 500);
             syncNapFromWallClock();
+          } else {
+            state.napRunning = false;
+            state.napEndAtMs = null;
+            state.napSecLeft = state.napMin * 60;
+            syncNapHeaderIndicator();
           }
           if (saved.breakRunning && saved.breakEndAtMs && saved.breakEndAtMs > Date.now()) {
             state.breakRunning = true;
@@ -9826,20 +11757,28 @@
       if (showMsg) openModal('gasModal');
       return;
     }
+    if (isSyncingGas) return;
+    lastGasSyncMs = Date.now();
+    isSyncingGas = true;
+    updateGasUI();
     const sep = gasApiUrl.includes('?') ? '&' : '?';
-    fetch(gasApiUrl + sep + 't=' + Date.now(), { method: 'GET', redirect: 'follow' })
+    fetchWithTimeout(gasApiUrl + sep + 't=' + Date.now(), { method: 'GET', redirect: 'follow' }, 15000)
       .then(r => r.json())
       .then(data => {
+        isSyncingGas = false;
         if (data && !data.error) {
           try { localStorage.setItem(CACHE_TASKS_KEY, JSON.stringify(data)); } catch (e) {}
           applySheetPayload(data);
           if (showMsg) showToast('スプレッドシートと同期しました');
-        } else if (showMsg) {
-          showToast('シート取得エラー');
+        } else {
+          updateGasUI();
+          if (showMsg) showToast('シート取得エラー');
         }
       })
       .catch(() => {
-        if (showMsg) showToast('オフラインまたは通信エラー（ローカル動作中）');
+        isSyncingGas = false;
+        updateGasUI();
+        if (showMsg) showToast('オフラインまたは通信タイムアウト（ローカル動作中）');
       });
   }
 
@@ -9852,13 +11791,13 @@
     updateGasUI();
     const payload = pendingLogs[0];
     const bodyStr = JSON.stringify(payload);
-    fetch(gasApiUrl, {
+    fetchWithTimeout(gasApiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: bodyStr,
       redirect: 'follow',
       keepalive: bodyStr.length < 60000
-    })
+    }, 15000)
       .then(r => r.json())
       .then(res => {
         if (res && res.ok) {
@@ -9908,6 +11847,16 @@
   // ===== Event Bindings =====
   $('btnHeaderAudio').addEventListener('click', () => {
     const currentlyMuted = state.bgmMuted || state.bgmTrack === 'silent';
+    const needsRecover = Boolean(
+      state.running && !currentlyMuted &&
+      (!AudioEngine.mode || (AudioEngine.ctx && AudioEngine.ctx.state === 'suspended'))
+    );
+    if (needsRecover) {
+      AudioEngine.playBgm(state.bgmTrack);
+      updateAudioUI();
+      showToast('BGMを再開しました');
+      return;
+    }
     if (!currentlyMuted) {
       state.bgmMuted = true;
       if (AudioEngine.mode === 'bgm') AudioEngine.stop();
@@ -9930,6 +11879,7 @@
   });
 
   $('btnOpenNap').addEventListener('click', () => {
+    syncNapOptionButtons();
     updateNapDisplay();
     openModal('napModal');
   });
@@ -9953,14 +11903,133 @@
     const isOpen = acc.classList.toggle('open');
     $('btnBgmAccordion').setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('ls-bgm-open', isOpen);
+    if (isOpen) {
+      syncActiveBgmCategoryToTrack(true);
+      renderBgm();
+    }
   });
+
+  if ($('btnBgmSilent')) {
+    $('btnBgmSilent').addEventListener('click', () => {
+      const silentTr = BGM_TRACKS.find(t => t.id === 'silent');
+      if (silentTr) selectBgmTrack(silentTr);
+    });
+  }
+
+  let lyriaCachingInProgress = false;
+
+  async function checkLyriaCacheStatus() {
+    const btn = $('btnCacheLyriaAudio');
+    const lbl = $('btnCacheLyriaLabel');
+    if (!btn || !lbl) return;
+    const lyriaTracks = BGM_TRACKS.filter(t => t.cat === 'lyria' && t.audioUrl);
+    if (!('caches' in window)) return;
+    try {
+      const cache = await caches.open(AUDIO_CACHE_NAME);
+      let cachedCount = 0;
+      for (const tr of lyriaTracks) {
+        const hit = await cache.match(tr.audioUrl);
+        if (hit) cachedCount++;
+      }
+      if (cachedCount >= lyriaTracks.length && lyriaTracks.length > 0) {
+        lbl.textContent = `オフライン保存済み (${cachedCount}/${lyriaTracks.length})`;
+        btn.classList.add('is-cached');
+      } else if (cachedCount > 0) {
+        lbl.textContent = `${lyriaTracks.length}曲をオフライン保存（済 ${cachedCount}/${lyriaTracks.length}）`;
+        btn.classList.remove('is-cached');
+      } else {
+        lbl.textContent = `${lyriaTracks.length}曲をオフライン保存`;
+        btn.classList.remove('is-cached');
+      }
+    } catch (e) {}
+  }
+
+  async function cacheAllLyriaAudio() {
+    if (lyriaCachingInProgress) return;
+    const btn = $('btnCacheLyriaAudio');
+    const lbl = $('btnCacheLyriaLabel');
+    const lyriaTracks = BGM_TRACKS.filter(t => t.cat === 'lyria' && t.audioUrl);
+    if (!('caches' in window)) {
+      showToast('このブラウザ環境ではオフラインキャッシュ非対応です');
+      return;
+    }
+    lyriaCachingInProgress = true;
+    if (btn) btn.disabled = true;
+    let saved = 0;
+    try {
+      const cache = await caches.open(AUDIO_CACHE_NAME);
+      for (let i = 0; i < lyriaTracks.length; i++) {
+        const tr = lyriaTracks[i];
+        if (lbl) lbl.textContent = `保存中 ${i + 1}/${lyriaTracks.length}...`;
+        try {
+          const existing = await cache.match(tr.audioUrl);
+          if (existing) {
+            saved++;
+            continue;
+          }
+          const res = await fetch(tr.audioUrl);
+          if (res && res.ok) {
+            await cache.put(tr.audioUrl, res.clone());
+            saved++;
+          }
+        } catch (err) {}
+      }
+      if (saved === lyriaTracks.length) {
+        if (lbl) lbl.textContent = `オフライン保存済み (${saved}/${lyriaTracks.length})`;
+        if (btn) btn.classList.add('is-cached');
+        showToast(`フル構成${saved}曲をオフライン保存しました`);
+      } else {
+        if (lbl) lbl.textContent = `${lyriaTracks.length}曲をオフライン保存（済 ${saved}/${lyriaTracks.length}）`;
+        if (btn) btn.classList.remove('is-cached');
+        showToast(`${saved}/${lyriaTracks.length}曲を保存しました（残りは通信環境で再試行）`);
+      }
+    } catch (e) {
+      showToast('オフライン保存に失敗しました');
+    } finally {
+      lyriaCachingInProgress = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  if ($('btnCacheLyriaAudio')) {
+    $('btnCacheLyriaAudio').addEventListener('click', cacheAllLyriaAudio);
+  }
+
+  function syncVolPresetChips(volPct) {
+    const wrap = $('bgmVolPresets');
+    if (!wrap) return;
+    const btns = Array.from(wrap.querySelectorAll('.vol-preset-btn'));
+    let bestBtn = null, bestDiff = Infinity;
+    btns.forEach(b => {
+      const p = Number(b.dataset.vol);
+      const diff = Math.abs(volPct - p);
+      if (diff < bestDiff) { bestDiff = diff; bestBtn = b; }
+      b.classList.remove('active');
+    });
+    if (bestBtn && bestDiff <= 15) bestBtn.classList.add('active');
+  }
 
   $('bgmVolume').addEventListener('input', e => {
     const v = Number(e.target.value);
     $('bgmVolLabel').textContent = v + '%';
     AudioEngine.setVolume(v / 100);
+    syncVolPresetChips(v);
     saveProductionState();
   });
+
+  if ($('bgmVolPresets')) {
+    $('bgmVolPresets').querySelectorAll('.vol-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = Number(btn.dataset.vol) || 65;
+        $('bgmVolume').value = String(v);
+        $('bgmVolLabel').textContent = v + '%';
+        AudioEngine.setVolume(v / 100);
+        syncVolPresetChips(v);
+        saveProductionState();
+        showToast(`BGM音量 ${v}%`);
+      });
+    });
+  }
 
   // Tabs
   document.querySelectorAll('.seg-btn').forEach(btn => {
@@ -9974,6 +12043,7 @@
   });
   $('btnToggleDisplayMode').addEventListener('click', () => {
     state.displayMode = state.displayMode === 'remaining' ? 'elapsed' : 'remaining';
+    saveProductionState();
     renderClock();
   });
   $('btnStartPause').addEventListener('click', toggleStartPause);
@@ -9987,24 +12057,26 @@
   });
   $('btnCompleteTask').addEventListener('click', triggerComplete);
   $('btnConfirmEarlyComplete').addEventListener('click', () => {
+    const keepFallback = pendingUseTargetFallback;
     closeModal('confirmCompleteModal');
     const t = getActiveTask();
-    if (t) proceedComplete(t);
-  });
-  $('btnConfirmSwitchTask').addEventListener('click', () => {
-    closeModal('confirmSwitchModal');
-    if (typeof pendingSwitchAction === 'function') {
-      const fn = pendingSwitchAction;
-      pendingSwitchAction = null;
-      fn();
+    if (t) {
+      pendingUseTargetFallback = keepFallback;
+      proceedComplete(t);
     }
   });
+
 
   // Undo Deleted Lap
   $('btnUndoLapDelete').addEventListener('click', () => {
     if (!lastDeletedLap) return;
-    state.laps.splice(lastDeletedLap.index, 0, lastDeletedLap.item);
-    const restoredLabel = lastDeletedLap.item.label;
+    const restoredLabel = lastDeletedLap.item ? lastDeletedLap.item.label : 'ラップ';
+    if (Array.isArray(lastDeletedLap.snapshot)) {
+      state.laps = JSON.parse(JSON.stringify(lastDeletedLap.snapshot));
+    } else {
+      state.laps.splice(lastDeletedLap.index, 0, lastDeletedLap.item);
+      recalcLapSplits(state.laps);
+    }
     lastDeletedLap = null;
     clearTimeout(lapUndoTimer);
     $('lapUndoBar').classList.remove('show');
@@ -10077,9 +12149,180 @@
       }, next.title);
     }
   }
+  let pickerActiveTab = 'today';
+  let pickerPoolSubj = 'math';
+
+  function setPickerTab(tab) {
+    pickerActiveTab = (tab === 'pool' || tab === 'sr') ? tab : 'today';
+    document.querySelectorAll('#pickerTabs .picker-tab-btn').forEach(b => {
+      const on = b.dataset.ptab === pickerActiveTab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if ($('pickerPaneToday')) $('pickerPaneToday').classList.toggle('active', pickerActiveTab === 'today');
+    if ($('pickerPanePool')) $('pickerPanePool').classList.toggle('active', pickerActiveTab === 'pool');
+    if ($('pickerPaneSr')) $('pickerPaneSr').classList.toggle('active', pickerActiveTab === 'sr');
+    if (pickerActiveTab === 'pool') renderPickerPool();
+  }
+
+  function renderPickerSuspended() {
+    const box = $('pickerSuspendedBox');
+    const list = $('pickerSuspendedList');
+    const cntEl = $('pickerSuspendedCount');
+    if (!box || !list) return;
+    const entries = state.suspendedSessions ? Object.values(state.suspendedSessions) : [];
+    const items = entries.filter(snap => snap && (snap.poolId || (snap.taskId && state.tasks.some(x => x.id === snap.taskId && !x.done))));
+    if (!items.length) {
+      box.classList.remove('show');
+      list.innerHTML = '';
+      if (cntEl) cntEl.textContent = '0件';
+      return;
+    }
+    items.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+    if (cntEl) cntEl.textContent = `${items.length}件`;
+    box.classList.add('show');
+    list.innerHTML = '';
+    items.forEach(snap => {
+      const task = snap.taskId ? state.tasks.find(x => x.id === snap.taskId) : null;
+      const sub = getSubStyle(task ? task.sub : (snap.sub || 'other'));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'task-item';
+      btn.style.borderLeftColor = sub.color;
+      btn.innerHTML = `
+        <span class="task-item-main">
+          <span class="task-item-meta">
+            <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
+            <span class="badge-pill badge-suspended">${escapePoolHtml(formatSuspendedBadge(snap))}</span>
+          </span>
+          <span class="task-item-title">${escapePoolHtml(snap.title || (task ? task.title : 'タスク'))}</span>
+        </span>
+        <span class="task-time-pill">再開</span>
+      `;
+      btn.addEventListener('click', () => {
+        closeModal('taskPickerModal');
+        if (snap.poolId && snap.singleProblem && snap.singleProblem.label) {
+          startPoolSingleProblem(snap.poolId, snap.singleProblem.label, snap.singleProblem.min || 8);
+        } else if (snap.poolId) {
+          startPoolItemInTimer(snap.poolId);
+        } else if (task) {
+          requestTaskSwitch(() => {
+            const res = loadTaskIntoTimer(task.id);
+            if (res && res.resumed) {
+              startTimer();
+              lastSuspendedNoticeTitle = '';
+              showToast('途中から再開しました');
+            }
+          }, task.title, getTaskSessionKey(task));
+        }
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function renderPickerPool() {
+    const bar = $('pickerPoolSubjBar');
+    const list = $('pickerPoolList');
+    if (!bar || !list || typeof weakPool === 'undefined') return;
+    const activeAll = weakPool.filter(x => !x.done);
+    if ($('pickerPoolCount')) $('pickerPoolCount').textContent = String(activeAll.length);
+    const subjKeys = typeof POOL_SUBJECT_ORDER !== 'undefined' ? POOL_SUBJECT_ORDER : Object.keys(POOL_SUBJECTS);
+    if (!activeAll.some(x => x.subj === pickerPoolSubj)) {
+      const firstNonEmpty = subjKeys.find(k => activeAll.some(x => x.subj === k));
+      if (firstNonEmpty) pickerPoolSubj = firstNonEmpty;
+    }
+    bar.innerHTML = '';
+    subjKeys.forEach(k => {
+      const cnt = activeAll.filter(x => x.subj === k).length;
+      if (cnt === 0 && k !== pickerPoolSubj) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'picker-pool-subj-btn' + (k === pickerPoolSubj ? ' active' : '');
+      b.textContent = `${POOL_SUBJECTS[k].name} ${cnt}`;
+      b.addEventListener('click', () => {
+        pickerPoolSubj = k;
+        renderPickerPool();
+      });
+      bar.appendChild(b);
+    });
+    const rows = activeAll.filter(x => x.subj === pickerPoolSubj);
+    if (!rows.length) {
+      list.innerHTML = '<div class="lap-empty">この科目の弱点プールはすべて消化済みです</div>';
+      return;
+    }
+    list.innerHTML = '';
+    const curActTask = getActiveTask();
+    rows.forEach(it => {
+      const sub = getSubStyle(it.subj);
+      const card = document.createElement('div');
+      card.className = 'task-item';
+      card.style.borderLeftColor = sub.color;
+      card.style.flexDirection = 'column';
+      card.style.alignItems = 'stretch';
+      card.style.gap = '6px';
+      const parsedProbs = parsePoolProblemsWithTimes(it.problems, it.estMin);
+      const clearedArr = Array.isArray(it.clearedProblems) ? it.clearedProblems : [];
+      const curSingleId = (curActTask && curActTask.poolId === it.id && curActTask.singleProblem) ? curActTask.singleProblem.label : '';
+      const head = document.createElement('div');
+      head.style.display = 'flex';
+      head.style.alignItems = 'center';
+      head.style.justifyContent = 'space-between';
+      head.style.gap = '8px';
+      head.innerHTML = `
+        <span class="task-item-main">
+          <span class="task-item-meta">
+            <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
+            <span class="badge-pill badge-purpose">${escapePoolHtml(it.book || '弱点')}</span>
+          </span>
+          <span class="task-item-title">${escapePoolHtml(it.unit || it.problems || '弱点演習')}</span>
+        </span>
+      `;
+      const goBtn = document.createElement('button');
+      goBtn.type = 'button';
+      goBtn.className = 'mini-step-btn';
+      goBtn.textContent = (state.suspendedSessions && state.suspendedSessions['pool:' + it.id]) ? '再開' : `${it.estMin || 15}分`;
+      goBtn.addEventListener('click', () => {
+        closeModal('taskPickerModal');
+        startPoolItemInTimer(it.id);
+      });
+      head.appendChild(goBtn);
+      card.appendChild(head);
+      if (parsedProbs.length >= 2) {
+        const chips = document.createElement('div');
+        chips.className = 'pool-prob-chips';
+        parsedProbs.forEach(p => {
+          const isCleared = clearedArr.includes(p.label);
+          const isNow = curSingleId === p.label;
+          const isSusp = !isCleared && !isNow && !!(state.suspendedSessions && state.suspendedSessions['pool:' + it.id + '::prob:' + p.label]);
+          const cb = document.createElement('button');
+          cb.type = 'button';
+          cb.className = 'pool-prob-chip' + (isNow ? ' is-active-now' : (isCleared ? ' is-cleared' : (isSusp ? ' is-suspended' : '')));
+          cb.innerHTML = `<span>${escapePoolHtml(p.label)}</span><span class="pp-min num">${isNow ? '計測中' : (isSusp ? '途中' : `${p.min}m`)}</span>`;
+          cb.addEventListener('click', () => {
+            closeModal('taskPickerModal');
+            startPoolSingleProblem(it.id, p.label, p.min);
+          });
+          chips.appendChild(cb);
+        });
+        card.appendChild(chips);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('#pickerTabs .picker-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => setPickerTab(btn.dataset.ptab));
+  });
+
   function openTaskPickerModal() {
     renderSubjects();
     renderTaskLists();
+    renderPickerSuspended();
+    if (typeof weakPool !== 'undefined' && $('pickerPoolCount')) {
+      $('pickerPoolCount').textContent = String(weakPool.filter(x => !x.done).length);
+    }
+    if ($('pickerSrCount')) $('pickerSrCount').textContent = String(SR_QUEUE.length);
+    if (pickerActiveTab === 'pool') renderPickerPool();
     openModal('taskPickerModal');
   }
   $('btnNextCandidate').addEventListener('click', openTaskPickerModal);
@@ -10137,7 +12380,7 @@
     $('btnDarkEye').textContent = on ? 'ON' : 'OFF';
     $('btnDarkEye').setAttribute('aria-pressed', String(on));
     syncThemeColorMeta();
-    renderClock();
+    renderAll();
     saveProductionState();
   });
   $('btnSetAddTask').addEventListener('click', () => {
@@ -10154,6 +12397,7 @@
     closeModal('settingsModal');
   });
   $('btnTestBreak').addEventListener('click', () => {
+    if (state.running) pauseTimer();
     openAutoBreak(10, Math.max(60, state.continuousFocusMin));
     closeModal('settingsModal');
   });
@@ -10198,6 +12442,10 @@
     if (!b) return;
     state.napSound = b.dataset.napSound;
     document.querySelectorAll('#napSoundGrid .nap-opt').forEach(x => x.classList.toggle('active', x === b));
+    if (state.napRunning) {
+      AudioEngine.playNapSound(state.napSound);
+    }
+    saveProductionState();
   });
   $('napWakeSeg').addEventListener('click', e => {
     const b = e.target.closest('[data-wake-mode]');
@@ -10229,6 +12477,7 @@
       updateNapDisplay();
       saveProductionState();
     } else {
+      if (state.running) pauseTimer();
       state.napRunning = true;
       state.napSecLeft = state.napMin * 60;
       state.napEndAtMs = Date.now() + state.napSecLeft * 1000;
@@ -10261,19 +12510,153 @@
   $('btnCopyReceipt').addEventListener('click', () => {
     const txt = $('receiptPaper').innerText;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => showToast('学習レシートをコピーしました')).catch(() => showToast('コピー準備完了'));
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast('学習レシートをコピーしました'))
+        .catch(() => fallbackCopyText(txt, '学習レシートをコピーしました'));
     } else {
-      showToast('レシートを表示しました');
+      fallbackCopyText(txt, '学習レシートをコピーしました');
     }
   });
 
-  // Grade Submit
+  // Grade Submit (0..100 validation + 1-tap score presets)
+  document.querySelectorAll('#gradePresetRow .grade-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('gradeScore').value = btn.dataset.gscore;
+      document.querySelectorAll('#gradePresetRow .grade-preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
   $('btnSubmitGrade').addEventListener('click', () => {
-    const score = $('gradeScore').value;
+    const raw = String($('gradeScore').value || '').trim();
+    const num = Number(raw);
+    if (raw === '' || !Number.isFinite(num) || num < 0 || num > 100) {
+      showToast('点数は 0〜100 の数値で入力してください');
+      $('gradeScore').focus();
+      return;
+    }
+    const score = String(Math.round(num));
     const reason = $('gradeReason').value;
     closeModal('gradeModal');
     finalizeTaskCompletion(getActiveTask(), { score, reason });
   });
+
+  // Background Break Banner Actions
+  if ($('btnReopenBreak')) {
+    $('btnReopenBreak').addEventListener('click', () => {
+      $('breakTimerText').textContent = fmtMMSS(Math.max(0, state.breakSecLeft));
+      $('btnStartBreak').textContent = state.breakRunning ? '一時停止' : '休憩スタート';
+      openModal('breakModal');
+      syncBgBreakBanner();
+    });
+  }
+  if ($('btnEndBgBreak')) {
+    $('btnEndBgBreak').addEventListener('click', () => {
+      clearInterval(breakInterval);
+      breakInterval = null;
+      state.breakRunning = false;
+      state.breakEndAtMs = null;
+      state.continuousFocusMin = 0;
+      syncBgBreakBanner();
+      renderStatusStrip();
+      saveProductionState();
+      showToast('休憩を終了しました');
+    });
+  }
+
+  // Paused Timer Reset with 5.5s Non-Destructive Undo
+  let lastTimerResetSnap = null;
+  let timerResetUndoHandle = null;
+  function hideTimerResetUndo() {
+    clearTimeout(timerResetUndoHandle);
+    timerResetUndoHandle = null;
+    lastTimerResetSnap = null;
+    if ($('timerResetUndoBar')) $('timerResetUndoBar').classList.remove('show');
+  }
+  if ($('btnResetTimer')) {
+    $('btnResetTimer').addEventListener('click', () => {
+      if (state.running) return;
+      if (state.elapsedSec === 0 && state.laps.length === 0 && !(state.probTimer && Array.isArray(state.probTimer.timings) && state.probTimer.timings.length > 0)) return;
+      const curTask = getActiveTask();
+      const sessKey = curTask ? getTaskSessionKey(curTask) : '';
+      const stashedSusp = (sessKey && state.suspendedSessions && state.suspendedSessions[sessKey])
+        ? JSON.parse(JSON.stringify(state.suspendedSessions[sessKey])) : null;
+      lastTimerResetSnap = {
+        taskId: state.activeTaskId,
+        suspendedKey: sessKey,
+        suspendedEntry: stashedSusp,
+        elapsedSec: state.elapsedSec,
+        baseElapsedSec: state.baseElapsedSec,
+        paused: state.paused,
+        targetSec: state.targetSec,
+        maxTargetSec: state.maxTargetSec,
+        laps: JSON.parse(JSON.stringify(state.laps || [])),
+        probTimer: state.probTimer ? JSON.parse(JSON.stringify(state.probTimer)) : null
+      };
+      if (sessKey && stashedSusp) {
+        clearSuspendedSession(sessKey);
+      }
+      state.elapsedSec = 0;
+      state.baseElapsedSec = 0;
+      state.startedAtMs = null;
+      state.paused = false;
+      state.laps = [];
+      if (state.probTimer) {
+        state.probTimer.index = 0;
+        state.probTimer.timings = [];
+        state.probTimer.segmentStartElapsed = 0;
+        const first = state.probTimer.items && state.probTimer.items[0];
+        if (first) {
+          state.targetSec = first.targetSec;
+          state.maxTargetSec = first.targetSec;
+        }
+      } else if (curTask && curTask.singleProblem) {
+        const spSec = Math.max(60, (Number(curTask.singleProblem.min) || 1) * 60);
+        state.targetSec = spSec;
+        state.maxTargetSec = spSec;
+      } else if (curTask) {
+        const baseSec = getEffectiveTaskMin(curTask) * 60;
+        state.targetSec = baseSec;
+        state.maxTargetSec = baseSec;
+      }
+      saveProductionState();
+      renderLaps(false);
+      renderClock();
+      renderActiveTask();
+      renderTaskLists();
+      if ($('timerResetUndoBar')) {
+        $('timerResetUndoBar').classList.add('show');
+        clearTimeout(timerResetUndoHandle);
+        timerResetUndoHandle = setTimeout(() => {
+          hideTimerResetUndo();
+        }, 5500);
+      }
+    });
+  }
+  if ($('btnUndoTimerReset')) {
+    $('btnUndoTimerReset').addEventListener('click', () => {
+      if (!lastTimerResetSnap) return;
+      const snap = lastTimerResetSnap;
+      hideTimerResetUndo();
+      if (snap.taskId !== state.activeTaskId) return;
+      state.elapsedSec = snap.elapsedSec;
+      state.baseElapsedSec = snap.baseElapsedSec;
+      state.paused = snap.paused;
+      state.targetSec = snap.targetSec;
+      state.maxTargetSec = snap.maxTargetSec;
+      state.laps = snap.laps;
+      state.probTimer = snap.probTimer;
+      if (snap.suspendedKey && snap.suspendedEntry) {
+        if (!state.suspendedSessions || typeof state.suspendedSessions !== 'object') state.suspendedSessions = {};
+        state.suspendedSessions[snap.suspendedKey] = snap.suspendedEntry;
+      }
+      saveProductionState();
+      renderLaps(false);
+      renderClock();
+      renderActiveTask();
+      renderTaskLists();
+      showToast('リセットを取り消しました');
+    });
+  }
 
   // Auto-Break Controls
   $('btnStartBreak').addEventListener('click', () => {
@@ -10284,6 +12667,7 @@
       state.breakRunning = false;
       state.breakEndAtMs = null;
       $('btnStartBreak').textContent = '休憩再開';
+      syncBgBreakBanner();
       saveProductionState();
       return;
     }
@@ -10292,6 +12676,7 @@
     $('btnStartBreak').textContent = '一時停止';
     clearInterval(breakInterval);
     breakInterval = setInterval(syncBreakFromWallClock, 500);
+    syncBgBreakBanner();
     saveProductionState();
   });
   $('btnSkipBreak').addEventListener('click', () => {
@@ -10503,7 +12888,7 @@
       if (/良問の風|良問/.test(src)) return '良問の風';
       if (/物理のエッセンス|エッセンス/.test(src)) return '物理のエッセンス';
       if (/名問の森|名問/.test(src)) return '名問の森';
-      if (/Focus\s*Gold|^FG/i.test(src)) return 'Focus Gold';
+      if (/Focus\s*Gold|^FG\b/i.test(src)) return 'Focus Gold';
       if (/青チャート/.test(src)) return '青チャート';
       if (/1対1対応|一対一/.test(src)) return '1対1対応';
       if (/やっておきたい\s*700|やておき\s*700/.test(src)) return 'やっておきたい700';
@@ -11082,14 +13467,18 @@
           }
           let chipsHtml = '';
           if (!it.done && parsedProbs.length >= 2) {
+            const curActTask = getActiveTask();
+            const curSingleId = (curActTask && curActTask.poolId === it.id && curActTask.singleProblem)
+              ? curActTask.singleProblem.label : '';
             chipsHtml = '<div class="pool-prob-chips">' + parsedProbs.map(p => {
               const isCleared = clearedArr.includes(p.label);
-              const isProbSusp = !isCleared && !!(state.suspendedSessions && state.suspendedSessions['pool:' + it.id + '::prob:' + p.label]);
+              const isNow = curSingleId === p.label;
+              const isProbSusp = !isCleared && !isNow && !!(state.suspendedSessions && state.suspendedSessions['pool:' + it.id + '::prob:' + p.label]);
               const chkSvg = isCleared
                 ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
                 : '';
-              const chipCls = isCleared ? ' is-cleared' : (isProbSusp ? ' is-suspended' : '');
-              const chipTag = isProbSusp ? '途中' : `${p.min}m`;
+              const chipCls = isNow ? ' is-active-now' : (isCleared ? ' is-cleared' : (isProbSusp ? ' is-suspended' : ''));
+              const chipTag = isNow ? '計測中' : (isProbSusp ? '途中' : `${p.min}m`);
               return `<button type="button" class="pool-prob-chip${chipCls}" data-pool-prob-start="${escapePoolHtml(it.id)}" data-prob-label="${escapePoolHtml(p.label)}" data-prob-min="${p.min}">${chkSvg}<span>${escapePoolHtml(p.label)}</span><span class="pp-min num">${chipTag}</span></button>`;
             }).join('') + '</div>';
           }
@@ -11417,15 +13806,24 @@
       if (!(isZeroElapsedTargetFallback && !hasRecordedTimings)) {
         finalizedTimings = pt.timings.slice();
         const curP = pt.items[pt.index];
-        if (curP && !finalizedTimings.some(x => x.label === curP.label)) {
+        if (curP && (state.elapsedSec > 0 || finalizedTimings.length === 0)) {
           const aSec = Math.max(1, state.elapsedSec);
-          finalizedTimings.push({
+          const curTiming = {
             label: curP.label,
             targetSec: curP.targetSec,
             actualSec: aSec,
             overSec: Math.max(0, aSec - curP.targetSec)
-          });
+          };
+          const exIdx = finalizedTimings.findIndex(x => x.label === curP.label);
+          if (exIdx >= 0) finalizedTimings[exIdx] = curTiming;
+          else finalizedTimings.push(curTiming);
         }
+        const orderMap = new Map((pt.items || []).map((it, idx) => [it.label, idx]));
+        finalizedTimings.sort((a, b) => {
+          const ia = orderMap.has(a.label) ? orderMap.get(a.label) : 9999;
+          const ib = orderMap.has(b.label) ? orderMap.get(b.label) : 9999;
+          return ia - ib;
+        });
       }
     } else if (sp && !isZeroElapsedTargetFallback) {
       syncTimerFromWallClock();
@@ -11810,16 +14208,29 @@
     const list = $('probSetupList');
     if (!list) return;
     list.innerHTML = '';
+    const activeTask = getActiveTask();
+    const canJump = Boolean(
+      activeTask &&
+      state.probTimer &&
+      state.probTimer.taskId === activeTask.id &&
+      Array.isArray(state.probTimer.items) &&
+      state.probTimer.items.length === probModalDraft.length
+    );
     probModalDraft.forEach((entry, idx) => {
       const row = document.createElement('div');
       row.className = 'prob-setup-row';
       const lbl = /^(?:大問|例題|問)/.test(entry.label) ? entry.label : `問 ${entry.label}`;
+      const isCur = canJump && idx === state.probTimer.index;
+      const jumpHtml = canJump
+        ? `<button type="button" class="prob-jump-btn${isCur ? ' is-current' : ''}" data-jump-idx="${idx}"${isCur ? ' disabled aria-current="step"' : ''} aria-label="${escapePoolHtml(lbl)}${isCur ? ' 計測中' : 'へ移動'}">${isCur ? '計測中' : '移動'}</button>`
+        : '';
       row.innerHTML = `
         <span class="prob-setup-lbl">${escapePoolHtml(lbl)}</span>
         <div class="prob-setup-ctrl">
           <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="-1" aria-label="${escapePoolHtml(lbl)}を1分減らす">-1分</button>
           <input type="number" class="prob-min-input num" data-pidx="${idx}" min="1" max="120" value="${entry.min}" aria-label="${escapePoolHtml(lbl)}の目標分">
           <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="1" aria-label="${escapePoolHtml(lbl)}を1分増やす">+1分</button>
+          ${jumpHtml}
         </div>
       `;
       list.appendChild(row);
@@ -11841,6 +14252,14 @@
         const v = parseInt(inp.value, 10);
         probModalDraft[i].min = isNaN(v) ? 1 : Math.max(1, Math.min(120, v));
         updateProbModalTotal();
+      });
+    });
+    list.querySelectorAll('.prob-jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const idx = Number(btn.dataset.jumpIdx);
+        closeModal('problemTimerModal');
+        switchToProblem(idx, { skipGuard: true });
       });
     });
     updateProbModalTotal();
@@ -11881,7 +14300,8 @@
       taskId: t.id,
       items: items.map(x => ({ label: x.label, targetSec: x.targetSec })),
       index: 0,
-      timings: []
+      timings: [],
+      segmentStartElapsed: 0
     };
     state.targetSec = items[0].targetSec;
     state.maxTargetSec = items[0].targetSec;
@@ -11899,6 +14319,90 @@
     showToast(`${firstLbl}（上限${items[0].min}分）から計測開始`);
   }
 
+  function switchToProblem(targetIdx, opts) {
+    const t = getActiveTask();
+    const pt = state.probTimer;
+    if (!t || !pt || pt.taskId !== t.id || !Array.isArray(pt.items)) return;
+    if (!Number.isInteger(targetIdx) || targetIdx < 0 || targetIdx >= pt.items.length) return;
+    if (targetIdx === pt.index) return;
+    if (!(opts && opts.skipGuard)) {
+      const nowMs = Date.now();
+      if (nowMs - lastLapAtMs < 400) return;
+      lastLapAtMs = nowMs;
+    }
+
+    syncTimerFromWallClock();
+    const wasRunning = state.running;
+    if (!Array.isArray(pt.timings)) pt.timings = [];
+
+    const cur = pt.items[pt.index];
+    if (cur) {
+      const curElapsed = Math.max(0, state.elapsedSec);
+      const segStart = Math.max(0, Number(pt.segmentStartElapsed) || 0);
+      const segSec = Math.max(0, curElapsed - segStart);
+      if (curElapsed > 0) {
+        const timingObj = {
+          label: cur.label,
+          targetSec: cur.targetSec,
+          actualSec: curElapsed,
+          overSec: Math.max(0, curElapsed - cur.targetSec)
+        };
+        const existIdx = pt.timings.findIndex(x => x.label === cur.label);
+        if (existIdx >= 0) pt.timings[existIdx] = timingObj;
+        else pt.timings.push(timingObj);
+
+        if (segSec > 0) {
+          const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
+          const totalBefore = state.laps.reduce((a, b) => a + b.splitSec, 0);
+          state.laps.push({
+            id: Date.now() + Math.random(),
+            label: curLbl,
+            splitSec: segSec,
+            cumSec: totalBefore + segSec
+          });
+        }
+      } else {
+        pt.timings = pt.timings.filter(x => x.label !== cur.label);
+      }
+    }
+
+    const next = pt.items[targetIdx];
+    const nextExistIdx = pt.timings.findIndex(x => x.label === next.label);
+    let restoredElapsed = 0;
+    if (nextExistIdx >= 0) {
+      restoredElapsed = Math.max(0, Number(pt.timings[nextExistIdx].actualSec) || 0);
+      pt.timings.splice(nextExistIdx, 1);
+    }
+
+    pt.index = targetIdx;
+    pt.segmentStartElapsed = restoredElapsed;
+    clearInterval(timerInterval);
+    timerInterval = null;
+    state.targetSec = next.targetSec;
+    state.maxTargetSec = next.targetSec;
+    state.baseElapsedSec = restoredElapsed;
+    state.elapsedSec = restoredElapsed;
+    state.startedAtMs = null;
+    state.running = false;
+    state.paused = restoredElapsed > 0;
+
+    haptic(12);
+    if (wasRunning || (opts && opts.autoStart)) {
+      startTimer();
+      renderAll();
+    } else {
+      saveProductionState();
+      renderAll();
+    }
+    const nextLbl = /^(?:大問|例題|問)/.test(next.label) ? next.label : `問${next.label}`;
+    const nextMin = Math.round(next.targetSec / 60);
+    if (restoredElapsed > 0) {
+      showToast(`${nextLbl}へ移動（続き ${fmtMMSS(restoredElapsed)} / 上限${nextMin}分）`);
+    } else {
+      showToast(`${nextLbl}へ移動（上限${nextMin}分）`);
+    }
+  }
+
   function advanceToNextProblem() {
     const t = getActiveTask();
     const pt = state.probTimer;
@@ -11907,31 +14411,48 @@
     if (nowMs - lastLapAtMs < 400) return;
     lastLapAtMs = nowMs;
     syncTimerFromWallClock();
+    if (!state.running && state.elapsedSec === 0) {
+      showToast('タイマーを開始してから次の問題へ進んでください');
+      return;
+    }
+    if (!Array.isArray(pt.timings)) pt.timings = [];
     const cur = pt.items[pt.index];
     const actualSec = Math.max(1, state.elapsedSec);
+    const segStart = Math.max(0, Number(pt.segmentStartElapsed) || 0);
+    const segSec = Math.max(1, actualSec - segStart);
     const overSec = Math.max(0, actualSec - cur.targetSec);
-    pt.timings.push({ label: cur.label, targetSec: cur.targetSec, actualSec, overSec });
+    const timingObj = { label: cur.label, targetSec: cur.targetSec, actualSec, overSec };
+    const existIdx = pt.timings.findIndex(x => x.label === cur.label);
+    if (existIdx >= 0) pt.timings[existIdx] = timingObj;
+    else pt.timings.push(timingObj);
 
     const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
     const totalBefore = state.laps.reduce((a, b) => a + b.splitSec, 0);
     state.laps.push({
       id: Date.now() + Math.random(),
       label: curLbl,
-      splitSec: actualSec,
-      cumSec: totalBefore + actualSec
+      splitSec: segSec,
+      cumSec: totalBefore + segSec
     });
 
     pt.index += 1;
     const next = pt.items[pt.index];
+    const nextExistIdx = pt.timings.findIndex(x => x.label === next.label);
+    let restoredElapsed = 0;
+    if (nextExistIdx >= 0) {
+      restoredElapsed = Math.max(0, Number(pt.timings[nextExistIdx].actualSec) || 0);
+      pt.timings.splice(nextExistIdx, 1);
+    }
+    pt.segmentStartElapsed = restoredElapsed;
     clearInterval(timerInterval);
     timerInterval = null;
     state.targetSec = next.targetSec;
     state.maxTargetSec = next.targetSec;
-    state.baseElapsedSec = 0;
-    state.elapsedSec = 0;
+    state.baseElapsedSec = restoredElapsed;
+    state.elapsedSec = restoredElapsed;
     state.startedAtMs = null;
     state.running = false;
-    state.paused = false;
+    state.paused = restoredElapsed > 0;
     haptic(14);
     startTimer();
     renderAll();
@@ -11942,6 +14463,28 @@
   if ($('btnOpenProbTimer')) $('btnOpenProbTimer').addEventListener('click', openProblemTimerModal);
   if ($('btnLsProbTimer')) $('btnLsProbTimer').addEventListener('click', openProblemTimerModal);
   if ($('btnStartProbTimer')) $('btnStartProbTimer').addEventListener('click', startPerProblemTimerFromModal);
+  if ($('probPresetRow')) {
+    $('probPresetRow').querySelectorAll('.prob-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!probModalDraft.length) return;
+        const preset = btn.dataset.preset;
+        if (preset === 'even') {
+          const t = getActiveTask();
+          const totalMin = t ? getEffectiveTaskMin(t) : (probModalDraft.length * 10);
+          const base = Math.max(1, Math.floor(totalMin / probModalDraft.length));
+          let rem = Math.max(0, totalMin - base * probModalDraft.length);
+          probModalDraft.forEach(entry => {
+            entry.min = base + (rem > 0 ? 1 : 0);
+            if (rem > 0) rem--;
+          });
+        } else {
+          const m = Math.max(1, Math.min(120, parseInt(preset, 10) || 10));
+          probModalDraft.forEach(entry => { entry.min = m; });
+        }
+        renderProbModalRows();
+      });
+    });
+  }
 
   window.__ProbTimer = {
     openModal: openProblemTimerModal,
@@ -11987,7 +14530,6 @@
     setActiveDayKey: (k) => { state.activeDayKey = k; },
     getCompletedLogs: () => state.completedLogs.slice(),
     getAudioEngine: () => AudioEngine,
-    getPendingLogs: () => pendingLogs.slice(),
     getAudioState: () => ({ mode: AudioEngine.mode, muted: state.bgmMuted, track: state.bgmTrack, running: state.running, label: $('bgmCurrentName')?.textContent?.trim(), hdrLabel: $('hdrAudioLabel')?.textContent?.trim() }),
     injectRawTask: (t) => { state.tasks.push(t); renderStatusStrip(); }
   };
@@ -12119,18 +14661,25 @@
   });
 
   // Visibility / Lifecycle Wall-Clock Sync
+  function maybeResyncGasOnForeground() {
+    if (gasApiUrl && !state.running && navigator.onLine !== false && (Date.now() - lastGasSyncMs >= 30000)) {
+      loadTasksFromGAS(false);
+    }
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       saveProductionState();
     } else {
       syncAllTimersFromWallClock();
       if (state.running) acquireWakeLock();
+      maybeResyncGasOnForeground();
     }
     AudioEngine.handleVisibilityChange();
   });
   window.addEventListener('pageshow', () => {
     syncAllTimersFromWallClock();
     AudioEngine.recoverAudio(false);
+    maybeResyncGasOnForeground();
   });
   window.addEventListener('focus', () => {
     syncAllTimersFromWallClock();
@@ -12154,17 +14703,61 @@
       document.body.classList.remove('ls-bgm-open');
     }
   }
+  // Keyboard Shortcuts (iPad External Keyboard + Escape Modal Close)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if ($('wakeFlashOverlay') && $('wakeFlashOverlay').classList.contains('open')) {
+        $('wakeFlashOverlay').classList.remove('open');
+        syncModalScrollLock();
+        return;
+      }
+      if ($('lapPadOverlay') && $('lapPadOverlay').classList.contains('open')) {
+        $('lapPadOverlay').classList.remove('open');
+        syncModalScrollLock();
+        return;
+      }
+      const openModals = document.querySelectorAll('.modal-backdrop.open');
+      if (openModals.length > 0) {
+        closeModal(openModals[openModals.length - 1].id);
+        return;
+      }
+    }
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    if (document.querySelector('.modal-backdrop.open, #wakeFlashOverlay.open, #lapPadOverlay.open')) return;
+    if (e.code === 'Space' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (tag !== 'button') {
+        e.preventDefault();
+        toggleStartPause();
+      }
+    } else if ((e.key === 'l' || e.key === 'L') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      if ($('btnRecordLap')) $('btnRecordLap').click();
+    }
+  });
+
+  function clampFloatingBubble() {
+    const bubble = $('floatBubble');
+    if (!bubble || !bubble.style.left || !bubble.style.top) return;
+    const curL = parseFloat(bubble.style.left) || 14;
+    const curT = parseFloat(bubble.style.top) || 80;
+    bubble.style.left = Math.max(8, Math.min(window.innerWidth - 92, curL)) + 'px';
+    bubble.style.top = Math.max(8, Math.min(window.innerHeight - 92, curT)) + 'px';
+  }
   function onViewportChange() {
     initAccordionResponsive();
+    clampFloatingBubble();
     renderClock();
-    const list = $('lapList');
-    if (list && state.laps.length > 0) list.scrollTop = 0;
   }
+  let resizeRafId = 0;
   window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 150));
   window.addEventListener('resize', () => {
-    renderClock();
-    const list = $('lapList');
-    if (list && state.laps.length > 0) list.scrollTop = 0;
+    if (resizeRafId) return;
+    resizeRafId = requestAnimationFrame(() => {
+      resizeRafId = 0;
+      clampFloatingBubble();
+      renderClock();
+    });
   });
 
   // Boot
@@ -12174,10 +14767,12 @@
   initCalculator();
   loadWeakPool();
   restoreProductionState();
+  syncActiveBgmCategoryToTrack(false);
   syncThemeColorMeta();
   initAccordionResponsive();
   renderAll();
   renderWeakPool();
+  checkLyriaCacheStatus();
   const scheduleBgmPreload = () => {
     if (state.bgmTrack && state.bgmTrack !== 'silent') {
       AudioEngine.preloadTrack(state.bgmTrack);
