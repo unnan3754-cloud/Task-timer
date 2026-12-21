@@ -11,6 +11,35 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <title>タスクタイマー</title>
+<script>
+(function () {
+  try {
+    var sRaw = localStorage.getItem('kt_session_v108_r14');
+    var isDark = false;
+    if (sRaw) {
+      var parsed = JSON.parse(sRaw);
+      if (parsed && parsed.darkEye) isDark = true;
+    }
+    var hideClock = localStorage.getItem('kt_hide_clock_v1') === '1';
+    var root = document.documentElement;
+    var metaTheme = document.getElementById('metaThemeColor');
+    var metaSb = document.getElementById('metaStatusBarStyle');
+    if (isDark) {
+      root.classList.add('dark-eye');
+      root.style.backgroundColor = '#0f172a';
+      root.style.colorScheme = 'dark';
+      if (metaTheme) metaTheme.setAttribute('content', '#0f172a');
+      if (metaSb) metaSb.setAttribute('content', 'black-translucent');
+    } else if (hideClock) {
+      root.classList.add('hide-clock-camo');
+      root.style.backgroundColor = '#ffffff';
+      root.style.colorScheme = 'light';
+      if (metaTheme) metaTheme.setAttribute('content', '#ffffff');
+      if (metaSb) metaSb.setAttribute('content', 'black-translucent');
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
   :root {
     color-scheme: light;
@@ -115,6 +144,14 @@
     background: var(--bg);
     z-index: 900;
     pointer-events: none;
+  }
+
+  html.hide-clock-camo:not(.dark-eye) {
+    background: #ffffff;
+  }
+
+  body.hide-clock-camo:not(.dark-eye)::before {
+    background: #ffffff;
   }
 
   button, a, select, input, [role="button"] {
@@ -1967,6 +2004,14 @@
     background: var(--sub-math-bg);
     color: #18181b;
   }
+  body.dark-eye .form-input.manual-active {
+    border-color: #60a5fa;
+    background: #172554;
+    color: var(--ink);
+  }
+  body.dark-eye .form-input.manual-active::placeholder {
+    color: var(--ink-muted);
+  }
 
   /* Settings Modal */
   .settings-group-label {
@@ -1996,6 +2041,25 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--ink);
+  }
+
+  .settings-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .settings-row-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .settings-row .toggle-chip {
+    flex-shrink: 0;
   }
 
   /* Nap Modal */
@@ -2204,45 +2268,47 @@
   }
 
   .wheel-wrap {
-    border: var(--bw) solid var(--border);
-    border-radius: var(--r-inner);
-    background: var(--bg-subtle);
-    overflow: hidden;
     margin-bottom: 10px;
   }
 
   .wheel-scroller {
-    max-height: 156px;
-    overflow-y: auto;
-    padding: 8px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 8px;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
   }
 
   .wheel-item {
     min-height: 44px;
-    padding: 8px 12px;
-    border-radius: var(--r-btn);
-    border: var(--bw) solid transparent;
-    background: var(--bg-surface);
-    display: flex;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-subtle);
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 13px;
+    gap: 6px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--ink);
     cursor: pointer;
     text-align: left;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
   }
 
   .wheel-item.active {
-    background: var(--accent-yellow-soft);
-    border-color: #ca8a04;
-    color: var(--accent-yellow-ink);
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
     font-weight: 800;
+  }
+
+  body.dark-eye .wheel-item.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
   }
 
   .wheel-item-name {
@@ -2253,14 +2319,61 @@
   }
 
   .wheel-item-min {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 800;
     color: var(--ink-muted);
     flex-shrink: 0;
   }
 
   .wheel-item.active .wheel-item-min {
-    color: var(--accent-yellow-ink);
+    color: #dbeafe;
+  }
+
+  #addSubGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  #addSubGrid .subject-pill {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+  #wheelMinPresets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  #wheelMinPresets .mini-step-btn {
+    min-height: 44px;
+    min-width: 44px;
+    flex: 1 1 auto;
+    padding: 0 10px;
+    border-radius: var(--r-pill);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  #wheelMinPresets .mini-step-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  body.dark-eye #wheelMinPresets .mini-step-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .add-section-lbl {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   .add-input-row {
@@ -2672,9 +2785,15 @@
     /* Landscape Compact Time Adjust (Always visible) */
     .ls-adjust-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       width: 100%;
+    }
+    .ls-adjust-row .adj-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 4px;
+      font-size: 12px;
     }
 
     .ls-progress-line {
@@ -5437,18 +5556,20 @@
           </div>
         </div>
 
-        <!-- Quick ±10s / ±1m Adjust (Portrait Idle/Paused Only) -->
+        <!-- Quick ±5m / ±1m Free Time Adjust (Portrait) -->
         <div class="adjust-row">
-          <button class="adj-btn" data-adj="-60" type="button">-1分</button>
-          <button class="adj-btn" data-adj="-10" type="button">-10秒</button>
-          <button class="adj-btn" data-adj="10" type="button">+10秒</button>
-          <button class="adj-btn" data-adj="60" type="button">+1分</button>
+          <button class="adj-btn" data-adj="-300" data-delta="-300" type="button">-5分</button>
+          <button class="adj-btn" data-adj="-60" data-delta="-60" type="button">-1分</button>
+          <button class="adj-btn" data-adj="60" data-delta="60" type="button">+1分</button>
+          <button class="adj-btn" data-adj="300" data-delta="300" type="button">+5分</button>
         </div>
 
-        <!-- Landscape Compact Adjust (Idle/Paused Only) & Progress Line -->
+        <!-- Landscape Compact ±5m / ±1m Free Time Adjust & Progress Line -->
         <div class="ls-adjust-row">
-          <button class="adj-btn" data-adj="-60" type="button">-1分</button>
-          <button class="adj-btn" data-adj="60" type="button">+1分</button>
+          <button class="adj-btn" data-adj="-300" data-delta="-300" type="button">-5分</button>
+          <button class="adj-btn" data-adj="-60" data-delta="-60" type="button">-1分</button>
+          <button class="adj-btn" data-adj="60" data-delta="60" type="button">+1分</button>
+          <button class="adj-btn" data-adj="300" data-delta="300" type="button">+5分</button>
         </div>
         <div class="ls-progress-line" id="lsProgressLine">今日 0h 00m ・ 退館まで --h --m</div>
       </section>
@@ -5908,6 +6029,13 @@
       <button class="toggle-chip" id="btnDarkEye" type="button" aria-pressed="false">OFF</button>
     </div>
     <div class="settings-row">
+      <div class="settings-row-text">
+        <span class="settings-row-label">上部の時計を隠す（ライト限定）</span>
+        <span class="settings-row-sub">ライトモード時、画面最上部を白背景・白文字にして左上の時計を見えにくくします（暗めモード時は自動で通常表示）</span>
+      </div>
+      <button class="toggle-chip" id="btnToggleHideClock" type="button" aria-pressed="false" aria-label="上部の時計を隠す（ライト限定）">OFF</button>
+    </div>
+    <div class="settings-row">
       <span class="settings-row-label">集中表示（周囲をぼかす）</span>
       <button class="toggle-chip" id="btnSetTunnelBlur" type="button" aria-pressed="false">OFF</button>
     </div>
@@ -6134,31 +6262,34 @@
     </div>
 
     <div class="modal-scroll-body">
-    <div style="font-size:12px;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">1. 教科を選ぶ</div>
-    <div class="subject-grid" id="addSubGrid"></div>
-
-    <div class="wheel-hint-row">
-      <span>2. 教材を選ぶ</span>
-      <span>一番下が「自分で入力」</span>
-    </div>
-    <div class="wheel-wrap">
-      <div class="wheel-scroller" id="materialWheel" role="listbox" aria-label="教材リスト"></div>
-    </div>
-
+    <div class="add-section-lbl"><span>やること・時間</span></div>
     <div class="add-input-row">
-      <input class="form-input" id="wheelTextInput" type="text" placeholder="範囲・問題番号（例: 54-56）">
+      <input class="form-input" id="wheelTextInput" type="text" placeholder="教材・タスク名を入力（例: 良問の風 54-56）">
       <div class="min-input-wrap">
-        <input class="form-input" id="wheelMinInput" type="number" min="5" max="180" value="30" aria-label="目安時間（分）">
+        <input class="form-input" id="wheelMinInput" type="number" min="1" max="180" value="30" aria-label="目安時間（分）">
         <span class="min-unit">分</span>
       </div>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-      <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">共テ演習・模試（30秒採点あり）</span>
-      <button class="toggle-chip" id="btnManualKyote" type="button">OFF</button>
+    <div class="preset-min-row" id="wheelMinPresets" role="group" aria-label="クイック時間選択">
+      <button class="mini-step-btn" data-pmin="5" type="button">5分</button>
+      <button class="mini-step-btn" data-pmin="10" type="button">10分</button>
+      <button class="mini-step-btn" data-pmin="15" type="button">15分</button>
+      <button class="mini-step-btn" data-pmin="25" type="button">25分</button>
+      <button class="mini-step-btn active" data-pmin="30" type="button">30分</button>
+      <button class="mini-step-btn" data-pmin="45" type="button">45分</button>
+      <button class="mini-step-btn" data-pmin="60" type="button">60分</button>
     </div>
 
-    <div style="font-size:12px;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">3. 優先順位</div>
+    <div class="add-section-lbl"><span>教科</span></div>
+    <div class="subject-grid" id="addSubGrid"></div>
+
+    <div class="add-section-lbl"><span>教材ショートカット</span><span>タップで目安時間を反映</span></div>
+    <div class="wheel-wrap">
+      <div class="wheel-scroller" id="materialWheel" role="listbox" aria-label="教材リスト"></div>
+    </div>
+
+    <div class="add-section-lbl"><span>優先順位</span></div>
     <div class="prio-seg-grid" id="addPrioSeg" role="group" aria-label="優先順位を選択">
       <button class="prio-seg-btn" data-prio="S" type="button">最優先(S)</button>
       <button class="prio-seg-btn active" data-prio="A" type="button">高(A)</button>
@@ -6166,13 +6297,9 @@
       <button class="prio-seg-btn" data-prio="C" type="button">余力(C)</button>
     </div>
 
-    <div class="preset-min-row" id="wheelMinPresets">
-      <button class="mini-step-btn" data-pmin="15" type="button">15分</button>
-      <button class="mini-step-btn" data-pmin="25" type="button">25分</button>
-      <button class="mini-step-btn" data-pmin="30" type="button">30分</button>
-      <button class="mini-step-btn" data-pmin="45" type="button">45分</button>
-      <button class="mini-step-btn" data-pmin="60" type="button">60分</button>
-      <button class="mini-step-btn" data-pmin="70" type="button">70分</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+      <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">共テ演習・模試（30秒採点あり）</span>
+      <button class="toggle-chip" id="btnManualKyote" type="button">OFF</button>
     </div>
 
     </div>
@@ -7048,16 +7175,46 @@
     if (typeof syncBgBreakBanner === 'function') syncBgBreakBanner();
   }
 
+  const HIDE_CLOCK_KEY = 'kt_hide_clock_v1';
+
+  function getHideClockPref() {
+    try {
+      return localStorage.getItem(HIDE_CLOCK_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setHideClockPref(on) {
+    try {
+      localStorage.setItem(HIDE_CLOCK_KEY, on ? '1' : '0');
+    } catch (e) {}
+  }
+
+  function syncHideClockUI() {
+    const btn = $('btnToggleHideClock');
+    if (!btn) return;
+    const on = getHideClockPref();
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? 'ON' : 'OFF';
+    btn.setAttribute('aria-pressed', String(on));
+  }
+
   function syncThemeColorMeta() {
     const isDark = document.body.classList.contains('dark-eye');
-    const bgHex = isDark ? '#0f172a' : '#e8f4fd';
+    const hideClockOn = getHideClockPref();
+    const camoActive = !isDark && hideClockOn;
+    const bgHex = isDark ? '#0f172a' : (camoActive ? '#ffffff' : '#e8f4fd');
     document.documentElement.classList.toggle('dark-eye', isDark);
+    document.documentElement.classList.toggle('hide-clock-camo', camoActive);
+    document.body.classList.toggle('hide-clock-camo', camoActive);
     document.documentElement.style.backgroundColor = bgHex;
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     const meta = $('metaThemeColor');
     if (meta) meta.setAttribute('content', bgHex);
     const sbMeta = $('metaStatusBarStyle');
-    if (sbMeta) sbMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
+    if (sbMeta) sbMeta.setAttribute('content', (isDark || camoActive) ? 'black-translucent' : 'default');
+    syncHideClockUI();
   }
 
   // ===== Audio Engine (v110-r3 Gapless Web Audio Loop Engine + 2-Pass Steady-State Render + iOS Sync Unlock) =====
@@ -9571,7 +9728,8 @@
     const fi = getLearnedFactorInfo(task.sub, task.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (Number.isFinite(Number(task.factor)) && Number(task.factor) > 0 ? Number(task.factor) : 1.0);
     const baseMin = (Number.isFinite(Number(task.dbMin)) && Number(task.dbMin) > 0) ? Number(task.dbMin) : safeTaskMin(task);
-    const effMin = Math.max(5, Math.round(baseMin * effFactor));
+    const hasCustomSec = Number.isFinite(Number(task.customTargetSec)) && Number(task.customTargetSec) >= 60;
+    const effMin = hasCustomSec ? Math.max(1, Math.round(Number(task.customTargetSec) / 60)) : Math.max(5, Math.round(baseMin * effFactor));
     task.targetMin = effMin;
     const autoProbs = getActiveTaskReviewProblems(task);
     const poolItem = task.isPool ? weakPool.find(x => x.id === (task.poolItemId || task.poolId)) : null;
@@ -9579,23 +9737,33 @@
     if (autoProbs.length >= 2) {
       const hasCustomPlan = Boolean(task.problemPlanCustom && Array.isArray(task.problemPlan) && task.problemPlan.length === autoProbs.length && task.problemPlan.every((x, i) => x.label === autoProbs[i]));
       const plan = hasCustomPlan
-        ? task.problemPlan.map(x => ({ label: x.label, min: Math.max(1, Math.min(120, Number(x.min) || 1)) }))
-        : buildDefaultProblemPlan(task, autoProbs);
+        ? task.problemPlan.map(x => {
+            const sec = Number.isFinite(Number(x.targetSec)) && Number(x.targetSec) >= 60
+              ? Math.max(60, Math.min(10800, Number(x.targetSec)))
+              : Math.max(1, Math.min(180, Number(x.min) || 1)) * 60;
+            return { label: x.label, min: Math.max(1, Math.round(sec / 60)), targetSec: sec };
+          })
+        : buildDefaultProblemPlan(task, autoProbs).map(x => ({ label: x.label, min: x.min, targetSec: x.min * 60 }));
       state.probTimer = {
         taskId: task.id,
-        items: plan.map(x => ({ label: x.label, targetSec: x.min * 60 })),
+        items: plan.map(x => ({ label: x.label, targetSec: x.targetSec })),
         index: 0,
         timings: [],
         segmentStartElapsed: 0
       };
-      state.targetSec = plan[0].min * 60;
-      state.maxTargetSec = plan[0].min * 60;
+      const totalPlanSec = plan.reduce((acc, x) => acc + x.targetSec, 0);
+      if (hasCustomPlan) {
+        task.targetMin = Math.max(1, Math.round(totalPlanSec / 60));
+        task.customTargetSec = totalPlanSec;
+      }
+      state.targetSec = plan[0].targetSec;
+      state.maxTargetSec = plan[0].targetSec;
       return true;
     } else if (autoProbs.length === 1 && hasClearedPartial) {
       const plan = buildDefaultProblemPlan(task, autoProbs);
-      const remMin = Math.max(1, Math.min(120, Number(plan[0]?.min) || effMin));
-      state.targetSec = remMin * 60;
-      state.maxTargetSec = remMin * 60;
+      const remSec = hasCustomSec ? Number(task.customTargetSec) : (Math.max(1, Math.min(180, Number(plan[0]?.min) || effMin)) * 60);
+      state.targetSec = remSec;
+      state.maxTargetSec = remSec;
       return true;
     }
     return false;
@@ -9612,9 +9780,11 @@
     state.selectedSub = task.sub;
     const fi = getLearnedFactorInfo(task.sub, task.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (task.factor || 1.0);
-    const effMin = task.singleProblem
-      ? Math.max(1, Number(task.singleProblem.min) || 1)
-      : Math.max(5, Math.round((task.dbMin || task.targetMin) * effFactor));
+    const hasCustomSec = Number.isFinite(Number(task.customTargetSec)) && Number(task.customTargetSec) >= 60;
+    const effSec = task.singleProblem
+      ? Math.max(60, Number(task.singleProblem.targetSec) || (Math.max(1, Number(task.singleProblem.min) || 1) * 60))
+      : (hasCustomSec ? Math.max(60, Math.min(10800, Number(task.customTargetSec))) : (Math.max(5, Math.round((task.dbMin || task.targetMin) * effFactor)) * 60));
+    const effMin = Math.max(1, Math.round(effSec / 60));
     task.targetMin = effMin;
 
     const sessKey = getTaskSessionKey(task);
@@ -9643,8 +9813,8 @@
       }
       clearSuspendedSession(sessKey);
     } else {
-      state.targetSec = effMin * 60;
-      state.maxTargetSec = effMin * 60;
+      state.targetSec = effSec;
+      state.maxTargetSec = effSec;
       state.probTimer = null;
       state.baseElapsedSec = 0;
       state.elapsedSec = 0;
@@ -9689,7 +9859,11 @@
     const sub = getSubStyle(t.sub);
     const fi = getLearnedFactorInfo(t.sub, t.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (t.factor || 1.0);
-    const effMin = Math.max(5, Math.round((t.dbMin || t.targetMin) * effFactor));
+    const activePt = (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length > 0)
+      ? state.probTimer : null;
+    const effMin = activePt
+      ? Math.max(1, Math.round(activePt.items.reduce((acc, it) => acc + Math.max(60, Number(it.targetSec) || 60), 0) / 60))
+      : getEffectiveTaskMin(t);
     const fNote = fi.count >= 3 ? `実績${fi.count}件` : `学習中 ${fi.count}/3`;
 
     // Portrait strip (Full-width 2-line title, separate Kyote badge -> Zero meta clipping)
@@ -9891,7 +10065,6 @@
       ? (/^(?:大問|例題|問)/.test(ptNow.label) ? ptNow.label : `問${ptNow.label}`)
       : (spNow ? (/^(?:大問|例題|問)/.test(spNow.label) ? spNow.label : `問${spNow.label}`) : '');
     const ringDenom = Math.max(1, Number(state.maxTargetSec) || Number(state.targetSec) || 60);
-    const minDisp = Math.max(1, Math.round(state.targetSec / 60));
     const maxMinDisp = Math.max(1, Math.round(ringDenom / 60));
     const isLsPhone = window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
     if (activeProbLbl) {
@@ -9900,8 +10073,8 @@
         : (isLsPhone ? `${activeProbLbl}・${maxMinDisp}分` : `${activeProbLbl}・上限${maxMinDisp}分`);
     } else {
       $('dialSubText').textContent = isOver
-        ? (isLsPhone ? `目安${minDisp}分・超過` : `目安 ${minDisp}分 を超過`)
-        : (isLsPhone ? `目安 ${minDisp}分` : `目安 ${minDisp}分・${state.displayMode === 'remaining' ? '残り' : '経過'}`);
+        ? (isLsPhone ? `目安${maxMinDisp}分・超過` : `目安 ${maxMinDisp}分 を超過`)
+        : (isLsPhone ? `目安 ${maxMinDisp}分` : `目安 ${maxMinDisp}分・${state.displayMode === 'remaining' ? '残り' : '経過'}`);
     }
     $('dialTapHint').textContent = state.running ? 'タップで一時停止' : (state.paused ? 'タップで再開' : 'タップで開始');
     $('btnToggleDisplayMode').textContent = state.displayMode === 'remaining' ? '残り ⇄ 経過' : '経過 ⇄ 残り';
@@ -10377,10 +10550,13 @@
   }
 
   function getEffectiveTaskMin(t) {
+    if (t && Number.isFinite(Number(t.customTargetSec)) && Number(t.customTargetSec) >= 60) {
+      return Math.max(1, Math.round(Number(t.customTargetSec) / 60));
+    }
     const fi = getLearnedFactorInfo(t.sub, t.factor);
     const effFactor = fi.count >= 3 ? fi.factor : (Number.isFinite(Number(t.factor)) && Number(t.factor) > 0 ? Number(t.factor) : 1.0);
     const baseMin = (Number.isFinite(Number(t.dbMin)) && Number(t.dbMin) > 0) ? Number(t.dbMin) : safeTaskMin(t);
-    return Math.max(5, Math.round(baseMin * effFactor));
+    return Math.max(1, Math.round(baseMin * effFactor));
   }
 
   function formatDurationSummary(totalMin) {
@@ -10749,7 +10925,18 @@
     const useTarget = pendingUseTargetFallback && state.elapsedSec === 0;
     const hasTimings = Array.isArray(problemTimings) && problemTimings.length > 0;
     const sumTimingSec = hasTimings ? problemTimings.reduce((acc, x) => acc + Math.max(1, Number(x.actualSec) || 0), 0) : 0;
-    const actualSec = hasTimings ? sumTimingSec : (useTarget ? (t.targetMin * 60) : Math.max(1, state.elapsedSec));
+    const sumTimingTargetSec = hasTimings ? problemTimings.reduce((acc, x) => acc + Math.max(60, Number(x.targetSec) || 60), 0) : 0;
+    const ptForTask = (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length > 0)
+      ? state.probTimer : null;
+    const ptTotalTargetSec = ptForTask
+      ? ptForTask.items.reduce((acc, x) => acc + Math.max(60, Number(x.targetSec) || 60), 0)
+      : 0;
+    const configuredTargetSec = hasTimings
+      ? sumTimingTargetSec
+      : (ptTotalTargetSec > 0
+        ? Math.max(60, ptTotalTargetSec)
+        : Math.max(60, Number(state.maxTargetSec) || Number(t.customTargetSec) || (getEffectiveTaskMin(t) * 60)));
+    const actualSec = hasTimings ? sumTimingSec : (useTarget ? configuredTargetSec : Math.max(1, state.elapsedSec));
     pendingUseTargetFallback = false;
     state.probTimer = null;
 
@@ -10762,8 +10949,8 @@
     const gradeTag = (gradeInfo ? ` [自己採点:${gradeInfo.score}点/${gradeInfo.reason}]` : '')
       + (extraOutcomeTag ? ` ${extraOutcomeTag}` : '')
       + (combinedNote ? ` ${combinedNote}` : '');
-    const summary = `実測${fmtMMSS(actualSec)}/目標${t.dbMin || t.targetMin}:00 【Laps】${lapTxt}${gradeTag}`;
-    recordFactorSample(t.sub, actualSec, (t.dbMin || t.targetMin) * 60);
+    const summary = `実測${fmtMMSS(actualSec)}/目標${fmtMMSS(configuredTargetSec)} 【Laps】${lapTxt}${gradeTag}`;
+    recordFactorSample(t.sub, actualSec, configuredTargetSec);
 
     const nowD = new Date();
     const logEntry = {
@@ -10775,7 +10962,7 @@
       materialName: (poolMeta && poolMeta.materialName) || t.materialName || t.title,
       range: (poolMeta && typeof poolMeta.range === 'string') ? poolMeta.range : (t.range || ''),
       purposeTag: t.purposeTag || (t.isKyote ? '【共テ演習】' : ''),
-      targetSec: (t.dbMin || t.targetMin) * 60,
+      targetSec: configuredTargetSec,
       actualSec,
       stepSummary: summary
     };
@@ -11507,17 +11694,32 @@
     });
   }
 
+  function syncWheelMinPresetHighlight() {
+    const curVal = parseInt($('wheelMinInput') && $('wheelMinInput').value, 10);
+    const wrap = $('wheelMinPresets');
+    if (!wrap) return;
+    wrap.querySelectorAll('[data-pmin]').forEach(btn => {
+      const active = Number(btn.dataset.pmin) === curVal;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   function getWheelItemsForSub(subKey) {
     const mats = MY_MATERIALS.filter(m => m.sub === subKey);
     return [
-      ...mats,
-      { id: '__manual__', sub: subKey, name: '自分で入力する…', dbMin: 30, factor: 1.0, targetMin: 30, isKyote: false, isManual: true }
+      { id: '__manual__', sub: subKey, name: '自由入力', dbMin: 30, factor: 1.0, targetMin: 30, isKyote: false, isManual: true },
+      ...mats
     ];
   }
 
   function openAddTaskModal() {
-    addState.sub = state.selectedSub || 'math';
+    const activeT = getActiveTask();
+    addState.sub = (activeT && activeT.sub) || state.selectedSub || 'math';
     addState.manualPriority = 'A';
+    addState.minTouched = false;
+    $('wheelMinInput').value = '30';
+    syncWheelMinPresetHighlight();
     syncAddPriorityUI();
     renderAddSubjectGrid();
     renderMaterialWheel(true);
@@ -11554,19 +11756,20 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'wheel-item' + (idx === addState.activeIdx ? ' active' : '');
+      btn.dataset.mat = item.name;
       btn.setAttribute('role', 'option');
       btn.setAttribute('aria-selected', String(idx === addState.activeIdx));
       btn.innerHTML = `
-        <span class="wheel-item-name">${item.name}</span>
-        <span class="wheel-item-min">${item.isManual ? '手入力' : item.targetMin + '分'}</span>
+        <span class="wheel-item-name">${escapePoolHtml(item.name)}</span>
+        ${item.isManual ? '' : `<span class="wheel-item-min">${item.targetMin}分</span>`}
       `;
       btn.addEventListener('click', () => {
         addState.activeIdx = idx;
-        syncWheelSelection(true);
+        syncWheelSelection(!item.isManual);
       });
       wheel.appendChild(btn);
     });
-    syncWheelSelection(true);
+    syncWheelSelection(false);
   }
 
   function syncWheelSelection(forceTimeUpdate) {
@@ -11584,21 +11787,22 @@
     const txtInput = $('wheelTextInput');
     txtInput.classList.toggle('manual-active', isManual);
     txtInput.placeholder = isManual
-      ? '教材・タスク名を入力（例: 情報I 共テ2025）'
-      : '範囲・問題番号（例: 54-56）';
+      ? '教材・タスク名を入力（例: 良問の風 54-56）'
+      : `${cur.name} の範囲・問題番号（省略可）`;
 
-    if (forceTimeUpdate) {
+    if (forceTimeUpdate && !isManual) {
       $('wheelMinInput').value = String(cur.targetMin);
-      addState.manualKyote = !!cur.isKyote;
-      $('btnManualKyote').classList.toggle('on', addState.manualKyote);
-      $('btnManualKyote').textContent = addState.manualKyote ? 'ON（採点あり）' : 'OFF';
+      syncWheelMinPresetHighlight();
     }
+    addState.manualKyote = !!cur.isKyote;
+    $('btnManualKyote').classList.toggle('on', addState.manualKyote);
+    $('btnManualKyote').textContent = addState.manualKyote ? 'ON（採点あり）' : 'OFF';
   }
 
   function submitWheelTask(startImmediately) {
     const cur = addState.items[addState.activeIdx];
     if (!cur) return;
-    const min = Math.max(5, Math.min(180, Number($('wheelMinInput').value) || cur.targetMin));
+    const min = Math.max(1, Math.min(180, Number($('wheelMinInput').value) || cur.targetMin));
     let title = '';
     let isKyote = cur.isKyote;
 
@@ -11625,6 +11829,7 @@
       dbMin: cur.isManual ? min : cur.dbMin,
       factor: cur.isManual ? 1.0 : cur.factor,
       targetMin: min,
+      customTargetSec: min * 60,
       isKyote,
       priority: addState.manualPriority || 'A',
       priorityRank: newRank,
@@ -12582,46 +12787,138 @@
     showToast(`「${restoredLabel}」を元に戻しました`);
   });
 
+  const MIN_TARGET_SEC = 60;
+  const MAX_TARGET_SEC = 10800;
+
   function syncAdjustButtonsLock() {
-    const maxSec = Math.max(60, Number(state.maxTargetSec) || state.targetSec);
     document.querySelectorAll('.adj-btn').forEach(b => {
-      const delta = Number(b.dataset.adj);
-      const locked = delta > 0 ? (state.targetSec >= maxSec) : (state.targetSec <= 60);
+      const delta = Number(b.dataset.delta || b.dataset.adj);
+      const locked = delta > 0 ? (state.targetSec >= MAX_TARGET_SEC) : (state.targetSec <= MIN_TARGET_SEC);
       b.disabled = locked;
       b.classList.toggle('is-locked', locked);
       b.setAttribute('aria-disabled', String(locked));
     });
   }
 
-  // Time Adjust with Upper-Limit Lock (maxTargetSec)
-  document.querySelectorAll('.adj-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      syncTimerFromWallClock();
-      const delta = Number(b.dataset.adj);
-      const maxSec = Math.max(60, Number(state.maxTargetSec) || state.targetSec);
-      if (delta > 0 && state.targetSec >= maxSec) {
-        syncAdjustButtonsLock();
-        showToast('設定時間の上限です');
-        return;
+  function applyTargetSecDelta(delta, silentToast) {
+    syncTimerFromWallClock();
+    const isStarted = state.running || state.elapsedSec > 0;
+    const nextSec = Math.max(MIN_TARGET_SEC, Math.min(MAX_TARGET_SEC, state.targetSec + delta));
+    const actualDelta = nextSec - state.targetSec;
+    if (actualDelta === 0) {
+      syncAdjustButtonsLock();
+      if (!silentToast) showToast(delta > 0 ? '最大180分です' : '最小1分です');
+      return false;
+    }
+    state.targetSec = nextSec;
+
+    if (!isStarted) {
+      state.maxTargetSec = nextSec;
+      const t = getActiveTask();
+      if (t) {
+        if (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items[state.probTimer.index]) {
+          const pt = state.probTimer;
+          pt.items[pt.index].targetSec = nextSec;
+          t.problemPlan = pt.items.map(it => ({
+            label: it.label,
+            min: Math.max(1, Math.min(180, Math.round(it.targetSec / 60))),
+            targetSec: it.targetSec
+          }));
+          t.problemPlanCustom = true;
+          const totalProbSec = pt.items.reduce((acc, it) => acc + Math.max(60, Number(it.targetSec) || 60), 0);
+          t.targetMin = Math.max(1, Math.round(totalProbSec / 60));
+          t.customTargetSec = totalProbSec;
+        } else if (t.singleProblem) {
+          t.singleProblem.min = Math.max(1, Math.round(nextSec / 60));
+          t.singleProblem.targetSec = nextSec;
+          t.targetMin = Math.max(1, Math.round(nextSec / 60));
+          t.customTargetSec = nextSec;
+        } else {
+          t.targetMin = Math.max(1, Math.round(nextSec / 60));
+          t.customTargetSec = nextSec;
+        }
       }
-      const nextSec = delta > 0
-        ? Math.min(maxSec, state.targetSec + delta)
-        : Math.max(60, state.targetSec + delta);
-      const actualDelta = nextSec - state.targetSec;
-      state.targetSec = nextSec;
-      if (state.targetSec - state.elapsedSec > 0) hideTimeUpBar(true);
-      haptic(8);
-      saveProductionState();
-      renderClock();
+    }
+
+    if (state.targetSec - state.elapsedSec > 0) {
+      hideTimeUpBar(true);
+      const surface = $('clockSurface');
+      if (surface) surface.classList.remove('is-timeup-flash');
+    }
+    haptic(8);
+    saveProductionState();
+    renderClock();
+    syncAdjustButtonsLock();
+    if (!isStarted) {
+      renderActiveTask();
       renderStatusStrip();
-      if (actualDelta === 0) {
-        showToast(delta > 0 ? '設定時間の上限です' : '最小1分です');
-        return;
-      }
+      renderTaskLists();
+    }
+
+    if (!silentToast) {
       const sign = actualDelta > 0 ? '+' : '-';
       const abs = Math.abs(actualDelta);
-      const label = (abs >= 60 && abs % 60 === 0) ? `${sign}${abs / 60}分` : `${sign}${abs}秒`;
-      showToast(delta > 0 && nextSec >= maxSec ? `目標時間を ${label}（上限到達）` : `目標時間を ${label}`);
+      const stepLbl = (abs >= 60 && abs % 60 === 0) ? `${sign}${abs / 60}分` : `${sign}${abs}秒`;
+      if (isStarted) {
+        const maxMin = Math.max(1, Math.round((Number(state.maxTargetSec) || nextSec) / 60));
+        showToast(`残り時間を ${stepLbl} 調整（上限 ${maxMin}分は維持）`);
+      } else {
+        const totalMin = Math.max(1, Math.round(nextSec / 60));
+        showToast(`設定時間を ${totalMin}分（${stepLbl}）に変更`);
+      }
+    }
+    return true;
+  }
+
+  // Free ± Time Adjust (1m–180m) with 350ms Long-Press / 150ms Continuous Repeat
+  document.querySelectorAll('.adj-btn').forEach(b => {
+    let holdTimer = null;
+    let repeatTimer = null;
+    let didRepeat = false;
+    let suppressClick = false;
+
+    const stopRepeat = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
+      if (didRepeat) {
+        suppressClick = true;
+        didRepeat = false;
+        const isStarted = state.running || state.elapsedSec > 0;
+        if (isStarted) {
+          const maxMin = Math.max(1, Math.round((Number(state.maxTargetSec) || state.targetSec) / 60));
+          showToast(`残り時間を調整しました（上限 ${maxMin}分は維持）`);
+        } else {
+          const totalMin = Math.max(1, Math.round(state.targetSec / 60));
+          showToast(`設定時間を ${totalMin}分 に確定しました`);
+        }
+        setTimeout(() => { suppressClick = false; }, 80);
+      }
+    };
+
+    b.addEventListener('pointerdown', (e) => {
+      if (b.disabled || (e.button && e.button !== 0)) return;
+      const delta = Number(b.dataset.delta || b.dataset.adj);
+      didRepeat = false;
+      suppressClick = false;
+      if (holdTimer) clearTimeout(holdTimer);
+      if (repeatTimer) clearInterval(repeatTimer);
+      holdTimer = setTimeout(() => {
+        didRepeat = true;
+        if (!applyTargetSecDelta(delta, true)) { stopRepeat(); return; }
+        repeatTimer = setInterval(() => {
+          if (!applyTargetSecDelta(delta, true)) stopRepeat();
+        }, 150);
+      }, 350);
+    });
+
+    b.addEventListener('pointerup', stopRepeat);
+    b.addEventListener('pointercancel', stopRepeat);
+    b.addEventListener('pointerleave', stopRepeat);
+
+    b.addEventListener('click', () => {
+      if (suppressClick) { suppressClick = false; return; }
+      const delta = Number(b.dataset.delta || b.dataset.adj);
+      applyTargetSecDelta(delta, false);
     });
   });
 
@@ -12880,6 +13177,17 @@
     renderAll();
     saveProductionState();
   });
+  $('btnToggleHideClock').addEventListener('click', () => {
+    const nextOn = !getHideClockPref();
+    setHideClockPref(nextOn);
+    syncThemeColorMeta();
+    const isDark = document.body.classList.contains('dark-eye');
+    if (nextOn) {
+      showToast(isDark ? '設定をONにしました（ライトモード時に有効になります）' : '上部の時計を隠す設定をONにしました');
+    } else {
+      showToast('上部の時計を隠す設定をOFFにしました');
+    }
+  });
   $('btnSetAddTask').addEventListener('click', () => {
     openAddTaskModal();
     closeModal('settingsModal');
@@ -13108,13 +13416,15 @@
           state.maxTargetSec = first.targetSec;
         }
       } else if (curTask && curTask.singleProblem) {
-        const spSec = Math.max(60, (Number(curTask.singleProblem.min) || 1) * 60);
+        const spSec = Math.max(60, Number(state.maxTargetSec) || Number(curTask.singleProblem.targetSec) || ((Number(curTask.singleProblem.min) || 1) * 60));
         state.targetSec = spSec;
         state.maxTargetSec = spSec;
       } else if (curTask) {
-        const baseSec = getEffectiveTaskMin(curTask) * 60;
-        state.targetSec = baseSec;
-        state.maxTargetSec = baseSec;
+        const keepSec = Math.max(60, Number(state.maxTargetSec) || Number(curTask.customTargetSec) || (getEffectiveTaskMin(curTask) * 60));
+        state.targetSec = keepSec;
+        state.maxTargetSec = keepSec;
+      } else if (Number(state.maxTargetSec) >= 60) {
+        state.targetSec = state.maxTargetSec;
       }
       saveProductionState();
       renderLaps(false);
@@ -15285,8 +15595,18 @@
   });
   $('wheelMinPresets').addEventListener('click', e => {
     const b = e.target.closest('[data-pmin]');
-    if (b) $('wheelMinInput').value = b.dataset.pmin;
+    if (b) {
+      $('wheelMinInput').value = b.dataset.pmin;
+      addState.minTouched = true;
+      syncWheelMinPresetHighlight();
+    }
   });
+  if ($('wheelMinInput')) {
+    $('wheelMinInput').addEventListener('input', () => {
+      addState.minTouched = true;
+      syncWheelMinPresetHighlight();
+    });
+  }
 
   // GAS Unified Save & Sync Button
   $('btnGasSave').addEventListener('click', () => {
