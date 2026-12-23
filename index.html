@@ -1985,6 +1985,9 @@
   }
 
   /* Push toast above Auto Mini-Bar when visible */
+  body.minibar-shown .app-shell {
+    padding-bottom: calc(var(--safe-b) + 92px);
+  }
   body.minibar-shown .toast {
     bottom: calc(var(--safe-b) + 84px);
   }
@@ -3444,7 +3447,7 @@
     border-radius: var(--r-inner);
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
   .pool-tier-btn {
     min-height: 44px;
@@ -5985,6 +5988,271 @@
     }
   }
 
+
+  /* v124-r1: Weak-Point Pool Header Declutter & Horizontal Slim Pill Strips */
+  #weakPoolPane {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .pool-mode-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+  }
+  .pool-mode-btn {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: var(--r-btn);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .pool-mode-btn.active {
+    background: var(--accent-blue-soft);
+    color: #1d4ed8;
+    border-color: #93c5fd;
+    box-shadow: none;
+  }
+  body.dark-eye .pool-mode-btn {
+    background: var(--bg-subtle);
+    border-color: var(--border);
+    color: var(--ink-muted);
+  }
+  body.dark-eye .pool-mode-btn.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-color: #60a5fa;
+  }
+
+  .pool-subj-row,
+  .pool-group-chips,
+  .pool-unit-chips,
+  .pool-exam-chips,
+  .pool-exam-subj-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    max-width: 100%;
+    min-width: 0;
+    padding-bottom: 1px;
+  }
+  .pool-subj-row::-webkit-scrollbar,
+  .pool-group-chips::-webkit-scrollbar,
+  .pool-unit-chips::-webkit-scrollbar,
+  .pool-exam-chips::-webkit-scrollbar,
+  .pool-exam-subj-chips::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 680px) {
+    .pool-subj-row {
+      display: flex;
+      flex-wrap: nowrap;
+      grid-template-columns: none;
+    }
+  }
+  .pool-subj-row {
+    margin-bottom: 8px;
+  }
+  .pool-subj-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--ink);
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: visible;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .pool-subj-btn .pool-subj-dot {
+    width: 7px;
+    height: 7px;
+    margin-right: 0;
+    flex-shrink: 0;
+  }
+  .pool-subj-btn .pool-subj-cnt {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: var(--r-pill);
+    background: rgba(15, 23, 42, 0.08);
+    color: var(--ink-muted);
+  }
+  body.dark-eye .pool-subj-btn .pool-subj-cnt {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--ink);
+  }
+  .pool-subj-btn.active .pool-subj-cnt {
+    color: var(--ink);
+  }
+
+  .pool-hierarchy,
+  .pool-exam-panel {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  .pool-hier-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .pool-hier-summary {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .pool-breadcrumb {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .pool-group-chip,
+  .pool-unit-chip,
+  .pool-exam-chip,
+  .pool-exam-subj-chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+  }
+  .pool-subunit-panel {
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .pool-subunit-head {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .pool-exam-subj-wrap {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pool-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pool-toolbar-main {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .pool-toolbar-main .pool-select {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .pool-filter-toggle-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--r-btn);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .pool-filter-toggle-btn.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+  }
+  body.dark-eye .pool-filter-toggle-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .pool-toolbar-main #btnOpenPoolAdd {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 12px;
+  }
+  .pool-filter-drawer {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--r-inner);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .pool-filter-drawer.open {
+    display: flex;
+  }
+  .pool-filter-drawer-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .pool-filter-drawer-foot #btnOpenPoolJson {
+    min-height: 44px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -6395,37 +6663,44 @@
             </div>
             <div class="pool-exam-chips" id="poolExamChips" role="group" aria-label="過去問・模試で絞り込み"></div>
             <div class="pool-exam-subj-wrap" id="poolExamSubjWrap" style="display:none;">
-              <div class="pool-subunit-head">教科で絞り込み</div>
               <div class="pool-exam-subj-chips" id="poolExamSubjChips" role="group" aria-label="教科サブ絞り込み"></div>
             </div>
           </div>
 
           <div class="pool-toolbar">
-            <div class="pool-toolbar-row pool-toolbar-top">
+            <div class="pool-toolbar-main">
               <select class="pool-select" id="poolSort" aria-label="弱点プールの並び替え">
                 <option value="priority">優先度順</option>
                 <option value="time">短時間順</option>
                 <option value="newest">新着順</option>
               </select>
-              <button class="icon-sq-btn accent" id="btnOpenPoolAdd" type="button">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>類題追加</span>
+              <button class="pool-filter-toggle-btn" id="btnPoolFilterToggle" type="button" aria-expanded="false" aria-controls="poolFilterDrawer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span id="btnPoolFilterToggleLabel">絞り込み</span>
               </button>
-              <button class="icon-sq-btn" id="btnOpenPoolJson" type="button">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                <span>JSON</span>
+              <button class="icon-sq-btn accent" id="btnOpenPoolAdd" type="button" aria-label="類題を追加">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>追加</span>
               </button>
             </div>
-            <div class="pool-toolbar-row pool-mat-row is-hidden" id="poolMatRow">
-              <select class="pool-mat-select" id="poolMatFilter" aria-label="教材で絞り込み">
-                <option value="all">教材: すべて</option>
-              </select>
-            </div>
-            <div class="pool-toolbar-row">
-              <button class="pool-chip-btn" id="btnPoolOnlyEssence" type="button" aria-pressed="false">本質枠のみ</button>
-              <button class="pool-chip-btn" id="btnPoolOnlyNeglect" type="button" aria-pressed="false">7日放置のみ</button>
-              <button class="pool-chip-btn" id="btnPoolShowDone" type="button" aria-pressed="false">卒業済み表示</button>
-              <button class="pool-chip-btn" id="btnPoolExpandAll" type="button" aria-pressed="false">詳細表示</button>
+            <div class="pool-filter-drawer" id="poolFilterDrawer">
+              <div class="pool-toolbar-row pool-mat-row is-hidden" id="poolMatRow">
+                <select class="pool-mat-select" id="poolMatFilter" aria-label="教材で絞り込み">
+                  <option value="all">教材: すべて</option>
+                </select>
+              </div>
+              <div class="pool-toolbar-row">
+                <button class="pool-chip-btn" id="btnPoolOnlyEssence" type="button" aria-pressed="false">本質枠のみ</button>
+                <button class="pool-chip-btn" id="btnPoolOnlyNeglect" type="button" aria-pressed="false">7日放置のみ</button>
+                <button class="pool-chip-btn" id="btnPoolShowDone" type="button" aria-pressed="false">卒業済み表示</button>
+                <button class="pool-chip-btn" id="btnPoolExpandAll" type="button" aria-pressed="false">詳細表示</button>
+              </div>
+              <div class="pool-filter-drawer-foot">
+                <button class="icon-sq-btn" id="btnOpenPoolJson" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  <span>JSON一括追加</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -14876,6 +15151,7 @@
     onlyNeglect: false,
     showDone: false,
     expandAll: false,
+    filterDrawerOpen: false,
     expandedIds: new Set(),
     addTab: 'single',
     pendingFinishTask: null
@@ -15392,12 +15668,11 @@
       btn.type = 'button';
       btn.className = 'pool-subj-btn' + (poolUI.subj === key ? ' active' : '');
       btn.dataset.subj = key;
+      btn.title = bd.text;
       btn.innerHTML = `
-        <div class="pool-subj-top">
-          <span><span class="pool-subj-dot" style="background:${meta.color}"></span>${meta.name}</span>
-          <span class="pool-subj-cnt num">${active.length}</span>
-        </div>
-        <div class="pool-subj-meta${bd.neg > 0 ? ' hot' : ''}" title="${escapePoolHtml(bd.text)}">${escapePoolHtml(bd.compact)}</div>
+        <span class="pool-subj-dot" style="background:${meta.color}"></span>
+        <span>${meta.name}</span>
+        <span class="pool-subj-cnt num">${active.length}</span>
       `;
       btn.addEventListener('click', () => {
         poolUI.subj = key;
@@ -15491,7 +15766,6 @@
       chip.innerHTML = `
         ${g.hasNeglect ? '<span class="u-alert" title="7日放置あり"></span>' : ''}
         <span class="u-name">${escapePoolHtml(g.name)}</span>
-        ${g.sCount > 0 ? `<span class="u-s-tag">S${g.sCount}</span>` : ''}
         <span class="u-cnt">${g.total}</span>
       `;
       chip.addEventListener('click', () => {
@@ -15817,7 +16091,7 @@
             ${subjBadgeHtml}
             ${it.done ? '<span class="pool-badge pool-badge-done">卒業済</span>' : `<span class="pool-badge ${prioClass}">${escapePoolHtml(prioLabel)}</span>`}
             ${examBadgeHtml}
-            ${it.materialTag ? `<span class="pool-badge ${getMaterialBadgeClass(it.materialTag)}">${escapePoolHtml(it.materialTag)}</span>` : ''}
+            ${(!examLabel && it.materialTag) ? `<span class="pool-badge ${getMaterialBadgeClass(it.materialTag)}">${escapePoolHtml(it.materialTag)}</span>` : ''}
             <span class="pool-badge pool-badge-pat pool-badge-unit">${escapePoolHtml(badgeUnit)}</span>
             ${it.essence ? '<span class="pool-badge pool-badge-ess">1本質</span>' : ''}
             ${isEscalated ? `<span class="pool-badge pool-badge-neglect">放置 ${days}日</span>` : ''}
@@ -15836,6 +16110,7 @@
         <div class="pool-card-details">
           ${isMultiProb ? `<div class="pool-card-title">${escapePoolHtml(it.title)}</div>` : ''}
           <div class="pool-details-meta">
+            ${(examLabel && it.materialTag) ? `<span class="pool-badge ${getMaterialBadgeClass(it.materialTag)}">${escapePoolHtml(it.materialTag)}</span>` : ''}
             ${it.unitId ? `<span class="pool-badge pool-badge-uid">${escapePoolHtml(it.unitId)}</span>` : ''}
             ${it.seenStatus ? `<span class="pool-badge pool-badge-seen">${escapePoolHtml(it.seenStatus)}</span>` : ''}
             ${pageLabel ? `<span class="pool-badge pool-badge-pat num">${escapePoolHtml(pageLabel)}</span>` : ''}
@@ -15907,6 +16182,7 @@
           $('btnPoolExpandAll').classList.remove('active');
           $('btnPoolExpandAll').setAttribute('aria-pressed', 'false');
         }
+        syncPoolFilterToggleUI();
         cardEl.classList.remove('is-expanded');
         topEl.setAttribute('aria-expanded', 'false');
       } else {
@@ -15944,6 +16220,32 @@
     });
   }
 
+  function getPoolActiveFilterCount() {
+    const isExamMode = poolUI.viewMode === 'exam';
+    let cnt = 0;
+    if (!isExamMode && poolUI.mat && poolUI.mat !== 'all') cnt++;
+    if (poolUI.onlyEssence) cnt++;
+    if (poolUI.onlyNeglect) cnt++;
+    if (poolUI.showDone) cnt++;
+    if (poolUI.expandAll) cnt++;
+    return cnt;
+  }
+
+  function syncPoolFilterToggleUI() {
+    const btn = $('btnPoolFilterToggle');
+    const lbl = $('btnPoolFilterToggleLabel');
+    const drawer = $('poolFilterDrawer');
+    const cnt = getPoolActiveFilterCount();
+    if (lbl) lbl.textContent = cnt > 0 ? `絞り込み (${cnt})` : '絞り込み';
+    if (btn) {
+      btn.classList.toggle('active', cnt > 0 || poolUI.filterDrawerOpen);
+      btn.setAttribute('aria-expanded', String(Boolean(poolUI.filterDrawerOpen)));
+    }
+    if (drawer) {
+      drawer.classList.toggle('open', Boolean(poolUI.filterDrawerOpen));
+    }
+  }
+
   function renderWeakPool() {
     updatePoolTabBadge();
     const isExamMode = poolUI.viewMode === 'exam';
@@ -15967,6 +16269,7 @@
       renderPoolWipGuard();
       renderPoolHierarchy();
     }
+    syncPoolFilterToggleUI();
     renderPoolList();
   }
 
@@ -16630,18 +16933,24 @@
   }
   if ($('btnTierToday')) $('btnTierToday').addEventListener('click', () => switchTaskTier('today'));
   if ($('btnTierPool')) $('btnTierPool').addEventListener('click', () => switchTaskTier('pool'));
-  if ($('poolMatFilter')) $('poolMatFilter').addEventListener('change', e => { poolUI.mat = e.target.value || 'all'; renderPoolList(); });
+  if ($('btnPoolFilterToggle')) $('btnPoolFilterToggle').addEventListener('click', () => {
+    poolUI.filterDrawerOpen = !poolUI.filterDrawerOpen;
+    syncPoolFilterToggleUI();
+  });
+  if ($('poolMatFilter')) $('poolMatFilter').addEventListener('change', e => { poolUI.mat = e.target.value || 'all'; syncPoolFilterToggleUI(); renderPoolList(); });
   if ($('poolSort')) $('poolSort').addEventListener('change', e => { poolUI.sortBy = e.target.value; renderPoolList(); });
   if ($('btnPoolOnlyEssence')) $('btnPoolOnlyEssence').addEventListener('click', () => {
     poolUI.onlyEssence = !poolUI.onlyEssence;
     $('btnPoolOnlyEssence').classList.toggle('active', poolUI.onlyEssence);
     $('btnPoolOnlyEssence').setAttribute('aria-pressed', String(poolUI.onlyEssence));
+    syncPoolFilterToggleUI();
     renderPoolList();
   });
   if ($('btnPoolOnlyNeglect')) $('btnPoolOnlyNeglect').addEventListener('click', () => {
     poolUI.onlyNeglect = !poolUI.onlyNeglect;
     $('btnPoolOnlyNeglect').classList.toggle('active', poolUI.onlyNeglect);
     $('btnPoolOnlyNeglect').setAttribute('aria-pressed', String(poolUI.onlyNeglect));
+    syncPoolFilterToggleUI();
     renderPoolList();
   });
   if ($('btnPoolModeSubject')) $('btnPoolModeSubject').addEventListener('click', () => {
@@ -16665,6 +16974,7 @@
     if (!poolUI.expandAll && poolUI.expandedIds) poolUI.expandedIds.clear();
     $('btnPoolExpandAll').classList.toggle('active', poolUI.expandAll);
     $('btnPoolExpandAll').setAttribute('aria-pressed', String(poolUI.expandAll));
+    syncPoolFilterToggleUI();
     renderPoolList();
   });
   if ($('btnOpenPoolAdd')) $('btnOpenPoolAdd').addEventListener('click', () => openPoolAddModal('single'));

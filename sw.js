@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-v123-r3';
+const CACHE_NAME = 'task-timer-v124-r1';
 const AUDIO_CACHE_NAME = 'task-timer-audio-v1';
 const ASSETS = [
   './',
