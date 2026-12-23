@@ -813,16 +813,45 @@
     border-radius: var(--r-inner);
   }
 
-  .lap-select {
-    min-width: 92px;
+  .lap-subj-select {
+    min-width: 68px;
+    max-width: 86px;
     min-height: 44px;
-    padding: 0 8px;
+    padding: 0 6px;
+    border-radius: var(--r-btn);
+    border: var(--bw) solid var(--border);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .lap-select {
+    min-width: 76px;
+    max-width: 112px;
+    min-height: 44px;
+    padding: 0 6px;
     border-radius: var(--r-btn);
     border: var(--bw) solid var(--border);
     background: var(--bg-surface);
     color: var(--ink);
     font-size: 13px;
     font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .lap-pad-subj-select {
+    min-height: 44px;
+    min-width: 84px;
+    padding: 0 10px;
+    border-radius: var(--r-btn);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
   }
 
   .lap-times {
@@ -1769,6 +1798,398 @@
     justify-content: center;
   }
 
+  /* ===== Plan 2: Scroll-Linked Auto Mini-Bar (Thumb-Zone Floating Dock) ===== */
+  .auto-minibar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--safe-b) + 12px);
+    transform: translateX(-50%) translateY(110px);
+    width: min(calc(100vw - 24px), 540px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 8px 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 950;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 240ms cubic-bezier(0.2, 0.85, 0.25, 1), opacity 200ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+  .auto-minibar.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body.dark-eye .auto-minibar {
+    background: rgba(30, 41, 59, 0.96);
+    border-color: #475569;
+  }
+  .auto-minibar.state-running {
+    border-color: #3b82f6;
+  }
+  .auto-minibar.state-paused {
+    border-color: #d97706;
+  }
+  .auto-minibar.state-overtime {
+    background: rgba(255, 245, 245, 0.98);
+    border-color: var(--accent-red-ring);
+  }
+  body.dark-eye .auto-minibar.state-overtime {
+    background: rgba(43, 17, 20, 0.98);
+    border-color: #f87171;
+  }
+
+  .mb-info-btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 2px 4px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+  .mb-ring-wrap {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mb-ring-wrap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .mb-ring-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+  }
+  .auto-minibar.state-running .mb-ring-dot {
+    animation: pulse 1.3s ease-in-out infinite;
+  }
+  .auto-minibar.state-overtime .mb-ring-dot {
+    background: var(--accent-red-ring);
+  }
+  .mb-text {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .mb-top-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+  .mb-time {
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .auto-minibar.state-running .mb-time { color: #1d4ed8; }
+  .auto-minibar.state-paused .mb-time { color: #9a4408; }
+  .auto-minibar.state-overtime .mb-time { color: var(--accent-red); }
+  body.dark-eye .auto-minibar.state-running .mb-time { color: #93c5fd; }
+  body.dark-eye .auto-minibar.state-paused .mb-time { color: #fde68a; }
+  body.dark-eye .auto-minibar.state-overtime .mb-time { color: #fca5a5; }
+
+  .mb-prob-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: var(--r-pill);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+  .mb-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mb-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .mb-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: var(--bw) solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .mb-btn.play {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+    padding: 0;
+    width: 44px;
+  }
+  .mb-btn.pause {
+    background: var(--accent-yellow);
+    border-color: #ca8a04;
+    color: var(--accent-yellow-ink);
+    padding: 0;
+    width: 44px;
+  }
+  .mb-btn.next-prob {
+    background: #0369a1;
+    border-color: #0369a1;
+    color: #ffffff;
+  }
+  .mb-btn.pip-active {
+    background: var(--accent-yellow-soft);
+    border-color: #ca8a04;
+    color: var(--accent-yellow-ink);
+  }
+  .mb-btn.icon-only {
+    padding: 0;
+    width: 44px;
+  }
+
+  /* Push toast above Auto Mini-Bar when visible */
+  body.minibar-shown .toast {
+    bottom: calc(var(--safe-b) + 84px);
+  }
+
+  /* ===== Plan 1: Picture-in-Picture (PiP) Fallback / Preview Floating Window ===== */
+  .pip-window {
+    position: fixed;
+    right: calc(var(--safe-r) + 14px);
+    top: calc(var(--safe-t) + 64px);
+    width: 268px;
+    border-radius: 16px;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    box-shadow: 0 18px 44px rgba(2, 6, 23, 0.48);
+    z-index: 1020;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+  }
+  .pip-window.open { display: flex; }
+  .pip-window.compact { width: 224px; }
+  .pip-window.state-overtime {
+    background: #3b0f14;
+    border-color: #f87171;
+  }
+  .pip-win-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: grab;
+  }
+  .pip-win-head:active { cursor: grabbing; }
+  .pip-win-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fde047;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+  }
+  .pip-win-badge svg {
+    flex-shrink: 0;
+  }
+  #pipWinModeText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .pip-win-head-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .pip-mini-icon {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pip-mini-icon:hover { background: rgba(255, 255, 255, 0.22); }
+  .pip-win-body {
+    padding: 10px 12px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pip-ring-box {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pip-ring-box svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .pip-ring-sub {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #f8fafc;
+  }
+  .pip-time-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pip-time-val {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .pip-window.compact .pip-time-val { font-size: 22px; }
+  .pip-window.state-overtime .pip-time-val { color: #fca5a5; }
+  .pip-meta-line {
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pip-win-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 10px 10px;
+  }
+  .pip-ctrl-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .pip-ctrl-btn.primary {
+    background: #1d4ed8;
+    border-color: #3b82f6;
+    color: #ffffff;
+  }
+  .pip-ctrl-btn.pause {
+    background: #fde047;
+    border-color: #ca8a04;
+    color: #18181b;
+  }
+  .pip-progress-bar {
+    height: 3px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .pip-progress-fill {
+    height: 100%;
+    background: #3b82f6;
+    transition: width 250ms ease;
+  }
+  .pip-window.state-overtime .pip-progress-fill {
+    background: #ef4444;
+  }
+  #pipCanvas {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* iOS WebKit PWA requires <video> to be in-viewport and non-zero opacity for PiP */
+  #pipVideo {
+    position: fixed;
+    right: 2px;
+    bottom: 2px;
+    width: 2px;
+    height: 2px;
+    opacity: 0.01;
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* Hide Auto Mini-Bar while modals, overlays, or iOS software keyboard are open */
+  body.modal-scroll-locked .auto-minibar,
+  body.kbd-open .auto-minibar {
+    transform: translateX(-50%) translateY(110px) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   /* Full-Screen 2-Tap Lap Pad */
   .lap-pad-overlay {
     position: fixed;
@@ -2341,19 +2762,25 @@
     padding: 6px 12px;
   }
   #wheelMinPresets {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 12px;
   }
+  @media (min-width: 820px) {
+    #wheelMinPresets {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
   #wheelMinPresets .mini-step-btn {
     min-height: 44px;
-    min-width: 44px;
-    flex: 1 1 auto;
-    padding: 0 10px;
+    min-width: 0;
+    width: 100%;
+    padding: 0 6px;
     border-radius: var(--r-pill);
     font-size: 12.5px;
     font-weight: 800;
+    white-space: nowrap;
   }
   #wheelMinPresets .mini-step-btn.active {
     background: #1d4ed8;
@@ -3484,6 +3911,164 @@
   body.dark-eye .pool-badge-b { background: rgba(37, 99, 235, 0.25); color: #bfdbfe; border-color: rgba(96, 165, 250, 0.45); }
   body.dark-eye .pool-badge-ess { background: rgba(250, 204, 21, 0.2); color: #fde047; border-color: rgba(250, 204, 21, 0.45); }
   body.dark-eye .pool-badge-done { background: rgba(4, 120, 87, 0.25); color: #86efac; border-color: rgba(74, 222, 128, 0.45); }
+  .pool-badge-exam {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #c4b5fd;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+  }
+  .pool-badge-exam span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body.dark-eye .pool-badge-exam {
+    background: rgba(139, 92, 246, 0.22);
+    color: #ddd6fe;
+    border-color: rgba(167, 139, 250, 0.45);
+  }
+  .pool-badge-subj {
+    background: var(--bg-subtle);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pool-badge-subj-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .pool-mode-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 4px;
+    border-radius: var(--r-inner);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .pool-mode-btn {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: var(--r-btn);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .pool-mode-btn.active {
+    background: var(--bg-surface);
+    color: var(--accent-blue);
+    border-color: var(--border);
+    box-shadow: var(--shadow-btn);
+  }
+  body.dark-eye .pool-mode-btn.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-color: #60a5fa;
+  }
+  .pool-exam-panel {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--r-inner);
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pool-exam-chips,
+  .pool-exam-subj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pool-exam-chip,
+  .pool-exam-subj-chip {
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .pool-exam-chip.active,
+  .pool-exam-subj-chip.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+  }
+  body.dark-eye .pool-exam-chip.active,
+  body.dark-eye .pool-exam-subj-chip.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .pool-exam-chip-cnt {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: var(--r-pill);
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+  }
+  .pool-exam-chip.active .pool-exam-chip-cnt,
+  .pool-exam-subj-chip.active .pool-exam-chip-cnt {
+    background: #ffffff;
+    color: #1e3a8a;
+  }
+  .pool-exam-subj-wrap {
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pool-exam-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border-radius: var(--r-btn);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .pool-exam-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    min-width: 0;
+  }
+  .pool-exam-group-cnt {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
   .pool-card-time {
     font-size: 12px;
     font-weight: 800;
@@ -5613,11 +6198,11 @@
           </svg>
           <span>全面ラップ</span>
         </button>
-        <button class="subtool-btn" id="btnMinimizeBubble" type="button">
+        <button class="subtool-btn" id="btnPipToggle" type="button" aria-pressed="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+            <rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1"/>
           </svg>
-          <span>最小化</span>
+          <span id="btnPipToggleLabel">小窓 (PiP)</span>
         </button>
       </div>
 
@@ -5772,6 +6357,16 @@
         </div>
 
         <div id="weakPoolPane" style="display:none;">
+          <div class="pool-mode-switch" id="poolModeSwitch" role="tablist" aria-label="弱点プール表示切替">
+            <button class="pool-mode-btn active" id="btnPoolModeSubject" type="button" role="tab" aria-selected="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>教科別</span>
+            </button>
+            <button class="pool-mode-btn" id="btnPoolModeExam" type="button" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>過去問・模試別</span>
+            </button>
+          </div>
           <div class="pool-subj-row" id="poolSubjRow" role="group" aria-label="弱点プール全7科目切替"></div>
 
           <div class="pool-wip-card is-hidden" id="poolWipCard">
@@ -5790,6 +6385,18 @@
             <div class="pool-subunit-panel" id="poolSubUnitWrap" style="display:none;">
               <div class="pool-subunit-head" id="poolSubUnitHead">単元でさらに絞り込み</div>
               <div class="pool-unit-chips" id="poolUnitChips"></div>
+            </div>
+          </div>
+
+          <div class="pool-exam-panel" id="poolExamPanel" style="display:none;">
+            <div class="pool-hier-head">
+              <span class="pool-hier-summary" id="poolExamSummary">過去問・模試別: 未着手 0問</span>
+              <span class="pool-breadcrumb" id="poolExamBreadcrumb">すべて</span>
+            </div>
+            <div class="pool-exam-chips" id="poolExamChips" role="group" aria-label="過去問・模試で絞り込み"></div>
+            <div class="pool-exam-subj-wrap" id="poolExamSubjWrap" style="display:none;">
+              <div class="pool-subunit-head">教科で絞り込み</div>
+              <div class="pool-exam-subj-chips" id="poolExamSubjChips" role="group" aria-label="教科サブ絞り込み"></div>
             </div>
           </div>
 
@@ -5887,28 +6494,92 @@
   </div>
 </div>
 
-<!-- Minimized Floating Bubble -->
-<div class="float-bubble" id="floatBubble" role="button" tabindex="0" aria-label="タイマーを元に戻す">
-  <svg viewBox="0 0 80 80" aria-hidden="true">
-    <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5"/>
-    <circle id="bubbleRing" cx="40" cy="40" r="34" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="0"/>
-  </svg>
-  <div style="text-align:center;">
-    <div class="float-bubble-time" id="bubbleTime">--:--</div>
-    <div class="float-bubble-sub" id="bubbleSub">--</div>
-  </div>
-  <button class="float-bubble-toggle" id="bubblePauseBtn" type="button" aria-label="一時停止または再開">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
-    </svg>
+<!-- Plan 2: Scroll-Linked Auto Mini-Bar -->
+<div class="auto-minibar state-idle" id="autoMiniBar" role="region" aria-label="自動ミニタイマー">
+  <button type="button" class="mb-info-btn" id="mbScrollTopBtn" aria-label="タイマー画面へ戻る">
+    <span class="mb-ring-wrap" aria-hidden="true">
+      <svg viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="4"/>
+        <circle id="mbRingProgress" cx="22" cy="22" r="18" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0"/>
+      </svg>
+      <span class="mb-ring-dot" id="mbRingDot"></span>
+    </span>
+    <span class="mb-text">
+      <span class="mb-top-row">
+        <span class="mb-time" id="mbTime">--:--</span>
+        <span class="mb-prob-tag" id="mbProbTag">物理</span>
+      </span>
+      <span class="mb-title" id="mbTitle">--</span>
+    </span>
   </button>
+  <div class="mb-actions">
+    <button type="button" class="mb-btn play" id="mbPlayPauseBtn" aria-label="開始または一時停止">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </button>
+    <button type="button" class="mb-btn" id="mbLapNextBtn" aria-label="ラップを記録">ラップ</button>
+    <button type="button" class="mb-btn icon-only" id="mbPipBtn" aria-label="小窓PiPを開く">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1"/></svg>
+    </button>
+  </div>
 </div>
+
+<!-- Plan 1: Picture-in-Picture Floating Window (Fallback / Preview) -->
+<div class="pip-window" id="pipWindow" role="dialog" aria-label="小窓タイマー">
+  <div class="pip-win-head" id="pipWinHead">
+    <span class="pip-win-badge" id="pipWinBadge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg>
+      <span id="pipWinModeText">小窓 (ドラッグ可)</span>
+    </span>
+    <div class="pip-win-head-btns">
+      <button type="button" class="pip-mini-icon" id="pipSizeBtn" aria-label="サイズ切替" title="サイズ切替">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+      <button type="button" class="pip-mini-icon" id="pipCloseBtn" aria-label="小窓を閉じる" title="閉じる">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="pip-win-body">
+    <div class="pip-ring-box">
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="4.5"/>
+        <circle id="pipRingProgress" cx="28" cy="28" r="23" fill="none" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="0"/>
+      </svg>
+      <span class="pip-ring-sub" id="pipRingSub">物理</span>
+    </div>
+    <div class="pip-time-col">
+      <div class="pip-time-val" id="pipTimeVal">--:--</div>
+      <div class="pip-meta-line" id="pipMetaLine">--</div>
+    </div>
+  </div>
+  <div class="pip-win-controls">
+    <button type="button" class="pip-ctrl-btn primary" id="pipPlayPauseBtn">開始</button>
+    <button type="button" class="pip-ctrl-btn" id="pipLapNextBtn">ラップ</button>
+  </div>
+  <div class="pip-progress-bar"><div class="pip-progress-fill" id="pipProgressFill" style="width:100%"></div></div>
+</div>
+
+<!-- Native PiP Canvas & Video Pipeline -->
+<canvas id="pipCanvas" width="480" height="270" aria-hidden="true"></canvas>
+<video id="pipVideo" muted playsinline webkit-playsinline x-webkit-airplay="deny" disableRemotePlayback preload="auto" aria-hidden="true"></video>
 
 <!-- Full-Screen 2-Tap Lap Pad (Tap to start when idle) -->
 <div class="lap-pad-overlay" id="lapPadOverlay">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-    <span style="font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="lapPadTaskLabel">--</span>
-    <button class="mini-step-btn" id="btnCloseLapPad" type="button" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.4);">閉じる</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <span style="font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;" id="lapPadTaskLabel">--</span>
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+      <select class="lap-pad-subj-select" id="lapPadSubjSelect" aria-label="次のラップの教科">
+        <option value="">教科なし</option>
+        <option value="数学">数学</option>
+        <option value="物理">物理</option>
+        <option value="化学">化学</option>
+        <option value="英語">英語</option>
+        <option value="国語">国語</option>
+        <option value="地理">地理</option>
+        <option value="情報">情報</option>
+      </select>
+      <button class="mini-step-btn" id="btnCloseLapPad" type="button" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.4);">閉じる</button>
+    </div>
   </div>
   <div class="lap-pad-center" id="lapPadTapArea">
     <div class="lap-pad-clock" id="lapPadClock">--:--</div>
@@ -6042,6 +6713,10 @@
     <div class="settings-row">
       <span class="settings-row-label">全面ラップパッド</span>
       <button class="mini-step-btn" id="btnSetLapPad" type="button">開く</button>
+    </div>
+    <div class="settings-row">
+      <span class="settings-row-label">小窓タイマー（PiP / PWA安定版）</span>
+      <button class="mini-step-btn" id="btnSetPip" type="button">開く</button>
     </div>
     <div class="settings-row">
       <span class="settings-row-label">退館目標時刻（<strong id="setClosingVal" class="num">21:30</strong>）</span>
@@ -6279,6 +6954,7 @@
       <button class="mini-step-btn active" data-pmin="30" type="button">30分</button>
       <button class="mini-step-btn" data-pmin="45" type="button">45分</button>
       <button class="mini-step-btn" data-pmin="60" type="button">60分</button>
+      <button class="mini-step-btn" data-pmin="90" type="button">90分</button>
     </div>
 
     <div class="add-section-lbl"><span>教科</span></div>
@@ -6426,8 +7102,8 @@
         <input class="form-input" id="poolAddTitle" type="text" placeholder="例: 良問の風 108・109（コンデンサー極板挿入）" required>
       </div>
       <div class="pool-form-field">
-        <label for="poolAddOrigin">ミス由来（模試・過去問など）</label>
-        <input class="form-input" id="poolAddOrigin" type="text" placeholder="例: 12/15 駿台プレ 電池接続・切断の混同">
+        <label for="poolAddOrigin">出典（過去問・模試名・誤答メモ）</label>
+        <input class="form-input" id="poolAddOrigin" type="text" placeholder="例: 2025共テ本試 第2問 / 河合全統プレ">
       </div>
       <div class="pool-form-grid-2">
         <div class="pool-form-field">
@@ -6488,6 +7164,7 @@
       <span class="num" id="probTimerTotalText">合計 0分</span>
     </div>
     <button class="neo-btn btn-start" id="btnStartProbTimer" type="button" style="width:100%;min-height:46px;">この配分で開始</button>
+    <button class="neo-btn btn-secondary" id="btnMergeProbTimer" type="button" style="width:100%;min-height:44px;margin-top:8px;">1本に合成（一括タイマーに戻す）</button>
   </div>
 </div>
 
@@ -7378,6 +8055,9 @@
     fileAudio: null,
     fileAudioActive: false,
     fileAudioUrl: '',
+    fileBlobCache: {},
+    fileBlobOrder: [],
+    fileBlobPromises: {},
     silentWavUrl: null,
     bufferCache: {},
     renderPromises: {},
@@ -7500,6 +8180,15 @@
       if (this.fileAudioActive && this.fileAudio) {
         this.fileAudio.volume = this.getTargetVol();
         if (this.fileAudio.paused) {
+          const cachedBlobUrl = this.fileAudioUrl ? this.fileBlobCache[this.fileAudioUrl] : null;
+          if (cachedBlobUrl && this.fileAudio.src !== cachedBlobUrl) {
+            const prevTime = Number.isFinite(this.fileAudio.currentTime) ? this.fileAudio.currentTime : 0;
+            this.fileAudio.src = cachedBlobUrl;
+            try { this.fileAudio.load(); } catch (e) {}
+            if (prevTime > 0) {
+              try { this.fileAudio.currentTime = prevTime; } catch (e) {}
+            }
+          }
           try {
             const p = this.fileAudio.play();
             if (p && typeof p.then === 'function') {
@@ -7595,6 +8284,15 @@
       el.setAttribute('webkit-playsinline', '');
       el.preload = 'auto';
       el.volume = Math.max(0, Math.min(1, state.bgmVol));
+      el.addEventListener('ended', () => {
+        if (this.fallbackActive && this.mode && !this.pausedByMediaSession) {
+          try {
+            el.currentTime = 0;
+            const p = el.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (e) {}
+        }
+      });
       document.body.appendChild(el);
       this.audioEl = el;
       return el;
@@ -7712,7 +8410,7 @@
     getLongWavUrl(mode, id, buf) {
       const cache = mode === 'nap' ? this.napCache : this.wavCache;
       if (cache[id]) return cache[id];
-      const reps = Math.max(1, Math.ceil(60 / Math.max(1, buf.duration)));
+      const reps = Math.max(1, Math.ceil(240 / Math.max(1, buf.duration)));
       const url = audioBufferToWavUrl(buf, reps);
       cache[id] = url;
       return url;
@@ -7760,7 +8458,9 @@
         navigator.mediaSession.playbackState = 'playing';
         navigator.mediaSession.setActionHandler('play', () => {
           this.pausedByMediaSession = false;
-          if (this.fallbackActive && this.audioEl) {
+          if (this.fileAudioActive && this.fileAudio) {
+            this.fileAudio.play().catch(() => {});
+          } else if (this.fallbackActive && this.audioEl) {
             this.audioEl.play().catch(() => {});
           } else {
             if (this.ctx && this.ctx.state === 'suspended') {
@@ -7776,7 +8476,9 @@
         });
         navigator.mediaSession.setActionHandler('pause', () => {
           this.pausedByMediaSession = true;
-          if (this.fallbackActive && this.audioEl) {
+          if (this.fileAudioActive && this.fileAudio) {
+            this.fileAudio.pause();
+          } else if (this.fallbackActive && this.audioEl) {
             this.audioEl.pause();
           } else {
             if (this.ctx && this.ctx.state === 'running') {
@@ -7795,6 +8497,8 @@
     ensureFileAudio() {
       if (this.fileAudio) return this.fileAudio;
       const a = document.createElement('audio');
+      a.id = 'bgFileAudio';
+      a.style.display = 'none';
       a.loop = true;
       a.preload = 'auto';
       a.playsInline = true;
@@ -7814,6 +8518,23 @@
         }
         if (typeof updateAudioUI === 'function') updateAudioUI();
       });
+      a.addEventListener('ended', () => {
+        if (this.fileAudioActive && this.mode === 'bgm' && !this.pausedByMediaSession) {
+          try {
+            a.currentTime = 0;
+            const p = a.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (e) {}
+        }
+      });
+      a.addEventListener('stalled', () => {
+        if (this.fileAudioActive && this.mode === 'bgm' && !this.pausedByMediaSession && a.paused) {
+          try {
+            const p = a.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (e) {}
+        }
+      });
       a.addEventListener('error', () => {
         if (this.fileAudioActive && this.mode === 'bgm') {
           this.loadingId = null;
@@ -7825,8 +8546,57 @@
           if (typeof renderBgm === 'function') renderBgm();
         }
       });
+      document.body.appendChild(a);
       this.fileAudio = a;
       return a;
+    },
+
+    ensureFileBlobUrl(audioUrl) {
+      if (!audioUrl) return Promise.resolve(null);
+      if (this.fileBlobCache[audioUrl]) {
+        const idx = this.fileBlobOrder.indexOf(audioUrl);
+        if (idx >= 0) this.fileBlobOrder.splice(idx, 1);
+        this.fileBlobOrder.push(audioUrl);
+        return Promise.resolve(this.fileBlobCache[audioUrl]);
+      }
+      if (this.fileBlobPromises[audioUrl]) return this.fileBlobPromises[audioUrl];
+
+      const fetchBlob = async () => {
+        let res = null;
+        if ('caches' in window) {
+          try {
+            res = await caches.match(audioUrl);
+          } catch (e) {}
+        }
+        if (!res || !res.ok) {
+          res = await fetch(audioUrl);
+        }
+        if (!res || !res.ok) throw new Error('Audio fetch failed');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        this.fileBlobCache[audioUrl] = blobUrl;
+        const existIdx = this.fileBlobOrder.indexOf(audioUrl);
+        if (existIdx >= 0) this.fileBlobOrder.splice(existIdx, 1);
+        this.fileBlobOrder.push(audioUrl);
+        while (this.fileBlobOrder.length > 3) {
+          const evictIdx = this.fileBlobOrder.findIndex(u => u !== this.fileAudioUrl);
+          if (evictIdx < 0) break;
+          const evictKey = this.fileBlobOrder.splice(evictIdx, 1)[0];
+          const oldUrl = this.fileBlobCache[evictKey];
+          if (oldUrl) {
+            try { URL.revokeObjectURL(oldUrl); } catch (e) {}
+          }
+          delete this.fileBlobCache[evictKey];
+        }
+        return blobUrl;
+      };
+
+      const p = fetchBlob().then(
+        url => { delete this.fileBlobPromises[audioUrl]; return url; },
+        () => { delete this.fileBlobPromises[audioUrl]; return null; }
+      );
+      this.fileBlobPromises[audioUrl] = p;
+      return p;
     },
 
     stopFileAudio() {
@@ -7842,9 +8612,15 @@
     preloadTrack(trackId) {
       this.getSilentWavUrl();
       this.ensureAudioEl();
-      if (!trackId || trackId === 'silent' || this.bufferCache[trackId] || this.renderPromises[trackId]) return;
+      if (!trackId || trackId === 'silent') return;
       const tr = BGM_TRACKS.find(t => t.id === trackId);
-      if (!tr || tr.audioUrl) return;
+      if (!tr) return;
+      if (tr.audioUrl) {
+        this.ensureFileAudio();
+        this.ensureFileBlobUrl(tr.audioUrl).catch(() => {});
+        return;
+      }
+      if (this.bufferCache[trackId] || this.renderPromises[trackId]) return;
       this.renderV41TrackBuffer(trackId).catch(() => {});
     },
 
@@ -9127,27 +9903,22 @@
         }
         const a = this.ensureFileAudio();
         this.fileAudioActive = true;
+        this.pausedByMediaSession = false;
         this.loadingId = trackId;
         a.volume = this.getTargetVol();
-        if (this.fileAudioUrl !== tr.audioUrl) {
+        const cachedBlobUrl = this.fileBlobCache[tr.audioUrl] || null;
+        const desiredSrc = cachedBlobUrl || tr.audioUrl;
+        if (!cachedBlobUrl) {
+          this.ensureFileBlobUrl(tr.audioUrl).catch(() => {});
+        }
+        if (this.fileAudioUrl !== tr.audioUrl || (cachedBlobUrl && a.src !== cachedBlobUrl)) {
           this.fileAudioUrl = tr.audioUrl;
-          a.src = tr.audioUrl;
+          a.src = desiredSrc;
           try { a.load(); } catch (e) {}
         } else {
           try { a.currentTime = 0; } catch (e) {}
         }
-        try {
-          if ('mediaSession' in navigator) {
-            if (typeof MediaMetadata !== 'undefined') {
-              navigator.mediaSession.metadata = new MediaMetadata({
-                title: tr.name,
-                artist: 'Task Timer',
-                album: 'Task Timer BGM'
-              });
-            }
-            navigator.mediaSession.playbackState = 'playing';
-          }
-        } catch (e) {}
+        this.updateMediaSession(tr.name);
         updateAudioUI();
         renderBgm();
         try {
@@ -9722,7 +10493,7 @@
   }
 
   function ensureAutoProbTimerIfNeeded(task) {
-    if (!task || task.singleProblem) return false;
+    if (!task || task.singleProblem || task.problemTimerMerged) return false;
     if (state.probTimer && state.probTimer.taskId === task.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length > 0) return false;
     if (state.running || state.elapsedSec > 0) return false;
     const fi = getLearnedFactorInfo(task.sub, task.factor);
@@ -9971,7 +10742,7 @@
     } else {
       if (progPill) progPill.style.display = 'none';
       if (probBtn) { probBtn.style.display = 'inline-flex'; probBtn.classList.remove('is-active'); }
-      if (probBtnTxt) probBtnTxt.textContent = '問題別時間';
+      if (probBtnTxt) probBtnTxt.textContent = t.problemTimerMerged ? '問題別に分ける' : '問題別時間';
     }
 
     // v117-r1: Per-Problem Roadmap Strip (#probStepStrip)
@@ -10132,16 +10903,10 @@
       }
     }
 
-    // Sync Bubble & Lap Pad
-    $('bubbleTime').textContent = shown;
-    $('bubbleSub').textContent = sub.name;
-    $('floatBubble').classList.toggle('paused', !state.running);
-    const bCirc = 2 * Math.PI * 34;
-    const bRing = $('bubbleRing');
-    const bOffset = Math.max(0, Math.min(bCirc, bCirc * (1 - ratio)));
-    bRing.style.strokeDasharray = bCirc.toFixed(2);
-    bRing.style.strokeDashoffset = bOffset.toFixed(2);
-    bRing.style.strokeOpacity = ratio <= 0.0001 ? '0' : '1';
+    // Sync Auto Mini-Bar & PiP Window / Native PiP Canvas
+    syncAutoMiniBarAndPip({
+      shown, ratio, isOver, sub, task: t, activeProbLbl, minDisp: maxMinDisp, maxMinDisp
+    });
 
     $('lapPadClock').textContent = shown;
     $('lapPadTaskLabel').textContent = t ? t.title : '';
@@ -10334,6 +11099,41 @@
     });
   }
 
+  const LAP_SUBJECT_OPTIONS = ['', '数学', '物理', '化学', '英語', '国語', '地理', '情報'];
+  let lapPadSubjOverride = null;
+
+  function formatLapTag(lap) {
+    if (!lap) return '';
+    const s = String(lap.subj || '').trim();
+    return s ? `[${s}] ${lap.label}` : String(lap.label || '');
+  }
+
+  function mapTaskSubToLapSubj(subKey) {
+    const raw = (SUBJECTS[subKey] && SUBJECTS[subKey].name) ? SUBJECTS[subKey].name : '';
+    if (LAP_SUBJECT_OPTIONS.includes(raw)) return raw;
+    if (subKey === 'word' || subKey === 'eng') return '英語';
+    return '';
+  }
+
+  function resolveDefaultLapSubj() {
+    const lapPadOpen = $('lapPadOverlay') && $('lapPadOverlay').classList.contains('open');
+    if (lapPadOpen && lapPadSubjOverride !== null) return lapPadSubjOverride;
+    if (state.laps.length > 0) {
+      const prevSubj = String(state.laps[state.laps.length - 1].subj || '').trim();
+      if (prevSubj) return prevSubj;
+    }
+    const t = getActiveTask();
+    return t ? mapTaskSubToLapSubj(t.sub) : '';
+  }
+
+  function syncLapPadSubjSelect() {
+    const sel = $('lapPadSubjSelect');
+    if (!sel) return;
+    const defSubj = resolveDefaultLapSubj();
+    lapPadSubjOverride = defSubj;
+    sel.value = LAP_SUBJECT_OPTIONS.includes(defSubj) ? defSubj : '';
+  }
+
   function renderLaps(autoScrollToLatest) {
     $('lapCountText').textContent = `${state.laps.length}件`;
     const list = $('lapList');
@@ -10348,6 +11148,29 @@
       const row = document.createElement('div');
       row.className = 'lap-row';
 
+      const subjSel = document.createElement('select');
+      subjSel.className = 'lap-subj-select';
+      subjSel.setAttribute('aria-label', `ラップ${idx + 1}の教科`);
+      const curSubj = String(lap.subj || '').trim();
+      const subjOpts = LAP_SUBJECT_OPTIONS.includes(curSubj)
+        ? LAP_SUBJECT_OPTIONS
+        : [...LAP_SUBJECT_OPTIONS, curSubj];
+      subjOpts.forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt || '教科';
+        if (curSubj === opt) o.selected = true;
+        subjSel.appendChild(o);
+      });
+      subjSel.addEventListener('change', () => {
+        lap.subj = subjSel.value;
+        saveProductionState();
+        const latest = state.laps[state.laps.length - 1];
+        if (latest) $('lapPadLastText').textContent = `直近: ${formatLapTag(latest)} (${fmtMMSS(latest.splitSec)})`;
+        renderClock();
+        showToast(`ラップ${idx + 1} → ${formatLapTag(lap)}`);
+      });
+
       const sel = document.createElement('select');
       sel.className = 'lap-select';
       sel.setAttribute('aria-label', `ラップ${idx + 1}の大問番号`);
@@ -10361,8 +11184,10 @@
       sel.addEventListener('change', () => {
         lap.label = sel.value;
         saveProductionState();
+        const latest = state.laps[state.laps.length - 1];
+        if (latest) $('lapPadLastText').textContent = `直近: ${formatLapTag(latest)} (${fmtMMSS(latest.splitSec)})`;
         renderClock();
-        showToast(`ラップ${idx + 1} → ${lap.label}`);
+        showToast(`ラップ${idx + 1} → ${formatLapTag(lap)}`);
       });
 
       const times = document.createElement('div');
@@ -10379,7 +11204,7 @@
         const removed = state.laps.splice(idx, 1)[0];
         recalcLapSplits(state.laps);
         lastDeletedLap = { item: removed, index: idx, snapshot };
-        $('lapUndoText').textContent = `「${removed.label}」を削除しました`;
+        $('lapUndoText').textContent = `「${formatLapTag(removed)}」を削除しました`;
         $('lapUndoBar').classList.add('show');
         clearTimeout(lapUndoTimer);
         lapUndoTimer = setTimeout(() => {
@@ -10391,13 +11216,14 @@
         renderClock();
       });
 
+      row.appendChild(subjSel);
       row.appendChild(sel);
       row.appendChild(times);
       row.appendChild(del);
       list.appendChild(row);
     }
     const last = state.laps[state.laps.length - 1];
-    $('lapPadLastText').textContent = `直近: ${last.label} (${fmtMMSS(last.splitSec)})`;
+    $('lapPadLastText').textContent = `直近: ${formatLapTag(last)} (${fmtMMSS(last.splitSec)})`;
     if (autoScrollToLatest) {
       list.scrollTop = 0;
     }
@@ -10451,6 +11277,7 @@
         showToast(`BGM: ${tr.name}`);
       } else {
         if (AudioEngine.mode === 'bgm') AudioEngine.stop();
+        AudioEngine.preloadTrack(tr.id);
         showToast(`BGM選択: ${tr.name}（開始で再生）`);
       }
       renderBgm();
@@ -10838,11 +11665,12 @@
     const cum = Math.max(prevCum + 1, state.elapsedSec);
     const split = cum - prevCum;
     const label = getNextLapLabel(getActiveTask(), state.laps);
-    state.laps.push({ label, splitSec: split, cumSec: cum });
+    const subj = resolveDefaultLapSubj();
+    state.laps.push({ label, subj, splitSec: split, cumSec: cum });
     saveProductionState();
     renderLaps(true);
     renderClock();
-    showToast(`${label} を記録 (${fmtMMSS(split)})`);
+    showToast(`${formatLapTag({ label, subj })} を記録 (${fmtMMSS(split)})`);
   }
 
   // ===== Completion Flow (100% Consistent <10s Guard + Kyote Grading + Auto-Break) =====
@@ -10941,7 +11769,7 @@
     state.probTimer = null;
 
     const lapTxt = state.laps.length
-      ? state.laps.map(l => `${l.label}:${fmtMMSS(l.splitSec)}`).join(', ')
+      ? state.laps.map(l => `${formatLapTag(l)}:${fmtMMSS(l.splitSec)}`).join(', ')
       : `全体:${fmtMMSS(actualSec)}`;
     const probMemo = formatProblemResultsMemo(problemResults);
     const timingMemo = formatProblemTimingsMemo(problemTimings);
@@ -11429,9 +12257,505 @@
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
   }
 
-  // ===== Draggable Floating Bubble =====
+  // ===== Plan 2 (Auto Mini-Bar) + Plan 1 (iOS PWA-Hardened PiP & Fallback Floating PiP) =====
+  const pipState = {
+    nativeActive: false,
+    fallbackOpen: false,
+    compact: false,
+    streamReady: false,
+    streamTrack: null,
+    keepaliveTimer: null,
+    lastRender: null,
+    dialOutOfView: false
+  };
+
+  function isIosStandalonePwa() {
+    const ua = navigator.userAgent || '';
+    const isIos = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone = Boolean(window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
+    return isIos && isStandalone;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function drawPipCanvas(info) {
+    const canvas = $('pipCanvas');
+    if (!canvas || !info) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const w = canvas.width, h = canvas.height;
+    const { shown, ratio, isOver, sub, task, activeProbLbl, minDisp } = info;
+
+    if (isOver && (state.running || state.paused)) {
+      ctx.fillStyle = '#3b0f14';
+    } else if (state.paused) {
+      ctx.fillStyle = '#291c0a';
+    } else {
+      ctx.fillStyle = '#0f172a';
+    }
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fillRect(0, 0, w, 46);
+
+    ctx.fillStyle = sub.color || '#1d4ed8';
+    drawRoundedRect(ctx, 20, 10, 68, 26, 13);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(sub.name, 54, 23);
+
+    const stText = (isOver && (state.running || state.paused))
+      ? '超過中'
+      : (state.running ? '集中計測中' : (state.paused ? '一時停止' : '待機中'));
+    ctx.fillStyle = isOver ? '#fca5a5' : (state.running ? '#93c5fd' : (state.paused ? '#fde68a' : '#cbd5e1'));
+    ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(stText, w - 20, 23);
+
+    const cx = 104, cy = 152, r = 64;
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const ringColor = isOver ? '#ef4444' : (state.running ? '#3b82f6' : (state.paused ? '#f59e0b' : (sub.color || '#3b82f6')));
+    if (ratio > 0.001) {
+      ctx.strokeStyle = ringColor;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, Math.min(1, ratio)));
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 15px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(activeProbLbl || `目安${minDisp}分`, cx, cy);
+
+    ctx.fillStyle = isOver ? '#fca5a5' : '#ffffff';
+    ctx.font = '900 74px -apple-system, BlinkMacSystemFont, monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(shown, 198, 134);
+
+    const metaText = task ? shortTitle(task.title, 20) : 'タスクタイマー';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 17px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText(metaText, 200, 192);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(0, h - 8, w, 8);
+    ctx.fillStyle = ringColor;
+    ctx.fillRect(0, h - 8, w * Math.max(0, Math.min(1, ratio)), 8);
+
+    if (pipState.streamTrack && typeof pipState.streamTrack.requestFrame === 'function') {
+      try { pipState.streamTrack.requestFrame(); } catch (e) {}
+    }
+  }
+
+  function ensurePipStreamReady() {
+    const canvas = $('pipCanvas');
+    const video = $('pipVideo');
+    if (!canvas || !video || typeof canvas.captureStream !== 'function') return false;
+    if (pipState.lastRender) drawPipCanvas(pipState.lastRender);
+    if (!pipState.streamReady) {
+      try {
+        const stream = canvas.captureStream(4);
+        const tracks = stream.getVideoTracks();
+        pipState.streamTrack = tracks && tracks[0] ? tracks[0] : null;
+        video.srcObject = stream;
+        pipState.streamReady = true;
+      } catch (e) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function startPipBackgroundKeepalive() {
+    clearInterval(pipState.keepaliveTimer);
+    try { AudioEngine.primeIosAudio(); } catch (e) {}
+    pipState.keepaliveTimer = setInterval(() => {
+      if (!pipState.nativeActive) {
+        clearInterval(pipState.keepaliveTimer);
+        pipState.keepaliveTimer = null;
+        return;
+      }
+      syncTimerFromWallClock();
+      renderClock();
+      if (pipState.lastRender) drawPipCanvas(pipState.lastRender);
+    }, 500);
+  }
+
+  function stopPipBackgroundKeepalive() {
+    clearInterval(pipState.keepaliveTimer);
+    pipState.keepaliveTimer = null;
+  }
+
+  function updatePipButtonsUI() {
+    const active = pipState.nativeActive || pipState.fallbackOpen;
+    const btn = $('btnPipToggle');
+    const lbl = $('btnPipToggleLabel');
+    const mbPip = $('mbPipBtn');
+    const setBtn = $('btnSetPip');
+    if (btn) {
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    }
+    if (lbl) lbl.textContent = pipState.nativeActive ? 'OS小窓 ON' : (pipState.fallbackOpen ? '小窓 ON' : '小窓 (PiP)');
+    if (mbPip) mbPip.classList.toggle('pip-active', active);
+    if (setBtn) setBtn.textContent = active ? '閉じる' : '開く';
+  }
+
+  function refreshAutoMiniBarVisibility() {
+    const mb = $('autoMiniBar');
+    if (!mb) return;
+    const isLandscapePhone = window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+    const shouldShow = Boolean(pipState.dialOutOfView && !isLandscapePhone && !pipState.fallbackOpen);
+    mb.classList.toggle('visible', shouldShow);
+    document.body.classList.toggle('minibar-shown', shouldShow);
+  }
+
+  function syncAutoMiniBarAndPip(info) {
+    pipState.lastRender = info;
+    const { shown, ratio, isOver, sub, task, activeProbLbl } = info;
+    const isDark = document.body.classList.contains('dark-eye');
+    const pt = (state.probTimer && task && state.probTimer.taskId === task.id) ? state.probTimer : null;
+    const hasNextProb = Boolean(pt && pt.index < pt.items.length - 1);
+    const nextProbLbl = hasNextProb
+      ? (/^(?:大問|例題|問)/.test(pt.items[pt.index + 1].label) ? pt.items[pt.index + 1].label : `問${pt.items[pt.index + 1].label}`)
+      : '';
+
+    const playSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const pauseSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+    // 1. Update Auto Mini-Bar
+    const mb = $('autoMiniBar');
+    if (mb) {
+      mb.classList.remove('state-idle', 'state-running', 'state-paused', 'state-overtime');
+      if (isOver && (state.running || state.paused)) mb.classList.add('state-overtime');
+      else if (state.running) mb.classList.add('state-running');
+      else if (state.paused) mb.classList.add('state-paused');
+      else mb.classList.add('state-idle');
+
+      $('mbTime').textContent = shown;
+      $('mbProbTag').textContent = activeProbLbl ? `${sub.name}・${activeProbLbl}` : sub.name;
+      $('mbProbTag').style.color = isDark ? '' : sub.color;
+      $('mbTitle').textContent = task ? task.title : '';
+
+      const mbCirc = 2 * Math.PI * 18;
+      const mbRing = $('mbRingProgress');
+      if (mbRing) {
+        mbRing.style.strokeDasharray = mbCirc.toFixed(2);
+        mbRing.style.strokeDashoffset = Math.max(0, Math.min(mbCirc, mbCirc * (1 - ratio))).toFixed(2);
+        mbRing.style.stroke = isOver ? '#dc2626' : (state.running ? '#1d4ed8' : (state.paused ? '#d97706' : sub.color));
+      }
+      const mbDot = $('mbRingDot');
+      if (mbDot) mbDot.style.background = isOver ? '#dc2626' : sub.color;
+
+      const mbPlay = $('mbPlayPauseBtn');
+      if (mbPlay) {
+        mbPlay.className = 'mb-btn ' + (state.running ? 'pause' : 'play');
+        mbPlay.innerHTML = state.running ? pauseSvg : playSvg;
+        mbPlay.setAttribute('aria-label', state.running ? '一時停止' : '開始');
+      }
+
+      const mbLap = $('mbLapNextBtn');
+      if (mbLap) {
+        mbLap.className = 'mb-btn' + (hasNextProb ? ' next-prob' : '');
+        mbLap.textContent = hasNextProb ? `次へ(${nextProbLbl})` : 'ラップ';
+        mbLap.setAttribute('aria-label', hasNextProb ? `次の問題へ (${nextProbLbl})` : 'ラップを記録');
+      }
+    }
+
+    // 2. Update Fallback Floating PiP Window
+    const pw = $('pipWindow');
+    if (pw) {
+      pw.classList.toggle('state-overtime', Boolean(isOver && (state.running || state.paused)));
+      $('pipTimeVal').textContent = shown;
+      $('pipRingSub').textContent = activeProbLbl || sub.name;
+      $('pipMetaLine').textContent = task ? task.title : '';
+      const pCirc = 2 * Math.PI * 23;
+      const pRing = $('pipRingProgress');
+      if (pRing) {
+        pRing.style.strokeDasharray = pCirc.toFixed(2);
+        pRing.style.strokeDashoffset = Math.max(0, Math.min(pCirc, pCirc * (1 - ratio))).toFixed(2);
+        pRing.style.stroke = isOver ? '#ef4444' : (state.running ? '#3b82f6' : (state.paused ? '#f59e0b' : sub.color));
+      }
+      const pFill = $('pipProgressFill');
+      if (pFill) pFill.style.width = `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%`;
+
+      const pPlay = $('pipPlayPauseBtn');
+      if (pPlay) {
+        pPlay.className = 'pip-ctrl-btn ' + (state.running ? 'pause' : 'primary');
+        pPlay.textContent = state.running ? '一時停止' : (state.paused ? '再開' : '開始');
+      }
+      const pLap = $('pipLapNextBtn');
+      if (pLap) {
+        pLap.textContent = hasNextProb ? `次へ(${nextProbLbl})` : '大問ラップ';
+      }
+    }
+
+    // 3. Redraw Native PiP Canvas if active or pre-warmed
+    if (pipState.nativeActive || pipState.streamReady) {
+      drawPipCanvas(info);
+    }
+  }
+
+  function openFallbackPip(reasonMsg) {
+    pipState.fallbackOpen = true;
+    const pw = $('pipWindow');
+    if (pw) pw.classList.add('open');
+    if (pipState.lastRender) syncAutoMiniBarAndPip(pipState.lastRender);
+    refreshAutoMiniBarVisibility();
+    updatePipButtonsUI();
+    showToast(reasonMsg || 'アプリ内小窓を表示しました（ドラッグ移動可）');
+  }
+
+  function closeFallbackPip() {
+    pipState.fallbackOpen = false;
+    const pw = $('pipWindow');
+    if (pw) pw.classList.remove('open');
+    refreshAutoMiniBarVisibility();
+    updatePipButtonsUI();
+  }
+
+  function togglePipMode() {
+    const video = $('pipVideo');
+    if (pipState.nativeActive) {
+      try {
+        if (video && typeof video.webkitSetPresentationMode === 'function' && video.webkitPresentationMode === 'picture-in-picture') {
+          video.webkitSetPresentationMode('inline');
+        } else if (document.pictureInPictureElement) {
+          document.exitPictureInPicture().catch(() => {});
+        }
+      } catch (e) {}
+      pipState.nativeActive = false;
+      stopPipBackgroundKeepalive();
+      updatePipButtonsUI();
+      showToast('OS小窓 (PiP) を閉じました');
+      return;
+    }
+    if (pipState.fallbackOpen) {
+      closeFallbackPip();
+      showToast('小窓を閉じました');
+      return;
+    }
+
+    const streamOk = ensurePipStreamReady();
+    if (!streamOk || !video) {
+      openFallbackPip('アプリ内小窓を表示しました（PiP非対応環境）');
+      return;
+    }
+
+    const supportsWebkitPip = typeof video.webkitSupportsPresentationMode === 'function'
+      && video.webkitSupportsPresentationMode('picture-in-picture');
+    const supportsStdPip = Boolean(document.pictureInPictureEnabled && typeof video.requestPictureInPicture === 'function');
+
+    if (!supportsWebkitPip && !supportsStdPip) {
+      openFallbackPip('アプリ内小窓を表示しました（PWAフォールバック）');
+      return;
+    }
+
+    const activateWebkitSync = () => {
+      try {
+        video.webkitSetPresentationMode('picture-in-picture');
+        setTimeout(() => {
+          if (video.webkitPresentationMode === 'picture-in-picture') {
+            pipState.nativeActive = true;
+            startPipBackgroundKeepalive();
+            updatePipButtonsUI();
+            showToast('OS小窓 (PiP) を起動しました');
+          } else if (!pipState.nativeActive && !pipState.fallbackOpen) {
+            openFallbackPip('PWA環境でOS小窓が制限されたため、アプリ内小窓を起動しました');
+          }
+        }, 320);
+      } catch (err) {
+        openFallbackPip('アプリ内小窓を起動しました（PWA安定フォールバック）');
+      }
+    };
+
+    try {
+      const playPromise = video.play();
+      if (supportsWebkitPip && video.readyState >= 1) {
+        activateWebkitSync();
+        return;
+      }
+      Promise.resolve(playPromise).then(() => {
+        if (supportsWebkitPip) {
+          activateWebkitSync();
+        } else if (supportsStdPip) {
+          return video.requestPictureInPicture().then(() => {
+            pipState.nativeActive = true;
+            startPipBackgroundKeepalive();
+            updatePipButtonsUI();
+            showToast('OS小窓 (PiP) を起動しました（他アプリ上にも表示）');
+          });
+        }
+      }).catch(() => {
+        openFallbackPip(isIosStandalonePwa()
+          ? 'ホーム画面PWAではアプリ内小窓で安定動作します'
+          : 'アプリ内小窓を起動しました（ドラッグ移動可）');
+      });
+    } catch (err) {
+      openFallbackPip('アプリ内小窓を起動しました（PWA安定フォールバック）');
+    }
+  }
+
+  function initAutoMiniBarAndPip() {
+    const warmOnce = () => {
+      if (pipState.streamReady) return;
+      if (ensurePipStreamReady()) {
+        const v = $('pipVideo');
+        if (v) {
+          try {
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (e) {}
+        }
+      }
+    };
+    window.addEventListener('pointerdown', warmOnce, { once: true, passive: true });
+
+    const dial = $('dialStage');
+    const mb = $('autoMiniBar');
+    if (dial && mb && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        pipState.dialOutOfView = !entry.isIntersecting;
+        refreshAutoMiniBarVisibility();
+      }, { threshold: 0.05, rootMargin: '-12px 0px 0px 0px' });
+      obs.observe(dial);
+    }
+
+    document.addEventListener('focusin', (e) => {
+      if (e.target && e.target.matches && e.target.matches('input, textarea, select')) {
+        document.body.classList.add('kbd-open');
+      }
+    });
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const ae = document.activeElement;
+        if (!ae || !ae.matches || !ae.matches('input, textarea, select')) {
+          document.body.classList.remove('kbd-open');
+        }
+      }, 80);
+    });
+
+    if ($('mbScrollTopBtn')) $('mbScrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    if ($('mbPlayPauseBtn')) $('mbPlayPauseBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleStartPause();
+    });
+    if ($('mbLapNextBtn')) $('mbLapNextBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('btnRecordLap').click();
+    });
+    if ($('mbPipBtn')) $('mbPipBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePipMode();
+    });
+
+    const btnSetPip = $('btnSetPip');
+    if (btnSetPip) {
+      btnSetPip.addEventListener('click', () => {
+        closeModal('settingsModal');
+        togglePipMode();
+      });
+    }
+
+    const video = $('pipVideo');
+    if (video) {
+      video.addEventListener('leavepictureinpicture', () => {
+        pipState.nativeActive = false;
+        stopPipBackgroundKeepalive();
+        updatePipButtonsUI();
+      });
+      video.addEventListener('webkitpresentationmodechanged', () => {
+        const inPip = video.webkitPresentationMode === 'picture-in-picture';
+        pipState.nativeActive = inPip;
+        if (inPip) startPipBackgroundKeepalive();
+        else stopPipBackgroundKeepalive();
+        updatePipButtonsUI();
+      });
+    }
+
+    const pw = $('pipWindow');
+    const head = $('pipWinHead');
+    if (pw && head) {
+      let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+
+      head.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        const rect = pw.getBoundingClientRect();
+        startX = e.clientX; startY = e.clientY;
+        origX = rect.left; origY = rect.top;
+        pw.style.transition = 'none';
+        head.setPointerCapture(e.pointerId);
+      });
+      head.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        const maxW = window.innerWidth - pw.offsetWidth - 8;
+        const maxH = window.innerHeight - pw.offsetHeight - 8;
+        pw.style.left = Math.max(8, Math.min(maxW, origX + dx)) + 'px';
+        pw.style.top = Math.max(8, Math.min(maxH, origY + dy)) + 'px';
+        pw.style.right = 'auto';
+        pw.style.bottom = 'auto';
+      });
+      head.addEventListener('pointerup', e => {
+        if (!dragging) return;
+        dragging = false;
+        head.releasePointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('resize', () => {
+        refreshAutoMiniBarVisibility();
+        if (pipState.fallbackOpen && pw.style.left && pw.style.left !== 'auto') {
+          const curL = parseFloat(pw.style.left) || 8;
+          const curT = parseFloat(pw.style.top) || 64;
+          pw.style.left = Math.max(8, Math.min(window.innerWidth - pw.offsetWidth - 8, curL)) + 'px';
+          pw.style.top = Math.max(8, Math.min(window.innerHeight - pw.offsetHeight - 8, curT)) + 'px';
+        }
+      });
+    }
+
+    if ($('pipSizeBtn') && pw) {
+      $('pipSizeBtn').addEventListener('click', () => {
+        pipState.compact = !pipState.compact;
+        pw.classList.toggle('compact', pipState.compact);
+      });
+    }
+    if ($('pipCloseBtn')) $('pipCloseBtn').addEventListener('click', closeFallbackPip);
+    if ($('pipPlayPauseBtn')) $('pipPlayPauseBtn').addEventListener('click', toggleStartPause);
+    if ($('pipLapNextBtn')) $('pipLapNextBtn').addEventListener('click', () => $('btnRecordLap').click());
+  }
+
+  // ===== Draggable Floating Bubble (Legacy Guard) =====
   function initDraggableBubble() {
     const bubble = $('floatBubble');
+    if (!bubble) return;
     let dragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
 
     bubble.addEventListener('pointerdown', e => {
@@ -13145,20 +14469,24 @@
   $('btnTunnelBlur').addEventListener('click', toggleTunnelBlur);
   $('btnSetTunnelBlur').addEventListener('click', toggleTunnelBlur);
 
-  $('btnMinimizeBubble').addEventListener('click', () => {
-    state.minimized = true;
-    $('floatBubble').classList.add('visible');
-    showToast('円形ミニタイマーを表示しました');
-  });
+  if ($('btnPipToggle')) $('btnPipToggle').addEventListener('click', togglePipMode);
 
+  if ($('lapPadSubjSelect')) {
+    $('lapPadSubjSelect').addEventListener('change', (e) => {
+      lapPadSubjOverride = e.target.value;
+      showToast(lapPadSubjOverride ? `次のラップ教科: ${lapPadSubjOverride}` : '次のラップ教科: 指定なし');
+    });
+  }
   $('btnOpenLapPad').addEventListener('click', () => {
     hideToast();
     $('lapPadOverlay').classList.add('open');
+    syncLapPadSubjSelect();
     syncModalScrollLock();
     renderClock();
   });
   $('btnSetLapPad').addEventListener('click', () => {
     $('lapPadOverlay').classList.add('open');
+    syncLapPadSubjSelect();
     closeModal('settingsModal');
     renderClock();
   });
@@ -13536,10 +14864,13 @@
   let weakPool = [];
   const poolUI = {
     tier: 'today',
+    viewMode: 'subject',
     subj: 'math',
     group: 'all',
     unit: 'all',
     mat: 'all',
+    exam: 'all',
+    examSubj: 'all',
     sortBy: 'priority',
     onlyEssence: false,
     onlyNeglect: false,
@@ -13790,6 +15121,71 @@
     return /^p\.?/i.test(s) ? s : `p.${s}`;
   }
 
+  function resolvePoolExamSource(it) {
+    const cleanGroup = (s) => {
+      let t = String(s || '').trim();
+      t = t.replace(/^(?:20\d{2}[\/\-])?\d{1,2}[\/\-]\d{1,2}\s*/, '');
+      t = t.replace(/^(?:R\d+|令和\d+年?)\s*/i, m => m.replace(/年?\s*$/, ''));
+      t = t.split(/(?:[：:／/（(【\[]|\s+(?:第\d+問|大問\d+|問\d+))/)[0].trim();
+      t = t.replace(/\s*(?:第\d+問|大問\d+|問\d+).*$/, '').trim();
+      t = t.replace(/年度/g, '').replace(/\s+/g, ' ').trim();
+      if (t.length > 22) t = t.slice(0, 22).trim();
+      return t;
+    };
+    const extractQuestionTag = (s) => {
+      const m = String(s || '').match(/(?:第\d+問|大問\d+)/);
+      return m ? m[0] : '';
+    };
+
+    const explicit = String((it && (it.examSource || it.examName)) || '').trim();
+    const originStr = String((it && (it.origin || it.weakPoint || it.note)) || '').trim();
+    if (explicit) {
+      const grp = cleanGroup(explicit) || explicit.slice(0, 22);
+      const qTag = extractQuestionTag(explicit) || extractQuestionTag(originStr);
+      const lbl = (qTag && !grp.includes(qTag) && (grp.length + qTag.length + 1) <= 24) ? `${grp} ${qTag}` : grp;
+      return { examGroup: grp, examLabel: lbl };
+    }
+
+    const candidates = [
+      originStr,
+      String((it && it.title) || '').trim(),
+      String((it && (it.unitName || it.unit || it.unitTitle)) || '').trim()
+    ].filter(Boolean);
+
+    const patterns = [
+      // 1. University past exams
+      /(?:(?:20\d{2}|19\d{2}|令和\d+|R\d+|H\d+)(?:年度?)?\s*)?(?:自治医(?:科)?大(?:学)?|秋田大(?:学)?(?:前期|後期|推薦(?:Ⅱ|II|2)?)?|東北大|東大|京大|医学部?(?:過去問|赤本)|赤本|過去問)(?:\s*(?:前期|後期|推薦(?:Ⅱ|II|2)?|1次|2次|一次|二次|20\d{2}(?:年度?)?))?/i,
+      // 2. Branded mock exams (prioritized over generic Kyote so e.g. 駿台ベネッセ共テ模試 stays intact)
+      /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?(?:河合(?:塾)?(?:全統)?|駿台(?:ベネッセ)?|ベネッセ(?:駿台)?|進研|東進|代ゼミ|Z会|全統)[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFFA-Za-z0-9ー・\-]{0,16}?(?:プレ|模試|記述|共テ|共通テスト|マーク|パック|実戦|予想|直前|オープン|本番レベル|大学別)(?:模試|パック|問題集|演習)?/i,
+      // 3. Kyote / Center exams
+      /(?:(?:20\d{2}|19\d{2}|令和\d+|R\d+)(?:年度?)?\s*)?(?:共通テスト|共テ|センター(?:試験)?)(?:\s*(?:本試|追試|試行調査|試作|模試|パック|実戦(?:問題集)?|直前(?:演習)?|プレ|対策))?(?:\s*第?\d+回)?/i,
+      // 4. Generic mock exams & practice packs
+      /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?(?:(?:河合(?:塾)?|駿台|進研|東進|代ゼミ|Z会|全統)[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFFA-Za-z0-9ー・\-]{0,12}|(?:実戦問題集|予想問題(?:パック|集)?|直前演習|プレ模試|公開模試|記述模試|マーク模試|共テ模試|模試)(?:\s*第?\d+回)?)/i
+    ];
+
+    for (const text of candidates) {
+      const stripped = text.replace(/^(?:20\d{2}[\/\-])?\d{1,2}[\/\-]\d{1,2}\s*/, '');
+      for (const re of patterns) {
+        const m = stripped.match(re);
+        if (m && m[0]) {
+          const grp = cleanGroup(m[0]);
+          if (grp && grp.length >= 2) {
+            const qTag = extractQuestionTag(text);
+            const lbl = (qTag && !grp.includes(qTag) && (grp.length + qTag.length + 1) <= 24) ? `${grp} ${qTag}` : grp;
+            return { examGroup: grp, examLabel: lbl };
+          }
+        }
+      }
+    }
+
+    let fallbackLabel = '';
+    if (originStr && !/^(?:手動登録|シート|GAS)$/i.test(originStr)) {
+      const compact = originStr.replace(/\s+/g, ' ').trim();
+      fallbackLabel = compact.length > 20 ? compact.slice(0, 19) + '…' : compact;
+    }
+    return { examGroup: '参考書・その他', examLabel: fallbackLabel };
+  }
+
   function normalizePoolItem(raw, idx, forceSource) {
     if (!raw || typeof raw !== 'object') return null;
     if (isPoolSummaryRow(raw)) return null;
@@ -13818,6 +15214,13 @@
 
     const cls = classifyPoolItem(subj, unitName, title, origin);
     const materialTag = resolveMaterialTag(subj, materialName, materialKey, title, range, unitName);
+    const examInfo = resolvePoolExamSource({
+      examSource: raw.examSource,
+      examName: raw.examName,
+      origin,
+      title,
+      unitName
+    });
     const now = Date.now();
     const createdAt = Number(raw.createdAt) || (typeof raw.days === 'number' ? now - raw.days * 86400000 : now);
     const lastTouchedAt = Number(raw.lastTouchedAt) || createdAt;
@@ -13835,6 +15238,9 @@
       seenStatus,
       startPage,
       origin,
+      examSource: String(raw.examSource || raw.examName || '').trim(),
+      examGroup: examInfo.examGroup,
+      examLabel: examInfo.examLabel,
       locationLock,
       completionRule,
       notebookUrl,
@@ -14189,16 +15595,131 @@
     }
   }
 
+  function sortExamGroupEntries(entries) {
+    return entries.sort((a, b) => {
+      if (a[0] === '参考書・その他') return 1;
+      if (b[0] === '参考書・その他') return -1;
+      return b[1] - a[1] || a[0].localeCompare(b[0], 'ja');
+    });
+  }
+
+  function renderPoolExamPanel() {
+    const chipsWrap = $('poolExamChips');
+    const subjWrap = $('poolExamSubjWrap');
+    const subjChips = $('poolExamSubjChips');
+    if (!chipsWrap) return;
+
+    const base = poolUI.showDone ? weakPool.slice() : weakPool.filter(it => !it.done);
+    const examMap = new Map();
+    base.forEach(it => {
+      const grp = it.examGroup || '参考書・その他';
+      examMap.set(grp, (examMap.get(grp) || 0) + 1);
+    });
+    if (poolUI.exam !== 'all' && !examMap.has(poolUI.exam)) {
+      poolUI.exam = 'all';
+    }
+    const examEntries = sortExamGroupEntries(Array.from(examMap.entries()));
+
+    chipsWrap.innerHTML = '';
+    const mkExamBtn = (key, label, cnt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pool-exam-chip' + (poolUI.exam === key ? ' active' : '');
+      btn.dataset.examGroup = key;
+      btn.setAttribute('aria-pressed', String(poolUI.exam === key));
+      btn.innerHTML = `<span>${escapePoolHtml(label)}</span><span class="pool-exam-chip-cnt num">${cnt}</span>`;
+      btn.addEventListener('click', () => {
+        poolUI.exam = key;
+        poolUI.examSubj = 'all';
+        renderPoolExamPanel();
+        renderPoolList();
+      });
+      chipsWrap.appendChild(btn);
+    };
+    mkExamBtn('all', 'すべて', base.length);
+    examEntries.forEach(([grp, cnt]) => mkExamBtn(grp, grp, cnt));
+
+    const examBase = poolUI.exam === 'all'
+      ? base
+      : base.filter(it => (it.examGroup || '参考書・その他') === poolUI.exam);
+
+    const subjMap = new Map();
+    examBase.forEach(it => {
+      subjMap.set(it.subj, (subjMap.get(it.subj) || 0) + 1);
+    });
+    if (poolUI.examSubj !== 'all' && !subjMap.has(poolUI.examSubj)) {
+      poolUI.examSubj = 'all';
+    }
+    const subjOrder = Object.keys(POOL_SUBJECTS);
+    const subjEntries = Array.from(subjMap.entries()).sort((a, b) => {
+      const ia = subjOrder.indexOf(a[0]);
+      const ib = subjOrder.indexOf(b[0]);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
+    if (subjWrap && subjChips) {
+      if (subjEntries.length >= 2) {
+        subjWrap.style.display = 'flex';
+        subjChips.innerHTML = '';
+        const mkSubjBtn = (key, label, cnt, dotColor) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pool-exam-subj-chip' + (poolUI.examSubj === key ? ' active' : '');
+          btn.dataset.examSubj = key;
+          btn.setAttribute('aria-pressed', String(poolUI.examSubj === key));
+          const dotHtml = dotColor ? `<span class="pool-badge-subj-dot" style="background:${dotColor};"></span>` : '';
+          btn.innerHTML = `${dotHtml}<span>${escapePoolHtml(label)}</span><span class="pool-exam-chip-cnt num">${cnt}</span>`;
+          btn.addEventListener('click', () => {
+            poolUI.examSubj = key;
+            renderPoolExamPanel();
+            renderPoolList();
+          });
+          subjChips.appendChild(btn);
+        };
+        mkSubjBtn('all', 'すべて', examBase.length, '');
+        subjEntries.forEach(([sk, cnt]) => {
+          const sm = POOL_SUBJECTS[sk] || POOL_SUBJECTS.math;
+          mkSubjBtn(sk, sm.name, cnt, sm.color);
+        });
+      } else {
+        subjWrap.style.display = 'none';
+        poolUI.examSubj = 'all';
+      }
+    }
+
+    if ($('poolExamSummary')) {
+      const labelPrefix = poolUI.exam === 'all' ? '過去問・模試別' : poolUI.exam;
+      const statusTxt = poolUI.showDone ? '全件' : '未着手';
+      $('poolExamSummary').textContent = `${labelPrefix}: ${statusTxt} ${examBase.length}問`;
+    }
+    if ($('poolExamBreadcrumb')) {
+      const examLbl = poolUI.exam === 'all' ? 'すべて' : poolUI.exam;
+      if (poolUI.examSubj === 'all') {
+        $('poolExamBreadcrumb').textContent = examLbl;
+      } else {
+        const sm = POOL_SUBJECTS[poolUI.examSubj] || POOL_SUBJECTS.math;
+        $('poolExamBreadcrumb').textContent = `${examLbl} › ${sm.name}`;
+      }
+    }
+  }
+
   function renderPoolList() {
     const list = $('poolList');
     if (!list) return;
-    const meta = POOL_SUBJECTS[poolUI.subj] || POOL_SUBJECTS.math;
+    const isExamMode = poolUI.viewMode === 'exam';
 
-    let items = weakPool.filter(it => it.subj === poolUI.subj);
+    let items = isExamMode
+      ? weakPool.slice()
+      : weakPool.filter(it => it.subj === poolUI.subj);
     if (!poolUI.showDone) items = items.filter(it => !it.done);
-    if (poolUI.group !== 'all') items = items.filter(it => (it.groupName || 'その他') === poolUI.group);
-    if (poolUI.unit !== 'all') items = items.filter(it => (it.shortUnit || cleanShortUnitLabel(it.unitName, 14)) === poolUI.unit);
-    if (poolUI.mat !== 'all') items = items.filter(it => (it.materialTag || '') === poolUI.mat);
+    if (isExamMode) {
+      if (poolUI.exam !== 'all') items = items.filter(it => (it.examGroup || '参考書・その他') === poolUI.exam);
+      if (poolUI.examSubj !== 'all') items = items.filter(it => it.subj === poolUI.examSubj);
+    } else {
+      if (poolUI.group !== 'all') items = items.filter(it => (it.groupName || 'その他') === poolUI.group);
+      if (poolUI.unit !== 'all') items = items.filter(it => (it.shortUnit || cleanShortUnitLabel(it.unitName, 14)) === poolUI.unit);
+      if (poolUI.mat !== 'all') items = items.filter(it => (it.materialTag || '') === poolUI.mat);
+    }
     if (poolUI.onlyEssence) items = items.filter(it => it.essence);
     if (poolUI.onlyNeglect) items = items.filter(it => !it.done && getPoolDaysElapsed(it) >= 7);
 
@@ -14232,14 +15753,16 @@
 
     list.innerHTML = '';
     const visibleIds = items.map(x => x.id);
-    items.forEach(it => {
+
+    const createPoolCardEl = (it) => {
+      const cardSubjMeta = POOL_SUBJECTS[it.subj] || POOL_SUBJECTS.math;
       const days = getPoolDaysElapsed(it);
       const isEscalated = !it.done && days >= 7;
       const isExpanded = Boolean(poolUI.expandAll || (poolUI.expandedIds && poolUI.expandedIds.has(it.id)));
       const card = document.createElement('article');
       card.className = 'pool-card' + (isEscalated ? ' escalated' : '') + (it.done ? ' done' : '') + (isExpanded ? ' is-expanded' : '');
       card.dataset.poolCardId = it.id;
-      if (!isEscalated && !it.done) card.style.borderLeftColor = meta.color;
+      if (!isEscalated && !it.done) card.style.borderLeftColor = cardSubjMeta.color;
 
       const prioClass = (it.prio === 'S' || isEscalated) ? 'pool-badge-s'
         : (it.prio === 'A' ? 'pool-badge-a' : (it.prio === 'B+' ? 'pool-badge-bp' : 'pool-badge-b'));
@@ -14248,6 +15771,13 @@
       const lockText = [it.locationLock, it.completionRule].filter(Boolean).join(' / ');
       const hasNb = isSafeHttpsUrl(it.notebookUrl);
       const badgeUnit = it.shortUnit || cleanShortUnitLabel(it.unitName, 14) || it.groupName || '未分類';
+      const examLabel = it.examLabel || '';
+      const subjBadgeHtml = isExamMode
+        ? `<span class="pool-badge pool-badge-subj"><span class="pool-badge-subj-dot" style="background:${cardSubjMeta.color};"></span><span>${escapePoolHtml(cardSubjMeta.name)}</span></span>`
+        : '';
+      const examBadgeHtml = examLabel
+        ? `<span class="pool-badge pool-badge-exam" title="${escapePoolHtml(it.examGroup || examLabel)}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>${escapePoolHtml(examLabel)}</span></span>`
+        : '';
 
       const parsedProbs = parsePoolProblems(it);
       const clearedArr = Array.isArray(it.clearedProblems) ? it.clearedProblems : [];
@@ -14284,7 +15814,9 @@
       card.innerHTML = `
         <div class="pool-card-top" role="button" tabindex="0" aria-expanded="${isExpanded ? 'true' : 'false'}" data-pool-toggle="${escapePoolHtml(it.id)}">
           <div class="pool-badges">
+            ${subjBadgeHtml}
             ${it.done ? '<span class="pool-badge pool-badge-done">卒業済</span>' : `<span class="pool-badge ${prioClass}">${escapePoolHtml(prioLabel)}</span>`}
+            ${examBadgeHtml}
             ${it.materialTag ? `<span class="pool-badge ${getMaterialBadgeClass(it.materialTag)}">${escapePoolHtml(it.materialTag)}</span>` : ''}
             <span class="pool-badge pool-badge-pat pool-badge-unit">${escapePoolHtml(badgeUnit)}</span>
             ${it.essence ? '<span class="pool-badge pool-badge-ess">1本質</span>' : ''}
@@ -14331,8 +15863,36 @@
           ` : ''}
         </div>
       `;
-      list.appendChild(card);
-    });
+      return card;
+    };
+
+    if (isExamMode && poolUI.exam === 'all') {
+      const grouped = new Map();
+      items.forEach(it => {
+        const grp = it.examGroup || '参考書・その他';
+        if (!grouped.has(grp)) grouped.set(grp, []);
+        grouped.get(grp).push(it);
+      });
+      const orderedGroups = sortExamGroupEntries(
+        Array.from(grouped.entries()).map(([g, arr]) => [g, arr.length])
+      );
+      orderedGroups.forEach(([grpName]) => {
+        const grpItems = grouped.get(grpName) || [];
+        const head = document.createElement('div');
+        head.className = 'pool-exam-group-head';
+        head.innerHTML = `
+          <span class="pool-exam-group-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>${escapePoolHtml(grpName)}</span>
+          </span>
+          <span class="pool-exam-group-cnt num">${grpItems.length}件</span>
+        `;
+        list.appendChild(head);
+        grpItems.forEach(it => list.appendChild(createPoolCardEl(it)));
+      });
+    } else {
+      items.forEach(it => list.appendChild(createPoolCardEl(it)));
+    }
 
     const toggleCardDetails = (topEl) => {
       const id = topEl.dataset.poolToggle;
@@ -14386,9 +15946,27 @@
 
   function renderWeakPool() {
     updatePoolTabBadge();
-    renderPoolSubjects();
-    renderPoolWipGuard();
-    renderPoolHierarchy();
+    const isExamMode = poolUI.viewMode === 'exam';
+    if ($('btnPoolModeSubject')) {
+      $('btnPoolModeSubject').classList.toggle('active', !isExamMode);
+      $('btnPoolModeSubject').setAttribute('aria-selected', String(!isExamMode));
+    }
+    if ($('btnPoolModeExam')) {
+      $('btnPoolModeExam').classList.toggle('active', isExamMode);
+      $('btnPoolModeExam').setAttribute('aria-selected', String(isExamMode));
+    }
+    if ($('poolSubjRow')) $('poolSubjRow').style.display = isExamMode ? 'none' : '';
+    if ($('poolHierarchy')) $('poolHierarchy').style.display = isExamMode ? 'none' : '';
+    if ($('poolExamPanel')) $('poolExamPanel').style.display = isExamMode ? 'flex' : 'none';
+    if (isExamMode) {
+      if ($('poolWipCard')) $('poolWipCard').classList.add('is-hidden');
+      if ($('poolMatRow')) $('poolMatRow').classList.add('is-hidden');
+      renderPoolExamPanel();
+    } else {
+      renderPoolSubjects();
+      renderPoolWipGuard();
+      renderPoolHierarchy();
+    }
     renderPoolList();
   }
 
@@ -15066,11 +16644,21 @@
     $('btnPoolOnlyNeglect').setAttribute('aria-pressed', String(poolUI.onlyNeglect));
     renderPoolList();
   });
+  if ($('btnPoolModeSubject')) $('btnPoolModeSubject').addEventListener('click', () => {
+    if (poolUI.viewMode === 'subject') return;
+    poolUI.viewMode = 'subject';
+    renderWeakPool();
+  });
+  if ($('btnPoolModeExam')) $('btnPoolModeExam').addEventListener('click', () => {
+    if (poolUI.viewMode === 'exam') return;
+    poolUI.viewMode = 'exam';
+    renderWeakPool();
+  });
   if ($('btnPoolShowDone')) $('btnPoolShowDone').addEventListener('click', () => {
     poolUI.showDone = !poolUI.showDone;
     $('btnPoolShowDone').classList.toggle('active', poolUI.showDone);
     $('btnPoolShowDone').setAttribute('aria-pressed', String(poolUI.showDone));
-    renderPoolList();
+    renderWeakPool();
   });
   if ($('btnPoolExpandAll')) $('btnPoolExpandAll').addEventListener('click', () => {
     poolUI.expandAll = !poolUI.expandAll;
@@ -15211,8 +16799,59 @@
     if ($('probTimerSub')) {
       $('probTimerSub').textContent = `${t.title} — 各問の目標時間（上限）を設定して1問ずつ計測します。`;
     }
+    if ($('btnMergeProbTimer')) {
+      $('btnMergeProbTimer').style.display = probs.length >= 2 ? 'inline-flex' : 'none';
+    }
     renderProbModalRows();
     openModal('problemTimerModal');
+  }
+
+  function mergePerProblemTimerFromModal() {
+    const t = getActiveTask();
+    if (!t || !probModalDraft.length) return;
+    syncTimerFromWallClock();
+    const wasRunning = state.running;
+    const totalMinRaw = probModalDraft.reduce((acc, x) => acc + Math.max(1, Math.min(180, parseInt(x.min, 10) || 1)), 0);
+    const totalTargetSec = Math.max(60, Math.min(MAX_TARGET_SEC, totalMinRaw * 60));
+    const totalMin = Math.max(1, Math.round(totalTargetSec / 60));
+
+    let totalElapsedSec = Math.max(0, state.elapsedSec);
+    if (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items)) {
+      const pt = state.probTimer;
+      const curItem = pt.items[pt.index];
+      const curLabel = curItem ? curItem.label : '';
+      const otherSec = (Array.isArray(pt.timings) ? pt.timings : [])
+        .filter(x => x && x.label !== curLabel)
+        .reduce((acc, x) => acc + Math.max(0, Number(x.actualSec) || 0), 0);
+      totalElapsedSec = otherSec + Math.max(0, state.elapsedSec);
+    }
+
+    t.problemPlan = probModalDraft.map(x => {
+      const m = Math.max(1, Math.min(180, parseInt(x.min, 10) || 1));
+      return { label: x.label, min: m, targetSec: m * 60 };
+    });
+    t.problemPlanCustom = true;
+    t.problemTimerMerged = true;
+    t.targetMin = totalMin;
+    t.customTargetSec = totalTargetSec;
+
+    state.probTimer = null;
+    state.targetSec = totalTargetSec;
+    state.maxTargetSec = totalTargetSec;
+    state.elapsedSec = totalElapsedSec;
+    state.baseElapsedSec = totalElapsedSec;
+    if (wasRunning) {
+      state.startedAtMs = Date.now();
+    } else {
+      state.startedAtMs = null;
+      state.paused = totalElapsedSec > 0;
+    }
+
+    hideTimeUpBar(true);
+    closeModal('problemTimerModal');
+    saveProductionState();
+    renderAll();
+    showToast(`1本に合成しました（合計 ${totalMin}分）`);
   }
 
   function startPerProblemTimerFromModal() {
@@ -15224,6 +16863,7 @@
     });
     t.problemPlan = items.map(x => ({ label: x.label, min: x.min }));
     t.problemPlanCustom = true;
+    t.problemTimerMerged = false;
     if (state.running) stopTimerInterval();
 
     state.probTimer = {
@@ -15396,6 +17036,7 @@
   if ($('btnOpenProbTimer')) $('btnOpenProbTimer').addEventListener('click', openProblemTimerModal);
   if ($('btnLsProbTimer')) $('btnLsProbTimer').addEventListener('click', openProblemTimerModal);
   if ($('btnStartProbTimer')) $('btnStartProbTimer').addEventListener('click', startPerProblemTimerFromModal);
+  if ($('btnMergeProbTimer')) $('btnMergeProbTimer').addEventListener('click', mergePerProblemTimerFromModal);
   if ($('btnTimeUpNext')) {
     $('btnTimeUpNext').addEventListener('click', () => {
       const idx = Number($('btnTimeUpNext').dataset.nextIdx);
@@ -15707,6 +17348,7 @@
   }
   function onViewportChange() {
     initAccordionResponsive();
+    refreshAutoMiniBarVisibility();
     clampFloatingBubble();
     renderClock();
   }
@@ -15723,7 +17365,7 @@
 
   // Boot
   buildWatchDial();
-  initDraggableBubble();
+  initAutoMiniBarAndPip();
   initLapPad();
   initCalculator();
   loadWeakPool();
