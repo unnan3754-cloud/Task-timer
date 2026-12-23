@@ -6253,6 +6253,63 @@
     padding: 6px 12px;
     white-space: nowrap;
   }
+
+  /* v124-r3: Manual Task Delete Button (2-tap confirm, >=44px, gap 8px, WCAG AA) */
+  .task-item-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .task-del-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--r-btn);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+  }
+  .task-del-btn:hover {
+    border-color: #b91c1c;
+    color: #b91c1c;
+  }
+  .task-del-btn:active {
+    transform: scale(0.95);
+  }
+  .task-del-btn:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+  body.dark-eye .task-del-btn {
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
+    color: #cbd5e1;
+  }
+  body.dark-eye .task-del-btn:hover {
+    border-color: #f87171;
+    color: #fca5a5;
+  }
+  .task-del-btn.is-confirm,
+  .task-del-btn.is-confirm:hover {
+    background: #b91c1c;
+    border-color: #991b1b;
+    color: #ffffff;
+  }
+  body.dark-eye .task-del-btn.is-confirm,
+  body.dark-eye .task-del-btn.is-confirm:hover {
+    background: #b91c1c;
+    border-color: #f87171;
+    color: #ffffff;
+  }
 </style>
 </head>
 <body>
@@ -7726,14 +7783,18 @@
   }
 
   const DEFAULT_TASKS = [
-    { id: 't1', sub: 'phys', title: '良問の風 vol.1 問題52・問題53・問題66', dbMin: 45, factor: 0.65, targetMin: 29, isKyote: false, done: false, order: 1, priority: 'S', priorityRank: 1 },
-    { id: 't2', sub: 'math', title: '共テ数学IA 実戦模試 第4回', dbMin: 70, factor: 0.90, targetMin: 63, isKyote: true, done: false, order: 2, priority: 'S', priorityRank: 2 },
-    { id: 't3', sub: 'chem', title: '化学重要問題集 理論 平衡 82-85', dbMin: 40, factor: 0.85, targetMin: 34, isKyote: false, done: false, order: 3, priority: 'A', priorityRank: 3 },
-    { id: 't4', sub: 'math', title: 'Focus Gold 数III 極限 例題124-127', dbMin: 50, factor: 0.80, targetMin: 40, isKyote: false, done: false, order: 4, priority: 'A', priorityRank: 4 },
-    { id: 't5', sub: 'eng',  title: '共テ英語R 2025追試 第5・6問', dbMin: 35, factor: 0.92, targetMin: 32, isKyote: true, done: false, order: 5, priority: 'B', priorityRank: 5 },
-    { id: 't6', sub: 'word', title: '鉄壁 Section 18-19 高速復習', dbMin: 20, factor: 0.75, targetMin: 15, isKyote: false, done: false, order: 6, priority: 'B', priorityRank: 6 },
-    { id: 't7', sub: 'koku', title: '古文単語330 頻出50語＋助動詞識別', dbMin: 25, factor: 0.80, targetMin: 20, isKyote: false, done: false, order: 7, priority: 'C', priorityRank: 7 }
+    { id: 't1', isSample: true, sub: 'phys', title: '良問の風 vol.1 問題52・問題53・問題66', dbMin: 45, factor: 0.65, targetMin: 29, isKyote: false, done: false, order: 1, priority: 'S', priorityRank: 1 },
+    { id: 't2', isSample: true, sub: 'math', title: '共テ数学IA 実戦模試 第4回', dbMin: 70, factor: 0.90, targetMin: 63, isKyote: true, done: false, order: 2, priority: 'S', priorityRank: 2 },
+    { id: 't3', isSample: true, sub: 'chem', title: '化学重要問題集 理論 平衡 82-85', dbMin: 40, factor: 0.85, targetMin: 34, isKyote: false, done: false, order: 3, priority: 'A', priorityRank: 3 },
+    { id: 't4', isSample: true, sub: 'math', title: 'Focus Gold 数III 極限 例題124-127', dbMin: 50, factor: 0.80, targetMin: 40, isKyote: false, done: false, order: 4, priority: 'A', priorityRank: 4 },
+    { id: 't5', isSample: true, sub: 'eng',  title: '共テ英語R 2025追試 第5・6問', dbMin: 35, factor: 0.92, targetMin: 32, isKyote: true, done: false, order: 5, priority: 'B', priorityRank: 5 },
+    { id: 't6', isSample: true, sub: 'word', title: '鉄壁 Section 18-19 高速復習', dbMin: 20, factor: 0.75, targetMin: 15, isKyote: false, done: false, order: 6, priority: 'B', priorityRank: 6 },
+    { id: 't7', isSample: true, sub: 'koku', title: '古文単語330 頻出50語＋助動詞識別', dbMin: 25, factor: 0.80, targetMin: 20, isKyote: false, done: false, order: 7, priority: 'C', priorityRank: 7 }
   ];
+
+  function isSampleTask(t) {
+    return Boolean(t && (t.isSample || /^t[1-7]$/.test(String(t.id || ''))));
+  }
 
   const SR_QUEUE = [
     { id: 'sr1', sub: 'phys', title: '良問の風 問題39（単振動・ばね）', due: '当日復習', targetMin: 14 },
@@ -11668,16 +11729,55 @@
     return h > 0 ? `${h}h ${String(rem).padStart(2, '0')}m` : `${rem}m`;
   }
 
+  function deleteCustomTask(taskId) {
+    const idx = state.tasks.findIndex(x => x.id === taskId);
+    if (idx === -1) return;
+    const removed = state.tasks[idx];
+    const wasActive = state.activeTaskId === taskId;
+    state.tasks = state.tasks.filter(x => x.id !== taskId);
+    if (state.suspendedSessions) {
+      const sKey = getTaskSessionKey(removed);
+      if (sKey && state.suspendedSessions[sKey]) delete state.suspendedSessions[sKey];
+      if (state.suspendedSessions[taskId]) delete state.suspendedSessions[taskId];
+    }
+    if (wasActive) {
+      if (state.running) {
+        stopTimerInterval();
+        releaseWakeLock();
+      }
+      hideTimeUpBar(true);
+      state.running = false;
+      state.paused = false;
+      state.elapsedSec = 0;
+      state.baseElapsedSec = 0;
+      state.startedAtMs = null;
+      state.laps = [];
+      state.probTimer = null;
+      const nextTask = state.tasks.find(x => !x.done) || state.tasks[0] || null;
+      if (nextTask) {
+        loadTaskIntoTimer(nextTask.id);
+      } else {
+        state.activeTaskId = null;
+      }
+    }
+    saveProductionState();
+    renderAll();
+    showToast('タスクを削除しました');
+  }
+
   function buildTaskItemEl(t, closePickerAfter) {
     const sub = getSubStyle(t.sub);
     const effMin = getEffectiveTaskMin(t);
     const isCur = t.id === state.activeTaskId;
-    const item = document.createElement('button');
-    item.type = 'button';
+    const isManualDeletable = !String(t.id || '').startsWith('sh_');
+    const item = document.createElement('div');
+    item.setAttribute('role', 'button');
+    item.tabIndex = 0;
     item.className = 'task-item' + (isCur ? ' is-current' : '') + (t.done ? ' done' : '');
     item.style.borderLeftColor = sub.color;
     item.setAttribute('aria-pressed', String(isCur));
     const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:2px;"><polyline points="20 6 9 17 4 12"/></svg>';
+    const trashSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
     const pCode = PRIORITY_META[t.priority] ? t.priority : parsePriorityFromTask(t, 0).priority;
     item.innerHTML = `
       <span class="task-item-main">
@@ -11693,9 +11793,33 @@
         <span class="task-item-title">${t.title}</span>
         ${t.instruction ? `<span class="task-item-instr">${t.instruction}</span>` : ''}
       </span>
-      <span class="task-time-pill">${effMin}分</span>
+      <span class="task-item-right">
+        <span class="task-time-pill">${effMin}分</span>
+        ${isManualDeletable ? `<button type="button" class="task-del-btn" aria-label="タスクを削除" data-confirm="0">${trashSvg}</button>` : ''}
+      </span>
     `;
-    item.addEventListener('click', () => {
+    const delBtn = item.querySelector('.task-del-btn');
+    if (delBtn) {
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (delBtn.dataset.confirm === '1') {
+          if (delBtn._confirmTimer) clearTimeout(delBtn._confirmTimer);
+          deleteCustomTask(t.id);
+        } else {
+          delBtn.dataset.confirm = '1';
+          delBtn.classList.add('is-confirm');
+          delBtn.setAttribute('aria-label', 'もう一度タップでタスクを削除');
+          showToast('もう一度タップで削除');
+          if (delBtn._confirmTimer) clearTimeout(delBtn._confirmTimer);
+          delBtn._confirmTimer = setTimeout(() => {
+            delBtn.dataset.confirm = '0';
+            delBtn.classList.remove('is-confirm');
+            delBtn.setAttribute('aria-label', 'タスクを削除');
+          }, 3500);
+        }
+      });
+    }
+    const triggerSelect = () => {
       if (isCur) {
         if (closePickerAfter) closeModal('taskPickerModal');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11714,6 +11838,13 @@
         if (closePickerAfter) closeModal('taskPickerModal');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, t.title, targetKey);
+    };
+    item.addEventListener('click', triggerSelect);
+    item.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === item) {
+        e.preventDefault();
+        triggerSelect();
+      }
     });
     return item;
   }
@@ -13945,6 +14076,23 @@
           state.maxTargetSec = state.targetSec;
         }
       }
+      // v124-r3: Auto-purge lingering sample tasks (t1-t7) whenever sheet tasks exist
+      const hasSheetTasks = state.tasks.some(x => String(x.id || '').startsWith('sh_'));
+      if (hasSheetTasks && state.tasks.some(x => isSampleTask(x))) {
+        const activeWasSample = isSampleTask(state.tasks.find(x => x.id === state.activeTaskId));
+        state.tasks = state.tasks.filter(x => !isSampleTask(x));
+        if (activeWasSample && !state.running && state.elapsedSec === 0) {
+          const nextTask = state.tasks.find(x => !x.done) || state.tasks[0];
+          if (nextTask) {
+            state.activeTaskId = nextTask.id;
+            const nextSec = Math.max(60, Math.round(getEffectiveTaskMin(nextTask) * 60));
+            state.targetSec = nextSec;
+            state.maxTargetSec = nextSec;
+            state.probTimer = null;
+          }
+        }
+        saveProductionState();
+      }
       // Auto-allocate per-problem timer on fresh boot or restored idle multi-problem task
       ensureAutoProbTimerIfNeeded(getActiveTask());
     } catch (e) {}
@@ -14034,7 +14182,7 @@
           done: Boolean(t.completed)
         };
       });
-      const existingCustom = state.tasks.filter(x => !String(x.id).startsWith('sh_') && !x.done);
+      const existingCustom = state.tasks.filter(x => !String(x.id).startsWith('sh_') && !isSampleTask(x) && !x.done);
       state.tasks = [...sheetMapped, ...existingCustom];
       if (!state.tasks.some(x => x.id === state.activeTaskId) && state.tasks.length) {
         loadTaskIntoTimer(state.tasks[0].id);
