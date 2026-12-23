@@ -15398,66 +15398,117 @@
   }
 
   function resolvePoolExamSource(it) {
+    const normalizeHalf = (s) => {
+      let t = String(s || '');
+      try { t = t.normalize('NFKC'); } catch (e) {}
+      return t.replace(/\u3000/g, ' ').replace(/\s+/g, ' ').trim();
+    };
+    const stripDatePrefix = (s) => {
+      return String(s || '')
+        .replace(/^(?:(?:20\d{2}|19\d{2})[\/\-年])?\d{1,2}[\/\-月]\d{1,2}日?\s*/, '')
+        .trim();
+    };
     const cleanGroup = (s) => {
-      let t = String(s || '').trim();
-      t = t.replace(/^(?:20\d{2}[\/\-])?\d{1,2}[\/\-]\d{1,2}\s*/, '');
+      let t = stripDatePrefix(normalizeHalf(s));
       t = t.replace(/^(?:R\d+|令和\d+年?)\s*/i, m => m.replace(/年?\s*$/, ''));
-      t = t.split(/(?:[：:／/（(【\[]|\s+(?:第\d+問|大問\d+|問\d+))/)[0].trim();
+      t = t.split(/(?:[:/(\[【]|\s+(?:第\d+問|大問\d+|問\d+))/)[0].trim();
       t = t.replace(/\s*(?:第\d+問|大問\d+|問\d+).*$/, '').trim();
       t = t.replace(/年度/g, '').replace(/\s+/g, ' ').trim();
       if (t.length > 22) t = t.slice(0, 22).trim();
       return t;
     };
     const extractQuestionTag = (s) => {
-      const m = String(s || '').match(/(?:第\d+問|大問\d+)/);
+      const m = normalizeHalf(s).match(/(?:第\d+問|大問\d+)/);
       return m ? m[0] : '';
     };
+    const buildExamResult = (grp, primaryText, secondaryText) => {
+      const g = String(grp || '').replace(/\s+/g, ' ').trim();
+      const qTag = extractQuestionTag(primaryText) || extractQuestionTag(secondaryText);
+      const lbl = (qTag && !g.includes(qTag) && (g.length + qTag.length + 1) <= 26) ? `${g} ${qTag}` : g;
+      return { examGroup: g, examLabel: lbl };
+    };
 
-    const explicit = String((it && (it.examSource || it.examName)) || '').trim();
-    const originStr = String((it && (it.origin || it.weakPoint || it.note)) || '').trim();
-    if (explicit) {
-      const grp = cleanGroup(explicit) || explicit.slice(0, 22);
-      const qTag = extractQuestionTag(explicit) || extractQuestionTag(originStr);
-      const lbl = (qTag && !grp.includes(qTag) && (grp.length + qTag.length + 1) <= 24) ? `${grp} ${qTag}` : grp;
-      return { examGroup: grp, examLabel: lbl };
+    const explicitRaw = String((it && (it.examSource || it.examName)) || '').trim();
+    const originRaw = String((it && (it.origin || it.weakPoint || it.note)) || '').trim();
+    const explicitNorm = normalizeHalf(explicitRaw);
+    const originNorm = normalizeHalf(originRaw);
+
+    if (explicitNorm) {
+      const grp = cleanGroup(explicitNorm) || explicitNorm.slice(0, 22);
+      if (grp && grp.length >= 2) {
+        return buildExamResult(grp, explicitNorm, originNorm);
+      }
     }
 
-    const candidates = [
-      originStr,
-      String((it && it.title) || '').trim(),
-      String((it && (it.unitName || it.unit || it.unitTitle)) || '').trim()
-    ].filter(Boolean);
-
-    const patterns = [
-      // 1. University past exams
-      /(?:(?:20\d{2}|19\d{2}|令和\d+|R\d+|H\d+)(?:年度?)?\s*)?(?:自治医(?:科)?大(?:学)?|秋田大(?:学)?(?:前期|後期|推薦(?:Ⅱ|II|2)?)?|東北大|東大|京大|医学部?(?:過去問|赤本)|赤本|過去問)(?:\s*(?:前期|後期|推薦(?:Ⅱ|II|2)?|1次|2次|一次|二次|20\d{2}(?:年度?)?))?/i,
-      // 2. Branded mock exams (prioritized over generic Kyote so e.g. 駿台ベネッセ共テ模試 stays intact)
-      /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?(?:河合(?:塾)?(?:全統)?|駿台(?:ベネッセ)?|ベネッセ(?:駿台)?|進研|東進|代ゼミ|Z会|全統)[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFFA-Za-z0-9ー・\-]{0,16}?(?:プレ|模試|記述|共テ|共通テスト|マーク|パック|実戦|予想|直前|オープン|本番レベル|大学別)(?:模試|パック|問題集|演習)?/i,
-      // 3. Kyote / Center exams
-      /(?:(?:20\d{2}|19\d{2}|令和\d+|R\d+)(?:年度?)?\s*)?(?:共通テスト|共テ|センター(?:試験)?)(?:\s*(?:本試|追試|試行調査|試作|模試|パック|実戦(?:問題集)?|直前(?:演習)?|プレ|対策))?(?:\s*第?\d+回)?/i,
-      // 4. Generic mock exams & practice packs
-      /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?(?:(?:河合(?:塾)?|駿台|進研|東進|代ゼミ|Z会|全統)[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFFA-Za-z0-9ー・\-]{0,12}|(?:実戦問題集|予想問題(?:パック|集)?|直前演習|プレ模試|公開模試|記述模試|マーク模試|共テ模試|模試)(?:\s*第?\d+回)?)/i
-    ];
-
-    for (const text of candidates) {
-      const stripped = text.replace(/^(?:20\d{2}[\/\-])?\d{1,2}[\/\-]\d{1,2}\s*/, '');
-      for (const re of patterns) {
-        const m = stripped.match(re);
-        if (m && m[0]) {
-          const grp = cleanGroup(m[0]);
-          if (grp && grp.length >= 2) {
-            const qTag = extractQuestionTag(text);
-            const lbl = (qTag && !grp.includes(qTag) && (grp.length + qTag.length + 1) <= 24) ? `${grp} ${qTag}` : grp;
-            return { examGroup: grp, examLabel: lbl };
+    // Priority 0: Explicit 【試験名】 or [試験名] prefix in origin (auto-linked from Task 1)
+    const originStripped = stripDatePrefix(originNorm);
+    const INTERNAL_TAG_RE = /^(?:[①②③123]?本質枠?|[①②③123]?パターン|弱点|手動|手動登録|シート|GAS|重要|優先[SAB\+]?|復習|再学習|未着手|卒業|完了|新着|類題|数学|物理|化学|英語|国語|地理|情報)$/i;
+    if (originStripped) {
+      const bm = originStripped.match(/^(?:【([^】]{2,26})】|\[([^\]]{2,26})\])/);
+      if (bm) {
+        const inner = normalizeHalf(bm[1] || bm[2] || '');
+        if (inner && !INTERNAL_TAG_RE.test(inner)) {
+          const grp = cleanGroup(inner) || inner.slice(0, 22);
+          if (grp && grp.length >= 2 && !INTERNAL_TAG_RE.test(grp)) {
+            return buildExamResult(grp, originStripped, originNorm);
           }
         }
       }
     }
 
+    const candidates = [
+      { text: originNorm, isOrigin: true },
+      { text: normalizeHalf((it && it.title) || ''), isOrigin: false },
+      { text: normalizeHalf((it && (it.unitName || it.unit || it.unitTitle)) || ''), isOrigin: false }
+    ].filter(c => Boolean(c.text));
+
+    // Priority 1: Publishers, Packs & Branded Mock Exams (before generic Kyote / Past Exams)
+    const RE_ZKAI_PACK = /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?Z会(?:\s*(?:緑|青|桃|白|黒|赤))?(?:\s*(?:共通テスト|共テ))?(?:\s*(?:予想問題|実戦|直前|オリジナル|過去問|プレ|対策))?(?:\s*(?:パック|模試|問題集|演習))?/i;
+    const RE_STANDALONE_PACK = /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?(?:緑パック|青パック|桃パック|白パック|黒パック|Kパック|パックV|直前パック|予想問題パック|実戦パック|直前予想パック)/i;
+    const RE_YOBIKO_MOCK = /(?:(?:20\d{2}(?:年度?)?\s*)?(?:第\d+回\s*)?)?(?:河合(?:塾)?(?:\s*全統)?|駿台(?:\s*ベネッセ)?|ベネッセ(?:\s*駿台)?|進研|東進|代ゼミ|全統)(?:\s*(?:緑|青|桃|白|黒|K)?(?:プレ|模試|記述|共テ|共通テスト|マーク|パック|実戦|予想|直前|オープン|本番レベル|大学別|問題集|演習|対策))*/i;
+    // Priority 2: Specific University Past Exams (no bare 過去問)
+    const RE_UNIV_PAST = /(?:(?:20\d{2}|19\d{2}|令和\d+|R\d+|H\d+)(?:年度?)?\s*)?(?:自治医(?:科)?大(?:学)?|秋田大(?:学)?|東北大(?:学)?|東大|東京大(?:学)?|京大|京都大(?:学)?|北大|北海道大(?:学)?|名大|名古屋大(?:学)?|阪大|大阪大(?:学)?|九大|九州大(?:学)?|筑波大(?:学)?|千葉大(?:学)?|医学部?(?:過去問|赤本))(?:\s*(?:前期|後期|推薦(?:II|2)?|1次|2次|一次|二次|過去問|赤本|20\d{2}(?:年度?)?))*/i;
+    // Priority 3: Kyote / Center Exams
+    const RE_KYOTE = /(?:(?:20\d{2}|19\d{2}|令和\d+|R\d+)(?:年度?)?\s*)?(?:共通テスト|共テ|センター(?:試験)?)(?:\s*(?:本試|追試|試行調査|試作|模試|パック|実戦(?:問題集)?|直前(?:演習)?|過去問|プレ|対策))*(?:\s*第?\d+回)?/i;
+    // Priority 4: Dynamic unknown mock/pack head phrase in origin
+    const RE_DYNAMIC_KW = /(?:パック|模試|プレ|本試|追試|過去問|実戦|直前|演習|オープン|テスト|赤本)/i;
+
+    const orderedPatterns = [
+      RE_ZKAI_PACK,
+      RE_STANDALONE_PACK,
+      RE_YOBIKO_MOCK,
+      RE_UNIV_PAST,
+      RE_KYOTE
+    ];
+
+    for (const cand of candidates) {
+      const stripped = stripDatePrefix(cand.text);
+      for (const re of orderedPatterns) {
+        const m = stripped.match(re);
+        if (m && m[0]) {
+          const grp = cleanGroup(m[0]);
+          if (grp && grp.length >= 2) {
+            return buildExamResult(grp, stripped, originNorm);
+          }
+        }
+      }
+      // Priority 4 (origin only): auto-extract unknown exam/pack head phrase
+      if (cand.isOrigin && stripped) {
+        const headRaw = stripped
+          .split(/(?:[:/(\[【]|\s+(?:第\d+問|大問\d+|問\d+))/)[0]
+          .replace(/\s*(?:第\d+問|大問\d+|問\d+).*$/, '')
+          .replace(/年度/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (headRaw.length >= 2 && headRaw.length <= 22 && RE_DYNAMIC_KW.test(headRaw) && !INTERNAL_TAG_RE.test(headRaw)) {
+          return buildExamResult(headRaw, stripped, originNorm);
+        }
+      }
+    }
+
     let fallbackLabel = '';
-    if (originStr && !/^(?:手動登録|シート|GAS)$/i.test(originStr)) {
-      const compact = originStr.replace(/\s+/g, ' ').trim();
-      fallbackLabel = compact.length > 20 ? compact.slice(0, 19) + '…' : compact;
+    if (originNorm && !/^(?:手動登録|シート|GAS)$/i.test(originNorm)) {
+      fallbackLabel = originNorm.length > 20 ? originNorm.slice(0, 19) + '…' : originNorm;
     }
     return { examGroup: '参考書・その他', examLabel: fallbackLabel };
   }
@@ -15543,7 +15594,15 @@
       if (!raw) { weakPool = []; return; }
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        weakPool = parsed.map((it, i) => normalizePoolItem(it, i)).filter(Boolean);
+        let reclassified = false;
+        weakPool = parsed.map((it, i) => {
+          const norm = normalizePoolItem(it, i);
+          if (norm && it && (it.examGroup !== norm.examGroup || it.examLabel !== norm.examLabel)) {
+            reclassified = true;
+          }
+          return norm;
+        }).filter(Boolean);
+        if (reclassified) saveWeakPool();
       } else {
         weakPool = [];
       }
