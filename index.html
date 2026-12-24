@@ -6310,6 +6310,112 @@
     border-color: #f87171;
     color: #ffffff;
   }
+
+  /* v124-r4: Priority S/A/B/C Full-Card Color Coding (.task-item & .pool-card, Light & Dark Eye WCAG AA) */
+  .task-item[data-prio="S"],
+  .pool-card[data-prio="S"] {
+    background: linear-gradient(135deg, #fff5f6 0%, #ffe8ec 100%);
+    border-color: #fda4af;
+    border-left: 4px solid #e11d48;
+  }
+  .task-item[data-prio="A"],
+  .pool-card[data-prio="A"] {
+    background: linear-gradient(135deg, #fffdf0 0%, #fef3c7 100%);
+    border-color: #f59e0b;
+    border-left: 4px solid #d97706;
+  }
+  .task-item[data-prio="B"],
+  .pool-card[data-prio="B"] {
+    background: linear-gradient(135deg, #f3f9ff 0%, #e0f2fe 100%);
+    border-color: #7dd3fc;
+    border-left: 4px solid #0284c7;
+  }
+  .task-item[data-prio="C"],
+  .pool-card[data-prio="C"] {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    border-left: 4px solid #64748b;
+  }
+
+  body.dark-eye .task-item[data-prio="S"],
+  body.dark-eye .pool-card[data-prio="S"] {
+    background: linear-gradient(135deg, #2d141e 0%, #1d1524 100%);
+    border-color: #be123c;
+    border-left: 4px solid #fb7185;
+  }
+  body.dark-eye .task-item[data-prio="A"],
+  body.dark-eye .pool-card[data-prio="A"] {
+    background: linear-gradient(135deg, #2b2010 0%, #1c1b26 100%);
+    border-color: #b45309;
+    border-left: 4px solid #fbbf24;
+  }
+  body.dark-eye .task-item[data-prio="B"],
+  body.dark-eye .pool-card[data-prio="B"] {
+    background: linear-gradient(135deg, #11233a 0%, #151e2f 100%);
+    border-color: #2563eb;
+    border-left: 4px solid #38bdf8;
+  }
+  body.dark-eye .task-item[data-prio="C"],
+  body.dark-eye .pool-card[data-prio="C"] {
+    background: #171e2b;
+    border-color: #475569;
+    border-left: 4px solid #94a3b8;
+  }
+
+  /* Preserve priority tint on selected task card; highlight selection with outer ring */
+  .task-item[data-prio].is-current {
+    box-shadow: 0 0 0 2px #1d4ed8, 0 4px 12px rgba(29, 78, 216, 0.16);
+  }
+  body.dark-eye .task-item[data-prio].is-current {
+    box-shadow: 0 0 0 2px #38bdf8, 0 4px 12px rgba(56, 189, 248, 0.22);
+  }
+
+  /* Completed cards remain clearly muted and distinct */
+  .task-item[data-prio].done,
+  .pool-card[data-prio].done {
+    background: var(--bg-surface);
+    border-color: var(--border);
+    border-left: 4px solid var(--accent-green);
+  }
+  body.dark-eye .task-item[data-prio].done,
+  body.dark-eye .pool-card[data-prio].done {
+    background: var(--bg-surface);
+    border-color: var(--border);
+    border-left: 4px solid #34d399;
+  }
+
+  /* Escalated weak-pool cards keep S crimson emphasis with subtle ring */
+  .pool-card[data-prio].escalated:not(.done) {
+    background: linear-gradient(135deg, #fff5f6 0%, #ffe8ec 100%);
+    border-color: #f43f5e;
+    border-left: 4px solid #e11d48;
+  }
+  body.dark-eye .pool-card[data-prio].escalated:not(.done) {
+    background: linear-gradient(135deg, #2d141e 0%, #1d1524 100%);
+    border-color: #f43f5e;
+    border-left: 4px solid #fb7185;
+  }
+
+  /* High-contrast text & controls over all 4 priority tints (Light & Dark Eye >= 4.5:1) */
+  .task-item[data-prio] .task-item-title,
+  .pool-card[data-prio] .pool-card-title,
+  .pool-card[data-prio] .pool-card-time {
+    color: var(--ink);
+  }
+  .task-item[data-prio] .task-item-instr,
+  .pool-card[data-prio] .pool-card-age {
+    color: #374151;
+  }
+  body.dark-eye .task-item[data-prio] .task-item-instr,
+  body.dark-eye .pool-card[data-prio] .pool-card-age {
+    color: #cbd5e1;
+  }
+  .task-item[data-prio] .task-del-btn {
+    color: #334155;
+  }
+  body.dark-eye .task-item[data-prio] .task-del-btn {
+    color: #e2e8f0;
+  }
 </style>
 </head>
 <body>
@@ -11773,12 +11879,14 @@
     const item = document.createElement('div');
     item.setAttribute('role', 'button');
     item.tabIndex = 0;
+    const pCode = PRIORITY_META[t.priority] ? t.priority : parsePriorityFromTask(t, 0).priority;
+    const rawPrio = String(pCode || t.priority || 'B').toUpperCase();
+    const cardPrio = /^(S|A|B|C)$/.test(rawPrio) ? rawPrio : 'B';
     item.className = 'task-item' + (isCur ? ' is-current' : '') + (t.done ? ' done' : '');
-    item.style.borderLeftColor = sub.color;
+    item.dataset.prio = cardPrio;
     item.setAttribute('aria-pressed', String(isCur));
     const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:2px;"><polyline points="20 6 9 17 4 12"/></svg>';
     const trashSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
-    const pCode = PRIORITY_META[t.priority] ? t.priority : parsePriorityFromTask(t, 0).priority;
     item.innerHTML = `
       <span class="task-item-main">
         <span class="task-item-meta">
@@ -16241,9 +16349,11 @@
       const isEscalated = !it.done && days >= 7;
       const isExpanded = Boolean(poolUI.expandAll || (poolUI.expandedIds && poolUI.expandedIds.has(it.id)));
       const card = document.createElement('article');
+      const rawPoolPrio = String(isEscalated ? 'S' : (it.prio || 'B')).toUpperCase();
+      const poolCardPrio = rawPoolPrio === 'S' ? 'S' : (rawPoolPrio === 'A' ? 'A' : (rawPoolPrio === 'C' ? 'C' : 'B'));
       card.className = 'pool-card' + (isEscalated ? ' escalated' : '') + (it.done ? ' done' : '') + (isExpanded ? ' is-expanded' : '');
       card.dataset.poolCardId = it.id;
-      if (!isEscalated && !it.done) card.style.borderLeftColor = cardSubjMeta.color;
+      card.dataset.prio = poolCardPrio;
 
       const prioClass = (it.prio === 'S' || isEscalated) ? 'pool-badge-s'
         : (it.prio === 'A' ? 'pool-badge-a' : (it.prio === 'B+' ? 'pool-badge-bp' : 'pool-badge-b'));
