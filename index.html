@@ -13043,6 +13043,1190 @@ body.dark-eye #taskPickerModal .task-item.active {
   border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
+
+#pfStepPill,
+.pf-step-pill {
+  max-width: 70% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 3px 11px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  background: rgba(120, 120, 128, 0.16) !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+
+/* ===== v128-fusion-r55: Apple Minimal #problemTimerModal + Dark-Eye Sync ===== */
+body.dark-eye .add-ios-wheel-bar {
+  background: rgba(120, 120, 128, 0.26) !important;
+}
+body.dark-eye .add-ios-subpage {
+  background: #141416 !important;
+}
+body.dark-eye .add-ios-inset-card {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+#problemTimerModal {
+  background: rgba(0, 0, 0, 0.46) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+#problemTimerModal .modal-card {
+  background: #ffffff !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 26px !important;
+  padding: 20px 18px 18px !important;
+  max-width: 440px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22) !important;
+  color: var(--ink) !important;
+}
+body.dark-eye #problemTimerModal .modal-card {
+  background: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72) !important;
+}
+#problemTimerModal .modal-head {
+  padding-bottom: 6px !important;
+  margin-bottom: 4px !important;
+  border-bottom: none !important;
+}
+#problemTimerModal .modal-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+#problemTimerModal .close-x {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: #f2f2f7 !important;
+  color: #636366 !important;
+  border: none !important;
+}
+body.dark-eye #problemTimerModal .close-x {
+  background: #242428 !important;
+  color: #aeaeb2 !important;
+}
+#problemTimerModal #probTimerSub {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  color: var(--ink-muted) !important;
+  margin: 0 0 12px !important;
+}
+
+/* Segmented Pill Presets */
+#problemTimerModal .prob-preset-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  margin: 0 0 12px !important;
+  background: #f2f2f7 !important;
+  border-radius: 999px !important;
+  border: none !important;
+}
+body.dark-eye #problemTimerModal .prob-preset-row {
+  background: #1c1c1f !important;
+}
+#problemTimerModal .prob-preset-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 6px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background 0.14s ease, color 0.14s ease !important;
+}
+#problemTimerModal .prob-preset-btn:active,
+#problemTimerModal .prob-preset-btn:hover {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+}
+body.dark-eye #problemTimerModal .prob-preset-btn:active,
+body.dark-eye #problemTimerModal .prob-preset-btn:hover {
+  background: #2c2c30 !important;
+  color: #ffffff !important;
+}
+
+/* Unified iOS Grouped Inset List for Problem Rows */
+#problemTimerModal .prob-setup-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  background: #f2f2f7 !important;
+  border-radius: 16px !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.05) !important;
+  padding: 0 !important;
+  margin: 0 0 8px !important;
+  max-height: min(44dvh, 300px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+body.dark-eye #problemTimerModal .prob-setup-list {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+#problemTimerModal .prob-setup-row {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: 48px !important;
+  padding: 7px 12px 7px 14px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#problemTimerModal .prob-setup-row + .prob-setup-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 0.5px;
+  background: rgba(60, 60, 67, 0.14);
+}
+body.dark-eye #problemTimerModal .prob-setup-row + .prob-setup-row::before {
+  background: rgba(255, 255, 255, 0.09);
+}
+#problemTimerModal .prob-setup-lbl {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#problemTimerModal .prob-setup-ctrl {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+#problemTimerModal .prob-step-btn {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+body.dark-eye #problemTimerModal .prob-step-btn {
+  background: #2c2c30 !important;
+  color: #f5f5f7 !important;
+  box-shadow: none !important;
+}
+#problemTimerModal .prob-step-btn:active {
+  transform: scale(0.92) !important;
+}
+#problemTimerModal .prob-min-input {
+  width: 44px !important;
+  height: 30px !important;
+  padding: 0 4px !important;
+  border: none !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow: none !important;
+}
+body.dark-eye #problemTimerModal .prob-min-input {
+  background: #242428 !important;
+  color: #ffffff !important;
+}
+#problemTimerModal .prob-jump-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(10, 132, 255, 0.12) !important;
+  color: #0a84ff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  margin-left: 2px !important;
+}
+body.dark-eye #problemTimerModal .prob-jump-btn {
+  background: rgba(10, 132, 255, 0.20) !important;
+  color: #409cff !important;
+}
+#problemTimerModal .prob-jump-btn.is-current {
+  background: rgba(48, 209, 88, 0.14) !important;
+  color: #248a3d !important;
+  opacity: 1 !important;
+}
+body.dark-eye #problemTimerModal .prob-jump-btn.is-current {
+  background: rgba(48, 209, 88, 0.18) !important;
+  color: #30d158 !important;
+}
+
+/* Clean Borderless Total Row */
+#problemTimerModal .prob-setup-total {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 6px 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--ink-muted) !important;
+}
+#problemTimerModal .prob-setup-total .num {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Pill CTA Buttons */
+#problemTimerModal #btnStartProbTimer {
+  width: 100% !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: #0a84ff !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(10, 132, 255, 0.28) !important;
+}
+#problemTimerModal #btnMergeProbTimer {
+  width: 100% !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  margin-top: 8px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: #f2f2f7 !important;
+  color: var(--ink-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+body.dark-eye #problemTimerModal #btnMergeProbTimer {
+  background: #1c1c1f !important;
+  color: #aeaeb2 !important;
+}
+
+
+/* ===== v128-fusion-r55: Universal Apple iOS Clock Drum Wheel Sheet ===== */
+.ios-tw-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.ios-tw-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ios-tw-sheet {
+  width: 100%;
+  max-width: 440px;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  border-radius: 26px 26px 0 0;
+  padding: 14px 16px max(22px, env(safe-area-inset-bottom));
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.32);
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow: hidden;
+}
+html[data-theme="dark"] .ios-tw-sheet {
+  background: #1c1c1e;
+  color: #ffffff;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.72);
+}
+.ios-tw-backdrop.is-open .ios-tw-sheet {
+  transform: translateY(0);
+}
+.ios-tw-head {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ios-tw-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.ios-tw-circle:active { transform: scale(0.92); opacity: 0.8; }
+.ios-tw-circle.cancel {
+  background: rgba(120, 120, 128, 0.18);
+  color: var(--ink);
+}
+.ios-tw-circle.confirm {
+  background: #ff9f0a;
+  color: #ffffff;
+}
+.ios-tw-title-wrap {
+  text-align: center;
+  min-width: 0;
+}
+.ios-tw-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ios-tw-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.ios-tw-wheel {
+  --tw-h: 38px;
+  position: relative;
+  height: calc(var(--tw-h) * 5);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.ios-tw-bar {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(120, 120, 128, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="dark"] .ios-tw-bar {
+  background: rgba(120, 120, 128, 0.26);
+}
+.ios-tw-cols {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  height: 100%;
+  overflow-x: hidden;
+}
+.ios-tw-col-wrap {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow-x: hidden;
+}
+.ios-tw-col {
+  height: 100%;
+  width: 72px;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+  overscroll-behavior-x: none !important;
+  overscroll-behavior-y: contain !important;
+  scrollbar-width: none;
+  padding: calc(var(--tw-h) * 2) 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 16%, #000 38%, #000 62%, rgba(0,0,0,0.35) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 16%, #000 38%, #000 62%, rgba(0,0,0,0.35) 84%, transparent 100%);
+}
+.ios-tw-col::-webkit-scrollbar { display: none; }
+.ios-tw-item {
+  height: var(--tw-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 23px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  opacity: 0.4;
+  transform: scale(0.84);
+  transition: color 0.12s ease, opacity 0.12s ease, transform 0.12s ease;
+  cursor: pointer;
+}
+.ios-tw-item.is-near { opacity: 0.72; transform: scale(0.94); }
+.ios-tw-item.is-selected { color: var(--ink); font-weight: 600; opacity: 1; transform: scale(1.06); }
+.ios-tw-unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-left: 2px;
+  pointer-events: none;
+}
+/* Visual cue that card time, nap time, closing time, and prob inputs are tappable iOS wheels */
+.wf-min { cursor: pointer; }
+#napCountdown { cursor: pointer; }
+#setClosingVal { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+@media (orientation: landscape) and (max-height: 540px) {
+  .ios-tw-backdrop { align-items: center; }
+  .ios-tw-sheet { border-radius: 22px; max-width: 380px; padding: 12px 16px 14px; }
+  .ios-tw-wheel { --tw-h: 32px; height: calc(var(--tw-h) * 4.4); }
+  .ios-tw-col { padding: calc(var(--tw-h) * 1.7) 0; }
+  .ios-tw-bar { height: 34px; }
+  .ios-tw-item { font-size: 20px; }
+}
+
+
+/* ===== v128-fusion-r55: 1-Tap Paused Resume Banner & Duration Quick Filter ===== */
+.wf-resume-banner {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 24px;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 34px);
+  height: 31px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(255, 159, 10, 0.42);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: none;
+  align-items: center;
+  gap: 7px;
+  z-index: 140;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  transition: transform 0.12s ease, opacity 0.16s ease;
+  touch-action: manipulation;
+}
+html[data-theme="dark"] .wf-resume-banner,
+body.dark-eye .wf-resume-banner {
+  background: rgba(28, 28, 30, 0.90);
+  border-color: rgba(255, 159, 10, 0.48);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.wf-resume-banner.is-visible {
+  display: inline-flex;
+}
+.wf-resume-banner:active {
+  transform: scale(0.96);
+}
+.wf-rb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9f0a;
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.22);
+  flex-shrink: 0;
+}
+.wf-rb-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.wf-rb-go {
+  color: #ff9f0a;
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .wf-resume-banner {
+    top: 2px;
+    height: 28px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+}
+
+
+/* ===== v128-fusion-r55: Larger 一覧・検索 Pill ===== */
+body.ui-mode-wallet .wf-list-open-btn {
+  min-height: 46px !important;
+  height: 46px !important;
+  padding: 0 20px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  body.ui-mode-wallet .wf-list-open-btn {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 15px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+  }
+}
+
+
+/* ===== v128-fusion-r55: Larger Filter Pills inside Task List / Search Sheet ===== */
+#wfListSheetBackdrop .wf-sheet-filters {
+  padding: 0 16px 12px !important;
+  gap: 9px !important;
+}
+#wfListSheetBackdrop .wf-search-input {
+  height: 42px !important;
+  font-size: 14.5px !important;
+  border-radius: 13px !important;
+}
+#wfListSheetBackdrop .wf-sheet-pill-row {
+  gap: 8px !important;
+  padding: 1px 0 !important;
+}
+#wfListSheetBackdrop .wf-sp-btn {
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 15px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+
+/* ===== v128-fusion-r55: iOS Settings 3-Tab Modal (#settingsModal) ===== */
+#settingsModal .set-ios-card {
+  background: #f2f2f7 !important;
+  color: #1d1d1f !important;
+  padding: 0 !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(84dvh, 640px) !important;
+  width: min(92vw, 430px) !important;
+}
+html[data-theme="dark"] #settingsModal .set-ios-card,
+body.dark-eye #settingsModal .set-ios-card {
+  background: #141416 !important;
+  color: #f5f5f7 !important;
+}
+#settingsModal .set-ios-head {
+  padding: 14px 16px 10px !important;
+  margin: 0 !important;
+  border-bottom: none !important;
+  flex-shrink: 0 !important;
+}
+#settingsModal .set-ios-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin: 0 16px 12px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(120, 120, 128, 0.14);
+  flex-shrink: 0;
+}
+html[data-theme="dark"] #settingsModal .set-ios-seg,
+body.dark-eye #settingsModal .set-ios-seg {
+  background: rgba(255, 255, 255, 0.09);
+}
+#settingsModal .set-ios-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  height: 32px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+#settingsModal .set-ios-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+html[data-theme="dark"] #settingsModal .set-ios-tab.active,
+body.dark-eye #settingsModal .set-ios-tab.active {
+  background: #2c2c2e;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+#settingsModal .set-ios-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px 18px;
+}
+#settingsModal .set-ios-pane { display: none; }
+#settingsModal .set-ios-pane.active { display: block; }
+#settingsModal .set-ios-sec-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 8px 0 6px 12px;
+  letter-spacing: 0.02em;
+}
+#settingsModal .set-ios-sec-lbl:first-child { margin-top: 2px; }
+#settingsModal .set-ios-group {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 0.5px solid rgba(60, 60, 67, 0.12);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+html[data-theme="dark"] #settingsModal .set-ios-group,
+body.dark-eye #settingsModal .set-ios-group {
+  background: #1c1c1f;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+#settingsModal .set-ios-row,
+#settingsModal .set-ios-action {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+}
+#settingsModal .set-ios-row-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 11px 14px;
+}
+#settingsModal .set-ios-row + .set-ios-row::before,
+#settingsModal .set-ios-action + .set-ios-action::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 0.5px;
+  background: rgba(60, 60, 67, 0.14);
+}
+html[data-theme="dark"] #settingsModal .set-ios-row + .set-ios-row::before,
+html[data-theme="dark"] #settingsModal .set-ios-action + .set-ios-action::before,
+body.dark-eye #settingsModal .set-ios-row + .set-ios-row::before,
+body.dark-eye #settingsModal .set-ios-action + .set-ios-action::before {
+  background: rgba(255, 255, 255, 0.10);
+}
+#settingsModal .set-ios-action {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+#settingsModal .set-ios-action:active {
+  background: rgba(120, 120, 128, 0.14);
+}
+#settingsModal .set-ios-action-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+#settingsModal .set-ios-icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#settingsModal .set-ios-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+#settingsModal .set-ios-lbl {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: inherit;
+  line-height: 1.3;
+}
+#settingsModal .set-ios-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+#settingsModal .set-ios-chev {
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  opacity: 0.55;
+  flex-shrink: 0;
+  line-height: 1;
+}
+#settingsModal .set-ios-mini-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#settingsModal .set-ios-accent-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#settingsModal .v127-pref-btn {
+  height: 36px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border: 0.5px solid var(--border) !important;
+  background: rgba(120, 120, 128, 0.10) !important;
+  color: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+}
+#settingsModal .v127-pref-btn.active {
+  background: #0a84ff !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+#settingsModal .set-ios-switch {
+  min-width: 54px !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border: none !important;
+  background: rgba(120, 120, 128, 0.22) !important;
+  color: var(--ink-muted) !important;
+  flex-shrink: 0 !important;
+}
+#settingsModal .set-ios-switch.on,
+#settingsModal .set-ios-switch[aria-pressed="true"] {
+  background: #30d158 !important;
+  color: #ffffff !important;
+}
+#settingsModal .set-ios-stepper {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+#settingsModal .set-ios-step-btn {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: none;
+  background: rgba(120, 120, 128, 0.14);
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#settingsModal .set-ios-step-btn:active {
+  background: rgba(120, 120, 128, 0.28);
+}
+#settingsModal .set-ios-foot {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin: -4px 12px 6px;
+}
+
+
+/* ===== v128-fusion-r55: 1-A Undo Toast, 1-B Start Cue Pill, 1-C Paused Filter Pill ===== */
+.wf-start-cue {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 132, 255, 0.12) !important;
+  cursor: pointer !important;
+  transition: transform 0.12s ease, background 0.12s ease !important;
+}
+.wf-start-cue:active {
+  transform: scale(0.95) !important;
+  background: rgba(10, 132, 255, 0.22) !important;
+}
+.wf-undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 14px 10px 16px;
+  border-radius: 999px;
+  background: rgba(28, 28, 30, 0.94);
+  color: #ffffff;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wf-undo-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.wf-undo-msg {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.wf-undo-btn {
+  border: none;
+  background: rgba(10, 132, 255, 0.22);
+  color: #5ac8fa;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.wf-undo-btn:active { opacity: 0.65; }
+.wf-paused-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+}
+.wf-paused-filter-bar.is-hidden {
+  display: none !important;
+}
+.wf-paused-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(255, 159, 10, 0.42);
+  background: rgba(255, 159, 10, 0.14);
+  color: #ff9f0a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.wf-paused-filter-pill.active {
+  background: #ff9f0a;
+  color: #000000;
+  border-color: #ff9f0a;
+}
+.wf-paused-filter-pill:active { transform: scale(0.96); }
+.wf-paused-filter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+
+/* ===== v128-fusion-r55: B-5 Subject Color Left Accent Line (2.5px) ===== */
+.wf-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 2.5px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sub-accent, transparent);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 2;
+}
+.wf-card[data-sub-key="math"] { --sub-accent: #0a84ff; }
+.wf-card[data-sub-key="phys"] { --sub-accent: #5e5ce6; }
+.wf-card[data-sub-key="chem"] { --sub-accent: #30d158; }
+.wf-card[data-sub-key="eng"]  { --sub-accent: #ff9f0a; }
+.wf-card[data-sub-key="koku"] { --sub-accent: #ff453a; }
+.wf-card[data-sub-key="word"] { --sub-accent: #bf5af2; }
+.wf-card[data-sub-key="geo"],
+.wf-card[data-sub-key="soc"],
+.wf-card[data-sub-key="info"] { --sub-accent: #64d2ff; }
+.wf-card[data-sub-key="other"] { --sub-accent: #8e8e93; }
+
+/* ===== C-4: 1-Tap 3-Problem Shuffle Mini-Test Pill ===== */
+.wf-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wf-shuffle-btn {
+  appearance: none;
+  border: 0.5px solid rgba(10, 132, 255, 0.34);
+  background: rgba(10, 132, 255, 0.12);
+  color: #0a84ff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.wf-shuffle-btn:active {
+  transform: scale(0.94);
+  background: rgba(10, 132, 255, 0.22);
+}
+
+/* ===== B-3: iOS Context Menu (Card Long-Press Quick Menu) ===== */
+.wf-ctx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.wf-ctx-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.wf-ctx-wrap {
+  width: min(300px, 88vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: scale(0.92);
+  transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.wf-ctx-backdrop.is-open .wf-ctx-wrap {
+  transform: scale(1);
+}
+.wf-ctx-preview {
+  background: rgba(255, 255, 255, 0.94);
+  color: #111113;
+  border-radius: 16px;
+  padding: 12px 14px;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="dark"] .wf-ctx-preview {
+  background: rgba(28, 28, 32, 0.94);
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.wf-ctx-preview-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+.wf-ctx-preview-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.wf-ctx-menu {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 15px;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .wf-ctx-menu {
+  background: rgba(34, 34, 38, 0.95);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.wf-ctx-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+}
+.wf-ctx-item:active {
+  background: rgba(120, 120, 128, 0.18);
+}
+.wf-ctx-item + .wf-ctx-item::before,
+.wf-ctx-min-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.5px;
+  background: var(--border);
+}
+.wf-ctx-item.is-danger {
+  color: #ff453a;
+}
+.wf-ctx-item.is-accent {
+  color: #0a84ff;
+  font-weight: 600;
+}
+.wf-ctx-min-row {
+  position: relative;
+  min-height: 46px;
+  padding: 6px 12px 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wf-ctx-min-lbl {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.wf-ctx-min-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wf-ctx-step {
+  width: 32px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(120, 120, 128, 0.16);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wf-ctx-step:active { transform: scale(0.92); }
+.wf-ctx-min-val {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.wf-ctx-edit-box {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wf-ctx-input {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  border: 0.5px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 0 11px;
+}
+.wf-ctx-edit-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.wf-ctx-edit-btn {
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(120, 120, 128, 0.16);
+  color: var(--ink);
+}
+.wf-ctx-edit-btn.primary {
+  background: #0a84ff;
+  color: #ffffff;
+}
+
 </style>
 </head>
 <body>
@@ -13336,6 +14520,11 @@ body.dark-eye #taskPickerModal .task-item.active {
   </div>
 
   <div class="wf-stage" id="wfStage">
+    <button class="wf-resume-banner" id="wfResumeBanner" type="button" aria-hidden="true">
+      <span class="wf-rb-dot"></span>
+      <span class="wf-rb-text" id="wfResumeBannerText">中断中</span>
+      <span class="wf-rb-go">再開 →</span>
+    </button>
     <div class="wf-deck" id="wfDeck"></div>
     <div class="wf-rail">
       <button class="wf-rail-btn" id="wfBtnPrev" type="button" aria-label="前のタスク">‹</button>
@@ -13402,6 +14591,7 @@ body.dark-eye #taskPickerModal .task-item.active {
     <div class="pf-quiet-row">
       <button class="pf-text-btn" id="pfBtnComplete" type="button">完了保存</button>
       <button class="pf-text-btn" id="pfBtnBack" type="button">デッキに戻る</button>
+      <button class="pf-text-btn is-hidden" id="pfBtnSkipProb" type="button">後回し</button>
       <button class="pf-text-btn pf-text-danger" id="pfBtnReset" type="button">リセット</button>
     </div>
   </div>
@@ -13417,6 +14607,12 @@ body.dark-eye #taskPickerModal .task-item.active {
     </div>
     <div class="wf-sheet-filters">
       <input class="wf-search-input" id="wfSheetSearch" type="search" placeholder="単元・教材・問題番号で絞り込み...">
+      <div class="wf-sheet-pill-row" id="wfSheetDurRow">
+        <button class="wf-sp-btn active" data-sp-dur="all" type="button">時間: すべて</button>
+        <button class="wf-sp-btn" data-sp-dur="le15" type="button">15分以内</button>
+        <button class="wf-sp-btn" data-sp-dur="le30" type="button">30分以内</button>
+        <button class="wf-sp-btn" data-sp-dur="ge60" type="button">60分以上</button>
+      </div>
       <div class="wf-sheet-pill-row" id="wfSheetPrioRow">
         <button class="wf-sp-btn active" data-sp-prio="all" type="button">すべて</button>
         <button class="wf-sp-btn" data-sp-prio="S" type="button">優先 S</button>
@@ -14107,80 +15303,176 @@ body.dark-eye #taskPickerModal .task-item.active {
 
 <!-- Settings & Tools Modal -->
 <div class="modal-backdrop" id="settingsModal">
-  <div class="modal-card">
-    <div class="modal-head">
+  <div class="modal-card set-ios-card">
+    <div class="modal-head set-ios-head">
       <div class="modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
         <span>設定・ツール</span>
       </div>
       <button class="close-x" data-close="settingsModal" type="button" aria-label="閉じる">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
 
-    <div class="settings-group-label">外観モード</div>
-    <div class="v127-pref-grid-2">
-      <button type="button" class="v127-pref-btn" id="btnV127ThemeLight" data-v127-theme="light">ライト</button>
-      <button type="button" class="v127-pref-btn" id="btnV127ThemeDark" data-v127-theme="dark">ダークアイ (OLED)</button>
-    </div>
-    <div class="settings-group-label">アクセントカラー</div>
-    <div class="v127-pref-grid-3">
-      <button type="button" class="v127-pref-btn" data-v127-accent="orange"><span class="v127-dot-swatch" style="background:#ff9f0a"></span>Clock</button>
-      <button type="button" class="v127-pref-btn" data-v127-accent="blue"><span class="v127-dot-swatch" style="background:#0071e3"></span>Blue</button>
-      <button type="button" class="v127-pref-btn" data-v127-accent="mono"><span class="v127-dot-swatch" style="background:#1d1d1f"></span>Mono</button>
-    </div>
-    <div class="settings-group-label">学習ツール</div>
-    <div class="settings-grid">
-      <button class="neo-btn btn-secondary" id="btnOpenCalc" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8.01" y2="12"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="16" y1="12" x2="16.01" y2="12"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="12" y1="16" x2="12.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>
-        <span>理系電卓</span>
-      </button>
-      <button class="neo-btn btn-secondary" id="btnOpenReceipt" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2H4z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
-        <span>学習レシート</span>
-      </button>
-      <button class="neo-btn btn-secondary" id="btnSetAddTask" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span>タスク追加</span>
-      </button>
-      <button class="neo-btn btn-secondary" id="btnTestBreak" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
-        <span>今すぐ休憩 (10分)</span>
-      </button>
+    <div class="set-ios-seg" id="setIosSeg" role="tablist" aria-label="設定カテゴリ">
+      <button type="button" class="set-ios-tab active" data-set-tab="focus" role="tab" aria-selected="true">集中</button>
+      <button type="button" class="set-ios-tab" data-set-tab="break" role="tab" aria-selected="false">休憩</button>
+      <button type="button" class="set-ios-tab" data-set-tab="tools" role="tab" aria-selected="false">ツール</button>
     </div>
 
-    <div class="settings-group-label">表示・環境設定</div>
-    <div class="settings-row">
-      <span class="settings-row-label">暗めモード（夜間・自習室）</span>
-      <button class="toggle-chip" id="btnDarkEye" type="button" aria-pressed="false">OFF</button>
-    </div>
-    <div class="settings-row">
-      <div class="settings-row-text">
-        <span class="settings-row-label">上部の時計を隠す（ライト限定）</span>
-        <span class="settings-row-sub">ライトモード時、画面最上部を白背景・白文字にして左上の時計を見えにくくします（暗めモード時は自動で通常表示）</span>
+    <div class="set-ios-body">
+      <!-- Tab 1: 集中 -->
+      <div class="set-ios-pane active" data-set-pane="focus">
+        <div class="set-ios-sec-lbl">外観</div>
+        <div class="set-ios-group">
+          <div class="set-ios-row set-ios-row-stack">
+            <span class="set-ios-lbl">外観モード</span>
+            <div class="set-ios-mini-seg">
+              <button type="button" class="v127-pref-btn" id="btnV127ThemeLight" data-v127-theme="light">ライト</button>
+              <button type="button" class="v127-pref-btn" id="btnV127ThemeDark" data-v127-theme="dark">ダーク (OLED)</button>
+            </div>
+          </div>
+          <div class="set-ios-row set-ios-row-stack">
+            <span class="set-ios-lbl">アクセントカラー</span>
+            <div class="set-ios-accent-row">
+              <button type="button" class="v127-pref-btn" data-v127-accent="orange"><span class="v127-dot-swatch" style="background:#ff9f0a"></span>Clock</button>
+              <button type="button" class="v127-pref-btn" data-v127-accent="blue"><span class="v127-dot-swatch" style="background:#0071e3"></span>Blue</button>
+              <button type="button" class="v127-pref-btn" data-v127-accent="mono"><span class="v127-dot-swatch" style="background:#1d1d1f"></span>Mono</button>
+            </div>
+          </div>
+          <div class="set-ios-row">
+            <span class="set-ios-lbl">暗めモード（夜間・自習室）</span>
+            <button class="toggle-chip set-ios-switch" id="btnDarkEye" type="button" aria-pressed="false">OFF</button>
+          </div>
+        </div>
+
+        <div class="set-ios-sec-lbl">集中環境</div>
+        <div class="set-ios-group">
+          <div class="set-ios-row">
+            <span class="set-ios-lbl">集中表示（周囲をぼかす）</span>
+            <button class="toggle-chip set-ios-switch" id="btnSetTunnelBlur" type="button" aria-pressed="false">OFF</button>
+          </div>
+          <div class="set-ios-row">
+            <div class="set-ios-text">
+              <span class="set-ios-lbl">上部の時計を隠す</span>
+              <span class="set-ios-sub">ライトモード限定で最上部の時刻を目立たなくします</span>
+            </div>
+            <button class="toggle-chip set-ios-switch" id="btnToggleHideClock" type="button" aria-pressed="false" aria-label="上部の時計を隠す（ライト限定）">OFF</button>
+          </div>
+          <div class="set-ios-row">
+            <div class="set-ios-text">
+              <span class="set-ios-lbl">退館目標時刻</span>
+              <span class="set-ios-sub">現在の設定: <strong id="setClosingVal" class="num">21:30</strong></span>
+            </div>
+            <div class="set-ios-stepper">
+              <button class="set-ios-step-btn" id="btnSetCloseMinus" type="button">−30分</button>
+              <button class="set-ios-step-btn" id="btnSetClosePlus" type="button">＋30分</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <button class="toggle-chip" id="btnToggleHideClock" type="button" aria-pressed="false" aria-label="上部の時計を隠す（ライト限定）">OFF</button>
-    </div>
-    <div class="settings-row">
-      <span class="settings-row-label">集中表示（周囲をぼかす）</span>
-      <button class="toggle-chip" id="btnSetTunnelBlur" type="button" aria-pressed="false">OFF</button>
-    </div>
-    <div class="settings-row">
-      <span class="settings-row-label">全面ラップパッド</span>
-      <button class="mini-step-btn" id="btnSetLapPad" type="button">開く</button>
-    </div>
-    <div class="settings-row">
-      <span class="settings-row-label">退館目標時刻（<strong id="setClosingVal" class="num">21:30</strong>）</span>
-      <div style="display:flex;gap:8px;">
-        <button class="mini-step-btn" id="btnSetCloseMinus" type="button">-30分</button>
-        <button class="mini-step-btn" id="btnSetClosePlus" type="button">+30分</button>
+
+      <!-- Tab 2: 休憩 -->
+      <div class="set-ios-pane" data-set-pane="break">
+        <div class="set-ios-sec-lbl">休憩・仮眠タイマー</div>
+        <div class="set-ios-group">
+          <button class="set-ios-action" id="btnTestBreak" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(48,209,88,0.16);color:#30d158;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">今すぐ休憩（10分）</span>
+                <span class="set-ios-sub">休憩カウントダウンを開始します</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+          <button class="set-ios-action" id="btnSetOpenNap" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(10,132,255,0.16);color:#0a84ff;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">パワーナップ（10〜25分）</span>
+                <span class="set-ios-sub">環境音・無音フラッシュ起床に対応</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+        </div>
+        <p class="set-ios-foot">休憩や仮眠を挟んでも、実行中タスクの途中経過と今日の学習時間はそのまま保持されます。</p>
       </div>
-    </div>
-    <div class="settings-row">
-      <span class="settings-row-label">GAS連携・スプレッドシート設定</span>
-      <button class="mini-step-btn" id="btnSetOpenGas" type="button">開く</button>
+
+      <!-- Tab 3: ツール -->
+      <div class="set-ios-pane" data-set-pane="tools">
+        <div class="set-ios-sec-lbl">学習ツール</div>
+        <div class="set-ios-group">
+          <button class="set-ios-action" id="btnOpenCalc" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(255,159,10,0.16);color:#ff9f0a;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8.01" y2="12"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="16" y1="12" x2="16.01" y2="12"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="12" y1="16" x2="12.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">理系電卓（物理・化学）</span>
+                <span class="set-ios-sub">定数・-log10・有効3桁に対応</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+          <button class="set-ios-action" id="btnOpenReceipt" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(191,90,242,0.16);color:#bf5af2;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2H4z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">学習レシート</span>
+                <span class="set-ios-sub">今日・週次の記録を確認してコピー</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+          <button class="set-ios-action" id="btnSetLapPad" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(10,132,255,0.16);color:#0a84ff;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">全面ラップパッド</span>
+                <span class="set-ios-sub">大問別のラップ計測画面を開く</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+          <button class="set-ios-action" id="btnSetAddTask" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(48,209,88,0.16);color:#30d158;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">タスク追加</span>
+                <span class="set-ios-sub">手動タスクや8割演習をすぐ追加</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+        </div>
+
+        <div class="set-ios-sec-lbl">データ連携</div>
+        <div class="set-ios-group">
+          <button class="set-ios-action" id="btnSetOpenGas" type="button">
+            <span class="set-ios-action-left">
+              <span class="set-ios-icon-box" style="background:rgba(142,142,147,0.18);color:var(--ink-muted);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span class="set-ios-text">
+                <span class="set-ios-lbl">GAS連携・スプレッドシート設定</span>
+                <span class="set-ios-sub">同期URL・自動連携を確認</span>
+              </span>
+            </span>
+            <span class="set-ios-chev">›</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -14644,7 +15936,6 @@ body.dark-eye #taskPickerModal .task-item.active {
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>
         <span>問題別タイマー設定</span>
       </div>
       <button class="close-x" data-close="problemTimerModal" type="button" aria-label="閉じる">
@@ -24653,9 +25944,9 @@ body.dark-eye #taskPickerModal .task-item.active {
       row.innerHTML = `
         <span class="prob-setup-lbl">${escapePoolHtml(lbl)}</span>
         <div class="prob-setup-ctrl">
-          <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="-1" aria-label="${escapePoolHtml(lbl)}を1分減らす">-1分</button>
+          <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="-1" aria-label="${escapePoolHtml(lbl)}を1分減らす">−</button>
           <input type="number" class="prob-min-input num" data-pidx="${idx}" min="1" max="120" value="${entry.min}" aria-label="${escapePoolHtml(lbl)}の目標分">
-          <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="1" aria-label="${escapePoolHtml(lbl)}を1分増やす">+1分</button>
+          <button type="button" class="prob-step-btn" data-pidx="${idx}" data-pstep="1" aria-label="${escapePoolHtml(lbl)}を1分増やす">＋</button>
           ${jumpHtml}
         </div>
       `;
@@ -27467,7 +28758,7 @@ body.dark-eye #taskPickerModal .task-item.active {
     let ptrStartX = 0, ptrStartY = 0;
     let lastY = 0, lastT = 0;
     let ptrMoved = false;
-    let downIdx = -1;
+    let downIdx = -1; let downOnStartCue = false;
     let focusOverlayActive = false;
 
     function fmtClock(sec) {
@@ -27790,10 +29081,18 @@ body.dark-eye #taskPickerModal .task-item.active {
       }
 
       items.forEach(it => { it.pausedInfo = getItemPausedInfo(it.kind, it.id, it.min); });
-      const hasPaused = items.some(it => it.pausedInfo);
-      if (hasPaused) {
+      const pausedInTab = items.filter(it => it.pausedInfo);
+      if (pausedInTab.length > 0) {
         items.sort((a, b) => (b.pausedInfo ? 1 : 0) - (a.pausedInfo ? 1 : 0));
       }
+      if (typeof window.__wfPausedOnly === 'boolean' && window.__wfPausedOnly) {
+        if (pausedInTab.length > 0) {
+          items = pausedInTab;
+        } else {
+          window.__wfPausedOnly = false;
+        }
+      }
+      if (typeof syncPausedFilterPill === 'function') syncPausedFilterPill();
       updateDeckCountsAndSummary(items);
       return items;
     }
@@ -27854,6 +29153,7 @@ body.dark-eye #taskPickerModal .task-item.active {
         const pInfo = item.pausedInfo || getItemPausedInfo(item.kind, item.id, item.min);
         card.className = pInfo ? 'wf-card is-paused' : 'wf-card';
         card.dataset.wfIdx = String(i);
+        card.dataset.subKey = String(item.subKey || 'other');
         card.style.background = `var(--wf-c${item.bgIdx})`;
         card.style.display = 'none';
         card._hidden = true;
@@ -27872,9 +29172,12 @@ body.dark-eye #taskPickerModal .task-item.active {
           </div>
           <div class="wf-card-foot">
             <span>${item.groupCount > 1 ? `全${item.groupCount}問（${i + 1}/${wfItems.length}束）` : `${i + 1} / ${wfItems.length}`}</span>
-            ${item.groupCount > 1
-              ? `<button class="wf-card-expand-btn" data-expand-group="${escapeH(item.groupKey)}" type="button">全${item.groupCount}問を見る</button>`
-              : `<span class="wf-start-cue">${pInfo ? 'タップ / 右スワイプで再開 →' : 'タップ / 右スワイプで開始 →'}</span>`}
+            <span class="wf-foot-actions">
+              ${item.kind === 'pool' ? `<button class="wf-shuffle-btn" data-shuffle-idx="${i}" type="button">3問シャッフル</button>` : ''}
+              ${item.groupCount > 1
+                ? `<button class="wf-card-expand-btn" data-expand-group="${escapeH(item.groupKey)}" type="button">全${item.groupCount}問を見る</button>`
+                : `<span class="wf-start-cue">${pInfo ? 'タップ / 右スワイプで再開 →' : 'タップ / 右スワイプで開始 →'}</span>`}
+            </span>
           </div>
         `;
         card._goTag = card.querySelector('.wf-swipe-tag.go');
@@ -28147,6 +29450,13 @@ body.dark-eye #taskPickerModal .task-item.active {
       }
     }
 
+    window.__wfApi = {
+      getItems: () => wfItems,
+      getActiveIdx: () => activeIdx,
+      remount: () => { lastSig = ''; mountDeck(); },
+      syncSelected: () => syncSelectedItemToEngine(false),
+      openFocus: () => setFocusOverlay(true)
+    };
     window.addEventListener('wf:task-completed', () => {
       tempDirectTaskId = null;
       prevActiveBeforeDirect = null;
@@ -28169,19 +29479,71 @@ body.dark-eye #taskPickerModal .task-item.active {
       }
     });
 
+    let wfUndoTimer = null;
+    let wfUndoPayload = null;
+    function showWfUndoToast(msg, payload) {
+      let bar = document.getElementById('wfUndoToast');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'wfUndoToast';
+        bar.className = 'wf-undo-toast';
+        bar.innerHTML = '<span class="wf-undo-msg" id="wfUndoMsg"></span><button type="button" class="wf-undo-btn" id="wfUndoBtn">元に戻す</button>';
+        const shell = document.getElementById('wfAppShell') || document.body;
+        shell.appendChild(bar);
+        bar.querySelector('#wfUndoBtn').addEventListener('click', () => {
+          const p = wfUndoPayload;
+          wfUndoPayload = null;
+          clearTimeout(wfUndoTimer);
+          bar.classList.remove('is-show');
+          if (!p) return;
+          if (typeof haptic === 'function') haptic(10);
+          if ((p.kind === 'pool' || p.kind === 'past') && typeof toggleDeferPoolItem === 'function') {
+            toggleDeferPoolItem(p.id);
+            mountDeck();
+            const restoredIdx = wfItems.findIndex(x => x.id === p.id);
+            if (restoredIdx >= 0) { activeIdx = restoredIdx; scrollPos = restoredIdx; targetPos = restoredIdx; paintDeckCards(); syncSelectedItemToEngine(false); }
+          } else if (p.kind === 'today') {
+            const curPos = state.tasks.findIndex(t => t.id === p.id);
+            if (curPos >= 0) {
+              const [tObj] = state.tasks.splice(curPos, 1);
+              const insertPos = Math.max(0, Math.min(state.tasks.length, p.origIdx));
+              state.tasks.splice(insertPos, 0, tObj);
+              if (typeof saveProductionState === 'function') saveProductionState();
+              mountDeck();
+              const restoredIdx = wfItems.findIndex(x => x.id === p.id);
+              if (restoredIdx >= 0) { activeIdx = restoredIdx; scrollPos = restoredIdx; targetPos = restoredIdx; paintDeckCards(); syncSelectedItemToEngine(false); }
+            }
+          }
+        });
+      }
+      wfUndoPayload = payload;
+      const msgEl = bar.querySelector('#wfUndoMsg');
+      if (msgEl) msgEl.textContent = msg;
+      bar.classList.add('is-show');
+      clearTimeout(wfUndoTimer);
+      wfUndoTimer = setTimeout(() => {
+        bar.classList.remove('is-show');
+        wfUndoPayload = null;
+      }, 3200);
+    }
+
     function deferSelectedTask() {
       const item = wfItems[activeIdx];
       if (!item) return;
       if (item.kind === 'pool' || item.kind === 'past') {
-        if (typeof toggleDeferPoolItem === 'function') { toggleDeferPoolItem(item.id); mountDeck(); }
+        if (typeof toggleDeferPoolItem === 'function') {
+          toggleDeferPoolItem(item.id);
+          mountDeck();
+          showWfUndoToast(`「${item.title}」を見送りました`, { kind: item.kind, id: item.id });
+        }
       } else if (item.kind === 'today' && wfItems.length > 1) {
         const idxInState = state.tasks.findIndex(t => t.id === item.id);
         if (idxInState >= 0) {
           const [moved] = state.tasks.splice(idxInState, 1);
           state.tasks.push(moved);
           if (typeof saveProductionState === 'function') saveProductionState();
-          if (typeof showToast === 'function') showToast(`「${item.sub}」を後ろへ回しました`);
           mountDeck();
+          showWfUndoToast(`「${item.title}」を後回しにしました`, { kind: 'today', id: item.id, origIdx: idxInState });
         }
       }
     }
@@ -28236,7 +29598,9 @@ body.dark-eye #taskPickerModal .task-item.active {
         const curIdx = Math.max(0, Math.min(pt.items.length - 1, pt.index || 0));
         const curItem = pt.items[curIdx];
         const curLbl = formatProbShort(curItem ? curItem.label : (curIdx + 1));
-        stepPill.textContent = `${curLbl} · ${curIdx + 1} / ${pt.items.length}`;
+        stepPill.textContent = (curLbl.length <= 10)
+          ? `${curLbl} · ${curIdx + 1} / ${pt.items.length}`
+          : `${curIdx + 1} / ${pt.items.length}`;
         stepPill.classList.remove('is-hidden');
 
         if (probStrip) {
@@ -28257,6 +29621,8 @@ body.dark-eye #taskPickerModal .task-item.active {
           }
           probStrip.classList.remove('is-hidden');
         }
+        const skipProbBtn = $w('pfBtnSkipProb');
+        if (skipProbBtn) skipProbBtn.classList.toggle('is-hidden', !(curIdx < pt.items.length - 1));
 
         if (lapBtn) {
           const hasNext = curIdx < pt.items.length - 1;
@@ -28282,6 +29648,7 @@ body.dark-eye #taskPickerModal .task-item.active {
           probStrip.classList.add('is-hidden');
           lastPfProbSig = '';
         }
+        if ($w('pfBtnSkipProb')) $w('pfBtnSkipProb').classList.add('is-hidden');
         if (lapBtn && lapBtn.dataset.modeKey !== 'lap') {
           lapBtn.dataset.modeKey = 'lap';
           lapBtn.className = 'pf-circle lap';
@@ -28478,7 +29845,7 @@ body.dark-eye #taskPickerModal .task-item.active {
     let ptrStartScrollPos = 0;
     wfStage.addEventListener('pointerdown', e => {
       if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length || document.body.classList.contains('wf-sheet-open')) return;
-      if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn') || e.target.closest('.wf-paused-reset-btn')) return;
+      if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn') || e.target.closest('.wf-paused-reset-btn') || e.target.closest('.wf-min:not(.is-paused)') || e.target.closest('.wf-shuffle-btn')) return;
       isDown = true;
       snapMode = false;
       vel = 0;
@@ -28493,6 +29860,7 @@ body.dark-eye #taskPickerModal .task-item.active {
       ptrSamples = [{ y: e.clientY, t: lastT }];
       const hit = e.target.closest('.wf-card');
       downIdx = hit ? parseInt(hit.dataset.wfIdx, 10) : -1;
+      downOnStartCue = !!(e.target && e.target.closest('.wf-start-cue'));
       try { wfStage.setPointerCapture(e.pointerId); } catch (_) {}
       wakeWalletPhysics();
     });
@@ -28540,8 +29908,9 @@ body.dark-eye #taskPickerModal .task-item.active {
       const now = performance.now();
       if (!ptrMoved) {
         if (downIdx >= 0) {
-          if (downIdx === activeIdx) launchSelectedTask();
-          else { targetPos = downIdx; snapMode = true; vel = 0; springVel = 0; }
+          if (downIdx === activeIdx) {
+            if (downOnStartCue) launchSelectedTask();
+          } else { targetPos = downIdx; snapMode = true; vel = 0; springVel = 0; }
         }
         dragAxis = null;
         wakeWalletPhysics();
@@ -28733,6 +30102,34 @@ body.dark-eye #taskPickerModal .task-item.active {
       recordLap();
       syncPureFocusUI();
     });
+    if ($w('pfBtnSkipProb')) {
+      $w('pfBtnSkipProb').addEventListener('click', () => {
+        const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+        const pt = (state.probTimer && t && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length >= 2)
+          ? state.probTimer : null;
+        if (!pt || pt.index >= pt.items.length - 1) return;
+        const [skipped] = pt.items.splice(pt.index, 1);
+        if (!skipped) return;
+        skipped.skipped = true;
+        pt.items.push(skipped);
+        const nextItem = pt.items[pt.index];
+        if (nextItem) {
+          const nextSec = Math.max(60, Number(nextItem.targetSec) || 300);
+          state.targetSec = nextSec;
+          state.maxTargetSec = nextSec;
+          state.elapsedSec = 0;
+          state.baseElapsedSec = 0;
+          pt.segmentStartElapsed = 0;
+          if (state.running) state.startedAtMs = Date.now();
+        }
+        lastPfProbSig = '';
+        if (typeof haptic === 'function') haptic(10);
+        if (typeof saveProductionState === 'function') saveProductionState();
+        if (typeof renderAll === 'function') renderAll();
+        syncPureFocusUI();
+        if (typeof showToast === 'function') showToast(`「${skipped.label}」を最後に回しました`);
+      });
+    }
     if ($w('pfProbStrip')) {
       $w('pfProbStrip').addEventListener('click', (e) => {
         const chip = e.target.closest('[data-pf-prob-idx]');
@@ -28858,6 +30255,14 @@ body.dark-eye #taskPickerModal .task-item.active {
 
 
     // ===== 150+ Task Apple Minimal Sheet Explorer =====
+    let sheetDur = 'all';
+    function matchSheetDur(mins) {
+      const m = Number(mins) || 0;
+      if (sheetDur === 'le15') return m <= 15;
+      if (sheetDur === 'le30') return m <= 30;
+      if (sheetDur === 'ge60') return m >= 60;
+      return true;
+    }
     function getSheetRawList() {
       const matchSub = (sk) => wfSubFilter === 'all' || sk === wfSubFilter;
       const q = (($w('wfSheetSearch') && $w('wfSheetSearch').value) || '').trim().toLowerCase();
@@ -28871,7 +30276,7 @@ body.dark-eye #taskPickerModal .task-item.active {
           sub: t.isKyote ? '共通テスト形式' : '今日のタスク',
           min: Math.max(1, Math.round(typeof getEffectiveTaskMin === 'function' ? getEffectiveTaskMin(t) : (t.targetMin || 25))),
           deferred: false
-        })).filter(it => (sheetPrio === 'all' || it.prio === sheetPrio) && matchQ(`${it.group} ${it.examLabel || ''} ${it.title} ${it.sub}`));
+        })).filter(it => (sheetPrio === 'all' || it.prio === sheetPrio) && matchSheetDur(it.min) && matchQ(`${it.group} ${it.examLabel || ''} ${it.title} ${it.sub}`));
       }
       if (wfTab === 'sr') {
         const doneSrIds = new Set((state.tasks || []).filter(x => x.done).map(x => x.id));
@@ -28882,7 +30287,7 @@ body.dark-eye #taskPickerModal .task-item.active {
           sub: SUB_JP[t.sub] || '再学習',
           min: Math.max(5, Number(t.targetMin) || 15),
           deferred: false
-        })).filter(it => matchQ(`${it.group} ${it.examLabel || ''} ${it.title} ${it.sub}`));
+        })).filter(it => matchSheetDur(it.min) && matchQ(`${it.group} ${it.examLabel || ''} ${it.title} ${it.sub}`));
       }
       const isPast = wfTab === 'past';
       return (Array.isArray(weakPool) ? weakPool : [])
@@ -28897,7 +30302,7 @@ body.dark-eye #taskPickerModal .task-item.active {
           min: Math.max(5, Number(it.mins ?? it.targetMin) || 20),
           deferred: !!it.deferred
         }))
-        .filter(it => (sheetPrio === 'all' || it.prio === sheetPrio) && matchQ(`${it.group} ${it.examLabel || ''} ${it.title} ${it.sub}`))
+        .filter(it => (sheetPrio === 'all' || it.prio === sheetPrio) && matchSheetDur(it.min) && matchQ(`${it.group} ${it.examLabel || ''} ${it.title} ${it.sub}`))
         .sort((a, b) => prioWeight(a.prio) - prioWeight(b.prio));
     }
 
@@ -28922,7 +30327,7 @@ body.dark-eye #taskPickerModal .task-item.active {
         gMap.get(it.group).push(it);
       });
       const groups = Array.from(gMap.entries());
-      const autoExpand = groups.length <= 3 || Boolean(($w('wfSheetSearch').value || '').trim());
+      const autoExpand = groups.length <= 3 || sheetDur !== 'all' || Boolean(($w('wfSheetSearch').value || '').trim());
 
       body.innerHTML = groups.map(([gName, rows], gIdx) => {
         const isOpen = autoExpand || gIdx === 0 || (sheetFocusGroup && gName.includes(sheetFocusGroup));
@@ -28980,7 +30385,7 @@ body.dark-eye #taskPickerModal .task-item.active {
     if ($w('wfAppShell')) {
       $w('wfAppShell').addEventListener('touchmove', (e) => {
         if (uiMode !== 'wallet') return;
-        if (e.target && e.target.closest('.wf-ipad-side-list, .wf-sheet-body, .modal-card, .add-ios-wheel-col, input, select, textarea')) return;
+        if (e.target && e.target.closest('.wf-ipad-side-list, .wf-sheet-body, .modal-card, .add-ios-wheel-col, .ios-tw-col, input, select, textarea')) return;
         e.preventDefault();
       }, { passive: false });
     }
@@ -28990,6 +30395,15 @@ body.dark-eye #taskPickerModal .task-item.active {
       $w('wfListSheetBackdrop').addEventListener('click', e => { if (e.target.id === 'wfListSheetBackdrop') closeListSheet(); });
     }
     if ($w('wfSheetSearch')) $w('wfSheetSearch').addEventListener('input', renderListSheet);
+    if ($w('wfSheetDurRow')) {
+      $w('wfSheetDurRow').addEventListener('click', e => {
+        const db = e.target.closest('[data-sp-dur]');
+        if (!db) return;
+        sheetDur = db.dataset.spDur || 'all';
+        $w('wfSheetDurRow').querySelectorAll('[data-sp-dur]').forEach(b => b.classList.toggle('active', b === db));
+        renderListSheet();
+      });
+    }
     if ($w('wfSheetPrioRow')) {
       $w('wfSheetPrioRow').addEventListener('click', e => {
         const pb = e.target.closest('[data-sp-prio]');
@@ -29459,6 +30873,858 @@ body.dark-eye #taskPickerModal .task-item.active {
       osc.stop(t + 0.016);
     } catch (_e) {}
   };
+})();
+</script>
+
+
+<script>
+(function () {
+  const bd = document.createElement('div');
+  bd.id = 'iosGlobalTimeSheet';
+  bd.className = 'ios-tw-backdrop';
+  bd.setAttribute('aria-hidden', 'true');
+  bd.innerHTML = `
+    <div class="ios-tw-sheet" role="dialog" aria-modal="true" aria-label="時間を選択">
+      <div class="ios-tw-head">
+        <button type="button" class="ios-tw-circle cancel" id="iosTwCancel" aria-label="キャンセル">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="ios-tw-title-wrap">
+          <div class="ios-tw-title" id="iosTwTitle">時間を選択</div>
+          <div class="ios-tw-sub" id="iosTwSub"></div>
+        </div>
+        <button type="button" class="ios-tw-circle confirm" id="iosTwConfirm" aria-label="決定">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>
+      <div class="ios-tw-wheel">
+        <div class="ios-tw-bar" aria-hidden="true"></div>
+        <div class="ios-tw-cols" id="iosTwCols"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(bd);
+
+  const titleEl = bd.querySelector('#iosTwTitle');
+  const subEl = bd.querySelector('#iosTwSub');
+  const colsEl = bd.querySelector('#iosTwCols');
+  let activeCfg = null;
+  let colNodes = [];
+  let colVals = [];
+  let ignoreScroll = false;
+  let ignoreT = null;
+
+  function itemH() {
+    const first = colNodes[0] && colNodes[0].firstElementChild;
+    return (first && first.offsetHeight) ? first.offsetHeight : 38;
+  }
+
+  function paintCol(ci, idx) {
+    const col = colNodes[ci];
+    if (!col) return;
+    Array.from(col.children).forEach((el, i) => {
+      el.classList.toggle('is-selected', i === idx);
+      el.classList.toggle('is-near', Math.abs(i - idx) === 1);
+    });
+  }
+
+  function updateSubLabel() {
+    if (!activeCfg) return;
+    if (activeCfg.mode === 'clock') {
+      const h = colVals[0] || 0;
+      const m = colVals[1] || 0;
+      subEl.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    } else if (activeCfg.mode === 'minutes') {
+      subEl.textContent = `${colVals[0]}分`;
+    } else {
+      const total = Math.max(activeCfg.min || 1, Math.min(activeCfg.max || 180, (colVals[0] || 0) * 60 + (colVals[1] || 0)));
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      subEl.textContent = h > 0 ? `${h}時間${String(m).padStart(2, '0')}分（計${total}分）` : `${total}分`;
+    }
+  }
+
+  function closeSheet() {
+    bd.classList.remove('is-open');
+    bd.setAttribute('aria-hidden', 'true');
+    activeCfg = null;
+  }
+
+  function openIosTimeWheelSheet(cfg) {
+    activeCfg = Object.assign({ mode: 'duration', title: '時間を選択', min: 1, max: 180, value: 30, hour: 21, minute: 30 }, cfg || {});
+    titleEl.textContent = activeCfg.title;
+    colsEl.innerHTML = '';
+    colNodes = [];
+    colVals = [];
+
+    const specs = [];
+    if (activeCfg.mode === 'clock') {
+      specs.push({ list: Array.from({ length: 24 }, (_, i) => i), pad: false, unit: '時', init: Math.max(0, Math.min(23, Number(activeCfg.hour) || 0)) });
+      specs.push({ list: Array.from({ length: 60 }, (_, i) => i), pad: true, unit: '分', init: Math.max(0, Math.min(59, Number(activeCfg.minute) || 0)) });
+    } else if (activeCfg.mode === 'minutes') {
+      const mn = Math.max(1, Number(activeCfg.min) || 1);
+      const mx = Math.max(mn, Number(activeCfg.max) || 60);
+      const list = Array.from({ length: mx - mn + 1 }, (_, i) => mn + i);
+      const v = Math.max(mn, Math.min(mx, Number(activeCfg.value) || 15));
+      specs.push({ list, pad: false, unit: '分', init: v - mn });
+    } else {
+      const mx = Math.max(1, Number(activeCfg.max) || 180);
+      const maxH = Math.floor(mx / 60);
+      const v = Math.max(activeCfg.min || 1, Math.min(mx, Number(activeCfg.value) || 30));
+      specs.push({ list: Array.from({ length: maxH + 1 }, (_, i) => i), pad: false, unit: '時間', init: Math.floor(v / 60) });
+      specs.push({ list: Array.from({ length: 60 }, (_, i) => i), pad: true, unit: '分', init: v % 60 });
+    }
+
+    specs.forEach((sp, ci) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ios-tw-col-wrap';
+      const col = document.createElement('div');
+      col.className = 'ios-tw-col';
+      col.innerHTML = sp.list.map((val, idx) =>
+        `<div class="ios-tw-item" data-idx="${idx}">${sp.pad ? String(val).padStart(2, '0') : val}</div>`
+      ).join('');
+      const unit = document.createElement('span');
+      unit.className = 'ios-tw-unit';
+      unit.textContent = sp.unit;
+      wrap.appendChild(col);
+      wrap.appendChild(unit);
+      colsEl.appendChild(wrap);
+      colNodes.push(col);
+      colVals.push(sp.list[sp.init]);
+
+      let lastIdx = sp.init;
+      col.addEventListener('scroll', () => {
+        if (col.scrollLeft !== 0) col.scrollLeft = 0;
+        if (ignoreScroll) return;
+        const idx = Math.max(0, Math.min(sp.list.length - 1, Math.round(col.scrollTop / itemH())));
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          if (typeof haptic === 'function') haptic(4);
+        }
+        colVals[ci] = sp.list[idx];
+        paintCol(ci, idx);
+        updateSubLabel();
+      }, { passive: true });
+
+      col.addEventListener('click', (e) => {
+        const it = e.target.closest('.ios-tw-item');
+        if (!it) return;
+        const idx = parseInt(it.dataset.idx, 10);
+        col.scrollTo({ top: idx * itemH(), behavior: 'smooth' });
+      });
+    });
+
+    bd.classList.add('is-open');
+    bd.setAttribute('aria-hidden', 'false');
+    ignoreScroll = true;
+    requestAnimationFrame(() => {
+      const h = itemH();
+      specs.forEach((sp, ci) => {
+        colNodes[ci].scrollTop = sp.init * h;
+        paintCol(ci, sp.init);
+      });
+      updateSubLabel();
+      clearTimeout(ignoreT);
+      ignoreT = setTimeout(() => { ignoreScroll = false; }, 60);
+    });
+  }
+
+  bd.querySelector('#iosTwCancel').addEventListener('click', closeSheet);
+  bd.addEventListener('click', (e) => { if (e.target === bd) closeSheet(); });
+  bd.querySelector('#iosTwConfirm').addEventListener('click', () => {
+    if (!activeCfg) return;
+    const cb = activeCfg.onConfirm;
+    let res;
+    if (activeCfg.mode === 'clock') {
+      res = { hour: colVals[0] || 0, minute: colVals[1] || 0 };
+    } else if (activeCfg.mode === 'minutes') {
+      res = colVals[0] || 15;
+    } else {
+      res = Math.max(activeCfg.min || 1, Math.min(activeCfg.max || 180, (colVals[0] || 0) * 60 + (colVals[1] || 0)));
+    }
+    closeSheet();
+    if (typeof cb === 'function') cb(res);
+  });
+
+  window.openIosTimeWheelSheet = openIosTimeWheelSheet;
+
+  // 1. #poolAddMins (弱点プール追加) -> tap opens iOS Clock wheel
+  const poolMinInp = document.getElementById('poolAddMins');
+  if (poolMinInp) {
+    poolMinInp.readOnly = true;
+    poolMinInp.style.cursor = 'pointer';
+    poolMinInp.addEventListener('click', (e) => {
+      e.preventDefault();
+      poolMinInp.blur();
+      openIosTimeWheelSheet({
+        mode: 'duration',
+        title: '目安時間',
+        min: 1,
+        max: 180,
+        value: parseInt(poolMinInp.value, 10) || 18,
+        onConfirm: (mins) => {
+          poolMinInp.value = String(mins);
+          poolMinInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    });
+  }
+
+  // 2. #problemTimerModal (.prob-min-input) -> tap opens iOS Clock wheel
+  const probList = document.getElementById('probSetupList');
+  if (probList) {
+    probList.addEventListener('click', (e) => {
+      const inp = e.target.closest('.prob-min-input');
+      if (!inp) return;
+      e.preventDefault();
+      inp.blur();
+      const row = inp.closest('.prob-setup-row');
+      const lblEl = row ? row.querySelector('.prob-setup-lbl') : null;
+      const lbl = lblEl ? lblEl.textContent.trim() : '問題';
+      openIosTimeWheelSheet({
+        mode: 'duration',
+        title: `${lbl} の時間`,
+        min: 1,
+        max: 120,
+        value: parseInt(inp.value, 10) || 10,
+        onConfirm: (mins) => {
+          inp.value = String(mins);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+  }
+
+  // 3. #settingsModal 退館目標時刻 (#setClosingVal) -> tap opens iOS Clock (HH:MM) wheel
+  const closeValEl = document.getElementById('setClosingVal');
+  if (closeValEl) {
+    const closeRow = closeValEl.closest('.settings-row');
+    const openClosePicker = (e) => {
+      if (e.target.closest('button')) return;
+      openIosTimeWheelSheet({
+        mode: 'clock',
+        title: '退館目標時刻',
+        hour: (typeof state !== 'undefined' && Number.isFinite(state.closingHour)) ? state.closingHour : 21,
+        minute: (typeof state !== 'undefined' && Number.isFinite(state.closingMin)) ? state.closingMin : 30,
+        onConfirm: ({ hour, minute }) => {
+          if (typeof state !== 'undefined') {
+            state.closingHour = hour;
+            state.closingMin = minute;
+            if (typeof saveProductionState === 'function') saveProductionState();
+            if (typeof renderStatusStrip === 'function') renderStatusStrip();
+          }
+        }
+      });
+    };
+    if (closeRow) closeRow.addEventListener('click', openClosePicker);
+    else closeValEl.addEventListener('click', openClosePicker);
+  }
+
+  // 4. #napModal パワーナップ時間 (#napCountdown) -> tap opens iOS Clock minutes wheel
+  const napCd = document.getElementById('napCountdown');
+  if (napCd) {
+    napCd.addEventListener('click', () => {
+      if (typeof state !== 'undefined' && state.napRunning) return;
+      openIosTimeWheelSheet({
+        mode: 'minutes',
+        title: 'パワーナップ時間',
+        min: 1,
+        max: 60,
+        value: (typeof state !== 'undefined' && state.napMin) ? state.napMin : 15,
+        onConfirm: (mins) => {
+          if (typeof state !== 'undefined') {
+            state.napMin = mins;
+            state.napSecLeft = mins * 60;
+            document.querySelectorAll('#napDurSeg .nap-opt').forEach(x => {
+              x.classList.toggle('active', Number(x.dataset.napMin) === mins);
+            });
+            if (typeof updateNapDisplay === 'function') updateNapDisplay();
+          }
+        }
+      });
+    });
+  }
+
+  // 5. Deck UI card time badge (.wf-min) -> tap opens iOS Clock wheel to dial exact task minutes
+  const wfDeckEl = document.getElementById('wfDeck');
+  if (wfDeckEl) {
+    wfDeckEl.addEventListener('click', (e) => {
+      const mEl = e.target.closest('.wf-min');
+      if (!mEl || mEl.classList.contains('is-paused')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const curMin = parseInt(mEl.textContent, 10) || 25;
+      openIosTimeWheelSheet({
+        mode: 'duration',
+        title: 'タスクの目標時間',
+        min: 1,
+        max: 180,
+        value: curMin,
+        onConfirm: (newMins) => {
+          const deltaMin = newMins - curMin;
+          if (!deltaMin) return;
+          // Apply via existing -5/-1/+1/+5 dock adjustment engine so all state/pool/today syncs identically
+          const step5 = deltaMin > 0 ? document.querySelector('[data-wf-adj="300"]') : document.querySelector('[data-wf-adj="-300"]');
+          const step1 = deltaMin > 0 ? document.querySelector('[data-wf-adj="60"]') : document.querySelector('[data-wf-adj="-60"]');
+          let rem = Math.abs(deltaMin);
+          while (rem >= 5 && step5) { step5.click(); rem -= 5; }
+          while (rem >= 1 && step1) { step1.click(); rem -= 1; }
+        }
+      });
+    }, true);
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  const banner = document.getElementById('wfResumeBanner');
+  const bannerText = document.getElementById('wfResumeBannerText');
+  if (!banner || !bannerText) return;
+
+  function fmtM(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function findPausedTarget() {
+    if (typeof state === 'undefined' || !state) return null;
+    // 1) Active task paused with elapsed progress
+    if (!state.running && state.activeTaskId && (state.elapsedSec || 0) > 0) {
+      const t = (typeof getActiveTask === 'function') ? getActiveTask() : (state.tasks || []).find(x => x.id === state.activeTaskId);
+      if (t && !t.done) {
+        const remSec = Math.max(0, (Number(state.targetSec) || ((Number(t.targetMin) || 25) * 60)) - (Number(state.elapsedSec) || 0));
+        return {
+          mode: 'active',
+          taskId: t.id,
+          poolId: t.poolItemId || t.poolId || '',
+          title: t.title || t.materialName || 'タスク',
+          remSec
+        };
+      }
+    }
+    // 2) Suspended sessions map
+    const susp = (state.suspendedSessions && typeof state.suspendedSessions === 'object') ? state.suspendedSessions : {};
+    const entries = Object.values(susp).filter(s => s && (Number(s.elapsedSec) || 0) > 0);
+    if (!entries.length) return null;
+    entries.sort((a, b) => (Number(b.savedAt || b.updatedAt || 0) - Number(a.savedAt || a.updatedAt || 0)));
+    const snap = entries[0];
+    const tMatch = snap.taskId ? (state.tasks || []).find(x => x.id === snap.taskId && !x.done) : null;
+    const pMatch = snap.poolId && typeof weakPool !== 'undefined' ? (weakPool || []).find(x => x.id === snap.poolId && !x.done) : null;
+    if (!tMatch && !pMatch && !snap.title) return null;
+    const title = (tMatch && tMatch.title) || (pMatch && (pMatch.title || pMatch.unitName)) || snap.title || '中断中タスク';
+    const targetSec = Number(snap.targetSec) || (((tMatch && tMatch.targetMin) || (pMatch && (pMatch.mins || pMatch.targetMin)) || 25) * 60);
+    const remSec = Math.max(0, targetSec - (Number(snap.elapsedSec) || 0));
+    return {
+      mode: 'suspended',
+      taskId: tMatch ? tMatch.id : (snap.taskId || ''),
+      poolId: pMatch ? pMatch.id : (snap.poolId || ''),
+      title,
+      remSec
+    };
+  }
+
+  let currentPaused = null;
+
+  function syncResumeBanner() {
+    const isWallet = document.body && document.body.classList.contains('ui-mode-wallet');
+    const isFocus = document.body && document.body.classList.contains('wallet-focus-active');
+    if (!isWallet || isFocus) {
+      banner.classList.remove('is-visible');
+      banner.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    currentPaused = findPausedTarget();
+    if (!currentPaused) {
+      banner.classList.remove('is-visible');
+      banner.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    const shortTitle = currentPaused.title.length > 18 ? (currentPaused.title.slice(0, 17) + '…') : currentPaused.title;
+    bannerText.textContent = `中断中：${shortTitle}（残${fmtM(currentPaused.remSec)}）`;
+    banner.classList.add('is-visible');
+    banner.setAttribute('aria-hidden', 'false');
+  }
+
+  banner.addEventListener('pointerdown', (e) => e.stopPropagation());
+  banner.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const target = findPausedTarget();
+    if (!target) { syncResumeBanner(); return; }
+    if (typeof haptic === 'function') haptic(10);
+    if (target.mode === 'active') {
+      if (typeof startTimer === 'function' && !state.running) startTimer();
+    } else if (target.taskId && (state.tasks || []).some(x => x.id === target.taskId)) {
+      if (typeof loadTaskIntoTimer === 'function') loadTaskIntoTimer(target.taskId);
+      if (typeof startTimer === 'function' && !state.running) startTimer();
+    } else if (target.poolId && typeof startPoolItemInTimer === 'function') {
+      startPoolItemInTimer(target.poolId);
+      if (typeof startTimer === 'function' && !state.running) startTimer();
+    }
+    syncResumeBanner();
+  });
+
+  window.addEventListener('wf:task-completed', syncResumeBanner);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncResumeBanner(); });
+  setInterval(syncResumeBanner, 650);
+  setTimeout(syncResumeBanner, 120);
+})();
+</script>
+
+
+<script>
+(function () {
+  const seg = document.getElementById('setIosSeg');
+  const modal = document.getElementById('settingsModal');
+  if (seg && modal) {
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('.set-ios-tab[data-set-tab]');
+      if (!btn) return;
+      const target = btn.dataset.setTab;
+      seg.querySelectorAll('.set-ios-tab').forEach(b => {
+        const on = b.dataset.setTab === target;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      modal.querySelectorAll('.set-ios-pane').forEach(p => {
+        p.classList.toggle('active', p.dataset.setPane === target);
+      });
+      const body = modal.querySelector('.set-ios-body');
+      if (body) body.scrollTop = 0;
+      if (typeof haptic === 'function') haptic(5);
+    });
+  }
+  const napBtn = document.getElementById('btnSetOpenNap');
+  if (napBtn) {
+    napBtn.addEventListener('click', () => {
+      if (typeof closeModal === 'function') closeModal('settingsModal');
+      if (typeof openModal === 'function') openModal('napModal');
+    });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  window.__wfPausedOnly = false;
+  function countAllPausedSessions() {
+    let total = 0;
+    let firstKind = '';
+    try {
+      const seen = new Set();
+      if (state && state.activeTaskId && (Number(state.elapsedSec) || 0) > 0) {
+        seen.add(state.activeTaskId);
+        total++;
+        const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+        if (t && t.isPool) {
+          const pItem = (Array.isArray(weakPool) ? weakPool : []).find(x => x.id === (t.poolItemId || t.poolId));
+          firstKind = (pItem && typeof isPastExamDrillItem === 'function' && isPastExamDrillItem(pItem)) ? 'past' : 'pool';
+        } else {
+          firstKind = 'today';
+        }
+      }
+      const susp = (state && state.suspendedSessions && typeof state.suspendedSessions === 'object') ? state.suspendedSessions : {};
+      Object.values(susp).forEach(s => {
+        if (!s || !(Number(s.elapsedSec) > 0)) return;
+        const k = s.taskId || s.poolId || '';
+        if (k && seen.has(k)) return;
+        if (k) seen.add(k);
+        total++;
+        if (!firstKind) {
+          if (s.poolId) {
+            const pItem = (Array.isArray(weakPool) ? weakPool : []).find(x => x.id === s.poolId);
+            firstKind = (pItem && typeof isPastExamDrillItem === 'function' && isPastExamDrillItem(pItem)) ? 'past' : 'pool';
+          } else {
+            firstKind = 'today';
+          }
+        }
+      });
+    } catch (_e) {}
+    return { total, firstKind };
+  }
+
+  function ensurePausedPillEl() {
+    let bar = document.getElementById('wfPausedFilterBar');
+    if (bar) return bar;
+    const leftCol = document.querySelector('#wfAppShell .wf-left-col') || document.querySelector('#wfAppShell .wf-top-bar');
+    if (!leftCol) return null;
+    bar = document.createElement('div');
+    bar.id = 'wfPausedFilterBar';
+    bar.className = 'wf-paused-filter-bar is-hidden';
+    bar.innerHTML = '<button type="button" class="wf-paused-filter-pill" id="wfPausedFilterPill"><span class="wf-paused-filter-dot"></span><span id="wfPausedFilterLabel">中断中 0</span></button>';
+    leftCol.appendChild(bar);
+    bar.querySelector('#wfPausedFilterPill').addEventListener('click', () => {
+      const info = countAllPausedSessions();
+      if (info.total === 0) {
+        window.__wfPausedOnly = false;
+        syncPausedFilterPill();
+        return;
+      }
+      window.__wfPausedOnly = !window.__wfPausedOnly;
+      if (window.__wfPausedOnly && info.firstKind) {
+        const curSeg = document.querySelector('#wfAppShell .wf-seg-btn.active');
+        const curTab = curSeg ? curSeg.dataset.wfTab : '';
+        if (curTab !== info.firstKind) {
+          const targetSeg = document.querySelector(`#wfAppShell .wf-seg-btn[data-wf-tab="${info.firstKind}"]`);
+          if (targetSeg) { targetSeg.click(); syncPausedFilterPill(); return; }
+        }
+      }
+      const curSeg2 = document.querySelector('#wfAppShell .wf-seg-btn.active');
+      if (curSeg2) curSeg2.click();
+      syncPausedFilterPill();
+    });
+    return bar;
+  }
+
+  window.syncPausedFilterPill = function syncPausedFilterPill() {
+    const bar = ensurePausedPillEl();
+    if (!bar) return;
+    const info = countAllPausedSessions();
+    if (info.total <= 0) {
+      window.__wfPausedOnly = false;
+      bar.classList.add('is-hidden');
+      return;
+    }
+    bar.classList.remove('is-hidden');
+    const pill = bar.querySelector('#wfPausedFilterPill');
+    const lbl = bar.querySelector('#wfPausedFilterLabel');
+    if (pill) pill.classList.toggle('active', !!window.__wfPausedOnly);
+    if (lbl) lbl.textContent = window.__wfPausedOnly ? `中断中のみ表示 (${info.total})` : `中断中 ${info.total}`;
+  };
+})();
+</script>
+
+
+<script>
+(function () {
+  const wfDeck = document.getElementById('wfDeck');
+  if (!wfDeck) return;
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  // ===== C-4: 1-Tap 3-Problem 15-Min Mini-Test Shuffle =====
+  function launchWeakShuffleMiniTest(item) {
+    if (!item || typeof weakPool === 'undefined' || !Array.isArray(weakPool)) return;
+    const isPastFn = typeof isPastExamDrillItem === 'function' ? isPastExamDrillItem : () => false;
+    const extractFn = typeof extractProblemLapLabels === 'function' ? extractProblemLapLabels : () => [];
+    const targetSubj = item.subKey || (item.raw && item.raw.subj) || '';
+    const targetUnit = (item.groupCount > 1 ? item.groupKey : ((item.raw && item.raw.unitName) || '')).trim();
+
+    const activePool = weakPool.filter(x => x && !x.done && !isPastFn(x));
+    const sameUnit = targetUnit ? activePool.filter(x => x.subj === targetSubj && String(x.unitName || '').trim() === targetUnit) : [];
+    const sameSubj = activePool.filter(x => x.subj === targetSubj);
+
+    const buildCandidates = (list) => {
+      const out = [];
+      const seen = new Set();
+      list.forEach(x => {
+        const probs = extractFn(x);
+        if (probs && probs.length > 0) {
+          probs.forEach(lbl => {
+            const key = `${x.materialName || ''}::${lbl}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              out.push({ label: lbl, poolId: x.id, mat: x.materialName || '', unit: x.unitName || '' });
+            }
+          });
+        } else {
+          const lbl = String(x.range || x.title || '').trim();
+          if (lbl && !seen.has(lbl)) {
+            seen.add(lbl);
+            out.push({ label: lbl, poolId: x.id, mat: x.materialName || '', unit: x.unitName || '' });
+          }
+        }
+      });
+      return out;
+    };
+
+    const shuffleArr = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    let picked = shuffleArr(buildCandidates(sameUnit)).slice(0, 3);
+    if (picked.length < 3) {
+      const usedLabels = new Set(picked.map(p => p.label));
+      const extras = shuffleArr(buildCandidates(sameSubj)).filter(p => !usedLabels.has(p.label));
+      picked = picked.concat(extras.slice(0, 3 - picked.length));
+    }
+    if (picked.length === 0) {
+      if (typeof showToast === 'function') showToast('シャッフルできる類題が見つかりませんでした');
+      return;
+    }
+
+    const perMin = 5;
+    const totalMin = picked.length * perMin;
+    const totalSec = totalMin * 60;
+    const bundleId = 'pool_shuffle_' + Date.now();
+    const labelStr = picked.map(p => p.label).join('・');
+    const unitTitle = targetUnit || (item.sub || '弱点');
+    const bundleTask = {
+      id: bundleId,
+      isPool: true,
+      poolId: picked[0].poolId,
+      poolItemId: picked[0].poolId,
+      bundlePoolIds: Array.from(new Set(picked.map(p => p.poolId))),
+      sub: targetSubj || 'math',
+      title: `15分ミニテスト｜${unitTitle}（${labelStr}）`,
+      materialName: picked[0].mat || unitTitle,
+      range: picked.map(p => p.label).join(','),
+      allProblems: picked.map(p => p.label),
+      problemPlanCustom: true,
+      problemPlan: picked.map(p => ({ label: p.label, min: perMin, targetSec: perMin * 60 })),
+      singleProblem: null,
+      slot: '類題シャッフル',
+      order: 1,
+      priority: 'S',
+      priorityRank: 1,
+      dbMin: totalMin,
+      targetMin: totalMin,
+      customTargetSec: totalSec,
+      factor: 1.0,
+      isKyote: false,
+      done: false
+    };
+    state.tasks.unshift(bundleTask);
+    if (typeof loadTaskIntoTimer === 'function') loadTaskIntoTimer(bundleTask.id);
+    if (typeof ensureAutoProbTimerIfNeeded === 'function') ensureAutoProbTimerIfNeeded(bundleTask);
+    if (typeof startTimer === 'function' && !state.running) startTimer();
+    if (window.__wfApi && typeof window.__wfApi.openFocus === 'function') window.__wfApi.openFocus();
+    if (typeof showToast === 'function') showToast(`「${unitTitle}」${picked.length}問シャッフル（${totalMin}分ミニテスト）を開始`);
+  }
+
+  wfDeck.addEventListener('click', (e) => {
+    const btn = e.target.closest('.wf-shuffle-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = parseInt(btn.dataset.shuffleIdx, 10);
+    const items = window.__wfApi ? window.__wfApi.getItems() : [];
+    if (items[idx]) launchWeakShuffleMiniTest(items[idx]);
+  });
+
+  // ===== B-3: Card Long-Press iOS Context Menu =====
+  const backdrop = document.createElement('div');
+  backdrop.id = 'wfCtxBackdrop';
+  backdrop.className = 'wf-ctx-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  backdrop.innerHTML = `<div class="wf-ctx-wrap" id="wfCtxWrap"></div>`;
+  document.body.appendChild(backdrop);
+
+  const wrapEl = backdrop.querySelector('#wfCtxWrap');
+  let ctxItem = null;
+  let ctxEditMode = false;
+
+  function closeCtxMenu() {
+    ctxItem = null;
+    ctxEditMode = false;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  function mutateItemRecord(item, fn) {
+    if (!item) return;
+    if (item.kind === 'today') {
+      const t = (state.tasks || []).find(x => x.id === item.id);
+      if (t) fn(t, 'task');
+    } else if (item.kind === 'pool' || item.kind === 'past') {
+      const targets = (item.groupCount > 1 && Array.isArray(item.groupList)) ? item.groupList : [item.raw];
+      targets.forEach(p => { if (p) fn(p, 'pool'); });
+    } else if (item.kind === 'sr' && item.raw) {
+      fn(item.raw, 'sr');
+    }
+    if (typeof saveProductionState === 'function') saveProductionState();
+    if (typeof saveWeakPool === 'function') saveWeakPool();
+    if (window.__wfApi) window.__wfApi.remount();
+  }
+
+  function renderCtxMenu() {
+    if (!ctxItem) return;
+    const isS = ctxItem.prio === 'S';
+    const curMin = Math.max(1, Number(ctxItem.min) || 25);
+    let menuHtml = '';
+    if (ctxEditMode) {
+      menuHtml = `
+        <div class="wf-ctx-edit-box">
+          <input type="text" class="wf-ctx-input" id="wfCtxEditTitle" value="${esc(ctxItem.title)}" placeholder="タスク名">
+          <input type="number" class="wf-ctx-input" id="wfCtxEditMin" min="1" max="180" inputmode="numeric" value="${curMin}" placeholder="分数">
+          <div class="wf-ctx-edit-btns">
+            <button type="button" class="wf-ctx-edit-btn" data-ctx-act="cancel-edit">キャンセル</button>
+            <button type="button" class="wf-ctx-edit-btn primary" data-ctx-act="save-edit">保存</button>
+          </div>
+        </div>`;
+    } else {
+      menuHtml = `
+        <button type="button" class="wf-ctx-item" data-ctx-act="prio-s">
+          <span>${isS ? '優先度を A に戻す' : '最優先 S に上げる'}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+        <div class="wf-ctx-min-row">
+          <span class="wf-ctx-min-lbl">分数変更</span>
+          <span class="wf-ctx-min-ctrl">
+            <button type="button" class="wf-ctx-step" data-ctx-act="min-dec">−5</button>
+            <span class="wf-ctx-min-val">${curMin}分</span>
+            <button type="button" class="wf-ctx-step" data-ctx-act="min-inc">+5</button>
+          </span>
+        </div>
+        <button type="button" class="wf-ctx-item" data-ctx-act="edit">
+          <span>タイトル・分数を編集</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
+        ${ctxItem.kind === 'pool' ? `
+        <button type="button" class="wf-ctx-item is-accent" data-ctx-act="shuffle">
+          <span>3問シャッフル（15分テスト）</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </button>` : ''}
+        <button type="button" class="wf-ctx-item is-danger" data-ctx-act="delete">
+          <span>削除</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>`;
+    }
+    wrapEl.innerHTML = `
+      <div class="wf-ctx-preview">
+        <div class="wf-ctx-preview-sub">${esc(ctxItem.sub)} · 優先 ${esc(ctxItem.prio)} · ${curMin}分</div>
+        <div class="wf-ctx-preview-title">${esc(ctxItem.title)}</div>
+      </div>
+      <div class="wf-ctx-menu">${menuHtml}</div>`;
+  }
+
+  function openCtxMenuForIdx(idx) {
+    const items = window.__wfApi ? window.__wfApi.getItems() : [];
+    if (!items[idx]) return;
+    ctxItem = items[idx];
+    ctxEditMode = false;
+    renderCtxMenu();
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    if (typeof haptic === 'function') haptic(14);
+  }
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) { closeCtxMenu(); return; }
+    const actEl = e.target.closest('[data-ctx-act]');
+    if (!actEl || !ctxItem) return;
+    const act = actEl.dataset.ctxAct;
+    if (act === 'prio-s') {
+      const nextP = ctxItem.prio === 'S' ? 'A' : 'S';
+      mutateItemRecord(ctxItem, (rec, kind) => {
+        if (kind === 'task') { rec.priority = nextP; rec.priorityRank = nextP === 'S' ? 1 : 2; }
+        else rec.prio = nextP;
+      });
+      if (typeof showToast === 'function') showToast(`優先度を ${nextP} に変更しました`);
+      closeCtxMenu();
+    } else if (act === 'min-dec' || act === 'min-inc') {
+      const delta = act === 'min-inc' ? 5 : -5;
+      const nextMin = Math.max(5, Math.min(180, (Number(ctxItem.min) || 25) + delta));
+      ctxItem.min = nextMin;
+      mutateItemRecord(ctxItem, (rec, kind) => {
+        if (kind === 'task') { rec.targetMin = nextMin; rec.dbMin = nextMin; rec.customTargetSec = nextMin * 60; if (state.activeTaskId === rec.id) { state.targetSec = nextMin * 60; state.maxTargetSec = nextMin * 60; } }
+        else if (kind === 'pool') { rec.mins = Math.max(5, Math.round(nextMin / Math.max(1, ctxItem.groupCount || 1))); }
+        else { rec.targetMin = nextMin; }
+      });
+      renderCtxMenu();
+    } else if (act === 'edit') {
+      ctxEditMode = true;
+      renderCtxMenu();
+      const inp = document.getElementById('wfCtxEditTitle');
+      if (inp) setTimeout(() => inp.focus(), 40);
+    } else if (act === 'cancel-edit') {
+      ctxEditMode = false;
+      renderCtxMenu();
+    } else if (act === 'save-edit') {
+      const tVal = (document.getElementById('wfCtxEditTitle')?.value || '').trim();
+      const mVal = Math.max(1, Math.min(180, parseInt(document.getElementById('wfCtxEditMin')?.value, 10) || ctxItem.min));
+      mutateItemRecord(ctxItem, (rec, kind) => {
+        if (tVal) {
+          if (kind === 'pool' && ctxItem.groupCount > 1) rec.unitName = tVal;
+          else rec.title = tVal;
+        }
+        if (kind === 'task') { rec.targetMin = mVal; rec.dbMin = mVal; rec.customTargetSec = mVal * 60; }
+        else if (kind === 'pool') { rec.mins = Math.max(5, Math.round(mVal / Math.max(1, ctxItem.groupCount || 1))); }
+        else { rec.targetMin = mVal; }
+      });
+      if (typeof showToast === 'function') showToast('タスクを更新しました');
+      closeCtxMenu();
+    } else if (act === 'shuffle') {
+      const target = ctxItem;
+      closeCtxMenu();
+      launchWeakShuffleMiniTest(target);
+    } else if (act === 'delete') {
+      const delItem = ctxItem;
+      if (delItem.kind === 'today') {
+        state.tasks = (state.tasks || []).filter(x => x.id !== delItem.id);
+      } else if (delItem.kind === 'pool' || delItem.kind === 'past') {
+        const ids = new Set((delItem.groupCount > 1 && Array.isArray(delItem.groupList)) ? delItem.groupList.map(x => x.id) : [delItem.id]);
+        if (typeof weakPool !== 'undefined' && Array.isArray(weakPool)) {
+          weakPool.forEach(x => { if (ids.has(x.id)) x.done = true; });
+        }
+      } else if (delItem.kind === 'sr') {
+        state.tasks.push({ id: delItem.id, done: true, title: delItem.title, sub: delItem.subKey || 'other', targetMin: delItem.min });
+      }
+      if (typeof saveProductionState === 'function') saveProductionState();
+      if (typeof saveWeakPool === 'function') saveWeakPool();
+      if (window.__wfApi) window.__wfApi.remount();
+      if (typeof showToast === 'function') showToast(`「${delItem.title}」を削除しました`);
+      closeCtxMenu();
+    }
+  });
+
+  // Long-press (430ms) & Desktop right-click detection on active card
+  let lpTimer = null;
+  let lpStartX = 0, lpStartY = 0;
+  let lpTriggered = false;
+
+  wfDeck.addEventListener('pointerdown', (e) => {
+    const card = e.target.closest('.wf-card');
+    if (!card || e.target.closest('button')) return;
+    const idx = parseInt(card.dataset.wfIdx, 10);
+    const curActive = window.__wfApi ? window.__wfApi.getActiveIdx() : -1;
+    if (idx !== curActive) return;
+    lpStartX = e.clientX;
+    lpStartY = e.clientY;
+    lpTriggered = false;
+    clearTimeout(lpTimer);
+    lpTimer = setTimeout(() => {
+      lpTriggered = true;
+      openCtxMenuForIdx(idx);
+    }, 430);
+  }, true);
+
+  window.addEventListener('pointermove', (e) => {
+    if (!lpTimer) return;
+    if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) > 9) {
+      clearTimeout(lpTimer);
+      lpTimer = null;
+    }
+  }, true);
+
+  const cancelLp = () => { clearTimeout(lpTimer); lpTimer = null; };
+  window.addEventListener('pointerup', cancelLp, true);
+  window.addEventListener('pointercancel', cancelLp, true);
+
+  wfDeck.addEventListener('click', (e) => {
+    if (lpTriggered) {
+      lpTriggered = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+
+  wfDeck.addEventListener('contextmenu', (e) => {
+    const card = e.target.closest('.wf-card');
+    if (!card) return;
+    e.preventDefault();
+    const idx = parseInt(card.dataset.wfIdx, 10);
+    openCtxMenuForIdx(idx);
+  });
 })();
 </script>
 
