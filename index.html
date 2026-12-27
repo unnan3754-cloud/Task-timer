@@ -10539,17 +10539,78 @@ select.filter-cycle-btn:focus-visible {
   padding: 6px 12px !important;
 }
 
-/* Larger, bolder Wallet Deck cards on Portrait mobile */
+#wfSubFilter.is-hidden,
+#wfExamFilter.is-hidden,
+#wfPoolGroupBar.is-hidden,
+.wf-group-pills.is-hidden,
+#wfGroupMeta.is-hidden {
+  display: none !important;
+}
+/* Larger, clearer Wallet Deck layout optimized for narrow iPhone viewports (iPad keeps spacious layout) */
 @media (orientation: portrait) and (max-width: 767px) {
+  .wf-top-controls {
+    gap: 5px !important;
+  }
+  .wf-seg-btn {
+    padding: 6px 6px !important;
+    font-size: 12.5px !important;
+  }
+  .wf-icon-pill {
+    padding: 6px 9px !important;
+    font-size: 12.5px !important;
+  }
+  .wf-subbar {
+    flex-wrap: wrap !important;
+    row-gap: 6px !important;
+    column-gap: 6px !important;
+    margin-bottom: 4px !important;
+  }
+  .wf-subbar > div {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .wf-sub-select {
+    font-size: 12.5px !important;
+    padding: 6px 22px 6px 10px !important;
+    max-width: 122px !important;
+  }
+  .wf-list-open-btn {
+    font-size: 12.5px !important;
+    padding: 6px 10px !important;
+    flex-shrink: 0;
+  }
+  .wf-summary {
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
+  .wf-group-bar {
+    margin-bottom: 2px !important;
+  }
+  .wf-gp-btn {
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+  }
+  .wf-dock-hint {
+    display: none !important;
+  }
+  .wf-dock {
+    gap: 8px !important;
+    padding-top: 4px !important;
+  }
+  .wf-rail {
+    width: 18px !important;
+    right: 0 !important;
+  }
   .wf-stage {
-    height: clamp(410px, 52dvh, 490px) !important;
+    height: clamp(332px, 41dvh, 392px) !important;
   }
   .wf-card {
-    left: 4px !important;
-    right: 26px !important;
-    bottom: 16px !important;
-    height: clamp(248px, 31dvh, 290px) !important;
-    padding: 18px 20px 18px !important;
+    left: 2px !important;
+    right: 20px !important;
+    bottom: 8px !important;
+    height: clamp(238px, 30dvh, 280px) !important;
+    padding: 16px 18px 16px !important;
     border-radius: 26px !important;
   }
   .wf-sub {
@@ -11665,6 +11726,11 @@ body.dark-eye .wf-exam-tag {
       </div>
     </div>
     <div class="wf-group-bar is-hidden" id="wfPoolGroupBar">
+      <div class="wf-group-pills is-hidden" id="wfPastKindPills">
+        <button class="wf-gp-btn active" data-wf-past-kind="all" type="button">すべて</button>
+        <button class="wf-gp-btn" data-wf-past-kind="kyote" type="button">共テ過去問</button>
+        <button class="wf-gp-btn" data-wf-past-kind="juku" type="button">塾・8割演習</button>
+      </div>
       <div class="wf-group-pills" id="wfGroupPills">
         <button class="wf-gp-btn active" data-wf-grp="unit" type="button">単元まとめ</button>
           <button class="wf-gp-btn" data-wf-grp="exam" type="button">模試別</button>
@@ -24054,21 +24120,21 @@ body.dark-eye .wf-exam-tag {
 
       v127SetSummaryText(`${filtered.length}件`);
 
+      if (v127.weakMode === 'subject') v127.weakMode = 'focus';
       subHost.innerHTML = `
         <div class="organize-bar">
           <div class="mode-pills" role="group" aria-label="弱点の分類軸">
             <button type="button" class="mode-pill ${v127.weakMode === 'focus' ? 'active' : ''}" data-weak-mode="focus">攻略順</button>
             <button type="button" class="mode-pill ${v127.weakMode === 'book' ? 'active' : ''}" data-weak-mode="book">教材別</button>
             <button type="button" class="mode-pill ${v127.weakMode === 'exam' ? 'active' : ''}" data-weak-mode="exam">模試別</button>
-            <button type="button" class="mode-pill ${v127.weakMode === 'subject' ? 'active' : ''}" data-weak-mode="subject">教科別</button>
           </div>
           <div class="v127-filter-pair">
-            <select class="filter-cycle-btn ${v127.examFilter !== 'すべて' ? 'is-filtered' : ''}" id="selV127Exam" aria-label="模試で絞り込み">
+            ${v127.weakMode !== 'exam' ? `<select class="filter-cycle-btn ${v127.examFilter !== 'すべて' ? 'is-filtered' : ''}" id="selV127Exam" aria-label="模試で絞り込み">
               ${availExams.map(ex => `<option value="${v127Esc(ex)}" ${v127.examFilter === ex ? 'selected' : ''}>${ex === 'すべて' ? '全模試' : `${v127Esc(ex)} (${examCounts.get(ex) || 0})`}</option>`).join('')}
-            </select>
-            <button type="button" class="filter-cycle-btn ${v127.subjectFilter !== 'すべて' ? 'is-filtered' : ''}" id="btnCycleSubject">
+            </select>` : ''}
+            ${pastAvailCats.length > 2 ? `<button type="button" class="filter-cycle-btn ${v127.subjectFilter !== 'すべて' ? 'is-filtered' : ''}" id="btnCyclePastSubject">
               <span>${v127.subjectFilter === 'すべて' ? '全教科' : v127Esc(v127.subjectFilter)}</span>
-            </button>
+            </button>` : ''}
           </div>
         </div>
       `;
@@ -24189,11 +24255,81 @@ body.dark-eye .wf-exam-tag {
         ? `<div class="inset-group" style="padding:24px;text-align:center;font-size:13px;color:var(--app-muted);">今日のタスクはありません</div>`
         : `<div class="inset-group">${filtered.map(v127RenderTaskRow).join('')}</div>`;
     } else {
-      const rows = activePastItems.map(it => v127MapPoolToRow(it, 'past'));
+      if (!v127.pastKind) v127.pastKind = 'all';
+      if (!v127.pastYear) v127.pastYear = 'all';
+      const isJuku = (it) => it && (it.materialKey === '8wari' || /8割演習|マナビス|塾/.test(`${it.materialName || ''} ${it.title || ''} ${it.examSource || ''}`));
+      const matchPastYear = (it, yf) => {
+        if (!yf || yf === 'all') return true;
+        const txt = `${it.examSource || ''} ${it.examGroup || ''} ${it.unitName || ''} ${it.title || ''}`;
+        if (yf.includes('_')) {
+          const [yr, kind] = yf.split('_');
+          return txt.includes(yr) && txt.includes(kind === 'hon' ? '本試' : '追試');
+        }
+        return txt.includes(yf);
+      };
+      const allPastRows = activePastItems.map(it => ({ it, row: v127MapPoolToRow(it, 'past') }));
+      const pastPreSubj = allPastRows.filter(({ it }) => {
+        if (v127.pastKind === 'juku' && !isJuku(it)) return false;
+        if (v127.pastKind === 'kyote' && isJuku(it)) return false;
+        if (v127.pastKind !== 'juku' && !matchPastYear(it, v127.pastYear)) return false;
+        return true;
+      });
+      const pastAvailCats = ['すべて', ...Array.from(new Set(pastPreSubj.map(x => x.row.cat).filter(Boolean)))];
+      if (!pastAvailCats.includes(v127.subjectFilter)) v127.subjectFilter = 'すべて';
+      const pastFiltered = pastPreSubj.filter(({ row }) => {
+        if (v127.subjectFilter !== 'すべて' && row.cat !== v127.subjectFilter) return false;
+        return true;
+      });
+      const rows = pastFiltered.map(x => x.row);
+      const pastYearOpts = [
+        ['all', '全年度'],
+        ['2026', '2026年'], ['2026_hon', '2026 本試'], ['2026_tsui', '2026 追試'],
+        ['2025', '2025年'], ['2025_hon', '2025 本試'], ['2025_tsui', '2025 追試'],
+        ['2024', '2024年'], ['2024_hon', '2024 本試'], ['2024_tsui', '2024 追試']
+      ];
       v127SetSummaryText(`${rows.length}件・${v127FmtMins(rows.reduce((a, b) => a + b.mins, 0))}`);
-      subHost.innerHTML = '';
+      subHost.innerHTML = `
+        <div class="organize-bar">
+          <div class="mode-pills" role="group" aria-label="過去問・塾教材の種別">
+            <button type="button" class="mode-pill ${v127.pastKind === 'all' ? 'active' : ''}" data-past-kind="all">すべて</button>
+            <button type="button" class="mode-pill ${v127.pastKind === 'kyote' ? 'active' : ''}" data-past-kind="kyote">共テ過去問</button>
+            <button type="button" class="mode-pill ${v127.pastKind === 'juku' ? 'active' : ''}" data-past-kind="juku">塾・8割演習</button>
+          </div>
+          <div class="v127-filter-pair">
+            ${v127.pastKind !== 'juku' ? `<select class="filter-cycle-btn ${v127.pastYear !== 'all' ? 'is-filtered' : ''}" id="selV127PastYear" aria-label="年度・本試追試で絞り込み">
+              ${pastYearOpts.map(([v, l]) => `<option value="${v}" ${v127.pastYear === v ? 'selected' : ''}>${l}</option>`).join('')}
+            </select>` : ''}
+            <button type="button" class="filter-cycle-btn ${v127.subjectFilter !== 'すべて' ? 'is-filtered' : ''}" id="btnCycleSubject">
+              <span>${v127.subjectFilter === 'すべて' ? '全教科' : v127Esc(v127.subjectFilter)}</span>
+            </button>
+          </div>
+        </div>
+      `;
+      subHost.querySelectorAll('[data-past-kind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          v127.pastKind = btn.dataset.pastKind || 'all';
+          if (v127.pastKind === 'juku') v127.pastYear = 'all';
+          v127RenderSheet();
+        });
+      });
+      const selPY = subHost.querySelector('#selV127PastYear');
+      if (selPY) {
+        selPY.addEventListener('change', (ev) => {
+          v127.pastYear = ev.target.value || 'all';
+          selPY.blur();
+          v127RenderSheet();
+        });
+      }
+      const btnPastSub = subHost.querySelector('#btnCyclePastSubject');
+      if (btnPastSub) {
+        btnPastSub.addEventListener('click', () => {
+          const i = pastAvailCats.indexOf(v127.subjectFilter);
+          v127.subjectFilter = pastAvailCats[(i + 1) % pastAvailCats.length] || 'すべて';
+          v127RenderSheet();
+        });
+      }
       if (rows.length === 0) {
-        scrollEl.innerHTML = `<div class="inset-group" style="padding:24px;text-align:center;font-size:13px;color:var(--app-muted);">過去問・実戦演習タスクはありません</div>`;
+        scrollEl.innerHTML = `<div class="inset-group" style="padding:24px;text-align:center;font-size:13px;color:var(--app-muted);">該当する過去問・塾教材はありません</div>`;
         return;
       }
       const groupNames = Array.from(new Set(rows.map(r => r.exam || r.book)));
@@ -24868,7 +25004,96 @@ body.dark-eye .wf-exam-tag {
   initAutoMiniBarAndPip();
   initLapPad();
   initCalculator();
+  function seedBuiltinPastExamCatalog() {
+    const SEED_KEY = 'tt_past_catalog_v1_seeded';
+    let alreadySeeded = false;
+    try { alreadySeeded = localStorage.getItem(SEED_KEY) === '1'; } catch (_e) {}
+    if (alreadySeeded) return;
+    const existingIds = new Set((weakPool || []).map(x => x && x.id).filter(Boolean));
+    const catalog = [];
+    // 1. 共テ8割演習（国語5年分・英語R4年分・英語L4年分）
+    for (let i = 1; i <= 5; i++) {
+      catalog.push({
+        id: `past_8wari_koku_${i}`, source: 'local', subj: 'koku', prio: 'S',
+        materialKey: '8wari', materialName: '共テ8割演習', examSource: '共テ8割演習',
+        unitName: '8割演習 国語', title: `共テ8割演習 国語 第${i}回`, mins: 90,
+        origin: '共テ8割演習', done: false, deferred: false
+      });
+    }
+    for (let i = 1; i <= 4; i++) {
+      catalog.push({
+        id: `past_8wari_engr_${i}`, source: 'local', subj: 'eng', prio: 'S',
+        materialKey: '8wari', materialName: '共テ8割演習', examSource: '共テ8割演習',
+        unitName: '8割演習 英語R', title: `共テ8割演習 英語R 第${i}回`, mins: 80,
+        origin: '共テ8割演習', done: false, deferred: false
+      });
+    }
+    for (let i = 1; i <= 4; i++) {
+      catalog.push({
+        id: `past_8wari_engl_${i}`, source: 'local', subj: 'eng', prio: 'S',
+        materialKey: '8wari', materialName: '共テ8割演習', examSource: '共テ8割演習',
+        unitName: '8割演習 英語L', title: `共テ8割演習 英語L 第${i}回`, mins: 30,
+        origin: '共テ8割演習', done: false, deferred: false
+      });
+    }
+    // 2. 共通テスト過去問（2026年〜2024年 本試・追試）
+    const years = [
+      {
+        year: 2026, prio: 'A',
+        subjs: [
+          ['koku', '国語', 90], ['eng', '英語R', 80], ['eng', '英語L', 30],
+          ['math', '数学IA', 70], ['math', '数学IIBC', 70],
+          ['phys', '物理', 60], ['chem', '化学', 60],
+          ['geo', '地理', 60], ['info', '情報I', 60]
+        ]
+      },
+      {
+        year: 2025, prio: 'A',
+        subjs: [
+          ['koku', '国語', 90], ['eng', '英語R', 80], ['eng', '英語L', 30],
+          ['math', '数学IA', 70], ['math', '数学IIBC', 70],
+          ['phys', '物理', 60], ['chem', '化学', 60],
+          ['geo', '地理', 60], ['info', '情報I', 60]
+        ]
+      },
+      {
+        year: 2024, prio: 'B',
+        subjs: [
+          ['koku', '国語', 80], ['eng', '英語R', 80], ['eng', '英語L', 30],
+          ['math', '数学IA', 70], ['math', '数学IIB', 60],
+          ['phys', '物理', 60], ['chem', '化学', 60],
+          ['geo', '地理', 60]
+        ]
+      }
+    ];
+    years.forEach(y => {
+      [['hon', '本試'], ['tsui', '追試']].forEach(([ek, el]) => {
+        const exName = `${y.year}年 共通テスト${el}`;
+        y.subjs.forEach(([sk, sl, mins], si) => {
+          catalog.push({
+            id: `past_kyote_${y.year}_${ek}_${sk}_${si}`, source: 'local', subj: sk, prio: y.prio,
+            materialKey: 'kyote_past', materialName: '共通テスト過去問', examSource: exName,
+            unitName: `${y.year}年 ${el}`, title: `${y.year}年 共テ${el} ${sl}`, mins,
+            origin: exName, done: false, deferred: false
+          });
+        });
+      });
+    });
+    let added = 0;
+    catalog.forEach((raw, idx) => {
+      if (existingIds.has(raw.id)) return;
+      const norm = normalizePoolItem(raw, idx, 'local');
+      if (norm) {
+        weakPool.push(norm);
+        existingIds.add(norm.id);
+        added++;
+      }
+    });
+    if (added > 0) saveWeakPool();
+    try { localStorage.setItem(SEED_KEY, '1'); } catch (_e) {}
+  }
   loadWeakPool();
+  seedBuiltinPastExamCatalog();
   restoreProductionState();
   syncActiveBgmCategoryToTrack(false);
   syncThemeColorMeta();
@@ -25235,6 +25460,8 @@ body.dark-eye .wf-exam-tag {
     let wfTab = 'today';
     let wfSubFilter = 'all';
     let wfExamFilter = 'all';
+    let wfPastKind = 'all';
+    let wfPastYear = 'all';
     let wfGroupMode = 'unit'; // 'unit' | 'material' | 'flat'
     let sheetPrio = 'all';
     let sheetShowDeferred = false;
@@ -25284,10 +25511,98 @@ body.dark-eye .wf-exam-tag {
     function getPoolExamGroupKey(it) {
       return getPoolExamLabel(it) || '参考書・その他';
     }
+    function isWfJukuPast(it) {
+      return Boolean(it && (it.materialKey === '8wari' || /8割演習|マナビス|塾/.test(`${it.materialName || ''} ${it.title || ''} ${it.examSource || ''}`)));
+    }
+    function matchWfPastItem(it) {
+      if (wfPastKind === 'juku' && !isWfJukuPast(it)) return false;
+      if (wfPastKind === 'kyote' && isWfJukuPast(it)) return false;
+      if (wfPastKind !== 'juku' && wfPastYear !== 'all') {
+        const txt = `${it.examSource || ''} ${it.examGroup || ''} ${it.unitName || ''} ${it.title || ''}`;
+        if (wfPastYear.includes('_')) {
+          const [yr, kind] = wfPastYear.split('_');
+          if (!txt.includes(yr) || !txt.includes(kind === 'hon' ? '本試' : '追試')) return false;
+        } else if (!txt.includes(wfPastYear)) {
+          return false;
+        }
+      }
+      return true;
+    }
+    function refreshWfSubOptions() {
+      const subSel = $w('wfSubFilter');
+      if (!subSel) return;
+      if (wfTab === 'sr') {
+        wfSubFilter = 'all';
+        subSel.classList.add('is-hidden');
+        return;
+      }
+      const SUB_ORDER = ['math', 'phys', 'chem', 'eng', 'word', 'koku', 'geo', 'info'];
+      const present = new Set();
+      if (wfTab === 'today') {
+        (state.tasks || []).filter(t => !t.done).forEach(t => { if (t.sub) present.add(t.sub); });
+      } else if (wfTab === 'pool') {
+        (Array.isArray(weakPool) ? weakPool : [])
+          .filter(it => !isPastExamDrillItem(it) && !it.done && !it.deferred)
+          .forEach(it => { if (it.subj) present.add(it.subj); });
+      } else if (wfTab === 'past') {
+        (Array.isArray(weakPool) ? weakPool : [])
+          .filter(it => isPastExamDrillItem(it) && !it.done && !it.deferred && matchWfPastItem(it))
+          .forEach(it => { if (it.subj) present.add(it.subj); });
+      }
+      const keys = SUB_ORDER.filter(k => present.has(k));
+      if (wfSubFilter !== 'all' && !present.has(wfSubFilter)) wfSubFilter = 'all';
+      if (keys.length <= 1) {
+        subSel.classList.add('is-hidden');
+        return;
+      }
+      const sig = `${wfTab}:${wfPastKind}:${keys.join(',')}`;
+      if (subSel.dataset.optSig !== sig) {
+        subSel.dataset.optSig = sig;
+        subSel.innerHTML = `<option value="all">教科: すべて</option>` +
+          keys.map(k => `<option value="${k}">${SUB_JP[k] || k}</option>`).join('');
+      }
+      subSel.value = wfSubFilter;
+      subSel.classList.toggle('filtered', wfSubFilter !== 'all');
+      subSel.classList.remove('is-hidden');
+    }
+
     function refreshWfExamOptions() {
+      refreshWfSubOptions();
       const sel = $w('wfExamFilter');
+      const gpPills = $w('wfGroupPills');
+      const pastPills = $w('wfPastKindPills');
+      const gpMeta = $w('wfGroupMeta');
+      if (gpPills) gpPills.classList.toggle('is-hidden', wfTab !== 'pool');
+      if (gpMeta) gpMeta.classList.toggle('is-hidden', wfTab !== 'pool' || wfGroupMode === 'flat');
+      if (pastPills) {
+        pastPills.classList.toggle('is-hidden', wfTab !== 'past');
+        pastPills.querySelectorAll('[data-wf-past-kind]').forEach(b => {
+          b.classList.toggle('active', b.dataset.wfPastKind === wfPastKind);
+        });
+      }
       if (!sel) return;
-      const show = wfTab === 'pool';
+      if (wfTab === 'past') {
+        if (wfPastKind === 'juku') {
+          sel.classList.add('is-hidden');
+          return;
+        }
+        const yOpts = [
+          ['all', '年度: すべて'],
+          ['2026', '2026年 (本試・追試)'], ['2026_hon', '2026年 本試'], ['2026_tsui', '2026年 追試'],
+          ['2025', '2025年 (本試・追試)'], ['2025_hon', '2025年 本試'], ['2025_tsui', '2025年 追試'],
+          ['2024', '2024年 (本試・追試)'], ['2024_hon', '2024年 本試'], ['2024_tsui', '2024年 追試']
+        ];
+        const sig = 'past_years_v1';
+        if (sel.dataset.optSig !== sig) {
+          sel.dataset.optSig = sig;
+          sel.innerHTML = yOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        }
+        sel.value = wfPastYear;
+        sel.classList.toggle('filtered', wfPastYear !== 'all');
+        sel.classList.remove('is-hidden');
+        return;
+      }
+      const show = (wfTab === 'pool' && wfGroupMode !== 'exam');
       if (!show) {
         sel.classList.add('is-hidden');
         return;
@@ -25305,7 +25620,7 @@ body.dark-eye .wf-exam-tag {
         return (counts.get(b) || 0) - (counts.get(a) || 0);
       });
       if (wfExamFilter !== 'all' && !counts.has(wfExamFilter)) wfExamFilter = 'all';
-      const sig = keys.map(k => `${k}:${counts.get(k)}`).join('|');
+      const sig = 'pool:' + keys.map(k => `${k}:${counts.get(k)}`).join('|');
       if (sel.dataset.optSig !== sig) {
         sel.dataset.optSig = sig;
         sel.innerHTML = `<option value="all">模試: すべて</option>` +
@@ -25333,8 +25648,9 @@ body.dark-eye .wf-exam-tag {
       const remM = totMin % 60;
       const durStr = hrs > 0 ? `${hrs}h ${remM}m` : `${remM}分`;
       refreshWfExamOptions();
-      const examPrefix = (wfTab === 'pool' && wfExamFilter !== 'all') ? `${wfExamFilter} · ` : '';
-      const subPrefix = examPrefix + (wfSubFilter !== 'all' ? `${SUB_JP[wfSubFilter] || wfSubFilter} · ` : '');
+      const isCompactW = window.innerWidth <= 560;
+      const examPrefix = (!isCompactW && wfTab === 'pool' && wfExamFilter !== 'all') ? `${wfExamFilter} · ` : '';
+      const subPrefix = examPrefix + (!isCompactW && wfSubFilter !== 'all' ? `${SUB_JP[wfSubFilter] || wfSubFilter} · ` : '');
       if ($w('wfSummary')) {
         $w('wfSummary').textContent = `${subPrefix}残り ${items.length}件 · 計 ${durStr}`;
       }
@@ -25364,11 +25680,11 @@ body.dark-eye .wf-exam-tag {
         const isPast = wfTab === 'past';
         const poolSrc = Array.isArray(weakPool) ? weakPool : [];
         const rawList = poolSrc
-          .filter(it => (isPast ? isPastExamDrillItem(it) : !isPastExamDrillItem(it)) && !it.done && !it.deferred && matchSub(it.subj) && (isPast || wfExamFilter === 'all' || getPoolExamGroupKey(it) === wfExamFilter))
+          .filter(it => (isPast ? (isPastExamDrillItem(it) && matchWfPastItem(it)) : (!isPastExamDrillItem(it) && (wfExamFilter === 'all' || getPoolExamGroupKey(it) === wfExamFilter))) && !it.done && !it.deferred && matchSub(it.subj))
           .sort((a, b) => prioWeight(a.prio) - prioWeight(b.prio));
 
-        if (wfGroupMode === 'flat') {
-          items = rawList.slice(0, 40).map((it, i) => ({
+        if (isPast || wfGroupMode === 'flat') {
+          items = rawList.slice(0, 80).map((it, i) => ({
             kind: wfTab, id: it.id, raw: it, subKey: it.subj,
             sub: SUB_JP[it.subj] || it.subj || (isPast ? '過去問' : '弱点'),
             prio: it.prio || 'A',
@@ -26139,9 +26455,25 @@ body.dark-eye .wf-exam-tag {
     const examSel = $w('wfExamFilter');
     if (examSel) {
       examSel.addEventListener('change', () => {
-        wfExamFilter = examSel.value || 'all';
-        examSel.classList.toggle('filtered', wfExamFilter !== 'all');
+        if (wfTab === 'past') {
+          wfPastYear = examSel.value || 'all';
+          examSel.classList.toggle('filtered', wfPastYear !== 'all');
+        } else {
+          wfExamFilter = examSel.value || 'all';
+          examSel.classList.toggle('filtered', wfExamFilter !== 'all');
+        }
         examSel.blur();
+        activeIdx = 0; scrollPos = 0; targetPos = 0; vel = 0; snapMode = true;
+        mountDeck();
+      });
+    }
+    const pastKindPills = $w('wfPastKindPills');
+    if (pastKindPills) {
+      pastKindPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wf-past-kind]');
+        if (!btn) return;
+        wfPastKind = btn.dataset.wfPastKind || 'all';
+        if (wfPastKind === 'juku') wfPastYear = 'all';
         activeIdx = 0; scrollPos = 0; targetPos = 0; vel = 0; snapMode = true;
         mountDeck();
       });
@@ -26226,7 +26558,7 @@ body.dark-eye .wf-exam-tag {
       const undoneTasks = (state.tasks || []).filter(t => !t.done).length;
       const undonePool = (Array.isArray(weakPool) ? weakPool : []).filter(x => !x.done && !x.deferred).length;
       const compCnt = (state.completedLogs || []).length;
-      const sig = `${wfTab}:${wfSubFilter}:${wfExamFilter}:${wfGroupMode}:${undoneTasks}:${undonePool}:${compCnt}:${state.activeTaskId || ''}`;
+      const sig = `${wfTab}:${wfSubFilter}:${wfExamFilter}:${wfPastKind}:${wfPastYear}:${wfGroupMode}:${undoneTasks}:${undonePool}:${compCnt}:${state.activeTaskId || ''}`;
       if (sig !== lastSig) {
         lastSig = sig;
         mountDeck();
@@ -26263,7 +26595,7 @@ body.dark-eye .wf-exam-tag {
       }
       const isPast = wfTab === 'past';
       return (Array.isArray(weakPool) ? weakPool : [])
-        .filter(it => (isPast ? isPastExamDrillItem(it) : !isPastExamDrillItem(it)) && !it.done && (sheetShowDeferred || !it.deferred) && matchSub(it.subj) && (isPast || wfExamFilter === 'all' || getPoolExamGroupKey(it) === wfExamFilter))
+        .filter(it => (isPast ? (isPastExamDrillItem(it) && matchWfPastItem(it)) : (!isPastExamDrillItem(it) && (wfExamFilter === 'all' || getPoolExamGroupKey(it) === wfExamFilter))) && !it.done && (sheetShowDeferred || !it.deferred) && matchSub(it.subj))
         .map(it => ({
           kind: wfTab, id: it.id, subj: it.subj || 'other', prio: it.prio || 'A',
           group: wfGroupMode === 'exam' ? getPoolExamGroupKey(it) : (wfGroupMode === 'material' ? (it.materialName || 'その他教材') : `${SUB_JP[it.subj] || it.subj} · ${it.unitName || '未分類'}`),
