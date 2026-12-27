@@ -12712,8 +12712,8 @@ body.ui-mode-wallet .wf-group-pills {
   .wf-card {
     left: 0 !important;
     right: 0 !important;
-    height: min(248px, calc(100dvh - 94px)) !important;
-    bottom: 4px !important;
+    height: min(244px, calc(100dvh - 114px)) !important;
+    bottom: 28px !important;
     padding: 18px 22px 16px !important;
     border-radius: 24px !important;
   }
@@ -12738,6 +12738,7 @@ body.ui-mode-wallet .wf-group-pills {
   .wf-rail {
     right: 0 !important;
     display: flex !important;
+    padding-bottom: 24px !important;
   }
 }
 @media (orientation: landscape) and (max-height: 380px) {
@@ -12746,6 +12747,300 @@ body.ui-mode-wallet .wf-group-pills {
   .wf-gp-btn { height: 29px !important; }
   .wf-dock .wf-chip-btn { min-height: 32px !important; height: 32px !important; }
   .wf-dock .wf-launch-btn, .wf-dock .wf-done-btn { min-height: 42px !important; height: 42px !important; }
+}
+
+
+/* ===== v128-fusion-r51: Apple iOS Clock-Style 3D Drum Wheel Picker ===== */
+.add-ios-wheel-wrap {
+  --wheel-item-h: 34px;
+  position: relative;
+  height: calc(var(--wheel-item-h) * 5);
+  padding: 0 12px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  border-bottom: 0.5px solid var(--border);
+  background: transparent;
+}
+.add-ios-wheel-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(120, 120, 128, 0.13);
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="dark"] .add-ios-wheel-bar {
+  background: rgba(120, 120, 128, 0.24);
+}
+.add-ios-wheel-cols {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 100%;
+}
+.add-ios-wheel-col-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.add-ios-wheel-col {
+  position: relative;
+  height: 100%;
+  width: 68px;
+  overflow: hidden !important;
+  touch-action: none !important;
+  perspective: 620px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, #000 36%, #000 64%, rgba(0,0,0,0.45) 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, #000 36%, #000 64%, rgba(0,0,0,0.45) 86%, transparent 100%);
+  cursor: grab;
+}
+.add-ios-wheel-col:active { cursor: grabbing; }
+.add-ios-wheel-wrap,
+.add-ios-wheel-cols,
+.add-ios-wheel-col-wrap,
+#addTaskModal .modal-scroll-body {
+  overflow-x: hidden !important;
+}
+.add-ios-wheel-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--wheel-item-h);
+  margin-top: calc(var(--wheel-item-h) * -0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  cursor: pointer;
+}
+.add-ios-wheel-item.is-near {
+  opacity: 0.72;
+  transform: scale(0.94);
+}
+.add-ios-wheel-item.is-selected {
+  color: var(--ink);
+  font-weight: 600;
+  opacity: 1;
+  transform: scale(1.06);
+}
+.add-ios-wheel-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-left: 2px;
+  pointer-events: none;
+  user-select: none;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .add-ios-wheel-wrap {
+    --wheel-item-h: 30px;
+    height: calc(var(--wheel-item-h) * 4.2);
+  }
+  .add-ios-wheel-bar {
+    height: 32px;
+  }
+  .add-ios-wheel-item {
+    font-size: 19px;
+  }
+}
+
+
+/* ===== v128-fusion-r52: iOS PWA Resume Viewport & Safe-Area Lock ===== */
+html:has(body.ui-mode-wallet) {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.ui-mode-wallet {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.ui-mode-wallet #wfAppShell {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.ui-mode-wallet .wf-topbar {
+  position: relative !important;
+  top: auto !important;
+  flex-shrink: 0 !important;
+  height: calc(60px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+}
+body.ui-mode-wallet .wf-goal-pill {
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 0 13px !important;
+  font-size: 13px !important;
+}
+body.ui-mode-wallet .wf-top-pill {
+  height: 40px !important;
+  padding: 0 13px !important;
+  font-size: 13px !important;
+}
+body.ui-mode-wallet .wf-top-icon {
+  width: 40px !important;
+  height: 40px !important;
+}
+body.ui-mode-wallet .wf-main-wrap {
+  height: auto !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  body.ui-mode-wallet .wf-topbar {
+    height: calc(44px + env(safe-area-inset-top, 0px)) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+  body.ui-mode-wallet .wf-goal-pill {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12.5px !important;
+  }
+  body.ui-mode-wallet .wf-top-pill {
+    height: 36px !important;
+    padding: 0 13px !important;
+    font-size: 12.5px !important;
+  }
+  body.ui-mode-wallet .wf-top-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  body.ui-mode-wallet .wf-main-wrap {
+    height: auto !important;
+    flex: 1 1 0% !important;
+  }
+}
+
+
+/* ===== v128-fusion-r56: Native iOS Pop-Up Button (<select>) inside #addTaskModal ===== */
+#addIosGroup .add-ios-row[data-ios-row="sub"],
+#addIosGroup .add-ios-row[data-ios-row="mat"],
+#addIosGroup .add-ios-row[data-ios-row="prio"] {
+  position: relative;
+}
+#addIosGroup .add-ios-row[data-ios-row="sub"] .add-ios-ctrl,
+#addIosGroup .add-ios-row[data-ios-row="mat"] .add-ios-ctrl,
+#addIosGroup .add-ios-row[data-ios-row="prio"] .add-ios-ctrl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  max-width: 66%;
+}
+.add-ios-native-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+  text-align-last: right;
+  padding: 6px 20px 6px 8px;
+  margin: -6px -4px -6px 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+.add-ios-native-select:focus {
+  color: var(--ink);
+}
+.add-ios-updown {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink-muted);
+  opacity: 0.72;
+  display: inline-flex;
+  align-items: center;
+}
+#addIosDrawerSub,
+#addIosDrawerMat,
+#addIosDrawerPrio {
+  display: none !important;
+}
+
+
+/* ===== v128-fusion-r55: Zero Blue Focus Outlines / Borders ===== */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+button:focus, button:focus-visible,
+select:focus, select:focus-visible,
+input:focus, input:focus-visible,
+textarea:focus, textarea:focus-visible,
+[role="button"]:focus, [role="button"]:focus-visible,
+.task-item:focus-visible,
+.next-move-card:focus-visible,
+.pool-card-top:focus-visible,
+.task-del-btn:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+.wf-search-input:focus,
+.add-ios-native-select:focus {
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+}
+#nextMoveModal .next-move-card.role-main,
+#taskPickerModal .task-item.active {
+  border-color: rgba(0, 0, 0, 0.16) !important;
+}
+body.dark-eye #nextMoveModal .next-move-card.role-main,
+body.dark-eye #taskPickerModal .task-item.active {
+  border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
 </style>
@@ -14108,10 +14403,18 @@ body.ui-mode-wallet .wf-group-pills {
             <span class="add-ios-chev">›</span>
           </div>
         </div>
-        <div class="add-ios-slider-row">
-          <button type="button" class="add-ios-step-btn" id="addIosMinMinus" aria-label="1分減らす">−</button>
-          <input type="range" class="add-ios-range" id="addIosMinRange" min="1" max="120" step="1" value="30" aria-label="目安時間スライダー（1分刻み）">
-          <button type="button" class="add-ios-step-btn" id="addIosMinPlus" aria-label="1分増やす">＋</button>
+        <div class="add-ios-wheel-wrap" id="addIosWheelWrap" aria-label="目安時間ドラムロール">
+          <div class="add-ios-wheel-bar" aria-hidden="true"></div>
+          <div class="add-ios-wheel-cols">
+            <div class="add-ios-wheel-col-wrap">
+              <div class="add-ios-wheel-col" id="addIosWheelHour" role="listbox" aria-label="時間"></div>
+              <span class="add-ios-wheel-unit" aria-hidden="true">時間</span>
+            </div>
+            <div class="add-ios-wheel-col-wrap">
+              <div class="add-ios-wheel-col" id="addIosWheelMin" role="listbox" aria-label="分"></div>
+              <span class="add-ios-wheel-unit" aria-hidden="true">分</span>
+            </div>
+          </div>
         </div>
         <div class="add-ios-drawer" id="addIosDrawerMin">
           <div class="add-ios-grid-opts" id="addIosMinOpts"></div>
@@ -14555,9 +14858,9 @@ body.ui-mode-wallet .wf-group-pills {
     { id: 'm7',  sub: 'chem', name: '化学重要問題集（理論・無機・有機）', dbMin: 40, factor: 0.85, targetMin: 34, isKyote: false },
     { id: 'm8',  sub: 'chem', name: '化学エクセル',                       dbMin: 35, factor: 0.80, targetMin: 28, isKyote: false },
     { id: 'm9',  sub: 'chem', name: '共テ過去問・駿台単元別 化学',       dbMin: 60, factor: 0.85, targetMin: 51, isKyote: true  },
-    { id: 'm10', sub: 'eng',  name: 'マナビス共テ8割演習（英語R）',       dbMin: 40, factor: 0.90, targetMin: 36, isKyote: true  },
+    { id: 'm10', sub: 'eng',  name: 'マナビス共テ8割演習（英語R）',       dbMin: 80, factor: 1.00, targetMin: 80, isKyote: true  },
     { id: 'm11', sub: 'eng',  name: '英語L過去問アプリ（2021〜2026）',    dbMin: 30, factor: 1.00, targetMin: 30, isKyote: true  },
-    { id: 'm12', sub: 'koku', name: 'マナビス共テ8割演習（国語）',        dbMin: 45, factor: 0.90, targetMin: 41, isKyote: true  },
+    { id: 'm12', sub: 'koku', name: 'マナビス共テ8割演習（国語）',        dbMin: 90, factor: 1.00, targetMin: 90, isKyote: true  },
     { id: 'm13', sub: 'word', name: '鉄壁（英単語・1秒即答）',            dbMin: 20, factor: 0.75, targetMin: 15, isKyote: false },
     { id: 'm14', sub: 'word', name: '古文単語330（1秒即答）',             dbMin: 15, factor: 0.80, targetMin: 12, isKyote: false },
     { id: 'm15', sub: 'word', name: '当日印つき英古単語 1秒再テスト',     dbMin: 15, factor: 1.00, targetMin: 15, isKyote: false }
@@ -15002,8 +15305,39 @@ body.ui-mode-wallet .wf-group-pills {
     const s = String(str || '');
     return s.length > (maxLen || 18) ? s.slice(0, maxLen || 18) + '…' : s;
   };
+  let _iosHapticLabel = null;
+  let _lastHapticTs = 0;
+  function _getIosHapticLabel() {
+    if (_iosHapticLabel && document.body && document.body.contains(_iosHapticLabel)) return _iosHapticLabel;
+    if (!document.body) return null;
+    const lbl = document.createElement('label');
+    lbl.setAttribute('aria-hidden', 'true');
+    lbl.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0.001;pointer-events:none;overflow:hidden;';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.setAttribute('switch', '');
+    cb.tabIndex = -1;
+    cb.style.cssText = 'width:1px;height:1px;margin:0;padding:0;';
+    lbl.appendChild(cb);
+    document.body.appendChild(lbl);
+    _iosHapticLabel = lbl;
+    return lbl;
+  }
   const haptic = (ms) => {
-    try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ms || 12); } catch (e) {}
+    const now = performance.now ? performance.now() : Date.now();
+    if (now - _lastHapticTs < 28) return;
+    _lastHapticTs = now;
+    try {
+      if (navigator.vibrate) {
+        if (!navigator.userActivation || navigator.userActivation.hasBeenActive) {
+          navigator.vibrate(ms || 10);
+        }
+        return;
+      }
+      // iOS Safari / PWA (iOS 17.4+): trigger native Taptic Engine via hidden <input type="checkbox" switch>
+      const lbl = _getIosHapticLabel();
+      if (lbl) lbl.click();
+    } catch (e) {}
   };
 
   function hideToast() {
@@ -19978,7 +20312,7 @@ body.ui-mode-wallet .wf-group-pills {
       btn.setAttribute('aria-selected', String(idx === addState.activeIdx));
       btn.innerHTML = `
         <span class="wheel-item-name">${escapePoolHtml(item.name)}</span>
-        ${item.isManual ? '' : `<span class="wheel-item-min">${item.targetMin}分</span>`}
+        ${(item.isManual || !item.isKyote) ? '' : `<span class="wheel-item-min">${item.targetMin}分</span>`}
       `;
       btn.addEventListener('click', () => {
         addState.activeIdx = idx;
@@ -20007,7 +20341,7 @@ body.ui-mode-wallet .wf-group-pills {
       ? '教材・タスク名を入力（例: 良問の風 54-56）'
       : `${cur.name} の範囲・問題番号（省略可）`;
 
-    if (forceTimeUpdate && !isManual) {
+    if (forceTimeUpdate && !isManual && cur.isKyote) {
       $('wheelMinInput').value = String(cur.targetMin);
       syncWheelMinPresetHighlight();
     }
@@ -20043,8 +20377,8 @@ body.ui-mode-wallet .wf-group-pills {
       id: 't_' + Date.now(),
       sub: addState.sub,
       title,
-      dbMin: cur.isManual ? min : cur.dbMin,
-      factor: cur.isManual ? 1.0 : cur.factor,
+      dbMin: (cur.isManual || !cur.isKyote) ? min : cur.dbMin,
+      factor: (cur.isManual || !cur.isKyote) ? 1.0 : cur.factor,
       targetMin: min,
       customTargetSec: min * 60,
       isKyote,
@@ -26601,7 +26935,7 @@ body.ui-mode-wallet .wf-group-pills {
 
     // ===== v128-r12 Zero-Bug iOS Settings Inline Drawer Add Task Sync =====
     let openAddDrawerKey = '';
-    const ADD_MIN_PRESETS = [5, 10, 15, 20, 25, 30, 45, 60, 70, 90];
+    const ADD_MIN_PRESETS = [5, 10, 15, 20, 25, 30, 45, 60, 70, 80, 90, 120];
     const ADD_PRIO_OPTS = [
       { v: 'S', lbl: '最優先 (S)', short: 'S' },
       { v: 'A', lbl: '高 (A)', short: 'A' },
@@ -26621,13 +26955,292 @@ body.ui-mode-wallet .wf-group-pills {
       });
     }
 
-    function syncAddMinRange(rawVal) {
-      const rng = $w('addIosMinRange');
-      if (!rng) return;
-      const n = Math.max(1, Math.min(120, parseInt(rawVal, 10) || 30));
-      rng.value = String(n);
-      const pct = ((n - 1) / 119) * 100;
-      rng.style.setProperty('--pct', pct.toFixed(2) + '%');
+    let wheelInitDone = false;
+    let wheelLastMin = 30;
+    let wheelControllers = { hour: null, min: null };
+
+    function createSilkDrumWheel(colEl, count, formatFn, onIntegerChange, onSettle) {
+      let pos = 0;
+      let vel = 0;
+      let springVel = 0;
+      let target = 0;
+      let snapMode = true;
+      let isDown = false;
+      let dragMoved = false;
+      let startY = 0;
+      let startPos = 0;
+      let samples = [];
+      let rafId = 0;
+      let lastTs = 0;
+      let lastInt = 0;
+      let wheelAccumT = null;
+
+      colEl.innerHTML = '';
+      const els = [];
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.className = 'add-ios-wheel-item';
+        div.setAttribute('role', 'option');
+        div.dataset.idx = String(i);
+        div.textContent = formatFn(i);
+        colEl.appendChild(div);
+        els.push(div);
+      }
+
+      const getStepH = () => {
+        const h = colEl.clientHeight;
+        return h > 0 ? Math.max(28, h / 5) : 34;
+      };
+
+      const paint = () => {
+        const stepH = getStepH();
+        const radius = stepH * 3.05;
+        const maxIdx = count - 1;
+        const centerInt = Math.max(0, Math.min(maxIdx, Math.round(pos)));
+        if (centerInt !== lastInt) {
+          lastInt = centerInt;
+          onIntegerChange(centerInt);
+        }
+        for (let i = 0; i < count; i++) {
+          const el = els[i];
+          const off = i - pos;
+          const absOff = Math.abs(off);
+          if (absOff > 3.6) {
+            if (el.style.display !== 'none') el.style.display = 'none';
+            continue;
+          }
+          if (el.style.display === 'none') el.style.display = '';
+          const theta = off * 0.34;
+          const y = Math.sin(theta) * radius;
+          const deg = Math.max(-72, Math.min(72, -off * 21));
+          const sc = Math.max(0.76, 1 - absOff * 0.065);
+          const op = Math.max(0, 1 - absOff * 0.27);
+          el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotateX(${deg.toFixed(1)}deg) scale(${sc.toFixed(4)})`;
+          el.style.opacity = op.toFixed(3);
+          const isSel = absOff < 0.5;
+          el.classList.toggle('is-selected', isSel);
+          el.setAttribute('aria-selected', String(isSel));
+        }
+      };
+
+      const wake = () => {
+        if (rafId) return;
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const tick = (now) => {
+        rafId = 0;
+        const dt = Math.min(32, Math.max(4, now - lastTs));
+        lastTs = now;
+        const dtSec = dt / 1000;
+        const fScale = dt / 16.667;
+        const maxIdx = count - 1;
+
+        if (!isDown) {
+          if (!snapMode) {
+            pos += vel * fScale;
+            vel *= Math.pow(0.965, fScale);
+            if (pos < 0) {
+              pos = Math.max(-0.45, pos);
+              target = 0; snapMode = true; springVel = Math.max(-3.0, vel * 24); vel = 0;
+            } else if (pos > maxIdx) {
+              pos = Math.min(maxIdx + 0.45, pos);
+              target = maxIdx; snapMode = true; springVel = Math.min(3.0, vel * 24); vel = 0;
+            } else if (Math.abs(vel) < 0.016) {
+              target = Math.max(0, Math.min(maxIdx, Math.round(pos + vel * 10.5)));
+              snapMode = true;
+              springVel = vel * 60;
+              vel = 0;
+            }
+          } else {
+            const disp = pos - target;
+            const acc = -115 * disp - 21.45 * springVel;
+            springVel += acc * dtSec;
+            pos += springVel * dtSec;
+            if (Math.abs(pos - target) < 0.0015 && Math.abs(springVel) < 0.012) {
+              pos = target;
+              springVel = 0;
+            }
+          }
+        }
+
+        paint();
+
+        const settled = !isDown && snapMode && Math.abs(pos - target) < 0.0015 && Math.abs(springVel) < 0.015 && Math.abs(vel) < 0.001;
+        if (!settled) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          onSettle(Math.max(0, Math.min(maxIdx, Math.round(pos))));
+        }
+      };
+
+      colEl.addEventListener('pointerdown', (e) => {
+        isDown = true;
+        dragMoved = false;
+        snapMode = false;
+        vel = 0;
+        springVel = 0;
+        startY = e.clientY;
+        startPos = pos;
+        samples = [{ t: performance.now(), y: e.clientY }];
+        try { colEl.setPointerCapture(e.pointerId); } catch (_e) {}
+        wake();
+      });
+
+      colEl.addEventListener('pointermove', (e) => {
+        if (!isDown) return;
+        const dy = e.clientY - startY;
+        if (Math.abs(dy) > 4) dragMoved = true;
+        const stepH = getStepH();
+        let next = startPos - (dy / stepH);
+        const maxIdx = count - 1;
+        if (next < 0) next = next * 0.32;
+        else if (next > maxIdx) next = maxIdx + (next - maxIdx) * 0.32;
+        pos = next;
+        const now = performance.now();
+        samples.push({ t: now, y: e.clientY });
+        while (samples.length > 2 && now - samples[0].t > 120) samples.shift();
+        paint();
+      });
+
+      const endDrag = (e) => {
+        if (!isDown) return;
+        isDown = false;
+        try { colEl.releasePointerCapture(e.pointerId); } catch (_e) {}
+        const maxIdx = count - 1;
+        if (!dragMoved) {
+          const hit = e.target && e.target.closest ? e.target.closest('.add-ios-wheel-item') : null;
+          if (hit) {
+            target = Math.max(0, Math.min(maxIdx, parseInt(hit.dataset.idx, 10) || 0));
+            snapMode = true;
+            vel = 0;
+            springVel = 0;
+            wake();
+            return;
+          }
+        }
+        const now = performance.now();
+        const stepH = getStepH();
+        let vPerFrame = 0;
+        if (samples.length >= 2) {
+          const first = samples[0];
+          const last = samples[samples.length - 1];
+          const span = Math.max(12, last.t - first.t);
+          if (now - last.t < 130) {
+            vPerFrame = -((last.y - first.y) / stepH) / span * 16.667;
+          }
+        }
+        if (pos < 0) {
+          target = 0; snapMode = true; vel = 0; springVel = 0;
+        } else if (pos > maxIdx) {
+          target = maxIdx; snapMode = true; vel = 0; springVel = 0;
+        } else if (Math.abs(vPerFrame) < 0.03) {
+          target = Math.max(0, Math.min(maxIdx, Math.round(pos)));
+          snapMode = true; vel = 0; springVel = vPerFrame * 48;
+        } else {
+          vel = Math.max(-4.2, Math.min(4.2, vPerFrame * 1.25));
+          snapMode = false;
+        }
+        wake();
+      };
+
+      colEl.addEventListener('pointerup', endDrag);
+      colEl.addEventListener('pointercancel', endDrag);
+
+      colEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const maxIdx = count - 1;
+        snapMode = false;
+        vel = Math.max(-2.6, Math.min(2.6, vel + (e.deltaY / 110)));
+        clearTimeout(wheelAccumT);
+        wheelAccumT = setTimeout(() => {
+          if (!isDown && Math.abs(vel) < 0.08) {
+            target = Math.max(0, Math.min(maxIdx, Math.round(pos)));
+            snapMode = true;
+            vel = 0;
+          }
+        }, 90);
+        wake();
+      }, { passive: false });
+
+      paint();
+
+      return {
+        getValue: () => Math.max(0, Math.min(count - 1, Math.round(pos))),
+        setValue: (val, smooth) => {
+          const clamped = Math.max(0, Math.min(count - 1, val));
+          lastInt = clamped;
+          target = clamped;
+          vel = 0;
+          snapMode = true;
+          if (!smooth) {
+            pos = clamped;
+            springVel = 0;
+            paint();
+          } else {
+            wake();
+          }
+        },
+        repaint: paint
+      };
+    }
+
+    function initAddWheelPicker() {
+      if (wheelInitDone) return;
+      const hCol = $w('addIosWheelHour');
+      const mCol = $w('addIosWheelMin');
+      if (!hCol || !mCol) return;
+      wheelInitDone = true;
+
+      const applyFromWheels = (emitHaptic) => {
+        if (!wheelControllers.hour || !wheelControllers.min) return;
+        const hIdx = wheelControllers.hour.getValue();
+        const mIdx = wheelControllers.min.getValue();
+        const total = Math.max(1, Math.min(180, hIdx * 60 + mIdx));
+        if (total !== wheelLastMin) {
+          wheelLastMin = total;
+          if (emitHaptic && typeof haptic === 'function') haptic(4);
+        }
+        const inp = $w('wheelMinInput');
+        if (inp) inp.value = String(total);
+        const minOptsEl = $w('addIosMinOpts');
+        if (minOptsEl) {
+          minOptsEl.querySelectorAll('[data-ios-min]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.iosMin === String(total));
+          });
+        }
+      };
+
+      const guardBounds = () => {
+        if (!wheelControllers.hour || !wheelControllers.min) return;
+        const hIdx = wheelControllers.hour.getValue();
+        const mIdx = wheelControllers.min.getValue();
+        if (hIdx === 0 && mIdx === 0) wheelControllers.min.setValue(1, true);
+        else if (hIdx === 3 && mIdx > 0) wheelControllers.min.setValue(0, true);
+      };
+
+      wheelControllers.hour = createSilkDrumWheel(
+        hCol, 4, (h) => String(h),
+        () => applyFromWheels(true),
+        () => { applyFromWheels(false); guardBounds(); }
+      );
+      wheelControllers.min = createSilkDrumWheel(
+        mCol, 60, (m) => String(m).padStart(2, '0'),
+        () => applyFromWheels(true),
+        () => { applyFromWheels(false); guardBounds(); }
+      );
+    }
+
+    function syncAddMinRange(rawVal, smooth) {
+      initAddWheelPicker();
+      if (!wheelControllers.hour || !wheelControllers.min) return;
+      const n = Math.max(1, Math.min(180, parseInt(rawVal, 10) || 30));
+      wheelLastMin = n;
+      const hIdx = Math.min(3, Math.floor(n / 60));
+      const mIdx = n === 180 ? 0 : (n % 60);
+      wheelControllers.hour.setValue(hIdx, !!smooth);
+      wheelControllers.min.setValue(mIdx, !!smooth);
     }
 
     function syncAddIosRows() {
@@ -26731,36 +27344,13 @@ body.ui-mode-wallet .wf-group-pills {
     if ($w('wheelMinInput')) {
       $w('wheelMinInput').addEventListener('input', () => syncAddIosRows());
     }
-    if ($w('addIosMinRange')) {
-      $w('addIosMinRange').addEventListener('input', (e) => {
-        const val = String(Math.max(1, Math.min(120, parseInt(e.target.value, 10) || 30)));
-        if ($w('wheelMinInput')) {
-          $w('wheelMinInput').value = val;
-        }
-        syncAddMinRange(val);
-        const minOptsEl = $w('addIosMinOpts');
-        if (minOptsEl) {
-          minOptsEl.querySelectorAll('[data-ios-min]').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.iosMin === val);
-          });
-        }
-      });
-    }
-    const stepAddMin = (delta) => {
-      const inp = $w('wheelMinInput');
-      if (!inp) return;
-      const cur = parseInt(inp.value, 10) || 30;
-      const next = Math.max(1, Math.min(180, cur + delta));
-      inp.value = String(next);
-      inp.dispatchEvent(new Event('input', { bubbles: true }));
-    };
-    if ($w('addIosMinMinus')) $w('addIosMinMinus').addEventListener('click', () => stepAddMin(-1));
-    if ($w('addIosMinPlus')) $w('addIosMinPlus').addEventListener('click', () => stepAddMin(1));
+    initAddWheelPicker();
     if ($w('addTaskModal')) {
       new MutationObserver(() => {
         if ($w('addTaskModal').classList.contains('open')) {
           setOpenAddDrawer('');
           syncAddIosRows();
+          requestAnimationFrame(() => syncAddMinRange(($w('wheelMinInput') && $w('wheelMinInput').value) || '30', false));
         }
       }).observe($w('addTaskModal'), { attributes: true, attributeFilter: ['class'] });
       if ($w('materialWheel')) {
@@ -27346,11 +27936,23 @@ body.ui-mode-wallet .wf-group-pills {
         displaySec = Math.max(0, (snap.targetSec || item.min * 60) - (snap.elapsedSec || 0));
         hasProgress = true;
       } else if (item.kind === 'today' && activeT && activeT.id === item.id) {
-        displaySec = Math.max(0, (state.targetSec || item.min * 60) - (state.elapsedSec || 0));
+        const ptItems = (state.probTimer && state.probTimer.taskId === item.id && Array.isArray(state.probTimer.items))
+          ? state.probTimer.items : [];
+        const totalPlanSec = ptItems.length >= 2
+          ? ptItems.reduce((acc, p) => acc + Math.max(0, Number(p && p.targetSec) || 0), 0)
+          : 0;
+        const baseTargetSec = totalPlanSec > 0 ? totalPlanSec : (state.targetSec || item.min * 60);
+        displaySec = Math.max(0, baseTargetSec - (state.elapsedSec || 0));
       }
-      if (item.kind === 'today' && activeT && activeT.id === item.id) {
+      if (item.kind === 'today' && activeT && activeT.id === item.id && !hasProgress) {
+        const ptItems = (state.probTimer && state.probTimer.taskId === item.id && Array.isArray(state.probTimer.items))
+          ? state.probTimer.items : [];
+        const totalPlanSec = ptItems.length >= 2
+          ? ptItems.reduce((acc, p) => acc + Math.max(0, Number(p && p.targetSec) || 0), 0)
+          : 0;
+        const badgeTargetSec = totalPlanSec > 0 ? totalPlanSec : (state.targetSec || item.min * 60);
         const mEl = wfDeck.querySelector(`[data-wf-min="${CSS.escape(item.id)}"]`);
-        if (mEl) mEl.textContent = Math.max(1, Math.round((state.targetSec || item.min * 60) / 60)) + '分';
+        if (mEl) mEl.textContent = Math.max(1, Math.round(badgeTargetSec / 60)) + '分';
       }
       const autoSplitCount = (!hasProgress && item && Array.isArray(item.probs) && item.probs.length >= 2) ? item.probs.length : 0;
       wfBtnStart.textContent = hasProgress
@@ -27819,28 +28421,28 @@ body.ui-mode-wallet .wf-group-pills {
       const maxIdx = Math.max(0, wfItems.length - 1);
       if (!isDown) {
         if (!snapMode) {
-          // Silky iOS UIScrollView-style inertia coasting (low friction 0.945 -> fluid multi-card glide)
+          // True Apple UIPickerView-grade silk coasting (0.964 friction -> long effortless glide)
           scrollPos += vel * fScale;
-          vel *= Math.pow(0.945, fScale);
+          vel *= Math.pow(0.964, fScale);
           if (scrollPos < 0) {
-            scrollPos = Math.max(-0.24, scrollPos);
-            targetPos = 0; snapMode = true; springVel = Math.max(-2.4, vel * 14); vel = 0;
+            scrollPos = Math.max(-0.26, scrollPos);
+            targetPos = 0; snapMode = true; springVel = Math.max(-2.2, vel * 16); vel = 0;
           } else if (scrollPos > maxIdx) {
-            scrollPos = Math.min(maxIdx + 0.24, scrollPos);
-            targetPos = maxIdx; snapMode = true; springVel = Math.min(2.4, vel * 14); vel = 0;
-          } else if (Math.abs(vel) < 0.025) {
-            targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos + vel * 4.5)));
+            scrollPos = Math.min(maxIdx + 0.26, scrollPos);
+            targetPos = maxIdx; snapMode = true; springVel = Math.min(2.2, vel * 16); vel = 0;
+          } else if (Math.abs(vel) < 0.015) {
+            targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos + vel * 9.5)));
             snapMode = true;
             springVel = vel * 60;
             vel = 0;
           }
         } else {
-          // Smooth critically-damped landing spring: stiffness=180, damping=26.8 -> seamless zero-hitch settle
+          // Butter-smooth critically-damped landing spring (stiffness=115, damping=21.45 -> zero-hitch settle)
           const disp = scrollPos - targetPos;
-          const acc = -180 * disp - 26.8 * springVel;
+          const acc = -115 * disp - 21.45 * springVel;
           springVel += acc * dtSec;
           scrollPos += springVel * dtSec;
-          if (Math.abs(scrollPos - targetPos) < 0.002 && Math.abs(springVel) < 0.015) {
+          if (Math.abs(scrollPos - targetPos) < 0.0015 && Math.abs(springVel) < 0.012) {
             scrollPos = targetPos;
             springVel = 0;
           }
@@ -27970,15 +28572,15 @@ body.ui-mode-wallet .wf-group-pills {
           snapMode = true;
           vel = 0;
           springVel = 0;
-        } else if (absV < 0.055) {
+        } else if (absV < 0.035) {
           // Dead-stop release -> settle cleanly onto nearest card
           targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos)));
           snapMode = true;
           vel = 0;
-          springVel = vCardsPerFrame * 40;
+          springVel = vCardsPerFrame * 48;
         } else {
-          // Any flick -> continuous iOS-style inertia coast without stopping abruptly mid-way
-          vel = Math.max(-2.4, Math.min(2.4, vCardsPerFrame * 1.15));
+          // Any flick -> silky long-gliding Apple-style inertia coast
+          vel = Math.max(-3.2, Math.min(3.2, vCardsPerFrame * 1.28));
           snapMode = false;
         }
       }
@@ -28373,7 +28975,7 @@ body.ui-mode-wallet .wf-group-pills {
     if ($w('wfAppShell')) {
       $w('wfAppShell').addEventListener('touchmove', (e) => {
         if (uiMode !== 'wallet') return;
-        if (e.target && e.target.closest('.wf-ipad-side-list, .wf-sheet-body, .modal-card, input, select, textarea')) return;
+        if (e.target && e.target.closest('.wf-ipad-side-list, .wf-sheet-body, .modal-card, .add-ios-wheel-col, input, select, textarea')) return;
         e.preventDefault();
       }, { passive: false });
     }
@@ -28496,5 +29098,176 @@ body.ui-mode-wallet .wf-group-pills {
 
 })();
 </script>
+
+<script>
+(function () {
+  function snapWalletViewportTop() {
+    if (!document.body || !document.body.classList.contains('ui-mode-wallet')) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) return;
+    try {
+      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
+      if (document.documentElement && document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
+      if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
+      const sh = document.getElementById('wfAppShell');
+      if (sh && sh.scrollTop !== 0) sh.scrollTop = 0;
+      const mw = sh ? sh.querySelector('.wf-main-wrap') : null;
+      if (mw && mw.scrollTop !== 0) mw.scrollTop = 0;
+    } catch (_e) {}
+  }
+  function scheduleSnap() {
+    snapWalletViewportTop();
+    setTimeout(snapWalletViewportTop, 60);
+    setTimeout(snapWalletViewportTop, 260);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') scheduleSnap();
+  });
+  window.addEventListener('pageshow', scheduleSnap);
+  window.addEventListener('focus', scheduleSnap);
+  window.addEventListener('orientationchange', scheduleSnap);
+  window.addEventListener('resize', snapWalletViewportTop);
+  window.addEventListener('scroll', snapWalletViewportTop, { passive: true });
+  document.addEventListener('focusout', () => setTimeout(snapWalletViewportTop, 80));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleSnap);
+    window.visualViewport.addEventListener('scroll', snapWalletViewportTop);
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  const modal = document.getElementById('addTaskModal');
+  const group = document.getElementById('addIosGroup');
+  if (!modal || !group) return;
+
+  const UPDOWN_SVG = '<svg width="13" height="15" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 6 7 2.5 10.5 6"/><polyline points="3.5 10 7 13.5 10.5 10"/></svg>';
+  const PRIO_META = [
+    { v: 'S', lbl: '最優先 (S)' },
+    { v: 'A', lbl: '高 (A)' },
+    { v: 'B', lbl: '中 (B)' },
+    { v: 'C', lbl: '余力 (C)' }
+  ];
+
+  function mountNativeSelect(rowKey, selectId, ariaLabel) {
+    const row = group.querySelector(`.add-ios-row[data-ios-row="${rowKey}"]`);
+    if (!row) return null;
+    const ctrl = row.querySelector('.add-ios-ctrl');
+    if (!ctrl) return null;
+    const oldVal = ctrl.querySelector('.add-ios-val');
+    const oldChev = ctrl.querySelector('.add-ios-chev');
+    if (oldVal) oldVal.style.display = 'none';
+    if (oldChev) oldChev.style.display = 'none';
+
+    const sel = document.createElement('select');
+    sel.id = selectId;
+    sel.className = 'add-ios-native-select';
+    sel.setAttribute('aria-label', ariaLabel);
+    const icon = document.createElement('span');
+    icon.className = 'add-ios-updown';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = UPDOWN_SVG;
+    ctrl.appendChild(sel);
+    ctrl.appendChild(icon);
+
+    // Prevent legacy drawer toggle when tapping the row or select
+    row.addEventListener('click', (e) => {
+      if (e.target === sel) {
+        e.stopImmediatePropagation();
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      try {
+        sel.focus();
+        if (typeof sel.showPicker === 'function') sel.showPicker();
+      } catch (_e) {}
+    }, true);
+
+    return sel;
+  }
+
+  const subSel = mountNativeSelect('sub', 'addIosSubSelect', '教科');
+  const matSel = mountNativeSelect('mat', 'addIosMatSelect', '教材ショートカット');
+  const prioSel = mountNativeSelect('prio', 'addIosPrioSelect', '優先順位');
+
+  function syncNativeSelects() {
+    if (subSel) {
+      const pills = Array.from(document.querySelectorAll('#addSubGrid .subject-pill'));
+      const actIdx = Math.max(0, pills.findIndex(p => p.classList.contains('active')));
+      subSel.innerHTML = pills.map((p, i) =>
+        `<option value="${i}">${(p.textContent || '').trim()}</option>`
+      ).join('');
+      subSel.value = String(actIdx);
+    }
+    if (matSel) {
+      const items = Array.from(document.querySelectorAll('#materialWheel .wheel-item'));
+      const actIdx = Math.max(0, items.findIndex(it => it.classList.contains('active')));
+      matSel.innerHTML = items.map((it, i) => {
+        const nameEl = it.querySelector('.wheel-item-name');
+        const minEl = it.querySelector('.wheel-item-min');
+        const name = nameEl ? nameEl.textContent.trim() : (it.textContent || '').trim();
+        const minTxt = minEl ? minEl.textContent.trim() : '';
+        const label = minTxt ? `${name}（${minTxt}）` : name;
+        return `<option value="${i}">${label}</option>`;
+      }).join('');
+      matSel.value = String(actIdx);
+    }
+    if (prioSel) {
+      const act = document.querySelector('#addPrioSeg .prio-seg-btn.active');
+      const curP = (act && act.dataset.prio) || 'A';
+      prioSel.innerHTML = PRIO_META.map(x =>
+        `<option value="${x.v}">${x.lbl}</option>`
+      ).join('');
+      prioSel.value = curP;
+    }
+  }
+
+  if (subSel) {
+    subSel.addEventListener('change', () => {
+      if (typeof haptic === 'function') haptic(6);
+      const idx = parseInt(subSel.value, 10);
+      const pills = document.querySelectorAll('#addSubGrid .subject-pill');
+      if (pills[idx]) pills[idx].click();
+      setTimeout(() => {
+        syncNativeSelects();
+        const minInp = document.getElementById('wheelMinInput');
+        if (minInp) minInp.dispatchEvent(new Event('input', { bubbles: true }));
+      }, 0);
+    });
+  }
+
+  if (matSel) {
+    matSel.addEventListener('change', () => {
+      if (typeof haptic === 'function') haptic(6);
+      const idx = parseInt(matSel.value, 10);
+      const items = document.querySelectorAll('#materialWheel .wheel-item');
+      if (items[idx]) items[idx].click();
+      setTimeout(() => {
+        const minInp = document.getElementById('wheelMinInput');
+        if (minInp) minInp.dispatchEvent(new Event('input', { bubbles: true }));
+      }, 0);
+    });
+  }
+
+  if (prioSel) {
+    prioSel.addEventListener('change', () => {
+      if (typeof haptic === 'function') haptic(6);
+      const target = document.querySelector(`#addPrioSeg .prio-seg-btn[data-prio="${prioSel.value}"]`);
+      if (target) target.click();
+    });
+  }
+
+  new MutationObserver(() => {
+    if (modal.classList.contains('open')) {
+      setTimeout(syncNativeSelects, 0);
+    }
+  }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  syncNativeSelects();
+})();
+</script>
+
 </body>
 </html>
