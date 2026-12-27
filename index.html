@@ -10744,7 +10744,7 @@ body.dark-eye .wf-theme-dot-btn:active svg {
   #wfGroupPills {
     width: 100% !important;
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     height: 42px !important;
     padding: 3px !important;
     border-radius: 999px !important;
@@ -12317,6 +12317,437 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
   opacity: 1 !important;
 }
 
+
+/* ===== v128-fusion-r38: iOS Bottom-Sheet Smooth Scroll & Background Lock ===== */
+body.wf-sheet-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.wf-sheet-open #wfAppShell {
+  pointer-events: none !important;
+}
+.wf-sheet-backdrop {
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+.wf-sheet {
+  height: 86vh;
+  height: 86dvh;
+  max-height: 86vh;
+  max-height: 86dvh;
+  touch-action: pan-y;
+}
+.wf-sheet-backdrop.open .wf-sheet {
+  transform: none;
+}
+.wf-sheet-head,
+.wf-sheet-filters {
+  flex-shrink: 0;
+}
+.wf-sheet-body {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  touch-action: pan-y !important;
+  padding-bottom: max(36px, env(safe-area-inset-bottom)) !important;
+}
+.wf-acc-group {
+  flex-shrink: 0 !important;
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+}
+
+
+/* ===== v128-fusion-r39: Native-App Non-Scrollable Home Viewport ===== */
+html:has(body.ui-mode-wallet) {
+  height: 100% !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.ui-mode-wallet {
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+}
+body.ui-mode-wallet #wfAppShell {
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none;
+}
+body.ui-mode-wallet .wf-main-wrap {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: hidden !important;
+}
+body.ui-mode-wallet .wf-ipad-side-list {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+body.ui-mode-wallet .wf-tabs,
+body.ui-mode-wallet .wf-filter-row,
+body.ui-mode-wallet .wf-group-pills {
+  touch-action: manipulation;
+}
+
+
+/* ===== v128-fusion-r40: Minimal Timer Reset Controls ===== */
+.pf-text-btn.pf-text-danger {
+  color: rgba(255, 69, 58, 0.85);
+}
+.pf-text-btn.pf-text-danger:hover,
+.pf-text-btn.pf-text-danger.is-armed {
+  background: rgba(255, 69, 58, 0.14);
+  color: #ff453a;
+}
+.wf-paused-reset-btn {
+  border: 1px solid rgba(255, 69, 58, 0.28);
+  background: rgba(255, 69, 58, 0.08);
+  color: #ff453a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+.wf-paused-reset-btn:active {
+  transform: scale(0.94);
+  background: rgba(255, 69, 58, 0.18);
+}
+
+
+/* ===== v128-fusion-r45: Larger Bottom Dock Buttons (Zero Change to Other Elements) ===== */
+.wf-dock {
+  gap: 11px;
+}
+.wf-dock .wf-dock-tools {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.wf-dock .wf-adj-group {
+  gap: 6px;
+}
+.wf-dock .wf-chip-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.wf-dock .wf-launch-row {
+  gap: 10px;
+}
+.wf-dock .wf-launch-btn {
+  min-height: 56px;
+  padding: 15px 18px;
+  font-size: 16px;
+}
+.wf-dock .wf-done-btn {
+  min-height: 56px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+@media (max-width: 400px) {
+  .wf-dock .wf-adj-group {
+    gap: 4px;
+  }
+  .wf-dock .wf-chip-btn {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+}
+
+
+/* ===== v128-fusion-r48: Landscape-Native iPhone 2-Pane Studio (Larger Left Boxes) ===== */
+@media (orientation: landscape) and (max-height: 540px) {
+  .wf-topbar {
+    height: 36px !important;
+    padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)) !important;
+  }
+  .wf-main-wrap {
+    max-width: 100% !important;
+    height: calc(100dvh - 36px) !important;
+    padding: 5px max(14px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)) !important;
+    overflow: hidden !important;
+  }
+  .wf-section {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(296px, 39.5%) minmax(0, 1fr) !important;
+    grid-template-rows: 1fr auto !important;
+    column-gap: 16px !important;
+    row-gap: 0 !important;
+    align-items: stretch !important;
+  }
+
+  /* Left Unified Sidebar Card (Top Half: Navigation & Filters) */
+  .wf-left-col {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    gap: 7px !important;
+    padding: 9px 10px 8px !important;
+    background: var(--bg-surface) !important;
+    border: 0.5px solid var(--border) !important;
+    border-bottom: none !important;
+    border-radius: 22px 22px 0 0 !important;
+    overflow: hidden !important;
+  }
+  /* Top utility strip (+追加 & Theme dot) above 2x2 Category Tiles */
+  .wf-top-controls {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  .wf-theme-dot-btn {
+    order: 1 !important;
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0 !important;
+  }
+  .wf-icon-pill {
+    order: 2 !important;
+    margin-left: auto !important;
+    height: 28px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background: var(--bg-subtle) !important;
+    flex-shrink: 0 !important;
+  }
+  /* Apple Reminders-style 2x2 Category Tiles (Enlarged) */
+  .wf-seg {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  .wf-seg-btn {
+    height: 44px !important;
+    padding: 0 13px !important;
+    border-radius: 13px !important;
+    background: var(--bg-subtle) !important;
+    color: var(--ink-muted) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+  .wf-seg-btn.active {
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+    font-weight: 700 !important;
+  }
+  .wf-seg-btn .wf-seg-cnt {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    opacity: 0.72 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  .wf-seg-btn.active .wf-seg-cnt {
+    opacity: 0.88 !important;
+  }
+
+  /* Context Filters inside Sidebar (Enlarged) */
+  .wf-subbar {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .wf-subbar > div {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .wf-sub-select {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 36px !important;
+    font-size: 12.5px !important;
+    padding: 0 22px 0 11px !important;
+    border-radius: 11px !important;
+    background-color: var(--bg-subtle) !important;
+  }
+  .wf-list-open-btn {
+    flex: 0 0 auto !important;
+    margin-left: 0 !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    border-radius: 11px !important;
+    white-space: nowrap !important;
+  }
+  .wf-group-bar {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #wfGroupPills,
+  #wfPastKindPills {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    height: 36px !important;
+    padding: 2px !important;
+    border-radius: 11px !important;
+    background: var(--bg-subtle) !important;
+  }
+  .wf-gp-btn {
+    font-size: 11.5px !important;
+    padding: 0 4px !important;
+    height: 32px !important;
+    border-radius: 9px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Left Unified Sidebar Card (Bottom Half: Action Controls, Enlarged) */
+  .wf-dock {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    background: var(--bg-surface) !important;
+    border: 0.5px solid var(--border) !important;
+    border-top: 0.5px solid var(--border) !important;
+    border-radius: 0 0 22px 22px !important;
+    padding: 8px 10px 9px !important;
+    gap: 7px !important;
+  }
+  .wf-dock .wf-dock-tools {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  .wf-dock .wf-adj-group {
+    flex: 1 1 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  .wf-dock .wf-chip-btn {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 4px !important;
+    font-size: 11.5px !important;
+    border-radius: 10px !important;
+    background: var(--bg-subtle) !important;
+  }
+  #wfBtnProb {
+    padding: 0 11px !important;
+    flex-shrink: 0 !important;
+  }
+  .wf-dock .wf-launch-row {
+    gap: 7px !important;
+  }
+  .wf-dock .wf-launch-btn {
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 14px !important;
+    font-size: 14px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.24) !important;
+  }
+  .wf-dock .wf-done-btn {
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 15px !important;
+    font-size: 13.5px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Right Hero: Sweeping Full-Height Task Card Deck */
+  .wf-stage {
+    grid-column: 2 !important;
+    grid-row: 1 / 3 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  .wf-deck {
+    left: 0 !important;
+    right: 24px !important;
+    top: 0 !important;
+    bottom: 0 !important;
+  }
+  .wf-card {
+    left: 0 !important;
+    right: 0 !important;
+    height: min(248px, calc(100dvh - 94px)) !important;
+    bottom: 4px !important;
+    padding: 18px 22px 16px !important;
+    border-radius: 24px !important;
+  }
+  .wf-meta { font-size: 12.5px !important; }
+  .wf-min { font-size: 19px !important; }
+  .wf-title {
+    font-size: 19.5px !important;
+    line-height: 1.32 !important;
+    margin-top: 6px !important;
+  }
+  .wf-subline {
+    font-size: 13.5px !important;
+    margin-top: 4px !important;
+  }
+  .wf-step-chip {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+  .wf-card-foot {
+    font-size: 12.5px !important;
+  }
+  .wf-rail {
+    right: 0 !important;
+    display: flex !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 380px) {
+  .wf-seg-btn { height: 39px !important; }
+  .wf-sub-select, .wf-list-open-btn, #wfGroupPills, #wfPastKindPills { height: 33px !important; }
+  .wf-gp-btn { height: 29px !important; }
+  .wf-dock .wf-chip-btn { min-height: 32px !important; height: 32px !important; }
+  .wf-dock .wf-launch-btn, .wf-dock .wf-done-btn { min-height: 42px !important; height: 42px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -12602,7 +13033,6 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
       </div>
       <div class="wf-group-pills" id="wfGroupPills">
         <button class="wf-gp-btn active" data-wf-grp="unit" type="button">単元まとめ</button>
-          <button class="wf-gp-btn" data-wf-grp="exam" type="button">模試別</button>
         <button class="wf-gp-btn" data-wf-grp="material" type="button">教材別</button>
         <button class="wf-gp-btn" data-wf-grp="flat" type="button">1問ずつ</button>
       </div>
@@ -12676,7 +13106,8 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
     </div>
     <div class="pf-quiet-row">
       <button class="pf-text-btn" id="pfBtnComplete" type="button">完了保存</button>
-      <button class="pf-text-btn" id="pfBtnBack" type="button">一時停止してデッキに戻る</button>
+      <button class="pf-text-btn" id="pfBtnBack" type="button">デッキに戻る</button>
+      <button class="pf-text-btn pf-text-danger" id="pfBtnReset" type="button">リセット</button>
     </div>
   </div>
 </div>
@@ -26642,7 +27073,7 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
         const isPast = wfTab === 'past';
         const poolSrc = Array.isArray(weakPool) ? weakPool : [];
         const rawList = poolSrc
-          .filter(it => (isPast ? (isPastExamDrillItem(it) && matchWfPastItem(it)) : (!isPastExamDrillItem(it) && (wfExamFilter === 'all' || getPoolExamGroupKey(it) === wfExamFilter))) && !it.done && !it.deferred && matchSub(it.subj))
+          .filter(it => (isPast ? (isPastExamDrillItem(it) && matchWfPastItem(it)) : (!isPastExamDrillItem(it) && (wfGroupMode === 'exam' || wfExamFilter === 'all' || getPoolExamGroupKey(it) === wfExamFilter))) && !it.done && !it.deferred && matchSub(it.subj))
           .sort((a, b) => prioWeight(a.prio) - prioWeight(b.prio));
 
         if (isPast || wfGroupMode === 'flat') {
@@ -26777,7 +27208,8 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
 
     function getItemPausedInfo(kind, id, defaultMin) {
       const linkedId = (kind === 'pool' || kind === 'past') ? ('pool_' + id) : id;
-      const isCurActive = (state.activeTaskId === id || state.activeTaskId === linkedId);
+      const grpId = (kind === 'pool' || kind === 'past') ? ('pool_grp_' + id) : '';
+      const isCurActive = (state.activeTaskId === id || state.activeTaskId === linkedId || (grpId && state.activeTaskId === grpId));
       const activeT = (isCurActive && typeof getActiveTask === 'function') ? getActiveTask() : null;
       const susp = (state.suspendedSessions && typeof state.suspendedSessions === 'object') ? state.suspendedSessions : {};
       const snap = susp['pool:' + id] || susp['task:' + id] || susp['task:' + linkedId]
@@ -26843,7 +27275,7 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
             </div>
             <div class="wf-title">${escapeH(item.title)}</div>
             <div class="wf-subline">${escapeH(item.subline)}</div>
-            ${(pInfo || item.examLabel) ? `<div class="wf-exam-row">${pInfo ? `<span class="wf-paused-badge"><span class="wf-paused-dot"></span>中断中 · あと${pInfo.remMins}分（${pInfo.clock}）</span>` : ''}${item.examLabel ? `<span class="wf-exam-badge">${escapeH(item.examLabel)}</span>` : ''}</div>` : ''}
+            ${(pInfo || item.examLabel) ? `<div class="wf-exam-row">${pInfo ? `<span class="wf-paused-badge"><span class="wf-paused-dot"></span>中断中 · あと${pInfo.remMins}分（${pInfo.clock}）</span><button class="wf-paused-reset-btn" type="button" data-reset-kind="${escapeH(item.kind)}" data-reset-id="${escapeH(item.id)}">リセット</button>` : ''}${item.examLabel ? `<span class="wf-exam-badge">${escapeH(item.examLabel)}</span>` : ''}</div>` : ''}
             ${item.steps.length ? `<div class="wf-steps">${item.steps.map(s => `<span class="wf-step-chip">${escapeH(s)}</span>`).join('')}</div>` : ''}
           </div>
           <div class="wf-card-foot">
@@ -27387,28 +27819,28 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
       const maxIdx = Math.max(0, wfItems.length - 1);
       if (!isDown) {
         if (!snapMode) {
-          // Fast crisp coasting with quick lock-in to target card
+          // Silky iOS UIScrollView-style inertia coasting (low friction 0.945 -> fluid multi-card glide)
           scrollPos += vel * fScale;
-          vel *= Math.pow(0.86, fScale);
+          vel *= Math.pow(0.945, fScale);
           if (scrollPos < 0) {
-            scrollPos = Math.max(-0.22, scrollPos);
-            targetPos = 0; snapMode = true; springVel = Math.max(-2.2, vel * 10); vel = 0;
+            scrollPos = Math.max(-0.24, scrollPos);
+            targetPos = 0; snapMode = true; springVel = Math.max(-2.4, vel * 14); vel = 0;
           } else if (scrollPos > maxIdx) {
-            scrollPos = Math.min(maxIdx + 0.22, scrollPos);
-            targetPos = maxIdx; snapMode = true; springVel = Math.min(2.2, vel * 10); vel = 0;
-          } else if (Math.abs(vel) < 0.065) {
-            targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos + vel * 2.2)));
+            scrollPos = Math.min(maxIdx + 0.24, scrollPos);
+            targetPos = maxIdx; snapMode = true; springVel = Math.min(2.4, vel * 14); vel = 0;
+          } else if (Math.abs(vel) < 0.025) {
+            targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos + vel * 4.5)));
             snapMode = true;
-            springVel = vel * 45;
+            springVel = vel * 60;
             vel = 0;
           }
         } else {
-          // Critically-damped spring: stiffness=290, damping=33 -> razor-sharp Apple snap!
+          // Smooth critically-damped landing spring: stiffness=180, damping=26.8 -> seamless zero-hitch settle
           const disp = scrollPos - targetPos;
-          const acc = -290 * disp - 33 * springVel;
+          const acc = -180 * disp - 26.8 * springVel;
           springVel += acc * dtSec;
           scrollPos += springVel * dtSec;
-          if (Math.abs(scrollPos - targetPos) < 0.002 && Math.abs(springVel) < 0.02) {
+          if (Math.abs(scrollPos - targetPos) < 0.002 && Math.abs(springVel) < 0.015) {
             scrollPos = targetPos;
             springVel = 0;
           }
@@ -27438,8 +27870,8 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
     let ptrSamples = [];
     let ptrStartScrollPos = 0;
     wfStage.addEventListener('pointerdown', e => {
-      if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length) return;
-      if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn')) return;
+      if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length || document.body.classList.contains('wf-sheet-open')) return;
+      if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn') || e.target.closest('.wf-paused-reset-btn')) return;
       isDown = true;
       snapMode = false;
       vel = 0;
@@ -27522,43 +27954,31 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
           const first = ptrSamples[0];
           const last = ptrSamples[ptrSamples.length - 1];
           const spanMs = Math.max(10, last.t - first.t);
-          // Only use velocity if finger was still moving within last 90ms
-          if (now - last.t < 90) {
+          // Forgiving 130ms liftoff window so natural thumb flicks never lose momentum
+          if (now - last.t < 130) {
             vCardsPerFrame = ((last.y - first.y) / 56) / spanMs * 16.667;
           }
         }
         const absV = Math.abs(vCardsPerFrame);
         if (scrollPos <= 0 && vCardsPerFrame <= 0) {
-          // Released while pushing past first card -> crisp cushion return with zero outward kick
           targetPos = 0;
           snapMode = true;
           vel = 0;
           springVel = 0;
         } else if (scrollPos >= maxIdx && vCardsPerFrame >= 0) {
-          // Released while pulling past last card -> crisp cushion return with zero outward kick
           targetPos = maxIdx;
           snapMode = true;
           vel = 0;
           springVel = 0;
-        } else if (absV < 0.08) {
-          // Gentle drag -> snap crisply to nearest card
+        } else if (absV < 0.055) {
+          // Dead-stop release -> settle cleanly onto nearest card
           targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos)));
           snapMode = true;
           vel = 0;
           springVel = vCardsPerFrame * 40;
-        } else if (absV < 0.38) {
-          // Brisk single-card flick -> guarantee advancing at least 1 card in flick direction!
-          const dir = Math.sign(vCardsPerFrame);
-          const baseIdx = Math.round(ptrStartScrollPos);
-          const natural = Math.round(scrollPos + vCardsPerFrame * 3.2);
-          const stepped = (natural === baseIdx) ? baseIdx + dir : natural;
-          targetPos = Math.max(0, Math.min(maxIdx, stepped));
-          snapMode = true;
-          vel = 0;
-          springVel = vCardsPerFrame * 48;
         } else {
-          // Fast multi-card flick -> lively inertia coast then crisp spring snap
-          vel = Math.max(-1.25, Math.min(1.25, vCardsPerFrame * 0.92));
+          // Any flick -> continuous iOS-style inertia coast without stopping abruptly mid-way
+          vel = Math.max(-2.4, Math.min(2.4, vCardsPerFrame * 1.15));
           snapMode = false;
         }
       }
@@ -27572,7 +27992,7 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
     // Smart Wheel / Trackpad Scroll with Automatic Page Pass-Through at Deck Bounds!
     let wheelSnapT = null;
     wfStage.addEventListener('wheel', e => {
-      if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length) return;
+      if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length || document.body.classList.contains('wf-sheet-open')) return;
       const maxIdx = Math.max(0, wfItems.length - 1);
       const dy = e.deltaY;
 
@@ -27723,12 +28143,81 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
       if (typeof triggerComplete === 'function') triggerComplete();
       else { const b = $w('btnCompleteTask'); if (b) b.click(); }
     });
+    function clearPausedSessionByIds(ids) {
+      const idSet = new Set(ids.filter(Boolean));
+      if (state.suspendedSessions && typeof state.suspendedSessions === 'object') {
+        Object.keys(state.suspendedSessions).forEach(k => {
+          const s = state.suspendedSessions[k];
+          if (idSet.has(k) || (s && (idSet.has(s.taskId) || idSet.has(s.poolId)))) {
+            delete state.suspendedSessions[k];
+          }
+        });
+      }
+    }
+
+    function resetActiveTimerCleanly() {
+      const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+      if (state.running && typeof pauseTimer === 'function') pauseTimer();
+      state.running = false;
+      state.paused = false;
+      state.elapsedSec = 0;
+      state.baseElapsedSec = 0;
+      state.startedAtMs = null;
+      state.laps = [];
+      state.probTimer = null;
+      if (t) {
+        const pid = t.poolItemId || t.poolId || '';
+        clearPausedSessionByIds([t.id, pid, 'task:' + t.id, pid ? ('pool:' + pid) : '']);
+        const baseSec = (Number.isFinite(Number(t.customTargetSec)) && Number(t.customTargetSec) >= 60)
+          ? Number(t.customTargetSec)
+          : Math.max(1, Number(t.targetMin || t.dbMin) || 25) * 60;
+        state.targetSec = baseSec;
+        state.maxTargetSec = baseSec;
+      }
+      if (typeof hideTimeUpBar === 'function') hideTimeUpBar(true);
+      if (typeof saveProductionState === 'function') saveProductionState();
+      if (typeof renderAll === 'function') renderAll();
+      setFocusOverlay(false);
+      mountDeck();
+      if (typeof showToast === 'function') showToast('タイマーをリセットしました');
+    }
+
+    let pfResetArmT = null;
+    let pfResetArmed = false;
+    function disarmPfReset() {
+      pfResetArmed = false;
+      clearTimeout(pfResetArmT);
+      const rb = $w('pfBtnReset');
+      if (rb) { rb.textContent = 'リセット'; rb.classList.remove('is-armed'); }
+    }
+
     $w('pfBtnBack').addEventListener('click', () => {
+      disarmPfReset();
       if (state.running) pauseTimer();
       if (typeof suspendCurrentSession === 'function') suspendCurrentSession();
       setFocusOverlay(false);
       mountDeck();
     });
+
+    if ($w('pfBtnReset')) {
+      $w('pfBtnReset').addEventListener('click', () => {
+        const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+        const pt = (state.probTimer && t && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.timings)) ? state.probTimer : null;
+        const prevSec = pt ? pt.timings.reduce((a, x) => a + (Number(x.actualSec) || 0), 0) : 0;
+        const totalElapsed = prevSec + (Number(state.elapsedSec) || 0);
+        if (totalElapsed >= 60 && !pfResetArmed) {
+          pfResetArmed = true;
+          const rb = $w('pfBtnReset');
+          rb.textContent = '本当にリセット？';
+          rb.classList.add('is-armed');
+          clearTimeout(pfResetArmT);
+          pfResetArmT = setTimeout(disarmPfReset, 3200);
+          return;
+        }
+        disarmPfReset();
+        resetActiveTimerCleanly();
+      });
+    }
     $w('pfStepPill').addEventListener('click', () => { const b = $w('btnOpenProbTimer'); if (b) b.click(); });
 
     // Sync Focus Overlay automatically ONLY in Wallet mode (never over an open modal)
@@ -27864,13 +28353,30 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
       if ($w('wfSheetSearch')) $w('wfSheetSearch').value = focusGroupKey || '';
       renderListSheet();
       const bd = $w('wfListSheetBackdrop');
-      if (bd) { bd.classList.add('open'); bd.setAttribute('aria-hidden', 'false'); }
+      if (bd) {
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('wf-sheet-open');
+        const sb = $w('wfSheetBody');
+        if (sb) sb.scrollTop = 0;
+      }
     }
     function closeListSheet() {
       const bd = $w('wfListSheetBackdrop');
-      if (bd) { bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true'); }
+      if (bd) {
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+      document.body.classList.remove('wf-sheet-open');
     }
 
+    if ($w('wfAppShell')) {
+      $w('wfAppShell').addEventListener('touchmove', (e) => {
+        if (uiMode !== 'wallet') return;
+        if (e.target && e.target.closest('.wf-ipad-side-list, .wf-sheet-body, .modal-card, input, select, textarea')) return;
+        e.preventDefault();
+      }, { passive: false });
+    }
     if ($w('wfBtnOpenSheet')) $w('wfBtnOpenSheet').addEventListener('click', () => openListSheet(''));
     if ($w('wfSheetClose')) $w('wfSheetClose').addEventListener('click', closeListSheet);
     if ($w('wfListSheetBackdrop')) {
@@ -27947,12 +28453,30 @@ body.dark-eye #taskPickerModal .task-item .task-badge {
         const btn = e.target.closest('[data-wf-grp]');
         if (!btn) return;
         wfGroupMode = btn.dataset.wfGrp;
+        if (wfGroupMode === 'exam') wfExamFilter = 'all';
         $w('wfGroupPills').querySelectorAll('.wf-gp-btn').forEach(b => b.classList.toggle('active', b === btn));
         activeIdx = 0; scrollPos = 0; targetPos = 0; vel = 0; snapMode = true;
         mountDeck();
       });
     }
     wfDeck.addEventListener('click', e => {
+      const rst = e.target.closest('.wf-paused-reset-btn');
+      if (rst) {
+        e.stopPropagation();
+        const rKind = rst.dataset.resetKind || '';
+        const rId = rst.dataset.resetId || '';
+        const linkedId = (rKind === 'pool' || rKind === 'past') ? ('pool_' + rId) : rId;
+        const grpId = (rKind === 'pool' || rKind === 'past') ? ('pool_grp_' + rId) : '';
+        clearPausedSessionByIds([rId, linkedId, grpId, 'task:' + rId, 'task:' + linkedId, 'pool:' + rId, grpId ? ('task:' + grpId) : '']);
+        if (state.activeTaskId === rId || state.activeTaskId === linkedId || (grpId && state.activeTaskId === grpId)) {
+          resetActiveTimerCleanly();
+        } else {
+          if (typeof saveProductionState === 'function') saveProductionState();
+          mountDeck();
+          if (typeof showToast === 'function') showToast('中断中のタイマーをリセットしました');
+        }
+        return;
+      }
       const exp = e.target.closest('[data-expand-group]');
       if (exp) {
         e.stopPropagation();
