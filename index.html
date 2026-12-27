@@ -10574,6 +10574,8 @@ select.filter-cycle-btn:focus-visible {
 #wfExamFilter.is-hidden,
 #wfPoolGroupBar.is-hidden,
 .wf-group-pills.is-hidden,
+#wfGroupPills.is-hidden,
+#wfPastKindPills.is-hidden,
 #wfSummary,
 #wfGroupMeta {
   display: none !important;
@@ -10654,29 +10656,29 @@ body.dark-eye .wf-theme-dot-btn:active svg {
     max-width: 320px !important;
     gap: 16px !important;
   }
-  /* Crisp single-line pill-rounded 今日/弱点/過去問/再学習 tab bar on iPhone Portrait */
+  /* Crisp, larger single-line pill controls within exact same viewport footprint on iPhone Portrait */
   .wf-top-controls {
-    gap: 6px !important;
+    gap: 5px !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
   }
   .wf-seg {
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    height: 42px !important;
-    min-height: 42px !important;
+    height: 46px !important;
+    min-height: 46px !important;
     padding: 3px !important;
     border-radius: 999px !important;
     align-items: stretch !important;
   }
   .wf-seg-btn {
-    height: 36px !important;
-    min-height: 36px !important;
+    height: 40px !important;
+    min-height: 40px !important;
     padding: 0 2px !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
     border-radius: 999px !important;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
     white-space: nowrap !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -10684,38 +10686,51 @@ body.dark-eye .wf-theme-dot-btn:active svg {
     gap: 2px;
   }
   .wf-seg-cnt {
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     margin-left: 0 !important;
   }
+  .wf-theme-dot-btn {
+    width: 32px !important;
+    height: 32px !important;
+  }
   .wf-icon-pill {
-    height: 38px !important;
-    min-height: 38px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     padding: 0 11px !important;
-    font-size: 12.5px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
     border-radius: 999px !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
   }
 
   .wf-subbar {
-    flex-wrap: wrap !important;
-    row-gap: 6px !important;
-    column-gap: 6px !important;
-    margin-bottom: 4px !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    margin-bottom: 2px !important;
   }
   .wf-subbar > div {
     flex: 1 1 auto;
     justify-content: flex-start !important;
+    gap: 6px !important;
     min-width: 0;
   }
   .wf-sub-select {
-    font-size: 12.5px !important;
-    padding: 6px 22px 6px 10px !important;
-    max-width: 122px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 0 26px 0 13px !important;
+    max-width: 138px !important;
+    border-radius: 999px !important;
   }
   .wf-list-open-btn {
-    font-size: 12.5px !important;
-    padding: 6px 10px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 0 14px !important;
+    border-radius: 999px !important;
     flex-shrink: 0;
   }
   .wf-summary {
@@ -10723,11 +10738,36 @@ body.dark-eye .wf-theme-dot-btn:active svg {
     white-space: nowrap;
   }
   .wf-group-bar {
+    width: 100% !important;
     margin-bottom: 2px !important;
   }
+  #wfGroupPills {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    height: 42px !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+  }
+  #wfPastKindPills {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    height: 42px !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+  }
   .wf-gp-btn {
-    font-size: 12px !important;
-    padding: 5px 10px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    padding: 0 4px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
   }
   .wf-dock-hint {
     display: none !important;
@@ -10737,18 +10777,17 @@ body.dark-eye .wf-theme-dot-btn:active svg {
     padding-top: 4px !important;
   }
   .wf-rail {
-    width: 18px !important;
-    right: 0 !important;
+    display: none !important;
   }
   .wf-stage {
-    height: clamp(332px, 41dvh, 392px) !important;
+    height: clamp(318px, 39.5dvh, 378px) !important;
   }
   .wf-card {
-    left: 2px !important;
-    right: 20px !important;
+    left: 0 !important;
+    right: 0 !important;
     bottom: 8px !important;
     height: clamp(238px, 30dvh, 280px) !important;
-    padding: 16px 18px 16px !important;
+    padding: 17px 20px 16px !important;
     border-radius: 26px !important;
   }
   .wf-sub {
@@ -11406,6 +11445,8 @@ body.dark-eye .wf-exam-tag {
     height: 392px !important;
   }
   .wf-card {
+    left: 0 !important;
+    right: 22px !important;
     height: 268px !important;
     bottom: 10px !important;
     padding: 24px 28px 22px !important;
@@ -11693,6 +11734,587 @@ body.dark-eye .wf-exam-tag {
   .pf-meta { max-width: 340px; text-align: left !important; }
   .pf-title { font-size: 24px !important; }
   .pf-circle { width: 92px !important; height: 92px !important; font-size: 15.5px !important; }
+}
+
+
+/* ===== v128-fusion-r33: Minimal Problem-Split Focus Timer ===== */
+.pf-meta {
+  opacity: 1 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pf-sub { opacity: 0.72; }
+.pf-title {
+  opacity: 0.86;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pf-prob-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-top: 12px;
+  max-width: min(92vw, 420px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.pf-prob-strip::-webkit-scrollbar { display: none; }
+.pf-prob-strip.is-hidden { display: none !important; }
+.pf-prob-chip {
+  flex: 0 0 auto;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+}
+.pf-prob-chip:active { transform: scale(0.94); }
+.pf-prob-chip.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.pf-prob-chip.is-done {
+  background: rgba(48, 209, 88, 0.12);
+  color: #30d158;
+  border-color: rgba(48, 209, 88, 0.28);
+  opacity: 0.85;
+}
+.pf-time.is-over { color: #ff3b30; }
+.pf-ring-fg.is-over { stroke: #ff3b30; }
+.pf-step-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 13px;
+  letter-spacing: 0.01em;
+}
+.pf-circle {
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.15;
+}
+.pf-circle .pf-c-main {
+  font-size: 13px;
+  font-weight: 600;
+}
+.pf-circle .pf-c-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.78;
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-circle.next-prob {
+  background: rgba(10, 132, 255, 0.16);
+  color: #0a84ff;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px rgba(10, 132, 255, 0.34);
+}
+.pf-circle.finish-prob {
+  background: rgba(48, 209, 88, 0.16);
+  color: #30d158;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px rgba(48, 209, 88, 0.34);
+}
+@media (max-width: 520px) {
+  .pf-prob-strip { margin-top: 10px; gap: 5px; }
+  .pf-prob-chip { height: 26px; padding: 0 10px; font-size: 11.5px; min-width: 34px; }
+}
+
+
+/* ===== v128-fusion-r34: Apple Minimal #nextMoveModal ===== */
+#nextMoveModal .modal-card.nm-minimal-sheet {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 26px !important;
+  padding: 20px 18px 18px !important;
+  max-width: 440px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24) !important;
+}
+body.dark-eye #nextMoveModal .modal-card.nm-minimal-sheet {
+  background: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72) !important;
+}
+#nextMoveModal .modal-head {
+  padding-bottom: 10px !important;
+  margin-bottom: 6px !important;
+  border-bottom: none !important;
+}
+#nextMoveModal .modal-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+#nextMoveModal .next-move-sub {
+  font-size: 12.5px !important;
+  color: var(--ink-muted) !important;
+  margin: 0 0 14px !important;
+  line-height: 1.45 !important;
+}
+#nextMoveModal .next-move-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+#nextMoveModal .next-move-card {
+  width: 100% !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  padding: 14px 16px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.08) !important;
+  background: #f2f2f7 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+#nextMoveModal .next-move-card.role-main {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(10, 132, 255, 0.34) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+}
+body.dark-eye #nextMoveModal .next-move-card {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+body.dark-eye #nextMoveModal .next-move-card.role-main {
+  background: #232327 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: none !important;
+}
+#nextMoveModal .next-move-card:active {
+  transform: scale(0.98) !important;
+}
+#nextMoveModal .next-move-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 2px !important;
+}
+#nextMoveModal .nm-meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+#nextMoveModal .nm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+#nextMoveModal .nm-dur {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+#nextMoveModal .next-move-title {
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.35 !important;
+}
+#nextMoveModal .next-move-reason {
+  font-size: 12px !important;
+  color: var(--ink-muted) !important;
+  line-height: 1.4 !important;
+}
+#nextMoveModal .replan-checkpoint {
+  margin-top: 12px !important;
+  padding: 13px 14px !important;
+  border-radius: 18px !important;
+  background: #f2f2f7 !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+body.dark-eye #nextMoveModal .replan-checkpoint {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+#nextMoveModal .replan-cp-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  margin-bottom: 4px !important;
+}
+#nextMoveModal .nm-cp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ff9f0a;
+  flex: 0 0 auto;
+}
+#nextMoveModal .replan-cp-reason {
+  font-size: 12px !important;
+  color: var(--ink-muted) !important;
+  line-height: 1.45 !important;
+}
+#nextMoveModal .replan-cp-actions {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+#nextMoveModal .nm-cp-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.14s ease;
+}
+#nextMoveModal .nm-cp-btn:active { transform: scale(0.96); }
+#nextMoveModal .nm-cp-btn-sub {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+body.dark-eye #nextMoveModal .nm-cp-btn-sub {
+  background: #27272b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+#nextMoveModal .nm-cp-btn-primary {
+  background: #0a84ff;
+  color: #ffffff;
+  border: none;
+  padding: 0 16px;
+}
+#nextMoveModal .next-move-footer {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+#nextMoveModal .nm-foot-btn {
+  min-height: 40px;
+  border-radius: 999px;
+  background: #f2f2f7;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+body.dark-eye #nextMoveModal .nm-foot-btn {
+  background: #1c1c1f;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+#nextMoveModal .nm-foot-btn:active { transform: scale(0.97); }
+
+
+/* ===== v128-fusion-r35: Page+Number chip readability ===== */
+.pf-prob-chip .pf-pc-pg {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.66;
+  margin-right: 2px;
+}
+.pf-prob-chip.is-active .pf-pc-pg {
+  opacity: 0.78;
+}
+.pf-prob-chip .pf-pc-num {
+  font-weight: 700;
+}
+.pf-circle .pf-c-sub {
+  max-width: 72px;
+}
+
+
+/* ===== v128-fusion-r37: Apple Minimal #taskPickerModal ===== */
+#taskPickerModal .modal-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 26px !important;
+  padding: 20px 18px 18px !important;
+  max-width: 460px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22) !important;
+}
+body.dark-eye #taskPickerModal .modal-card {
+  background: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72) !important;
+}
+#taskPickerModal .modal-head {
+  padding-bottom: 10px !important;
+  margin-bottom: 10px !important;
+  border-bottom: none !important;
+}
+#taskPickerModal .modal-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+#taskPickerModal .icon-sq-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  background: #f2f2f7 !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+body.dark-eye #taskPickerModal .icon-sq-btn {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+#taskPickerModal .icon-sq-btn.accent {
+  background: #0a84ff !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* Segmented Tabs (matching Deck UI .wf-tabs) */
+#taskPickerModal .picker-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: #f2f2f7 !important;
+  margin-bottom: 12px !important;
+}
+body.dark-eye #taskPickerModal .picker-tabs {
+  background: #1c1c1f !important;
+}
+#taskPickerModal .picker-tab-btn {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+}
+#taskPickerModal .picker-tab-btn.active {
+  background: #ffffff !important;
+  color: #111111 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09) !important;
+}
+body.dark-eye #taskPickerModal .picker-tab-btn.active {
+  background: #2c2c30 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Subject Filter: sleek single-row horizontal pills instead of giant 3x3 grid */
+#taskPickerModal #pickerSubjectGrid,
+#taskPickerModal #pickerPoolSubjBar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 6px !important;
+  padding: 2px 0 10px !important;
+  margin-bottom: 6px !important;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+#taskPickerModal #pickerSubjectGrid::-webkit-scrollbar,
+#taskPickerModal #pickerPoolSubjBar::-webkit-scrollbar {
+  display: none !important;
+}
+#taskPickerModal .subject-pill,
+#taskPickerModal .picker-pool-subj-btn {
+  flex: 0 0 auto !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  background: #f2f2f7 !important;
+  color: var(--ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+body.dark-eye #taskPickerModal .subject-pill,
+body.dark-eye #taskPickerModal .picker-pool-subj-btn {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #e5e5ea !important;
+}
+#taskPickerModal .subject-pill.active,
+#taskPickerModal .picker-pool-subj-btn.active {
+  background: #1c1c1e !important;
+  color: #ffffff !important;
+  border-color: #1c1c1e !important;
+}
+body.dark-eye #taskPickerModal .subject-pill.active,
+body.dark-eye #taskPickerModal .picker-pool-subj-btn.active {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: #ffffff !important;
+}
+#taskPickerModal .subject-pill .sub-dot {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+/* Section header */
+#taskPickerModal .picker-group-head {
+  margin: 4px 2px 8px !important;
+}
+#taskPickerModal .settings-group-label,
+#taskPickerModal .tasks-summary {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink-muted) !important;
+}
+
+/* Suspended Banner inside Picker */
+#taskPickerModal .picker-suspended-box {
+  background: #f2f2f7 !important;
+  border: 1px solid rgba(255, 159, 10, 0.32) !important;
+  border-radius: 16px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+body.dark-eye #taskPickerModal .picker-suspended-box {
+  background: #1c1c1f !important;
+}
+
+/* Task Cards: Clean monochrome Apple cards (no pastel fills or thick colored left bars) */
+#taskPickerModal .task-list,
+#taskPickerModal .pool-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+#taskPickerModal .task-item {
+  background: #f2f2f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  box-shadow: none !important;
+  transition: transform 0.14s ease !important;
+}
+#taskPickerModal .task-item:active {
+  transform: scale(0.985) !important;
+}
+#taskPickerModal .task-item.active {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(10, 132, 255, 0.42) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+}
+body.dark-eye #taskPickerModal .task-item {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+body.dark-eye #taskPickerModal .task-item.active {
+  background: #242429 !important;
+  border-color: rgba(10, 132, 255, 0.52) !important;
+  box-shadow: none !important;
+}
+
+/* Quiet minimal pills inside task cards */
+#taskPickerModal .task-item .badge-pill,
+#taskPickerModal .task-item .prio-badge,
+#taskPickerModal .task-item .kyote-badge,
+#taskPickerModal .task-item .task-badge {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: var(--ink-muted) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+body.dark-eye #taskPickerModal .task-item .badge-pill,
+body.dark-eye #taskPickerModal .task-item .prio-badge,
+body.dark-eye #taskPickerModal .task-item .kyote-badge,
+body.dark-eye #taskPickerModal .task-item .task-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #aeaeb2 !important;
+}
+#taskPickerModal .task-item .active-badge,
+#taskPickerModal .task-item .selected-badge {
+  background: rgba(10, 132, 255, 0.14) !important;
+  color: #0a84ff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+#taskPickerModal .task-item .task-title {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+  line-height: 1.38 !important;
+}
+#taskPickerModal .task-item .task-time-pill {
+  background: transparent !important;
+  border: none !important;
+  color: var(--ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  padding: 0 4px !important;
+  box-shadow: none !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#taskPickerModal .task-item .del-btn,
+#taskPickerModal .task-item .task-del-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--ink-muted) !important;
+  box-shadow: none !important;
+  opacity: 0.65 !important;
+}
+#taskPickerModal .task-item .del-btn:hover,
+#taskPickerModal .task-item .task-del-btn:hover {
+  background: rgba(255, 59, 48, 0.1) !important;
+  color: #ff3b30 !important;
+  opacity: 1 !important;
 }
 
 </style>
@@ -12033,6 +12655,7 @@ body.dark-eye .wf-exam-tag {
   <div class="pf-meta">
     <div class="pf-sub" id="pfSub">物理</div>
     <div class="pf-title" id="pfTitle">タスク名</div>
+    <div class="pf-prob-strip is-hidden" id="pfProbStrip" aria-label="問題別タイマー"></div>
   </div>
 
   <div class="pf-dial">
@@ -12711,7 +13334,6 @@ body.dark-eye .wf-exam-tag {
       <div class="modal-title">タスクを選択</div>
       <div style="display:flex;gap:8px;align-items:center;">
         <button class="icon-sq-btn" id="btnPickerNextMoves" type="button" aria-label="次の3択を開く">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <span>3択</span>
         </button>
         <button class="icon-sq-btn accent" id="btnPickerAddTask" type="button">
@@ -13135,36 +13757,33 @@ body.dark-eye .wf-exam-tag {
 
 <!-- v110 Hybrid: Next 3 Moves Modal (Instant Offline 3-Option Picker) -->
 <div class="modal-backdrop" id="nextMoveModal">
-  <div class="modal-card">
+  <div class="modal-card nm-minimal-sheet">
     <div class="modal-head">
-      <div class="modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>次の1手を選ぶ</span>
-      </div>
+      <div class="modal-title"><span>次の1手を選ぶ</span></div>
       <button class="close-x" data-close="nextMoveModal" type="button" aria-label="閉じる">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <p class="next-move-sub" id="nextMoveSub">今の流れに合わせた3候補です。タップで即セットして開始します。</p>
+    <p class="next-move-sub" id="nextMoveSub">今の流れに合わせた3候補 · タップですぐ開始</p>
     <div class="next-move-grid" id="nextMoveGrid"></div>
 
     <div class="replan-checkpoint" id="nextMoveCheckpoint" role="region" aria-label="Task 2 再編成チェックポイント">
       <div class="replan-cp-info">
         <div class="replan-cp-head">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span class="nm-cp-dot" aria-hidden="true"></span>
           <span>Task 2 再編成チェックポイント</span>
         </div>
         <div class="replan-cp-reason" id="nextMoveCpReason">--</div>
       </div>
       <div class="replan-cp-actions">
-        <button class="neo-btn btn-secondary" id="btnCpCopyPrompt" type="button" style="min-height:44px;font-size:12.5px;">Task 2再編成プロンプトをコピー</button>
-        <button class="neo-btn btn-start" id="btnCpGasSync" type="button" style="min-height:44px;font-size:12.5px;">GAS再同期</button>
+        <button class="nm-cp-btn nm-cp-btn-sub" id="btnCpCopyPrompt" type="button">再編成プロンプト</button>
+        <button class="nm-cp-btn nm-cp-btn-primary" id="btnCpGasSync" type="button">GAS再同期</button>
       </div>
     </div>
 
     <div class="next-move-footer">
-      <button class="neo-btn btn-secondary" id="btnNextMovePicker" type="button" style="min-height:46px;">一覧から選ぶ</button>
-      <button class="neo-btn btn-secondary" id="btnNextMoveAdd" type="button" style="min-height:46px;">自由に追加</button>
+      <button class="nm-foot-btn" id="btnNextMovePicker" type="button">一覧から選ぶ</button>
+      <button class="nm-foot-btn" id="btnNextMoveAdd" type="button">自由に追加</button>
     </div>
   </div>
 </div>
@@ -13636,10 +14255,74 @@ body.dark-eye .wf-exam-tag {
         .replace(/[Ａ-Ｚａ-ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
         .replace(/．/g, '.')
         .replace(/／/g, '/')
-        .replace(/[－−―–—]/g, '-');
+        .replace(/，/g, ',')
+        .replace(/＆/g, '&')
+        .replace(/[－−―–—]/g, '-')
+        .replace(/(\d{1,3})\s*から\s*(\d{1,3})/g, '$1-$2')
+        .replace(/(\d{1,3})\s*(?:と|および)\s*(?=\d{1,3})/g, '$1,')
+        .replace(/(\d{1,3})\s*(?:と|および)\s*(?=(?:問題|例題|問|No\.?|#|p\.?|P\.?)\s*\d)/g, '$1,');
+
+      // Mask time annotations first
+      s = s.replace(/[（(]\s*\d{1,3}\s*(?:m|min|分)\s*[）)]/gi, ' ');
+
+      const out = [];
+      const pushUnique = (lbl) => {
+        if (lbl && !out.includes(lbl)) out.push(lbl);
+      };
+
+      // 0. Page + Problem pairs (e.g. p.19 例題1, p.19 問3, p.19 3番, p.19 1-3, 19ページ 3番, 19ページの3番, 例題1(p.19))
+      const expandPageNumList = (pg, kindRaw, numExpr) => {
+        const kind = kindRaw && /例題/.test(kindRaw) ? '例題' : '問';
+        const parts = String(numExpr || '').split(/[,、・\/&＋+]/).map(x => x.trim()).filter(Boolean);
+        parts.forEach(part => {
+          const rm = part.match(/^(\d{1,3})\s*[〜~～\-]\s*(\d{1,3})$/);
+          if (rm) {
+            const a = parseInt(rm[1], 10), b = parseInt(rm[2], 10);
+            if (a >= 1 && b >= a && b - a <= 19) {
+              for (let n = a; n <= b; n++) pushUnique(`p.${pg} ${kind}${n}`);
+            }
+          } else {
+            const nm = part.match(/^(\d{1,3})$/);
+            if (nm) {
+              const n = parseInt(nm[1], 10);
+              if (n >= 1 && n <= 999) pushUnique(`p.${pg} ${kind}${n}`);
+            }
+          }
+        });
+      };
+
+      const pageHits = [];
+      const addPageHit = (idx, pg, kind, expr) => pageHits.push({ idx, pg, kind, expr });
+      let pm;
+      // 0a. p.19 例題1 / p.19 問3 / p.19 3番 / p.19 1-3 / P19の3番
+      const rePagePrefix = /(?:^|[^A-Za-z0-9])p\.?\s*(\d{1,4})\s*(?:の\s*)?(例題|問題|問|No\.?|#)?\s*(\d{1,3}(?:\s*[〜~～\-,、・]\s*\d{1,3})*)\s*(番)?(?=$|[^0-9A-Za-z])/gi;
+      while ((pm = rePagePrefix.exec(s)) !== null) {
+        if (pm[2] || pm[4] || /[〜~～\-,、・]/.test(pm[3]) || /\s+/.test(pm[0].slice(pm[0].indexOf(pm[1]) + pm[1].length))) {
+          addPageHit(pm.index, parseInt(pm[1], 10), pm[2] || '', pm[3]);
+        }
+      }
+      // 0b. 19ページ 3番 / 19ページの例題1 / 19頁 1-3
+      const rePageJp = /(\d{1,4})\s*(?:ページ|頁|p)\s*(?:の\s*)?(例題|問題|問|No\.?|#)?\s*(\d{1,3}(?:\s*[〜~～\-,、・]\s*\d{1,3})*)\s*(番)?(?=$|[^0-9A-Za-z])/gi;
+      while ((pm = rePageJp.exec(s)) !== null) {
+        if (pm[2] || pm[4] || /[〜~～\-,、・]/.test(pm[3])) {
+          addPageHit(pm.index, parseInt(pm[1], 10), pm[2] || '', pm[3]);
+        }
+      }
+      // 0c. 例題1(p.19) / 3番(p.19) / 問3(19ページ)
+      const reProbThenPage = /(例題|問題|問)?\s*(\d{1,3}(?:\s*[〜~～\-]\s*\d{1,3})?)\s*(番)?\s*[（(]\s*(?:p\.?\s*(\d{1,4})|(\d{1,4})\s*(?:ページ|頁|p))\s*[）)]/gi;
+      while ((pm = reProbThenPage.exec(s)) !== null) {
+        const pg = parseInt(pm[4] || pm[5], 10);
+        if (pg >= 1 && (pm[1] || pm[3])) {
+          addPageHit(pm.index, pg, pm[1] || '', pm[2]);
+        }
+      }
+      if (pageHits.length > 0) {
+        pageHits.sort((a, b) => a.idx - b.idx);
+        pageHits.forEach(h => expandPageNumList(h.pg, h.kind, h.expr));
+        if (out.length) return out;
+      }
 
       // Mask absolute-exclusion tokens
-      s = s.replace(/[（(]\s*\d{1,3}\s*(?:m|min|分)\s*[）)]/gi, ' ');
       s = s.replace(/\bvol\.?\s*\d+(?:\s*[〜~～\-]\s*\d+)?/gi, ' ');
       s = s.replace(/\b(?:Section|Sec\.?|Part|Unit|Chapter|Chap\.?)\s*\d+(?:\s*[〜~～\-]\s*\d+)?/gi, ' ');
       s = s.replace(/20\d{2}\s*[〜~～\-]\s*20\d{2}/g, ' ');
@@ -13647,17 +14330,12 @@ body.dark-eye .wf-exam-tag {
       s = s.replace(/第\s*\d+\s*回/g, ' ');
       s = s.replace(/(?:厳選|頻出|文法|演習|確認|必須)\s*\d+\s*(?:問|語)/g, ' ');
       s = s.replace(/単語\s*\d+/g, ' ');
-      s = s.replace(/\d+\s*(?:語|分|秒|割|回|日|時間|ページ|[pP](?![A-Za-z0-9]))/g, ' ');
+      s = s.replace(/\d+\s*(?:語|分|秒|割|回|日|時間|ページ|頁|[pP](?![A-Za-z0-9]))/g, ' ');
       s = s.replace(/(?:^|[\s＋+・\/（(])700(?=$|[\s\/＋+・音読精読単語）)])/g, ' ');
       s = s.replace(/数\s*[IⅠⅡⅢ123ABC]+/g, ' ');
       s = s.replace(/情報\s*[IⅠ1]/g, ' ');
       s = s.replace(/\b0\.\d+\b/g, ' ');
       s = s.replace(/\d{1,2}\s*月\s*\d{1,2}\s*日/g, ' ');
-
-      const out = [];
-      const pushUnique = (lbl) => {
-        if (lbl && !out.includes(lbl)) out.push(lbl);
-      };
 
       // 1. 共テ・大問指定 (e.g. 第5・6問, 第5〜7問)
       const daimonRe = /第\s*(\d{1,2})\s*((?:[・,、\/]\s*\d{1,2})+|[〜~～\-]\s*\d{1,2})\s*問/g;
@@ -13703,19 +14381,31 @@ body.dark-eye .wf-exam-tag {
       }
       if (out.length) return out;
 
-      // 3. Prefixed multiple items (e.g. 問題52・問題53・問題66)
-      const multiPrefRe = /(?:問題|例題|問|No\.?|#)\s*(\d{1,3})/gi;
+      // 3. Prefixed multiple items & ranges (e.g. 問題52・問題53・問題66, 例題112-114・例題118-121)
+      const multiPrefRe = /(?:問題|例題|問|No\.?|#)\s*(\d{1,3})(?:\s*([〜~～\-])\s*(\d{1,3}))?/gi;
       const multiPrefHits = [];
+      let multiPrefTokenCount = 0;
       while ((m = multiPrefRe.exec(s)) !== null) {
-        const n = parseInt(m[1], 10);
-        if (n >= 1 && n <= 999) multiPrefHits.push(String(n));
+        multiPrefTokenCount += 1;
+        const a = parseInt(m[1], 10);
+        if (a < 1 || a > 999) continue;
+        if (m[2] && m[3]) {
+          const b = parseInt(m[3], 10);
+          if (b > a && b - a <= 19) {
+            for (let n = a; n <= b; n++) multiPrefHits.push(String(n));
+          } else {
+            multiPrefHits.push(String(a));
+          }
+        } else {
+          multiPrefHits.push(String(a));
+        }
       }
-      if (multiPrefHits.length >= 2) {
+      if (multiPrefTokenCount >= 2 && multiPrefHits.length >= 2) {
         multiPrefHits.forEach(pushUnique);
         return out;
       }
 
-      // 4 & 5. Explicit enumeration & range (e.g. 良問108.109, 108.109-111, 74, 75, 78, 例題124-127, 平衡 82-85)
+      // 4 & 5. Explicit enumeration & multiple disjoint ranges (e.g. 112-114,118-121, 112から114と118から121, 良問108.109, 平衡 82-85)
       const enumRe = /(?:^|[^A-Za-z0-9.])(\d{1,3})((?:\s*(?:[.,、\/・&＋+]|[〜~～\-])\s*\d{1,3})+)(?=$|[^A-Za-z0-9.])/g;
       while ((m = enumRe.exec(s)) !== null) {
         const firstNum = parseInt(m[1], 10);
@@ -16429,7 +17119,7 @@ body.dark-eye .wf-exam-tag {
         ? state.probTimer : null;
       if (pt && pt.items[pt.index]) {
         const cur = pt.items[pt.index];
-        const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
+        const curLbl = /^(?:大問|例題|問|p\.)/i.test(cur.label) ? cur.label : `問${cur.label}`;
         txt.textContent = `${curLbl}（${Math.round(cur.targetSec / 60)}分）が終了しました`;
       } else {
         txt.textContent = `目安時間（${Math.round(state.targetSec / 60)}分）に達しました`;
@@ -17011,8 +17701,8 @@ body.dark-eye .wf-exam-tag {
       ? state.probTimer.items[state.probTimer.index] : null;
     const spNow = (!ptNow && t && t.singleProblem) ? t.singleProblem : null;
     const activeProbLbl = ptNow
-      ? (/^(?:大問|例題|問)/.test(ptNow.label) ? ptNow.label : `問${ptNow.label}`)
-      : (spNow ? (/^(?:大問|例題|問)/.test(spNow.label) ? spNow.label : `問${spNow.label}`) : '');
+      ? (/^(?:大問|例題|問|p\.)/i.test(ptNow.label) ? ptNow.label : `問${ptNow.label}`)
+      : (spNow ? (/^(?:大問|例題|問|p\.)/i.test(spNow.label) ? spNow.label : `問${spNow.label}`) : '');
     const ringDenom = Math.max(1, Number(state.maxTargetSec) || Number(state.targetSec) || 60);
     const maxMinDisp = Math.max(1, Math.round(ringDenom / 60));
     const isLsPhone = window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
@@ -18373,8 +19063,8 @@ body.dark-eye .wf-exam-tag {
     if (!grid) return;
     grid.innerHTML = '';
     $('nextMoveSub').textContent = completedTitle
-      ? `「${shortTitle(completedTitle, 16)}」完了！次の1手をタップで即開始します。`
-      : '今の流れに合わせた3候補です。タップで即セットして開始します。';
+      ? `「${shortTitle(completedTitle, 18)}」完了 · タップですぐ開始`
+      : '今の流れに合わせた3候補 · タップですぐ開始';
 
     const suspMap = state.suspendedSessions || {};
     const suspEntries = Object.entries(suspMap).filter(([k, s]) => s && s.taskId && state.tasks.some(x => x.id === s.taskId && !x.done));
@@ -18403,15 +19093,15 @@ body.dark-eye .wf-exam-tag {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `next-move-card role-${m.role}`;
-        btn.style.borderLeftColor = sub.color;
+        const dotColor = pCode === 'S' ? '#ff453a' : (pCode === 'A' ? '#ff9f0a' : (sub.color || '#0a84ff'));
+        const metaParts = [m.roleLabel, sub.name, pCode ? ('優先 ' + pCode) : ''].filter(Boolean).join(' · ');
         btn.innerHTML = `
           <span class="next-move-top">
-            <span class="next-move-badges">
-              <span class="move-role-pill role-${m.role}">${m.roleLabel}</span>
-              <span class="badge-pill" style="background:${sub.bg};color:${sub.color};border-color:${sub.color};">${sub.name}</span>
-              ${pCode ? `<span class="prio-badge prio-${pCode}">${formatPriorityLabel(m.task, true)}</span>` : ''}
+            <span class="nm-meta-line">
+              <span class="nm-dot" style="background:${dotColor};"></span>
+              <span>${metaParts}</span>
             </span>
-            <span class="task-time-pill">${m.effMin}分</span>
+            <span class="nm-dur">${m.effMin}分</span>
           </span>
           <span class="next-move-title">${m.task.title}</span>
           <span class="next-move-reason">${m.reason}</span>
@@ -23136,6 +23826,9 @@ body.dark-eye .wf-exam-tag {
   // ===== v114-r1: Per-Problem Timer Setup & Sequential Execution =====
   function getActiveTaskReviewProblems(t) {
     if (!t) return [];
+    if (Array.isArray(t.bundlePoolIds) && t.bundlePoolIds.length >= 2 && Array.isArray(t.allProblems) && t.allProblems.length >= 2) {
+      return t.allProblems.slice();
+    }
     const item = t.isPool ? weakPool.find(x => x.id === (t.poolItemId || t.poolId)) : null;
     const allP = item ? extractProblemNumbersForReview(item) : extractProblemNumbersForReview(t);
     const cleared = (item && Array.isArray(item.clearedProblems))
@@ -23373,7 +24066,7 @@ body.dark-eye .wf-exam-tag {
         else pt.timings.push(timingObj);
 
         if (segSec > 0) {
-          const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
+          const curLbl = /^(?:大問|例題|問|p\.)/i.test(cur.label) ? cur.label : `問${cur.label}`;
           const totalBefore = state.laps.reduce((a, b) => a + b.splitSec, 0);
           state.laps.push({
             id: Date.now() + Math.random(),
@@ -23416,7 +24109,7 @@ body.dark-eye .wf-exam-tag {
       saveProductionState();
       renderAll();
     }
-    const nextLbl = /^(?:大問|例題|問)/.test(next.label) ? next.label : `問${next.label}`;
+    const nextLbl = /^(?:大問|例題|問|p\.)/i.test(next.label) ? next.label : `問${next.label}`;
     const nextMin = Math.round(next.targetSec / 60);
     if (restoredElapsed > 0) {
       showToast(`${nextLbl}へ移動（続き ${fmtMMSS(restoredElapsed)} / 上限${nextMin}分）`);
@@ -23448,7 +24141,7 @@ body.dark-eye .wf-exam-tag {
     if (existIdx >= 0) pt.timings[existIdx] = timingObj;
     else pt.timings.push(timingObj);
 
-    const curLbl = /^(?:大問|例題|問)/.test(cur.label) ? cur.label : `問${cur.label}`;
+    const curLbl = /^(?:大問|例題|問|p\.)/i.test(cur.label) ? cur.label : `問${cur.label}`;
     const totalBefore = state.laps.reduce((a, b) => a + b.splitSec, 0);
     state.laps.push({
       id: Date.now() + Math.random(),
@@ -23479,7 +24172,7 @@ body.dark-eye .wf-exam-tag {
     haptic(14);
     startTimer();
     renderAll();
-    const nextLbl = /^(?:大問|例題|問)/.test(next.label) ? next.label : `問${next.label}`;
+    const nextLbl = /^(?:大問|例題|問|p\.)/i.test(next.label) ? next.label : `問${next.label}`;
     showToast(`${curLbl}を記録 → ${nextLbl}（上限${Math.round(next.targetSec / 60)}分）開始`);
   }
 
@@ -25938,7 +26631,10 @@ body.dark-eye .wf-exam-tag {
             prio: t.priority || 'B',
             title: t.title || 'タスク',
             subline: t.isKyote ? '共通テスト形式' : (t.done ? '完了済み' : '今日のタスク'),
-            min, steps: Array.isArray(steps) ? steps.slice(0, 4) : [], bgIdx: i % 6
+            min,
+            probs: Array.isArray(steps) ? steps : [],
+            steps: Array.isArray(steps) ? (steps.length > 8 ? [...steps.slice(0, 7), `+${steps.length - 7}問`] : steps) : [],
+            bgIdx: i % 6
           };
         });
         if (wfSubFilter !== 'all') items.sort((a, b) => prioWeight(a.prio) - prioWeight(b.prio));
@@ -25958,7 +26654,13 @@ body.dark-eye .wf-exam-tag {
             subline: [it.unitName, it.materialName, it.range].filter(Boolean).join(' · ') || (isPast ? '過去問・演習' : '弱点プール'),
             examLabel: getPoolExamLabel(it),
             min: Math.max(5, Number(it.mins ?? it.targetMin) || (isPast ? 45 : 20)),
-            steps: it.range ? [String(it.range).slice(0, 16)] : [],
+            probs: (typeof extractProblemLapLabels === 'function' ? extractProblemLapLabels(it) : []),
+            steps: (() => {
+              const pList = typeof extractProblemLapLabels === 'function' ? extractProblemLapLabels(it) : [];
+              if (pList.length >= 2) return pList.length > 8 ? [...pList.slice(0, 7), `+${pList.length - 7}問`] : pList;
+              if (pList.length === 1) return pList;
+              return it.range ? [String(it.range).slice(0, 22)] : [];
+            })(),
             groupCount: 1, groupKey: '',
             bgIdx: i % 6
           }));
@@ -25984,7 +26686,41 @@ body.dark-eye .wf-exam-tag {
           items = groups.map((g, i) => {
             const rep = g.list[0];
             const totalMin = g.list.reduce((acc, x) => acc + Math.max(5, Number(x.mins ?? x.targetMin) || 20), 0);
-            const repLabel = [rep.materialName, rep.range].filter(Boolean).join(' ') || rep.title;
+            const groupAllProbs = [];
+            const groupPlan = [];
+            g.list.forEach(x => {
+              const xMin = Math.max(5, Number(x.mins ?? x.targetMin) || 20);
+              const xProbs = (typeof extractProblemLapLabels === 'function' ? extractProblemLapLabels(x) : []);
+              if (xProbs.length > 0) {
+                const baseM = Math.max(1, Math.floor(xMin / xProbs.length));
+                let remM = Math.max(0, xMin - baseM * xProbs.length);
+                xProbs.forEach(lbl => {
+                  const mAlloc = baseM + (remM > 0 ? 1 : 0);
+                  if (remM > 0) remM--;
+                  if (!groupAllProbs.includes(lbl)) {
+                    groupAllProbs.push(lbl);
+                    groupPlan.push({ label: lbl, min: mAlloc, targetSec: mAlloc * 60 });
+                  }
+                });
+              } else {
+                const fallbackLbl = String(x.range || x.title || '').trim();
+                if (fallbackLbl && !groupAllProbs.includes(fallbackLbl)) {
+                  groupAllProbs.push(fallbackLbl);
+                  groupPlan.push({ label: fallbackLbl, min: xMin, targetSec: xMin * 60 });
+                }
+              }
+            });
+            const uniqMats = Array.from(new Set(g.list.map(x => String(x.materialName || '').trim()).filter(Boolean)));
+            const rangeList = g.list.map(x => String(x.range || x.title || '').trim()).filter(Boolean);
+            let repLabel;
+            if (g.list.length >= 2 && uniqMats.length === 1) {
+              const shownRanges = rangeList.slice(0, 2).join('・');
+              repLabel = `${uniqMats[0]} ${shownRanges}${rangeList.length > 2 ? ` 他${rangeList.length - 2}件` : ''}`;
+            } else if (g.list.length >= 2) {
+              repLabel = g.list.slice(0, 2).map(x => [x.materialName, x.range].filter(Boolean).join(' ') || x.title).join(' / ') + (g.list.length > 2 ? ` 他${g.list.length - 2}件` : '');
+            } else {
+              repLabel = [rep.materialName, rep.range].filter(Boolean).join(' ') || rep.title;
+            }
             const uniqExams = Array.from(new Set(g.list.map(getPoolExamLabel).filter(Boolean)));
             const examSummary = wfGroupMode === 'exam'
               ? (g.gName === '参考書・その他' ? '' : `${g.gName} 由来`)
@@ -25995,13 +26731,16 @@ body.dark-eye .wf-exam-tag {
               sub: wfGroupMode === 'exam' ? (subjList.slice(0, 3).join('・') || '模試弱点') : (SUB_JP[g.subj] || g.subj || (isPast ? '過去問' : '弱点')),
               prio: rep.prio || 'A',
               title: g.gName,
-              subline: `代表: ${repLabel}`,
+              subline: repLabel,
               examLabel: examSummary,
-              min: Math.max(5, Number(rep.mins ?? rep.targetMin) || 20),
+              min: g.list.length >= 2 ? totalMin : Math.max(5, Number(rep.mins ?? rep.targetMin) || 20),
               totalGroupMin: totalMin,
               groupCount: g.list.length,
               groupKey: g.gName,
-              steps: g.list.slice(0, 3).map(x => String(x.range || x.title || '').slice(0, 12)).filter(Boolean),
+              groupList: g.list,
+              probs: groupAllProbs,
+              groupPlan: groupPlan,
+              steps: g.list.slice(0, 3).map(x => String(x.range || x.title || '').slice(0, 14)).filter(Boolean),
               bgIdx: i % 6
             };
           });
@@ -26181,9 +26920,12 @@ body.dark-eye .wf-exam-tag {
         const mEl = wfDeck.querySelector(`[data-wf-min="${CSS.escape(item.id)}"]`);
         if (mEl) mEl.textContent = Math.max(1, Math.round((state.targetSec || item.min * 60) / 60)) + '分';
       }
+      const autoSplitCount = (!hasProgress && item && Array.isArray(item.probs) && item.probs.length >= 2) ? item.probs.length : 0;
       wfBtnStart.textContent = hasProgress
         ? `このタスクを再開（${fmtClock(displaySec)}）`
-        : `このタスクを開始（${fmtClock(displaySec)}）`;
+        : (autoSplitCount >= 2
+            ? `このタスクを開始（${fmtClock(displaySec)} · ${autoSplitCount}問分割）`
+            : `このタスクを開始（${fmtClock(displaySec)}）`);
       if ($w('wfBtnComplete')) $w('wfBtnComplete').disabled = false;
       const pipActiveIdx = Math.min(activeIdx, wfPipEls.length - 1);
       for (let idx = 0; idx < wfPipEls.length; idx++) {
@@ -26205,6 +26947,10 @@ body.dark-eye .wf-exam-tag {
       if (!item) return;
       if (item.kind === 'today') {
         if (state.activeTaskId !== item.id && typeof loadTaskIntoTimer === 'function') loadTaskIntoTimer(item.id);
+        if (typeof ensureAutoProbTimerIfNeeded === 'function' && typeof getActiveTask === 'function') {
+          const curT = getActiveTask();
+          if (curT) ensureAutoProbTimerIfNeeded(curT);
+        }
         startTimer();
       } else if (item.kind === 'sr') {
         let existing = (state.tasks || []).find(t => t.id === item.id);
@@ -26218,6 +26964,42 @@ body.dark-eye .wf-exam-tag {
         }
         if (typeof loadTaskIntoTimer === 'function') loadTaskIntoTimer(existing.id);
         startTimer();
+      } else if (item.groupCount >= 2 && Array.isArray(item.groupList) && item.groupList.length >= 2 && Array.isArray(item.groupPlan) && item.groupPlan.length >= 2) {
+        const rep = item.raw || item.groupList[0];
+        const bundleId = 'pool_grp_' + rep.id;
+        let bt = (state.tasks || []).find(x => x.id === bundleId);
+        const totalSec = item.groupPlan.reduce((a, b) => a + b.targetSec, 0);
+        const totalMin = Math.max(1, Math.round(totalSec / 60));
+        const bundleData = {
+          id: bundleId,
+          isPool: true,
+          poolId: rep.id,
+          poolItemId: rep.id,
+          bundlePoolIds: item.groupList.map(x => x.id),
+          sub: item.subKey || rep.subj || 'math',
+          title: `${item.title}（${item.subline}）`,
+          materialName: rep.materialName || item.title,
+          range: item.probs.join(','),
+          allProblems: item.probs.slice(),
+          problemPlanCustom: true,
+          problemPlan: item.groupPlan.map(x => ({ label: x.label, min: x.min, targetSec: x.targetSec })),
+          singleProblem: null,
+          slot: '弱点類題プール',
+          order: 99,
+          priority: item.prio === 'B+' ? 'B' : (item.prio || 'A'),
+          priorityRank: item.prio === 'S' ? 1 : (item.prio === 'A' ? 2 : 3),
+          dbMin: totalMin,
+          targetMin: totalMin,
+          customTargetSec: totalSec,
+          factor: 1.0,
+          isKyote: false,
+          done: false
+        };
+        if (bt) Object.assign(bt, bundleData);
+        else { state.tasks.unshift(bundleData); bt = bundleData; }
+        if (typeof loadTaskIntoTimer === 'function') loadTaskIntoTimer(bt.id);
+        if (typeof ensureAutoProbTimerIfNeeded === 'function') ensureAutoProbTimerIfNeeded(bt);
+        if (!state.running) startTimer();
       } else if (typeof startPoolItemInTimer === 'function') {
         startPoolItemInTimer(item.id);
         if (!state.running) startTimer();
@@ -26375,6 +27157,22 @@ body.dark-eye .wf-exam-tag {
       if (focusOverlayActive) syncPureFocusUI();
     }
 
+    let lastPfProbSig = '';
+    const pfEsc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    function formatProbShort(lbl) {
+      const s = String(lbl || '').trim();
+      return /^(?:大問|例題|問|p\.)/i.test(s) ? s : ('問' + s);
+    }
+    function formatProbChipHtml(lbl, isDone) {
+      const s = String(lbl || '').trim();
+      const pm = s.match(/^(p\.\d+)\s+(.+)$/i);
+      const prefix = isDone ? '✓ ' : '';
+      if (pm) {
+        return `${prefix}<span class="pf-pc-pg">${pfEsc(pm[1])}</span><span class="pf-pc-num">${pfEsc(pm[2])}</span>`;
+      }
+      return `${prefix}${pfEsc(s)}`;
+    }
+
     function syncPureFocusUI() {
       const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
       if (t) {
@@ -26382,19 +27180,77 @@ body.dark-eye .wf-exam-tag {
         $w('pfTitle').textContent = t.title || '計測中';
       }
       const tot = Math.max(1, Number(state.targetSec) || 1500);
-      const rem = Math.max(0, tot - (Number(state.elapsedSec) || 0));
-      $w('pfTime').textContent = fmtClock(rem);
-      const frac = Math.max(0, Math.min(1, rem / tot));
+      const elapsed = Number(state.elapsedSec) || 0;
+      const remRaw = tot - elapsed;
+      const isOver = remRaw < 0;
+      const pfTimeEl = $w('pfTime');
+      pfTimeEl.textContent = isOver ? ('+' + fmtClock(Math.abs(remRaw))) : fmtClock(remRaw);
+      pfTimeEl.classList.toggle('is-over', isOver);
+      pfRingFg.classList.toggle('is-over', isOver);
+      const frac = isOver ? 1 : Math.max(0, Math.min(1, remRaw / tot));
       pfRingFg.style.strokeDashoffset = (PF_CIRC * (1 - frac)).toFixed(2);
 
+      const pt = (state.probTimer && t && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length >= 2)
+        ? state.probTimer : null;
       const stepPill = $w('pfStepPill');
-      if (state.probTimer && Array.isArray(state.probTimer.steps) && state.probTimer.steps.length > 0) {
-        const curIdx = Math.max(0, Math.min(state.probTimer.steps.length - 1, state.probTimer.currentIdx || 0));
-        const stp = state.probTimer.steps[curIdx];
-        stepPill.textContent = `${stp.label || ('問' + (curIdx + 1))} (${curIdx + 1}/${state.probTimer.steps.length})`;
+      const probStrip = $w('pfProbStrip');
+      const lapBtn = $w('pfBtnLap');
+
+      if (pt) {
+        const curIdx = Math.max(0, Math.min(pt.items.length - 1, pt.index || 0));
+        const curItem = pt.items[curIdx];
+        const curLbl = formatProbShort(curItem ? curItem.label : (curIdx + 1));
+        stepPill.textContent = `${curLbl} · ${curIdx + 1} / ${pt.items.length}`;
         stepPill.classList.remove('is-hidden');
+
+        if (probStrip) {
+          const doneLabels = new Set((Array.isArray(pt.timings) ? pt.timings : []).map(x => x.label));
+          const sig = `${pt.taskId}|${curIdx}|${pt.items.map(x => x.label + (doneLabels.has(x.label) ? '!' : '')).join(',')}`;
+          if (sig !== lastPfProbSig) {
+            lastPfProbSig = sig;
+            probStrip.innerHTML = pt.items.map((it, idx) => {
+              const isAct = idx === curIdx;
+              const isDone = !isAct && doneLabels.has(it.label);
+              const cls = 'pf-prob-chip' + (isAct ? ' is-active' : (isDone ? ' is-done' : ''));
+              return `<button class="${cls}" type="button" data-pf-prob-idx="${idx}">${formatProbChipHtml(it.label, isDone)}</button>`;
+            }).join('');
+            const actChip = probStrip.querySelector('.pf-prob-chip.is-active');
+            if (actChip && actChip.scrollIntoView) {
+              try { actChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+            }
+          }
+          probStrip.classList.remove('is-hidden');
+        }
+
+        if (lapBtn) {
+          const hasNext = curIdx < pt.items.length - 1;
+          if (hasNext) {
+            const nextLbl = formatProbShort(pt.items[curIdx + 1].label);
+            const desiredKey = 'next:' + nextLbl;
+            if (lapBtn.dataset.modeKey !== desiredKey) {
+              lapBtn.dataset.modeKey = desiredKey;
+              lapBtn.className = 'pf-circle next-prob';
+              lapBtn.innerHTML = `<span class="pf-c-main">次の問題</span><span class="pf-c-sub">${pfEsc(nextLbl)}</span>`;
+            }
+          } else {
+            if (lapBtn.dataset.modeKey !== 'finish') {
+              lapBtn.dataset.modeKey = 'finish';
+              lapBtn.className = 'pf-circle finish-prob';
+              lapBtn.innerHTML = `<span class="pf-c-main">完了保存</span><span class="pf-c-sub">最終問</span>`;
+            }
+          }
+        }
       } else {
         stepPill.classList.add('is-hidden');
+        if (probStrip) {
+          probStrip.classList.add('is-hidden');
+          lastPfProbSig = '';
+        }
+        if (lapBtn && lapBtn.dataset.modeKey !== 'lap') {
+          lapBtn.dataset.modeKey = 'lap';
+          lapBtn.className = 'pf-circle lap';
+          lapBtn.textContent = 'ラップ';
+        }
       }
 
       const tBtn = $w('pfBtnToggle');
@@ -26827,7 +27683,40 @@ body.dark-eye .wf-exam-tag {
 
     // Pure Focus Overlay Controls
     $w('pfBtnToggle').addEventListener('click', () => { toggleStartPause(); syncPureFocusUI(); });
-    $w('pfBtnLap').addEventListener('click', () => { recordLap(); syncPureFocusUI(); });
+    $w('pfBtnLap').addEventListener('click', () => {
+      const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+      const pt = (state.probTimer && t && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length >= 2)
+        ? state.probTimer : null;
+      if (pt) {
+        if (pt.index < pt.items.length - 1) {
+          if (!state.running && (Number(state.elapsedSec) || 0) === 0 && typeof switchToProblem === 'function') {
+            switchToProblem(pt.index + 1, { skipGuard: true, autoStart: true });
+          } else if (typeof advanceToNextProblem === 'function') {
+            advanceToNextProblem();
+          }
+          syncPureFocusUI();
+          return;
+        } else {
+          if (state.running && typeof pauseTimer === 'function') pauseTimer();
+          setFocusOverlay(false);
+          if (typeof triggerComplete === 'function') triggerComplete();
+          return;
+        }
+      }
+      recordLap();
+      syncPureFocusUI();
+    });
+    if ($w('pfProbStrip')) {
+      $w('pfProbStrip').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-pf-prob-idx]');
+        if (!chip) return;
+        const idx = Number(chip.dataset.pfProbIdx);
+        if (Number.isInteger(idx) && typeof switchToProblem === 'function') {
+          switchToProblem(idx, { skipGuard: true, autoStart: state.running });
+          syncPureFocusUI();
+        }
+      });
+    }
     $w('pfBtnComplete').addEventListener('click', () => {
       if (state.running && typeof pauseTimer === 'function') pauseTimer();
       setFocusOverlay(false);
