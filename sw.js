@@ -1,4 +1,4 @@
-const CACHE_NAME = 'task-timer-v128-fusion-r18';
+const CACHE_NAME = 'task-timer-v128-fusion-r29';
 const ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,11 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((c) =>
+      Promise.all(ASSETS.map((u) => fetch(u, { cache: 'no-cache' }).then((r) => r && r.ok ? c.put(u, r) : null).catch(() => null)))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -21,9 +25,8 @@ self.addEventListener('activate', (e) => {
           .filter((k) => k !== CACHE_NAME)
           .map((k) => caches.delete(k))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
@@ -34,19 +37,17 @@ self.addEventListener('fetch', (e) => {
   }
   const isNav = e.request.mode === 'navigate' || url.endsWith('/') || url.indexOf('index.html') !== -1;
   if (isNav) {
+    // Network-First so iPhone/iPad PWAs always pick up the newest GitHub Pages deploy immediately
     e.respondWith(
-      caches.match('./index.html').then((cached) => {
-        const netFetch = fetch(e.request)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || netFetch;
-      })
+      fetch(e.request, { cache: 'no-cache' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }

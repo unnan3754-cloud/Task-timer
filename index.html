@@ -10437,6 +10437,37 @@ body.dark-eye .wf-top-icon { background: rgba(255, 255, 255, 0.12); }
   margin-top: 6px;
   flex-wrap: wrap;
 }
+.wf-card.is-paused {
+  border-color: rgba(255, 159, 10, 0.58) !important;
+  box-shadow: 0 0 0 1px rgba(255, 159, 10, 0.22), 0 18px 40px rgba(0, 0, 0, 0.16) !important;
+}
+.wf-min.is-paused {
+  color: #ff9f0a !important;
+  font-weight: 700 !important;
+}
+.wf-paused-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff9f0a;
+  flex-shrink: 0;
+}
+.wf-paused-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 159, 10, 0.16);
+  color: #d97706;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.dark-eye .wf-paused-badge {
+  background: rgba(255, 159, 10, 0.22);
+  color: #ffb340;
+}
 .wf-exam-badge {
   display: inline-flex;
   align-items: center;
@@ -10543,22 +10574,129 @@ select.filter-cycle-btn:focus-visible {
 #wfExamFilter.is-hidden,
 #wfPoolGroupBar.is-hidden,
 .wf-group-pills.is-hidden,
-#wfGroupMeta.is-hidden {
+#wfSummary,
+#wfGroupMeta {
   display: none !important;
+}
+.wf-subbar {
+  justify-content: flex-start !important;
+}
+.wf-subbar > div {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 6px;
+}
+#wfBtnOpenSheet {
+  margin-left: auto;
+}
+.wf-seg,
+.wf-seg-btn,
+.wf-icon-pill {
+  border-radius: 999px !important;
+}
+.wf-theme-dot-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.wf-theme-dot-btn svg {
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.dark-eye .wf-theme-dot-btn svg {
+  transform: rotate(180deg);
+}
+body.dark-eye .wf-theme-dot-btn svg circle {
+  stroke: rgba(255, 255, 255, 0.42);
+}
+.wf-theme-dot-btn:active svg {
+  transform: scale(0.88);
+}
+body.dark-eye .wf-theme-dot-btn:active svg {
+  transform: rotate(180deg) scale(0.88);
 }
 /* Larger, clearer Wallet Deck layout optimized for narrow iPhone viewports (iPad keeps spacious layout) */
 @media (orientation: portrait) and (max-width: 767px) {
+  /* Clock UI & Pure Focus Timer lifted cleanly higher on iPhone Portrait */
+  .v127-shell .clock-pane {
+    padding-bottom: 78px !important;
+  }
+  .pure-focus-overlay {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding: 20px 24px 104px !important;
+  }
+  .pf-meta {
+    position: static !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+  .pf-dial {
+    margin: 0 !important;
+  }
+  .pf-controls {
+    position: static !important;
+    margin: 4px 0 0 !important;
+    width: 100%;
+    max-width: 320px !important;
+    gap: 16px !important;
+  }
+  /* Crisp single-line pill-rounded 今日/弱点/過去問/再学習 tab bar on iPhone Portrait */
   .wf-top-controls {
-    gap: 5px !important;
+    gap: 6px !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  .wf-seg {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+    align-items: stretch !important;
   }
   .wf-seg-btn {
-    padding: 6px 6px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 2px !important;
     font-size: 12.5px !important;
+    font-weight: 600 !important;
+    border-radius: 999px !important;
+    letter-spacing: -0.03em;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px;
+  }
+  .wf-seg-cnt {
+    font-size: 10.5px !important;
+    margin-left: 0 !important;
   }
   .wf-icon-pill {
-    padding: 6px 9px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 11px !important;
     font-size: 12.5px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
   }
+
   .wf-subbar {
     flex-wrap: wrap !important;
     row-gap: 6px !important;
@@ -10567,7 +10705,7 @@ select.filter-cycle-btn:focus-visible {
   }
   .wf-subbar > div {
     flex: 1 1 auto;
-    justify-content: flex-end;
+    justify-content: flex-start !important;
     min-width: 0;
   }
   .wf-sub-select {
@@ -11216,39 +11354,106 @@ body.dark-eye .wf-exam-tag {
   .v127-shell .sheet-controls { padding: 4px 24px 10px !important; }
   .v127-shell .sheet-scroll { padding: 0 24px 24px !important; }
 
-  /* Wallet Deck UI: Editorial Centered iPad Portrait */
+  /* Wallet Deck UI: Editorial Balanced iPad Portrait (Larger Header/Controls/Cards) */
   .wf-topbar {
-    height: 58px;
-    padding: 0 24px;
+    height: 62px;
+    padding: 0 28px;
   }
   .wf-main-wrap {
-    max-width: 720px;
-    padding: 18px 28px 40px;
+    max-width: min(760px, 92vw) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    padding: 18px 28px 36px !important;
   }
   .wf-section {
-    max-width: 660px;
-    gap: 16px;
+    max-width: 720px !important;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+  }
+  .wf-top-controls {
+    gap: 10px !important;
+  }
+  .wf-seg-btn {
+    padding: 10px 14px !important;
+    font-size: 15px !important;
+  }
+  .wf-icon-pill {
+    padding: 10px 16px !important;
+    font-size: 14.5px !important;
+  }
+  .wf-sub-select {
+    font-size: 14.5px !important;
+    padding: 9px 28px 9px 14px !important;
+    max-width: 185px !important;
+  }
+  .wf-list-open-btn {
+    font-size: 14.5px !important;
+    padding: 9px 16px !important;
+  }
+  .wf-summary {
+    font-size: 15px !important;
+  }
+  .wf-gp-btn {
+    font-size: 14px !important;
+    padding: 8px 16px !important;
   }
   .wf-stage {
-    height: 380px !important;
+    flex: 0 0 auto !important;
+    height: 392px !important;
   }
   .wf-card {
-    height: 242px;
-    padding: 20px 24px 20px;
-    border-radius: 28px;
+    height: 268px !important;
+    bottom: 10px !important;
+    padding: 24px 28px 22px !important;
+    border-radius: 30px !important;
   }
-  .wf-title { font-size: 20.5px; }
-  .wf-subline { font-size: 13.5px; }
-  .wf-min { font-size: 15px; }
-  .wf-launch-btn { padding: 15px 20px; font-size: 16px; }
-  .wf-done-btn { padding: 0 24px; font-size: 15px; }
-  .wf-sheet { max-width: 640px; }
+  .wf-title { font-size: 24px !important; line-height: 1.3 !important; }
+  .wf-subline { font-size: 15.5px !important; }
+  .wf-min { font-size: 22px !important; }
+  .wf-exam-badge { font-size: 13.5px !important; padding: 5px 12px !important; }
+  .wf-launch-btn { min-height: 58px !important; padding: 15px 24px !important; font-size: 17px !important; border-radius: 20px !important; }
+  .wf-done-btn { min-height: 58px !important; padding: 0 26px !important; font-size: 16px !important; border-radius: 20px !important; }
+  .wf-dock-hint { display: none !important; }
+  .wf-sheet { max-width: 680px; }
 
-  /* Pure Focus Overlay iPad Portrait */
-  .pf-dial { width: 300px !important; height: 300px !important; }
-  .pf-time { font-size: 74px !important; }
-  .pf-title { font-size: 22px !important; }
-  .pf-circle { width: 92px !important; height: 92px !important; font-size: 15.5px !important; }
+  /* Clock UI iPad Portrait: Optical center slightly higher */
+  .v127-shell .clock-pane {
+    padding-bottom: 72px !important;
+  }
+  /* Pure Focus Overlay iPad Portrait: Unified optically centered vertical stack */
+  .pure-focus-overlay {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 34px !important;
+    padding: 32px 40px 92px !important;
+  }
+  .pf-meta {
+    position: static !important;
+    text-align: center !important;
+    max-width: 620px !important;
+    margin: 0 !important;
+  }
+  .pf-title { font-size: 24px !important; }
+  .pf-dial {
+    width: 320px !important;
+    height: 320px !important;
+    margin: 0 !important;
+  }
+  .pf-ring-svg { width: 100% !important; height: 100% !important; }
+  .pf-time { font-size: 76px !important; }
+  .pf-controls {
+    position: static !important;
+    margin: 6px 0 0 !important;
+    max-width: 380px !important;
+    width: 100%;
+    gap: 20px !important;
+  }
+  .pf-circle { width: 92px !important; height: 92px !important; font-size: 16px !important; }
 }
 
 /* =====================================================================
@@ -11335,6 +11540,48 @@ body.dark-eye .wf-exam-tag {
   .wf-title { font-size: 20px; }
   .wf-launch-btn { padding: 14px 20px; font-size: 15.5px; }
   .wf-done-btn { padding: 0 22px; font-size: 14.5px; }
+
+  /* Pure Focus Overlay iPad Landscape: Optically centered higher, no bottom crowding */
+  .pure-focus-overlay {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 24px !important;
+    padding: 24px 40px 56px !important;
+  }
+  .pf-meta {
+    position: static !important;
+    text-align: center !important;
+    max-width: 640px !important;
+    margin: 0 !important;
+  }
+  .pf-title {
+    font-size: 24px !important;
+  }
+  .pf-dial {
+    width: clamp(270px, 42vh, 330px) !important;
+    height: clamp(270px, 42vh, 330px) !important;
+    margin: 0 !important;
+  }
+  .pf-ring-svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .pf-time {
+    font-size: clamp(64px, 10vh, 80px) !important;
+  }
+  .pf-controls {
+    position: static !important;
+    margin: 4px 0 0 !important;
+    max-width: 380px !important;
+    width: 100%;
+    gap: 16px !important;
+  }
+  .pf-circle {
+    width: 86px !important;
+    height: 86px !important;
+    font-size: 15px !important;
+  }
 
   .wf-ipad-sidebar {
     display: flex;
@@ -11704,7 +11951,7 @@ body.dark-eye .wf-exam-tag {
         <button class="wf-seg-btn" data-wf-tab="past" type="button" role="tab" aria-selected="false">過去問<span class="wf-seg-cnt" id="wfCntPast"></span></button>
         <button class="wf-seg-btn" data-wf-tab="sr" type="button" role="tab" aria-selected="false">再学習<span class="wf-seg-cnt" id="wfCntSr"></span></button>
       </div>
-      <button class="wf-icon-pill" id="wfBtnTheme" type="button" aria-label="ダークモード切替">◐</button>
+      <button class="wf-theme-dot-btn" id="wfBtnTheme" type="button" aria-label="ダークモード切替"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#ffffff" stroke="rgba(28,28,30,0.28)" stroke-width="1.5"/><path d="M12 1.5 A10.5 10.5 0 0 0 12 22.5 Z" fill="#1c1c1e"/></svg></button>
       <button class="wf-icon-pill" id="wfBtnAdd" type="button" aria-label="タスク追加">＋追加</button>
     </div>
     <div class="wf-subbar">
@@ -16467,10 +16714,17 @@ body.dark-eye .wf-exam-tag {
   function loadTaskIntoTimer(taskId, opts) {
     hideTimeUpBar(true);
     if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
-    if (typeof hideTimerResetUndo === 'function') hideTimerResetUndo();
-    if (state.running) stopTimerInterval();
     const task = state.tasks.find(t => t.id === taskId);
     if (!task) return { resumed: false };
+    const skipResumeEarly = !!(opts && opts.skipResume);
+    if (!skipResumeEarly && state.activeTaskId && typeof hasActiveTimerProgress === 'function' && hasActiveTimerProgress()) {
+      if (state.activeTaskId === task.id) {
+        if (state.running) stopTimerInterval();
+        return { resumed: true };
+      }
+      if (typeof suspendCurrentSession === 'function') suspendCurrentSession();
+    }
+    if (state.running) stopTimerInterval();
     state.activeTaskId = task.id;
     state.selectedSub = task.sub;
     const fi = getLearnedFactorInfo(task.sub, task.factor);
@@ -23487,8 +23741,20 @@ body.dark-eye .wf-exam-tag {
   window.addEventListener('online', flushPendingLogs);
 
   if ('serviceWorker' in navigator) {
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloading) return;
+      swReloading = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        if (reg && typeof reg.update === 'function') {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update().catch(() => {});
+          });
+        }
+      }).catch(() => {});
     });
   }
 
@@ -25761,8 +26027,31 @@ body.dark-eye .wf-exam-tag {
         }));
       }
 
+      items.forEach(it => { it.pausedInfo = getItemPausedInfo(it.kind, it.id, it.min); });
+      const hasPaused = items.some(it => it.pausedInfo);
+      if (hasPaused) {
+        items.sort((a, b) => (b.pausedInfo ? 1 : 0) - (a.pausedInfo ? 1 : 0));
+      }
       updateDeckCountsAndSummary(items);
       return items;
+    }
+
+    function getItemPausedInfo(kind, id, defaultMin) {
+      const linkedId = (kind === 'pool' || kind === 'past') ? ('pool_' + id) : id;
+      const isCurActive = (state.activeTaskId === id || state.activeTaskId === linkedId);
+      const activeT = (isCurActive && typeof getActiveTask === 'function') ? getActiveTask() : null;
+      const susp = (state.suspendedSessions && typeof state.suspendedSessions === 'object') ? state.suspendedSessions : {};
+      const snap = susp['pool:' + id] || susp['task:' + id] || susp['task:' + linkedId]
+        || Object.values(susp).find(s => s && (s.taskId === id || s.taskId === linkedId || s.poolId === id)) || null;
+      if (isCurActive && activeT && (state.elapsedSec || 0) > 0) {
+        const remSec = Math.max(0, (state.targetSec || (defaultMin || 25) * 60) - (state.elapsedSec || 0));
+        return { remSec, remMins: Math.max(1, Math.ceil(remSec / 60)), clock: fmtClock(remSec) };
+      }
+      if (snap && (snap.elapsedSec || 0) > 0) {
+        const remSec = Math.max(0, (snap.targetSec || (defaultMin || 25) * 60) - (snap.elapsedSec || 0));
+        return { remSec, remMins: Math.max(1, Math.ceil(remSec / 60)), clock: fmtClock(remSec) };
+      }
+      return null;
     }
 
     function escapeH(str) {
@@ -25799,7 +26088,8 @@ body.dark-eye .wf-exam-tag {
       const pipFrag = document.createDocumentFragment();
       wfItems.forEach((item, i) => {
         const card = document.createElement('div');
-        card.className = 'wf-card';
+        const pInfo = item.pausedInfo || getItemPausedInfo(item.kind, item.id, item.min);
+        card.className = pInfo ? 'wf-card is-paused' : 'wf-card';
         card.dataset.wfIdx = String(i);
         card.style.background = `var(--wf-c${item.bgIdx})`;
         card.style.display = 'none';
@@ -25810,18 +26100,18 @@ body.dark-eye .wf-exam-tag {
           <div>
             <div class="wf-card-top">
               <span class="wf-meta"><span class="wf-dot prio-${escapeH(item.prio)}"></span>${escapeH(item.sub)} · 優先 ${escapeH(item.prio)}</span>
-              <span class="wf-min" data-wf-min="${escapeH(item.id)}">${item.min}分</span>
+              <span class="wf-min ${pInfo ? 'is-paused' : ''}" data-wf-min="${escapeH(item.id)}">${pInfo ? `残 ${pInfo.clock}` : `${item.min}分`}</span>
             </div>
             <div class="wf-title">${escapeH(item.title)}</div>
             <div class="wf-subline">${escapeH(item.subline)}</div>
-            ${item.examLabel ? `<div class="wf-exam-row"><span class="wf-exam-badge">${escapeH(item.examLabel)}</span></div>` : ''}
+            ${(pInfo || item.examLabel) ? `<div class="wf-exam-row">${pInfo ? `<span class="wf-paused-badge"><span class="wf-paused-dot"></span>中断中 · あと${pInfo.remMins}分（${pInfo.clock}）</span>` : ''}${item.examLabel ? `<span class="wf-exam-badge">${escapeH(item.examLabel)}</span>` : ''}</div>` : ''}
             ${item.steps.length ? `<div class="wf-steps">${item.steps.map(s => `<span class="wf-step-chip">${escapeH(s)}</span>`).join('')}</div>` : ''}
           </div>
           <div class="wf-card-foot">
             <span>${item.groupCount > 1 ? `全${item.groupCount}問（${i + 1}/${wfItems.length}束）` : `${i + 1} / ${wfItems.length}`}</span>
             ${item.groupCount > 1
               ? `<button class="wf-card-expand-btn" data-expand-group="${escapeH(item.groupKey)}" type="button">全${item.groupCount}問を見る</button>`
-              : `<span class="wf-start-cue">タップ / 右スワイプで開始 →</span>`}
+              : `<span class="wf-start-cue">${pInfo ? 'タップ / 右スワイプで再開 →' : 'タップ / 右スワイプで開始 →'}</span>`}
           </div>
         `;
         card._goTag = card.querySelector('.wf-swipe-tag.go');
@@ -25871,14 +26161,29 @@ body.dark-eye .wf-exam-tag {
         syncEngineWhenSettled();
       }
 
-      const activeT = (state.activeTaskId === item.id && typeof getActiveTask === 'function') ? getActiveTask() : null;
+      const linkedId = (item.kind === 'pool' || item.kind === 'past') ? ('pool_' + item.id) : item.id;
+      const isCurActive = (state.activeTaskId === item.id || state.activeTaskId === linkedId);
+      const activeT = (isCurActive && typeof getActiveTask === 'function') ? getActiveTask() : null;
+      const susp = (state.suspendedSessions && typeof state.suspendedSessions === 'object') ? state.suspendedSessions : {};
+      const snap = susp['pool:' + item.id] || susp['task:' + item.id] || susp['task:' + linkedId] || Object.values(susp).find(s => s && (s.taskId === item.id || s.taskId === linkedId || s.poolId === item.id)) || null;
       let displaySec = item.min * 60;
-      if (item.kind === 'today' && activeT && activeT.id === item.id) {
+      let hasProgress = false;
+      if (isCurActive && activeT && (state.elapsedSec || 0) > 0) {
         displaySec = Math.max(0, (state.targetSec || item.min * 60) - (state.elapsedSec || 0));
+        hasProgress = true;
+      } else if (snap && (snap.elapsedSec || 0) > 0) {
+        displaySec = Math.max(0, (snap.targetSec || item.min * 60) - (snap.elapsedSec || 0));
+        hasProgress = true;
+      } else if (item.kind === 'today' && activeT && activeT.id === item.id) {
+        displaySec = Math.max(0, (state.targetSec || item.min * 60) - (state.elapsedSec || 0));
+      }
+      if (item.kind === 'today' && activeT && activeT.id === item.id) {
         const mEl = wfDeck.querySelector(`[data-wf-min="${CSS.escape(item.id)}"]`);
         if (mEl) mEl.textContent = Math.max(1, Math.round((state.targetSec || item.min * 60) / 60)) + '分';
       }
-      wfBtnStart.textContent = `このタスクを開始（${fmtClock(displaySec)}）`;
+      wfBtnStart.textContent = hasProgress
+        ? `このタスクを再開（${fmtClock(displaySec)}）`
+        : `このタスクを開始（${fmtClock(displaySec)}）`;
       if ($w('wfBtnComplete')) $w('wfBtnComplete').disabled = false;
       const pipActiveIdx = Math.min(activeIdx, wfPipEls.length - 1);
       for (let idx = 0; idx < wfPipEls.length; idx++) {
@@ -26531,6 +26836,7 @@ body.dark-eye .wf-exam-tag {
     });
     $w('pfBtnBack').addEventListener('click', () => {
       if (state.running) pauseTimer();
+      if (typeof suspendCurrentSession === 'function') suspendCurrentSession();
       setFocusOverlay(false);
       mountDeck();
     });
