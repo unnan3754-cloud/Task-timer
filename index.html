@@ -14011,6 +14011,84 @@ padding: 0 8px;
   }
 }
 
+
+/* ===== v128-fusion-r56: Understated Native Apple Card Footer Controls + Swipe Emphasis ===== */
+.wf-foot-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.wf-foot-btn,
+.wf-start-cue,
+.wf-defer-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 0.5px solid var(--border) !important;
+  height: 27px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+.wf-defer-btn {
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+}
+.wf-defer-btn:active {
+  transform: scale(0.95) !important;
+  background: rgba(120, 120, 128, 0.14) !important;
+}
+.wf-start-cue {
+  background: rgba(120, 120, 128, 0.12) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .wf-start-cue {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #f5f5f7 !important;
+}
+.wf-start-cue:active {
+  transform: scale(0.95) !important;
+  background: rgba(120, 120, 128, 0.22) !important;
+}
+
+/* Subtle progressive highlight while swiping right (開始) */
+.wf-start-cue.is-swipe-active {
+  transform: scale(1.07) !important;
+  background: rgba(10, 132, 255, 0.20) !important;
+  border-color: rgba(10, 132, 255, 0.45) !important;
+  color: #0a84ff !important;
+}
+.wf-start-cue.is-swipe-armed {
+  transform: scale(1.13) !important;
+  background: #0a84ff !important;
+  border-color: #0a84ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(10, 132, 255, 0.38) !important;
+}
+
+/* Subtle progressive highlight while swiping left (後回し / 見送り) */
+.wf-defer-btn.is-swipe-active {
+  transform: scale(1.07) !important;
+  background: rgba(255, 159, 10, 0.18) !important;
+  border-color: rgba(255, 159, 10, 0.45) !important;
+  color: #ff9f0a !important;
+}
+.wf-defer-btn.is-swipe-armed {
+  transform: scale(1.13) !important;
+  background: #ff9f0a !important;
+  border-color: #ff9f0a !important;
+  color: #000000 !important;
+  box-shadow: 0 3px 12px rgba(255, 159, 10, 0.34) !important;
+}
+
 </style>
 </head>
 <body>
@@ -29043,15 +29121,18 @@ padding: 0 8px;
           <div class="wf-card-foot">
             <span>${item.groupCount > 1 ? `全${item.groupCount}問（${i + 1}/${wfItems.length}束）` : `${i + 1} / ${wfItems.length}`}</span>
             <span class="wf-foot-actions">
-              ${item.kind === 'pool' ? `<button class="wf-shuffle-btn" data-shuffle-idx="${i}" type="button">3問シャッフル</button>` : ''}
+              ${item.kind === 'pool' ? `<button class="wf-shuffle-btn" data-shuffle-idx="${i}" type="button">3問</button>` : ''}
+              <button class="wf-foot-btn wf-defer-btn" data-wf-defer="1" type="button">${item.kind === 'today' ? '後回し' : '見送り'}</button>
               ${item.groupCount > 1
-                ? `<button class="wf-card-expand-btn" data-expand-group="${escapeH(item.groupKey)}" type="button">全${item.groupCount}問を見る</button>`
-                : `<span class="wf-start-cue">${pInfo ? 'ダブルタップで再開 →' : 'ダブルタップで開始 →'}</span>`}
+                ? `<button class="wf-card-expand-btn" data-expand-group="${escapeH(item.groupKey)}" type="button">全${item.groupCount}問</button>`
+                : `<button class="wf-foot-btn wf-start-cue" data-wf-start="1" type="button">${pInfo ? '再開' : '開始'}</button>`}
             </span>
           </div>
         `;
         card._goTag = card.querySelector('.wf-swipe-tag.go');
         card._skipTag = card.querySelector('.wf-swipe-tag.skip');
+        card._startBtn = card.querySelector('.wf-start-cue');
+        card._deferBtn = card.querySelector('.wf-defer-btn');
         deckFrag.appendChild(card);
         wfCardEls.push(card);
 
@@ -29405,18 +29486,31 @@ padding: 0 8px;
     function deferSelectedTask() {
       const item = wfItems[activeIdx];
       if (!item) return;
+      const stayIdx = activeIdx;
       if (item.kind === 'pool' || item.kind === 'past') {
         if (typeof toggleDeferPoolItem === 'function') {
           toggleDeferPoolItem(item.id);
+          const nextMax = Math.max(0, wfItems.length - 2);
+          activeIdx = Math.min(stayIdx, nextMax);
+          scrollPos = activeIdx;
+          targetPos = activeIdx;
           mountDeck();
           showWfUndoToast(`「${item.title}」を見送りました`, { kind: item.kind, id: item.id });
         }
       } else if (item.kind === 'today' && wfItems.length > 1) {
         const idxInState = state.tasks.findIndex(t => t.id === item.id);
         if (idxInState >= 0) {
+          const nextCandidate = wfItems[stayIdx + 1] || wfItems[stayIdx - 1];
           const [moved] = state.tasks.splice(idxInState, 1);
           state.tasks.push(moved);
+          if (!state.running && nextCandidate && nextCandidate.id !== item.id && typeof loadTaskIntoTimer === 'function') {
+            loadTaskIntoTimer(nextCandidate.id, { silent: true });
+          }
           if (typeof saveProductionState === 'function') saveProductionState();
+          const nextMax = Math.max(0, wfItems.length - 2);
+          activeIdx = Math.min(stayIdx, nextMax);
+          scrollPos = activeIdx;
+          targetPos = activeIdx;
           mountDeck();
           showWfUndoToast(`「${item.title}」を後回しにしました`, { kind: 'today', id: item.id, origIdx: idxInState });
         }
@@ -29639,11 +29733,24 @@ padding: 0 8px;
         const goTag = el._goTag;
         const skipTag = el._skipTag;
         if (goTag && skipTag) {
-          const showSwipeTag = false;
           const goOp = '0';
           const skOp = '0';
           if (el._goOp !== goOp) { el._goOp = goOp; goTag.style.opacity = goOp; }
           if (el._skOp !== skOp) { el._skOp = skOp; skipTag.style.opacity = skOp; }
+        }
+        const stBtn = el._startBtn;
+        const dfBtn = el._deferBtn;
+        const stAct = !!(isCenter && horizX >= 22);
+        const stArm = !!(isCenter && horizX >= 84);
+        const dfAct = !!(isCenter && horizX <= -22);
+        const dfArm = !!(isCenter && horizX <= -84);
+        if (stBtn) {
+          if (el._stAct !== stAct) { el._stAct = stAct; stBtn.classList.toggle('is-swipe-active', stAct); }
+          if (el._stArm !== stArm) { el._stArm = stArm; stBtn.classList.toggle('is-swipe-armed', stArm); }
+        }
+        if (dfBtn) {
+          if (el._dfAct !== dfAct) { el._dfAct = dfAct; dfBtn.classList.toggle('is-swipe-active', dfAct); }
+          if (el._dfArm !== dfArm) { el._dfArm = dfArm; dfBtn.classList.toggle('is-swipe-armed', dfArm); }
         }
 
         el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
@@ -29774,6 +29881,7 @@ padding: 0 8px;
       const hit = e.target.closest('.wf-card');
       downIdx = hit ? parseInt(hit.dataset.wfIdx, 10) : -1;
       downOnStartCue = !!(e.target && e.target.closest('.wf-start-cue'));
+      window._wfDownOnDeferBtn = !!(e.target && e.target.closest('.wf-defer-btn'));
       if (window._wfFreeGrabT) { clearTimeout(window._wfFreeGrabT); window._wfFreeGrabT = null; }
       // Long-press on a stationary active card belongs cleanly to iOS Haptic Touch context menu (no 170ms free-grab hijack)
       try { wfStage.setPointerCapture(e.pointerId); } catch (_) {}
@@ -29850,8 +29958,14 @@ padding: 0 8px;
       if (!ptrMoved) {
         if (downIdx >= 0) {
           if (downIdx === activeIdx) {
-            if (downOnStartCue) {
+            if (window._wfDownOnDeferBtn) {
+              window._wfDownOnDeferBtn = false;
               window._wfLastTapTs = 0;
+              if (typeof haptic === 'function') haptic(10);
+              deferSelectedTask();
+            } else if (downOnStartCue) {
+              window._wfLastTapTs = 0;
+              if (typeof haptic === 'function') haptic(10);
               launchSelectedTask();
             } else if (window._wfLastTapIdx === activeIdx && (now - (window._wfLastTapTs || 0)) < 380) {
               window._wfLastTapTs = 0;
@@ -29873,13 +29987,24 @@ padding: 0 8px;
         return;
       }
       if (dragAxis === 'h') {
-        // Release -> snap straight back to center immediately (zero accidental slide/launch)
+        const swipeX = horizX;
         horizTarget = 0;
         vel = 0;
         springVel = 0;
         snapMode = true;
         targetPos = activeIdx;
         scrollPos = activeIdx;
+        if (swipeX >= 84) {
+          horizX = 0;
+          dragFloatY = 0;
+          if (typeof haptic === 'function') haptic(12);
+          launchSelectedTask();
+        } else if (swipeX <= -84) {
+          horizX = 0;
+          dragFloatY = 0;
+          if (typeof haptic === 'function') haptic(10);
+          deferSelectedTask();
+        }
       } else if (dragAxis === 'v') {
         const maxIdx = Math.max(0, wfItems.length - 1);
         // Compute true release velocity from the last 85ms window (immune to liftoff pause)
