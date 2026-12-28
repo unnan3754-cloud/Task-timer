@@ -29638,7 +29638,7 @@ body.ui-mode-wallet.wf-ctx-open #wfAppShell {
               ${item.kind === 'pool' ? `<button class="wf-shuffle-btn" data-shuffle-idx="${i}" type="button">3問シャッフル</button>` : ''}
               ${item.groupCount > 1
                 ? `<button class="wf-card-expand-btn" data-expand-group="${escapeH(item.groupKey)}" type="button">全${item.groupCount}問を見る</button>`
-                : `<span class="wf-start-cue">${pInfo ? 'タップ / 右スワイプで再開 →' : 'タップ / 右スワイプで開始 →'}</span>`}
+                : `<span class="wf-start-cue">${pInfo ? 'ダブルタップで再開 →' : 'ダブルタップで開始 →'}</span>`}
             </span>
           </div>
         `;
@@ -30437,8 +30437,23 @@ body.ui-mode-wallet.wf-ctx-open #wfAppShell {
       if (!ptrMoved) {
         if (downIdx >= 0) {
           if (downIdx === activeIdx) {
-            if (downOnStartCue) launchSelectedTask();
-          } else { targetPos = downIdx; snapMode = true; vel = 0; springVel = 0; }
+            if (downOnStartCue) {
+              window._wfLastTapTs = 0;
+              launchSelectedTask();
+            } else if (window._wfLastTapIdx === activeIdx && (now - (window._wfLastTapTs || 0)) < 380) {
+              window._wfLastTapTs = 0;
+              window._wfLastTapIdx = -1;
+              if (typeof haptic === 'function') haptic(10);
+              launchSelectedTask();
+            } else {
+              window._wfLastTapTs = now;
+              window._wfLastTapIdx = activeIdx;
+            }
+          } else {
+            window._wfLastTapTs = 0;
+            window._wfLastTapIdx = -1;
+            targetPos = downIdx; snapMode = true; vel = 0; springVel = 0;
+          }
         }
         dragAxis = null;
         wakeWalletPhysics();
