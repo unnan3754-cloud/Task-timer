@@ -14650,6 +14650,38 @@ body.ui-mode-wallet.wf-ctx-open #wfAppShell {
   animation: wfCtxSwapIn 0.30s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
+
+/* ===== v128-fusion-r65: Fix Clipped Left Edge of Task Cards (Zero Left Clipping + Free Drag Breathing Room) ===== */
+.wf-stage {
+  overflow: visible !important;
+}
+.wf-deck {
+  overflow: visible !important;
+}
+.wf-card {
+  left: 6px !important;
+  right: 26px !important;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .wf-stage {
+    overflow: visible !important;
+  }
+  .wf-deck {
+    left: 4px !important;
+    right: 26px !important;
+  }
+  .wf-card {
+    left: 2px !important;
+    right: 2px !important;
+  }
+}
+@media (min-width: 768px) and (orientation: portrait) {
+  .wf-card {
+    left: 6px !important;
+    right: 26px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -30335,16 +30367,23 @@ body.ui-mode-wallet.wf-ctx-open #wfAppShell {
       if (!isDown || focusOverlayActive) return;
       const dx = e.clientX - ptrStartX;
       const dy = e.clientY - ptrStartY;
-      if (!dragAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+      if (!dragAxis && Math.hypot(dx, dy) >= 12) {
         if (window._wfFreeGrabT) { clearTimeout(window._wfFreeGrabT); window._wfFreeGrabT = null; }
+        window.dispatchEvent(new Event('wf:cancel-lp'));
         ptrMoved = true;
-        dragAxis = (Math.abs(dx) > Math.abs(dy) * 1.4 && Math.abs(dx) > 10) ? 'h' : 'v';
+        dragAxis = (Math.abs(dx) > Math.abs(dy) * 1.15) ? 'h' : 'v';
         if (dragAxis === 'h') {
+          ptrStartX = e.clientX;
+          ptrStartY = e.clientY;
           scrollPos = activeIdx;
           targetPos = activeIdx;
           vel = 0;
           springVel = 0;
           snapMode = true;
+        } else {
+          lastY = e.clientY;
+          lastT = performance.now();
+          ptrSamples = [{ y: e.clientY, t: lastT }];
         }
       }
       if (dragAxis === 'v') {
@@ -32335,7 +32374,7 @@ body.ui-mode-wallet.wf-ctx-open #wfAppShell {
 
   window.addEventListener('pointermove', (e) => {
     if (!lpTimer) return;
-    if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) > 9) {
+    if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) >= 12) {
       clearTimeout(lpTimer);
       lpTimer = null;
       clearLpHoldVisual();
@@ -32345,6 +32384,7 @@ body.ui-mode-wallet.wf-ctx-open #wfAppShell {
   const cancelLp = () => { clearTimeout(lpTimer); lpTimer = null; clearLpHoldVisual(); };
   window.addEventListener('pointerup', cancelLp, true);
   window.addEventListener('pointercancel', cancelLp, true);
+  window.addEventListener('wf:cancel-lp', cancelLp);
 
   wfDeck.addEventListener('click', (e) => {
     if (lpTriggered) {
