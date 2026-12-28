@@ -14227,6 +14227,429 @@ html[data-theme="dark"] .wf-ctx-menu {
   color: #ffffff;
 }
 
+
+/* ===== v128-fusion-r58: Apple iOS Context Menu (Light & OLED Dark) ===== */
+body.dark-eye .add-ios-wheel-bar { background: rgba(120, 120, 128, 0.24) !important; }
+body.dark-eye .add-ios-subpage { background: #141416 !important; }
+body.dark-eye .add-ios-inset-card { background: #1c1c1f !important; }
+body.dark-eye .ios-tw-sheet { background: #1c1c1f !important; }
+body.dark-eye .ios-tw-bar { background: rgba(120, 120, 128, 0.24) !important; }
+body.dark-eye .wf-resume-banner { background: #1c1c1f !important; border-color: rgba(255,255,255,0.12) !important; }
+body.dark-eye #settingsModal .set-ios-card { background: #141416 !important; }
+body.dark-eye #settingsModal .set-ios-group { background: #1c1c1f !important; }
+
+.wf-ctx-preview {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #111113 !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.08) !important;
+}
+.wf-ctx-preview-sub {
+  color: #6e6e73 !important;
+}
+.wf-ctx-menu {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.08) !important;
+}
+.wf-ctx-item,
+.wf-ctx-min-lbl,
+.wf-ctx-min-val {
+  color: #111113 !important;
+}
+.wf-ctx-item.is-danger { color: #ff3b30 !important; }
+.wf-ctx-item.is-accent { color: #007aff !important; }
+.wf-ctx-step {
+  background: rgba(120, 120, 128, 0.14) !important;
+  color: #111113 !important;
+}
+
+body.dark-eye .wf-ctx-backdrop {
+  background: rgba(0, 0, 0, 0.62) !important;
+}
+body.dark-eye .wf-ctx-preview {
+  background: #1c1c1f !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+}
+body.dark-eye .wf-ctx-preview-sub {
+  color: #8e8e93 !important;
+}
+body.dark-eye .wf-ctx-menu {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65) !important;
+}
+body.dark-eye .wf-ctx-item,
+body.dark-eye .wf-ctx-min-lbl,
+body.dark-eye .wf-ctx-min-val {
+  color: #f5f5f7 !important;
+}
+body.dark-eye .wf-ctx-item.is-danger { color: #ff453a !important; }
+body.dark-eye .wf-ctx-item.is-accent { color: #0a84ff !important; }
+body.dark-eye .wf-ctx-item + .wf-ctx-item::before,
+body.dark-eye .wf-ctx-min-row::before {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+body.dark-eye .wf-ctx-step {
+  background: rgba(255, 255, 255, 0.13) !important;
+  color: #f5f5f7 !important;
+}
+body.dark-eye .wf-ctx-input {
+  background: #2c2c2e !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+body.dark-eye .wf-ctx-edit-btn {
+  background: #2c2c2e !important;
+  color: #f5f5f7 !important;
+}
+body.dark-eye .wf-ctx-edit-btn.primary {
+  background: #0a84ff !important;
+  color: #ffffff !important;
+}
+
+
+/* ===== v128-fusion-r55: iOS Spring Press & App Launch Motion ===== */
+.wf-seg-btn,
+.wf-top-pill,
+.wf-top-icon,
+.wf-goal-pill,
+.wf-icon-pill,
+.wf-chip-btn,
+.wf-launch-btn,
+.wf-done-btn,
+.wf-gp-btn,
+.wf-list-open-btn,
+.wf-sub-select,
+.wf-theme-dot-btn,
+.wf-rail-btn,
+.wf-card-expand-btn,
+.wf-paused-reset-btn,
+.pf-circle,
+.pf-quiet-btn,
+.pf-prob-chip,
+.add-ios-row.is-tappable,
+.add-ios-pick-row,
+.add-ios-subpage-back,
+.close-x {
+  transition:
+    transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.24s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease !important;
+  will-change: transform;
+}
+
+/* Tactile iOS press-in (fires on both :active and JS .ios-pressed for fast taps) */
+.wf-seg-btn.ios-pressed,
+.wf-top-pill.ios-pressed,
+.wf-top-icon.ios-pressed,
+.wf-goal-pill.ios-pressed,
+.wf-icon-pill.ios-pressed,
+.wf-chip-btn.ios-pressed,
+.wf-gp-btn.ios-pressed,
+.wf-list-open-btn.ios-pressed,
+.wf-theme-dot-btn.ios-pressed,
+.wf-rail-btn.ios-pressed,
+.wf-card-expand-btn.ios-pressed,
+.wf-paused-reset-btn.ios-pressed,
+.pf-quiet-btn.ios-pressed,
+.pf-prob-chip.ios-pressed,
+.close-x.ios-pressed,
+.wf-seg-btn:active,
+.wf-top-pill:active,
+.wf-top-icon:active,
+.wf-goal-pill:active,
+.wf-icon-pill:active,
+.wf-chip-btn:active,
+.wf-gp-btn:active,
+.wf-list-open-btn:active,
+.wf-theme-dot-btn:active,
+.wf-rail-btn:active,
+.close-x:active {
+  transform: scale(0.91) !important;
+  filter: brightness(1.14) !important;
+  transition: transform 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.12s ease !important;
+}
+
+.wf-launch-btn.ios-pressed,
+.wf-done-btn.ios-pressed,
+.pf-circle.ios-pressed,
+.wf-launch-btn:active,
+.wf-done-btn:active,
+.pf-circle:active {
+  transform: scale(0.935) !important;
+  filter: brightness(1.12) !important;
+  transition: transform 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.12s ease !important;
+}
+
+.add-ios-row.is-tappable.ios-pressed,
+.add-ios-pick-row.ios-pressed,
+.wf-sub-select.ios-pressed {
+  transform: scale(0.975) !important;
+  filter: brightness(1.08) !important;
+  transition: transform 0.11s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.11s ease !important;
+}
+
+/* iOS App Launch Zoom: Home Deck smoothly blurs & recedes while Focus Overlay zooms in */
+body.ui-mode-wallet #wfAppShell {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.38s ease,
+    opacity 0.32s ease;
+  transform-origin: center center;
+}
+body.ui-mode-wallet.wallet-focus-active #wfAppShell {
+  transform: scale(0.93) !important;
+  filter: blur(12px) !important;
+  opacity: 0.28 !important;
+}
+.pure-focus-overlay {
+  transform: scale(0.84) !important;
+  border-radius: 42px !important;
+  opacity: 0 !important;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform, opacity;
+}
+body.ui-mode-wallet.wallet-focus-active .pure-focus-overlay {
+  transform: scale(1) !important;
+  border-radius: 0px !important;
+  opacity: 1 !important;
+}
+
+/* iOS Haptic Touch / Context Popover Spring for Modals */
+.modal-backdrop {
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  transition: opacity 0.24s ease !important;
+}
+.modal-backdrop .modal-card {
+  transform: scale(0.88) translateY(14px);
+  opacity: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.32, 1.24, 0.42, 1),
+    opacity 0.22s ease !important;
+}
+.modal-backdrop.open .modal-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-seg-btn, .wf-top-pill, .wf-top-icon, .wf-goal-pill, .wf-icon-pill,
+  .wf-chip-btn, .wf-launch-btn, .wf-done-btn, .wf-gp-btn, .wf-list-open-btn,
+  .pf-circle, .pure-focus-overlay, .modal-backdrop .modal-card,
+  body.ui-mode-wallet #wfAppShell {
+    transition: none !important;
+  }
+}
+
+
+/* ===== v128-fusion-r55: Native-App No-Select / No-Callout on Long Press ===== */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea, [contenteditable="true"], [contenteditable="true"] * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+
+/* ===== v128-fusion-r60: iOS Haptic Touch Peek & Pop Choreography ===== */
+body.ui-mode-wallet.wf-lp-arming #wfAppShell {
+  transform: scale(0.985) !important;
+  transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.28s ease !important;
+}
+body.ui-mode-wallet.wf-ctx-open #wfAppShell {
+  transform: scale(0.935) !important;
+  filter: blur(11px) brightness(0.68) !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease !important;
+}
+.wf-card.wf-lp-charging {
+  filter: brightness(1.10) !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(255, 255, 255, 0.20) !important;
+  transition: filter 0.24s ease, box-shadow 0.24s ease !important;
+}
+.wf-ctx-backdrop {
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  transition: opacity 0.24s ease !important;
+}
+.wf-ctx-wrap {
+  transform: none !important;
+  transition: none !important;
+}
+.wf-ctx-preview {
+  transform-origin: center bottom;
+  transform: scale(0.84) translateY(14px);
+  opacity: 0;
+  transition:
+    transform 0.30s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.18s ease !important;
+}
+.wf-ctx-backdrop.is-open .wf-ctx-preview {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.44s cubic-bezier(0.34, 1.48, 0.64, 1),
+    opacity 0.18s ease !important;
+}
+.wf-ctx-menu {
+  transform-origin: top center;
+  transform: scale(0.76) translateY(-16px);
+  opacity: 0;
+  transition:
+    transform 0.26s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.16s ease !important;
+}
+.wf-ctx-backdrop.is-open .wf-ctx-menu {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.46s cubic-bezier(0.34, 1.42, 0.64, 1) 0.04s,
+    opacity 0.20s ease 0.03s !important;
+}
+/* Ensure crisp OLED Dark & Light contrast regardless of html[data-theme] or body.dark-eye */
+html[data-theme="dark"] .wf-ctx-preview,
+body.dark-eye .wf-ctx-preview {
+  background: rgba(28, 28, 32, 0.96) !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+html[data-theme="dark"] .wf-ctx-menu,
+body.dark-eye .wf-ctx-menu {
+  background: rgba(28, 28, 32, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+html[data-theme="dark"] .wf-ctx-item,
+html[data-theme="dark"] .wf-ctx-min-lbl,
+html[data-theme="dark"] .wf-ctx-min-val,
+body.dark-eye .wf-ctx-item,
+body.dark-eye .wf-ctx-min-lbl,
+body.dark-eye .wf-ctx-min-val {
+  color: #f5f5f7 !important;
+}
+
+
+/* ===== v128-fusion-r55: Smooth iOS Haptic Touch Long-Press & Edit Transition ===== */
+.wf-card.wf-lp-holding {
+  filter: brightness(0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+  transition: filter 0.22s ease, box-shadow 0.22s ease !important;
+}
+.wf-ctx-backdrop {
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity;
+}
+.wf-ctx-wrap {
+  transform: none !important;
+  transition: none !important;
+}
+.wf-ctx-preview {
+  opacity: 0;
+  transform: scale(0.91) translateY(12px);
+  transition: transform 0.34s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.22s ease !important;
+  will-change: transform, opacity;
+}
+.wf-ctx-menu {
+  opacity: 0;
+  transform: scale(0.92) translateY(16px);
+  transition: transform 0.36s cubic-bezier(0.22, 1.12, 0.36, 1) 0.03s, opacity 0.22s ease 0.03s !important;
+  will-change: transform, opacity;
+}
+.wf-ctx-backdrop.is-open .wf-ctx-preview,
+.wf-ctx-backdrop.is-open .wf-ctx-menu {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+.wf-ctx-backdrop:not(.is-open) .wf-ctx-preview,
+.wf-ctx-backdrop:not(.is-open) .wf-ctx-menu {
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease !important;
+}
+@keyframes wfCtxSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.wf-ctx-swap-in {
+  animation: wfCtxSwapIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+/* ===== v128-fusion-r63: Card-Only Long-Press Feedback ===== */
+body.ui-mode-wallet.wf-lp-arming #wfAppShell,
+body.ui-mode-wallet.wf-ctx-open #wfAppShell {
+  transform: none !important;
+  filter: none !important;
+}
+.wf-card {
+  scale: 1;
+  transition: scale 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+}
+.wf-card.wf-lp-holding,
+.wf-card.wf-lp-charging {
+  scale: 0.965 !important;
+  filter: brightness(0.95) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26) !important;
+  transition: scale 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+
+/* ===== v128-fusion-r64: Silky Continuous Long-Press & Edit-Form Morph ===== */
+.wf-ctx-backdrop {
+  transition: opacity 0.30s cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 0.30s ease, -webkit-backdrop-filter 0.30s ease !important;
+}
+.wf-ctx-backdrop.is-pre-open {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.wf-ctx-preview {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.93);
+  transition: transform 0.44s cubic-bezier(0.22, 1.06, 0.36, 1), opacity 0.26s ease !important;
+  will-change: transform, opacity;
+}
+.wf-ctx-menu {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.88);
+  transform-origin: top center;
+  transition: transform 0.42s cubic-bezier(0.22, 1.06, 0.36, 1) 0.04s, opacity 0.28s ease 0.04s, height 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform, opacity, height;
+}
+.wf-ctx-backdrop.is-open .wf-ctx-preview {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+.wf-ctx-backdrop.is-open .wf-ctx-menu {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+@keyframes wfCtxSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.wf-ctx-swap-in {
+  animation: wfCtxSwapIn 0.30s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
 </style>
 </head>
 <body>
@@ -29746,16 +30169,27 @@ html[data-theme="dark"] .wf-ctx-menu {
 
         let tx = 0, rz = 0;
         const isCenter = i === activeIdx;
-        if (isCenter && Math.abs(horizX) > 0.2) {
-          tx = horizX;
-          rz = Math.max(-10, Math.min(10, horizX * 0.05));
+        if (isCenter) {
+          if (Math.abs(horizX) > 0.15) {
+            tx = horizX;
+            rz = Math.max(-13, Math.min(13, horizX * 0.05));
+          }
+          if (Math.abs(dragFloatY) > 0.15) {
+            ty += dragFloatY;
+          }
+          if (isDown && dragAxis === 'h') {
+            sc *= 1.025;
+          } else if (isDown && !ptrMoved) {
+            sc *= 0.988;
+          }
         }
 
         const goTag = el._goTag;
         const skipTag = el._skipTag;
         if (goTag && skipTag) {
-          const goOp = isCenter && horizX > 26 ? String(Math.min(1, (horizX - 26) / 44)) : '0';
-          const skOp = isCenter && horizX < -26 ? String(Math.min(1, (-horizX - 26) / 44)) : '0';
+          const showSwipeTag = false;
+          const goOp = '0';
+          const skOp = '0';
           if (el._goOp !== goOp) { el._goOp = goOp; goTag.style.opacity = goOp; }
           if (el._skOp !== skOp) { el._skOp = skOp; skipTag.style.opacity = skOp; }
         }
@@ -29765,7 +30199,7 @@ html[data-theme="dark"] .wf-ctx-menu {
         if (el._op !== opStr) { el._op = opStr; el.style.opacity = opStr; }
         const zStr = String(100 - Math.round(offset * 10));
         if (el._z !== zStr) { el._z = zStr; el.style.zIndex = zStr; }
-        const peStr = absOff < 2.4 ? 'auto' : 'none';
+        const peStr = (offset >= -0.12 && offset < 2.4 && op > 0.05) ? 'auto' : 'none';
         if (el._pe !== peStr) { el._pe = peStr; el.style.pointerEvents = peStr; }
       }
     }
@@ -29776,8 +30210,13 @@ html[data-theme="dark"] .wf-ctx-menu {
       wfRafId = requestAnimationFrame(tickWalletPhysics);
     }
 
-    // Crisp iOS Critically-Damped Spring Physics (Snappy 180-240ms settle, zero mushy tail)
+    // Free-Floating Organic Apple Spring Physics (Lively bounce, 2D float, additive flick)
     let springVel = 0;
+    let horizVel = 0;
+    let dragFloatY = 0;
+    let dragFloatVel = 0;
+    let prevCoastVel = 0;
+    let ptrDownTs = 0;
     function tickWalletPhysics(now) {
       wfRafId = 0;
       const dt = Math.min(32, Math.max(4, now - lastFrameTs));
@@ -29790,25 +30229,28 @@ html[data-theme="dark"] .wf-ctx-menu {
       const maxIdx = Math.max(0, wfItems.length - 1);
       if (!isDown) {
         if (!snapMode) {
-          // True Apple UIPickerView-grade silk coasting (0.964 friction -> long effortless glide)
+          // Silk-free coasting (0.968 friction -> effortless multi-card glide)
           scrollPos += vel * fScale;
-          vel *= Math.pow(0.964, fScale);
+          vel *= Math.pow(0.968, fScale);
           if (scrollPos < 0) {
-            scrollPos = Math.max(-0.26, scrollPos);
-            targetPos = 0; snapMode = true; springVel = Math.max(-2.2, vel * 16); vel = 0;
+            scrollPos = Math.max(-0.62, scrollPos);
+            targetPos = 0; snapMode = true; springVel = Math.max(-3.6, vel * 22); vel = 0;
           } else if (scrollPos > maxIdx) {
-            scrollPos = Math.min(maxIdx + 0.26, scrollPos);
-            targetPos = maxIdx; snapMode = true; springVel = Math.min(2.2, vel * 16); vel = 0;
-          } else if (Math.abs(vel) < 0.015) {
-            targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos + vel * 9.5)));
+            scrollPos = Math.min(maxIdx + 0.62, scrollPos);
+            targetPos = maxIdx; snapMode = true; springVel = Math.min(3.6, vel * 22); vel = 0;
+          } else if (Math.abs(vel) < 0.014) {
+            targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos + vel * 10)));
             snapMode = true;
-            springVel = vel * 60;
+            springVel = vel * 58;
             vel = 0;
           }
         } else {
-          // Butter-smooth critically-damped landing spring (stiffness=115, damping=21.45 -> zero-hitch settle)
+          // Subtle lively Apple spring (slightly underdamped -> tactile, never rigid)
           const disp = scrollPos - targetPos;
-          const acc = -115 * disp - 21.45 * springVel;
+          const isOob = scrollPos < 0 || scrollPos > maxIdx;
+          const k = isOob ? 140 : 125;
+          const d = isOob ? 18.0 : 19.6;
+          const acc = -k * disp - d * springVel;
           springVel += acc * dtSec;
           scrollPos += springVel * dtSec;
           if (Math.abs(scrollPos - targetPos) < 0.0015 && Math.abs(springVel) < 0.012) {
@@ -29816,8 +30258,19 @@ html[data-theme="dark"] .wf-ctx-menu {
             springVel = 0;
           }
         }
-        horizX += (horizTarget - horizX) * (1 - Math.pow(0.62, fScale));
-        if (Math.abs(horizX - horizTarget) < 0.3) horizX = horizTarget;
+        // Snappy immediate return-to-center spring on release
+        const hAcc = -420 * (horizX - horizTarget) - 34.0 * horizVel;
+        horizVel += hAcc * dtSec;
+        horizX += horizVel * dtSec;
+        if (Math.abs(horizX - horizTarget) < 0.25 && Math.abs(horizVel) < 1.5) {
+          horizX = horizTarget; horizVel = 0;
+        }
+        const fAcc = -420 * dragFloatY - 34.0 * dragFloatVel;
+        dragFloatVel += fAcc * dtSec;
+        dragFloatY += dragFloatVel * dtSec;
+        if (Math.abs(dragFloatY) < 0.25 && Math.abs(dragFloatVel) < 1.5) {
+          dragFloatY = 0; dragFloatVel = 0;
+        }
       }
 
       const nearest = Math.max(0, Math.min(maxIdx, Math.round(scrollPos)));
@@ -29832,7 +30285,11 @@ html[data-theme="dark"] .wf-ctx-menu {
 
       paintDeckCards();
 
-      const isSettled = !isDown && snapMode && Math.abs(targetPos - scrollPos) < 0.002 && Math.abs(springVel) < 0.02 && Math.abs(vel) < 0.001 && Math.abs(horizTarget - horizX) < 0.3;
+      const isSettled = !isDown && snapMode
+        && Math.abs(targetPos - scrollPos) < 0.002 && Math.abs(springVel) < 0.02
+        && Math.abs(vel) < 0.001
+        && Math.abs(horizTarget - horizX) < 0.25 && Math.abs(horizVel) < 1.5
+        && Math.abs(dragFloatY) < 0.25 && Math.abs(dragFloatVel) < 1.5;
       if (!isSettled) {
         wfRafId = requestAnimationFrame(tickWalletPhysics);
       } else {
@@ -29846,63 +30303,88 @@ html[data-theme="dark"] .wf-ctx-menu {
     wfStage.addEventListener('pointerdown', e => {
       if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length || document.body.classList.contains('wf-sheet-open')) return;
       if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn') || e.target.closest('.wf-paused-reset-btn') || e.target.closest('.wf-min:not(.is-paused)') || e.target.closest('.wf-shuffle-btn')) return;
+      prevCoastVel = (!snapMode && Math.abs(vel) > 0.08) ? vel : 0;
+      ptrDownTs = performance.now();
       isDown = true;
       snapMode = false;
       vel = 0;
       springVel = 0;
+      horizVel = 0;
+      dragFloatVel = 0;
       dragAxis = null;
       ptrMoved = false;
       ptrStartX = e.clientX;
       ptrStartY = e.clientY;
       ptrStartScrollPos = scrollPos;
       lastY = e.clientY;
-      lastT = performance.now();
+      lastT = ptrDownTs;
       ptrSamples = [{ y: e.clientY, t: lastT }];
       const hit = e.target.closest('.wf-card');
       downIdx = hit ? parseInt(hit.dataset.wfIdx, 10) : -1;
       downOnStartCue = !!(e.target && e.target.closest('.wf-start-cue'));
+      if (window._wfFreeGrabT) { clearTimeout(window._wfFreeGrabT); window._wfFreeGrabT = null; }
+      // Long-press on a stationary active card belongs cleanly to iOS Haptic Touch context menu (no 170ms free-grab hijack)
       try { wfStage.setPointerCapture(e.pointerId); } catch (_) {}
+      paintDeckCards();
       wakeWalletPhysics();
     });
+
+    const softFreeClamp = (v, lim) => Math.abs(v) <= lim ? v : Math.sign(v) * (lim + (Math.abs(v) - lim) * 0.25);
 
     wfStage.addEventListener('pointermove', e => {
       if (!isDown || focusOverlayActive) return;
       const dx = e.clientX - ptrStartX;
       const dy = e.clientY - ptrStartY;
-      if (!dragAxis && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+      if (!dragAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+        if (window._wfFreeGrabT) { clearTimeout(window._wfFreeGrabT); window._wfFreeGrabT = null; }
         ptrMoved = true;
-        dragAxis = Math.abs(dx) > Math.abs(dy) * 1.45 ? 'h' : 'v';
+        dragAxis = (Math.abs(dx) > Math.abs(dy) * 1.4 && Math.abs(dx) > 10) ? 'h' : 'v';
+        if (dragAxis === 'h') {
+          scrollPos = activeIdx;
+          targetPos = activeIdx;
+          vel = 0;
+          springVel = 0;
+          snapMode = true;
+        }
       }
       if (dragAxis === 'v') {
         const now = performance.now();
         const stepY = e.clientY - lastY;
-        // Snappy 56px per card for light, crisp thumb flicking
-        const deltaCards = stepY / 56;
+        const deltaCards = stepY / 54;
         const maxIdx = Math.max(0, wfItems.length - 1);
         const pastStart = scrollPos < 0 && deltaCards < 0;
         const pastEnd = scrollPos > maxIdx && deltaCards > 0;
         let res = 1;
         if (pastStart) {
-          res = 0.22 * Math.max(0, 1 - Math.abs(scrollPos) / 0.28);
+          res = 0.40 * Math.max(0.08, 1 - Math.abs(scrollPos) / 0.65);
         } else if (pastEnd) {
-          res = 0.22 * Math.max(0, 1 - (scrollPos - maxIdx) / 0.28);
+          res = 0.40 * Math.max(0.08, 1 - (scrollPos - maxIdx) / 0.65);
         }
-        scrollPos = Math.max(-0.28, Math.min(maxIdx + 0.28, scrollPos + deltaCards * res));
+        scrollPos = Math.max(-0.62, Math.min(maxIdx + 0.62, scrollPos + deltaCards * res));
+        horizX = 0;
+        horizTarget = 0;
+        horizVel = 0;
+        dragFloatY = 0;
         lastY = e.clientY;
         lastT = now;
         ptrSamples.push({ y: e.clientY, t: now });
-        while (ptrSamples.length > 2 && now - ptrSamples[0].t > 85) {
+        while (ptrSamples.length > 2 && now - ptrSamples[0].t > 95) {
           ptrSamples.shift();
         }
-        // Paint immediately on move for zero-latency 1-to-1 finger tracking
         paintDeckCards();
       } else if (dragAxis === 'h') {
-        horizX = dx;
+        // Free 2D movement: deck behind stays 100% locked while moving card
+        scrollPos = activeIdx;
+        targetPos = activeIdx;
+        vel = 0;
+        horizX = softFreeClamp(dx, 240);
+        dragFloatY = softFreeClamp(dy, 240);
         paintDeckCards();
       }
     });
 
     function onPointerEnd() {
+      if (window._wfFreeGrabT) { clearTimeout(window._wfFreeGrabT); window._wfFreeGrabT = null; }
       if (!isDown) return;
       isDown = false;
       const now = performance.now();
@@ -29917,11 +30399,13 @@ html[data-theme="dark"] .wf-ctx-menu {
         return;
       }
       if (dragAxis === 'h') {
-        if (horizX > 64) { horizX = 0; horizTarget = 0; launchSelectedTask(); }
-        else if (horizX < -64) { horizX = 0; horizTarget = 0; deferSelectedTask(); }
-        else { horizTarget = 0; }
+        // Release -> snap straight back to center immediately (zero accidental slide/launch)
+        horizTarget = 0;
+        vel = 0;
+        springVel = 0;
         snapMode = true;
         targetPos = activeIdx;
+        scrollPos = activeIdx;
       } else if (dragAxis === 'v') {
         const maxIdx = Math.max(0, wfItems.length - 1);
         // Compute true release velocity from the last 85ms window (immune to liftoff pause)
@@ -29953,8 +30437,12 @@ html[data-theme="dark"] .wf-ctx-menu {
           vel = 0;
           springVel = vCardsPerFrame * 48;
         } else {
-          // Any flick -> silky long-gliding Apple-style inertia coast
-          vel = Math.max(-3.2, Math.min(3.2, vCardsPerFrame * 1.28));
+          // Additive flick momentum: consecutive same-direction flicks glide even further
+          const sameDirBoost = (prevCoastVel && Math.sign(prevCoastVel) === Math.sign(vCardsPerFrame) && (now - ptrDownTs) < 340)
+            ? prevCoastVel * 0.52
+            : 0;
+          vel = Math.max(-5.2, Math.min(5.2, vCardsPerFrame * 1.32 + sameDirBoost));
+          horizTarget = 0;
           snapMode = false;
         }
       }
@@ -29964,6 +30452,21 @@ html[data-theme="dark"] .wf-ctx-menu {
     }
     wfStage.addEventListener('pointerup', onPointerEnd);
     wfStage.addEventListener('pointercancel', onPointerEnd);
+    window.addEventListener('wf:cancel-drag', () => {
+      if (window._wfFreeGrabT) { clearTimeout(window._wfFreeGrabT); window._wfFreeGrabT = null; }
+      isDown = false;
+      dragAxis = null;
+      ptrMoved = false;
+      horizX = 0;
+      horizTarget = 0;
+      dragFloatY = 0;
+      vel = 0;
+      springVel = 0;
+      snapMode = true;
+      targetPos = activeIdx;
+      scrollPos = activeIdx;
+      paintDeckCards();
+    });
 
     // Smart Wheel / Trackpad Scroll with Automatic Page Pass-Through at Deck Bounds!
     let wheelSnapT = null;
@@ -29998,6 +30501,43 @@ html[data-theme="dark"] .wf-ctx-menu {
     // Deck Controls & Rail Buttons
     $w('wfBtnPrev').addEventListener('click', () => stepDeck(-1));
     $w('wfBtnNext').addEventListener('click', () => stepDeck(1));
+    if (wfPips) {
+      let pipScrubbing = false;
+      const scrubToY = (clientY) => {
+        const rect = wfPips.getBoundingClientRect();
+        if (!rect.height || wfItems.length <= 1) return;
+        const frac = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+        const maxIdx = wfItems.length - 1;
+        scrollPos = frac * maxIdx;
+        targetPos = Math.round(scrollPos);
+        vel = 0; springVel = 0; snapMode = false;
+        paintDeckCards();
+        wakeWalletPhysics();
+      };
+      wfPips.style.touchAction = 'none';
+      wfPips.addEventListener('pointerdown', (e) => {
+        if (uiMode !== 'wallet' || focusOverlayActive || wfItems.length <= 1) return;
+        e.stopPropagation();
+        pipScrubbing = true;
+        try { wfPips.setPointerCapture(e.pointerId); } catch (_) {}
+        scrubToY(e.clientY);
+      });
+      wfPips.addEventListener('pointermove', (e) => {
+        if (!pipScrubbing) return;
+        e.stopPropagation();
+        scrubToY(e.clientY);
+      });
+      const endPipScrub = () => {
+        if (!pipScrubbing) return;
+        pipScrubbing = false;
+        const maxIdx = Math.max(0, wfItems.length - 1);
+        targetPos = Math.max(0, Math.min(maxIdx, Math.round(scrollPos)));
+        snapMode = true;
+        wakeWalletPhysics();
+      };
+      wfPips.addEventListener('pointerup', endPipScrub);
+      wfPips.addEventListener('pointercancel', endPipScrub);
+    }
 
     const subSel = $w('wfSubFilter');
     if (subSel) {
@@ -31524,6 +32064,10 @@ html[data-theme="dark"] .wf-ctx-menu {
   let ctxEditMode = false;
 
   function closeCtxMenu() {
+    try {
+      const ae = document.activeElement;
+      if (ae && backdrop.contains(ae) && typeof ae.blur === 'function') ae.blur();
+    } catch (_e) {}
     ctxItem = null;
     ctxEditMode = false;
     backdrop.classList.remove('is-open');
@@ -31546,14 +32090,14 @@ html[data-theme="dark"] .wf-ctx-menu {
     if (window.__wfApi) window.__wfApi.remount();
   }
 
-  function renderCtxMenu() {
+  function renderCtxMenu(isSwap) {
     if (!ctxItem) return;
     const isS = ctxItem.prio === 'S';
     const curMin = Math.max(1, Number(ctxItem.min) || 25);
     let menuHtml = '';
     if (ctxEditMode) {
       menuHtml = `
-        <div class="wf-ctx-edit-box">
+        <div class="wf-ctx-edit-box wf-ctx-swap-in">
           <input type="text" class="wf-ctx-input" id="wfCtxEditTitle" value="${esc(ctxItem.title)}" placeholder="タスク名">
           <input type="number" class="wf-ctx-input" id="wfCtxEditMin" min="1" max="180" inputmode="numeric" value="${curMin}" placeholder="分数">
           <div class="wf-ctx-edit-btns">
@@ -31563,6 +32107,7 @@ html[data-theme="dark"] .wf-ctx-menu {
         </div>`;
     } else {
       menuHtml = `
+        <div class="${isSwap ? 'wf-ctx-swap-in' : ''}">
         <button type="button" class="wf-ctx-item" data-ctx-act="prio-s">
           <span>${isS ? '優先度を A に戻す' : '最優先 S に上げる'}</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
@@ -31587,14 +32132,40 @@ html[data-theme="dark"] .wf-ctx-menu {
         <button type="button" class="wf-ctx-item is-danger" data-ctx-act="delete">
           <span>削除</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-        </button>`;
+        </button>
+        </div>`;
     }
-    wrapEl.innerHTML = `
-      <div class="wf-ctx-preview">
-        <div class="wf-ctx-preview-sub">${esc(ctxItem.sub)} · 優先 ${esc(ctxItem.prio)} · ${curMin}分</div>
-        <div class="wf-ctx-preview-title">${esc(ctxItem.title)}</div>
-      </div>
-      <div class="wf-ctx-menu">${menuHtml}</div>`;
+    const existingPreview = wrapEl.querySelector('.wf-ctx-preview');
+    const existingMenu = wrapEl.querySelector('.wf-ctx-menu');
+    if (isSwap && existingPreview && existingMenu) {
+      const subEl = existingPreview.querySelector('.wf-ctx-preview-sub');
+      const ttlEl = existingPreview.querySelector('.wf-ctx-preview-title');
+      if (subEl) subEl.textContent = `${ctxItem.sub} · 優先 ${ctxItem.prio} · ${curMin}分`;
+      if (ttlEl) ttlEl.textContent = ctxItem.title;
+      const beforeH = existingMenu.offsetHeight;
+      existingMenu.style.transition = 'none';
+      existingMenu.style.height = beforeH + 'px';
+      existingMenu.style.overflow = 'hidden';
+      existingMenu.innerHTML = menuHtml;
+      existingMenu.style.height = 'auto';
+      const afterH = existingMenu.offsetHeight;
+      existingMenu.style.height = beforeH + 'px';
+      void existingMenu.offsetHeight;
+      existingMenu.style.transition = '';
+      existingMenu.style.height = afterH + 'px';
+      clearTimeout(existingMenu._hTimer);
+      existingMenu._hTimer = setTimeout(() => {
+        existingMenu.style.height = '';
+        existingMenu.style.overflow = '';
+      }, 340);
+    } else {
+      wrapEl.innerHTML = `
+        <div class="wf-ctx-preview">
+          <div class="wf-ctx-preview-sub">${esc(ctxItem.sub)} · 優先 ${esc(ctxItem.prio)} · ${curMin}分</div>
+          <div class="wf-ctx-preview-title">${esc(ctxItem.title)}</div>
+        </div>
+        <div class="wf-ctx-menu">${menuHtml}</div>`;
+    }
   }
 
   function openCtxMenuForIdx(idx) {
@@ -31602,9 +32173,55 @@ html[data-theme="dark"] .wf-ctx-menu {
     if (!items[idx]) return;
     ctxItem = items[idx];
     ctxEditMode = false;
+
+    // Capture physical rect of the long-pressed card for continuous FLIP lift
+    const srcCard = wfDeck ? wfDeck.querySelector(`.wf-card[data-wf-idx="${idx}"]`) : null;
+    const srcRect = srcCard ? srcCard.getBoundingClientRect() : null;
+
+    backdrop.classList.remove('is-open');
+    backdrop.classList.add('is-pre-open');
     renderCtxMenu();
-    backdrop.classList.add('is-open');
+
+    const prevEl = wrapEl.querySelector('.wf-ctx-preview');
+    const menuEl = wrapEl.querySelector('.wf-ctx-menu');
+    if (prevEl && menuEl && srcRect && srcRect.width > 0) {
+      const dstRect = prevEl.getBoundingClientRect();
+      const rawDx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+      const rawDy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+      const dx = Math.max(-120, Math.min(120, rawDx));
+      const dy = Math.max(-180, Math.min(180, rawDy));
+      prevEl.style.transition = 'none';
+      menuEl.style.transition = 'none';
+      prevEl.style.opacity = '0';
+      prevEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.95)`;
+      menuEl.style.opacity = '0';
+      menuEl.style.transform = `translate3d(${(dx * 0.4).toFixed(1)}px, ${(dy * 0.4 + 14).toFixed(1)}px, 0) scale(0.86)`;
+      void backdrop.offsetHeight;
+    } else if (prevEl && menuEl) {
+      prevEl.style.transition = 'none';
+      menuEl.style.transition = 'none';
+      prevEl.style.opacity = '0';
+      prevEl.style.transform = 'translate3d(0, 14px, 0) scale(0.92)';
+      menuEl.style.opacity = '0';
+      menuEl.style.transform = 'translate3d(0, 20px, 0) scale(0.88)';
+      void backdrop.offsetHeight;
+    }
+
     backdrop.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => {
+      backdrop.classList.remove('is-pre-open');
+      if (prevEl) {
+        prevEl.style.transition = '';
+        prevEl.style.opacity = '';
+        prevEl.style.transform = '';
+      }
+      if (menuEl) {
+        menuEl.style.transition = '';
+        menuEl.style.opacity = '';
+        menuEl.style.transform = '';
+      }
+      backdrop.classList.add('is-open');
+    });
     if (typeof haptic === 'function') haptic(14);
   }
 
@@ -31633,12 +32250,12 @@ html[data-theme="dark"] .wf-ctx-menu {
       renderCtxMenu();
     } else if (act === 'edit') {
       ctxEditMode = true;
-      renderCtxMenu();
+      renderCtxMenu(true);
       const inp = document.getElementById('wfCtxEditTitle');
       if (inp) setTimeout(() => inp.focus(), 40);
     } else if (act === 'cancel-edit') {
       ctxEditMode = false;
-      renderCtxMenu();
+      renderCtxMenu(true);
     } else if (act === 'save-edit') {
       const tVal = (document.getElementById('wfCtxEditTitle')?.value || '').trim();
       const mVal = Math.max(1, Math.min(180, parseInt(document.getElementById('wfCtxEditMin')?.value, 10) || ctxItem.min));
@@ -31677,10 +32294,21 @@ html[data-theme="dark"] .wf-ctx-menu {
     }
   });
 
-  // Long-press (430ms) & Desktop right-click detection on active card
+  // Silky iOS Haptic Touch Long-Press (110ms press-in anticipation -> 380ms spring menu)
   let lpTimer = null;
+  let lpHintTimer = null;
+  let lpHoldCard = null;
   let lpStartX = 0, lpStartY = 0;
   let lpTriggered = false;
+
+  const clearLpHoldVisual = () => {
+    clearTimeout(lpHintTimer);
+    lpHintTimer = null;
+    if (lpHoldCard) {
+      lpHoldCard.classList.remove('wf-lp-holding');
+      lpHoldCard = null;
+    }
+  };
 
   wfDeck.addEventListener('pointerdown', (e) => {
     const card = e.target.closest('.wf-card');
@@ -31692,10 +32320,17 @@ html[data-theme="dark"] .wf-ctx-menu {
     lpStartY = e.clientY;
     lpTriggered = false;
     clearTimeout(lpTimer);
+    clearLpHoldVisual();
+    lpHoldCard = card;
+    lpHintTimer = setTimeout(() => {
+      if (lpHoldCard) lpHoldCard.classList.add('wf-lp-holding');
+    }, 110);
     lpTimer = setTimeout(() => {
       lpTriggered = true;
+      clearLpHoldVisual();
+      window.dispatchEvent(new Event('wf:cancel-drag'));
       openCtxMenuForIdx(idx);
-    }, 430);
+    }, 380);
   }, true);
 
   window.addEventListener('pointermove', (e) => {
@@ -31703,10 +32338,11 @@ html[data-theme="dark"] .wf-ctx-menu {
     if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) > 9) {
       clearTimeout(lpTimer);
       lpTimer = null;
+      clearLpHoldVisual();
     }
   }, true);
 
-  const cancelLp = () => { clearTimeout(lpTimer); lpTimer = null; };
+  const cancelLp = () => { clearTimeout(lpTimer); lpTimer = null; clearLpHoldVisual(); };
   window.addEventListener('pointerup', cancelLp, true);
   window.addEventListener('pointercancel', cancelLp, true);
 
@@ -31725,6 +32361,130 @@ html[data-theme="dark"] .wf-ctx-menu {
     const idx = parseInt(card.dataset.wfIdx, 10);
     openCtxMenuForIdx(idx);
   });
+})();
+</script>
+
+
+<script>
+(function () {
+  const PRESS_SEL = [
+    '.wf-seg-btn', '.wf-top-pill', '.wf-top-icon', '.wf-goal-pill',
+    '.wf-icon-pill', '.wf-chip-btn', '.wf-launch-btn', '.wf-done-btn',
+    '.wf-gp-btn', '.wf-list-open-btn', '.wf-sub-select', '.wf-theme-dot-btn',
+    '.wf-rail-btn', '.wf-card-expand-btn', '.wf-paused-reset-btn',
+    '.pf-circle', '.pf-quiet-btn', '.pf-prob-chip',
+    '.add-ios-row.is-tappable', '.add-ios-pick-row', '.add-ios-subpage-back', '.close-x'
+  ].join(',');
+
+  let activeEl = null;
+  let downTs = 0;
+  let releaseTimer = null;
+
+  function releasePress() {
+    if (!activeEl) return;
+    const target = activeEl;
+    const elapsed = performance.now() - downTs;
+    const wait = Math.max(0, 85 - elapsed);
+    activeEl = null;
+    clearTimeout(releaseTimer);
+    if (wait > 0) {
+      releaseTimer = setTimeout(() => target.classList.remove('ios-pressed'), wait);
+    } else {
+      target.classList.remove('ios-pressed');
+    }
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button && e.button !== 0) return;
+    const el = e.target && e.target.closest ? e.target.closest(PRESS_SEL) : null;
+    if (!el || el.disabled) return;
+    if (activeEl && activeEl !== el) activeEl.classList.remove('ios-pressed');
+    clearTimeout(releaseTimer);
+    activeEl = el;
+    downTs = performance.now();
+    el.classList.add('ios-pressed');
+  }, { passive: true });
+
+  window.addEventListener('pointerup', releasePress, { passive: true });
+  window.addEventListener('pointercancel', releasePress, { passive: true });
+  window.addEventListener('blur', releasePress, { passive: true });
+})();
+</script>
+
+
+<script>
+(function () {
+  const isEditable = (el) => !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"]'));
+  document.addEventListener('selectstart', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  });
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  const backdrop = document.getElementById('wfCtxBackdrop');
+  const wfDeck = document.getElementById('wfDeck');
+  if (!backdrop) return;
+
+  // Keep body.wf-ctx-open synced with #wfCtxBackdrop.is-open for iOS wallpaper blur/recede
+  const syncCtxBody = () => {
+    const isOpen = backdrop.classList.contains('is-open');
+    document.body.classList.toggle('wf-ctx-open', isOpen);
+    if (isOpen) {
+      document.body.classList.remove('wf-lp-arming');
+      document.querySelectorAll('.wf-card.wf-lp-charging').forEach(el => el.classList.remove('wf-lp-charging'));
+    }
+  };
+  new MutationObserver(syncCtxBody).observe(backdrop, { attributes: true, attributeFilter: ['class'] });
+
+  // Stage 1 Haptic Touch anticipation swell (110ms -> 430ms) on active card
+  if (wfDeck) {
+    let armTimer = null;
+    let armCard = null;
+    let sx = 0, sy = 0;
+
+    const clearArm = () => {
+      clearTimeout(armTimer);
+      armTimer = null;
+      if (armCard) {
+        armCard.classList.remove('wf-lp-charging');
+        armCard = null;
+      }
+      document.body.classList.remove('wf-lp-arming');
+    };
+
+    wfDeck.addEventListener('pointerdown', (e) => {
+      const card = e.target.closest('.wf-card');
+      if (!card || e.target.closest('button')) return;
+      const idx = parseInt(card.dataset.wfIdx, 10);
+      const curActive = window.__wfApi ? window.__wfApi.getActiveIdx() : -1;
+      if (idx !== curActive) return;
+      clearArm();
+      sx = e.clientX;
+      sy = e.clientY;
+      armTimer = setTimeout(() => {
+        if (backdrop.classList.contains('is-open')) return;
+        armCard = card;
+        card.classList.add('wf-lp-charging');
+        document.body.classList.add('wf-lp-arming');
+        if (typeof haptic === 'function') haptic(4);
+      }, 115);
+    }, true);
+
+    window.addEventListener('pointermove', (e) => {
+      if (!armTimer && !armCard) return;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 9) clearArm();
+    }, true);
+    window.addEventListener('pointerup', clearArm, true);
+    window.addEventListener('pointercancel', clearArm, true);
+  }
 })();
 </script>
 
