@@ -14089,6 +14089,1217 @@ html[data-theme="dark"] .wf-start-cue {
   box-shadow: 0 3px 12px rgba(255, 159, 10, 0.34) !important;
 }
 
+
+/* ===== v128-fusion-r56: StandBy Mode (Portrait+Landscape), Today Timeline Sheet, Completion Ring, Heavy Break Bar ===== */
+
+/* (2) StandBy Mode inside #pureFocusOverlay — works in BOTH Portrait & Landscape */
+.pure-focus-overlay {
+  transition: background 0.42s ease !important;
+}
+.pure-focus-overlay .pf-meta,
+.pure-focus-overlay .pf-controls,
+.pure-focus-overlay .pf-dial {
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.pure-focus-overlay.pf-standby {
+  background: #000000 !important;
+}
+.pure-focus-overlay.pf-standby .pf-controls {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(16px) !important;
+}
+.pure-focus-overlay.pf-standby .pf-meta {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-10px) !important;
+}
+.pure-focus-overlay.pf-standby .pf-dial {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) scale(1.18) !important;
+  z-index: 5 !important;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .pure-focus-overlay.pf-standby .pf-dial {
+    transform: translate(-50%, -50%) scale(1.26) !important;
+  }
+}
+.pure-focus-overlay.pf-standby .pf-time {
+  color: #ffffff !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.03em !important;
+}
+.pure-focus-overlay.pf-standby .pf-ring-bg {
+  stroke: rgba(255, 255, 255, 0.10) !important;
+}
+.pf-standby-badge {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  transform: translateX(-50%) translateY(8px);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 6;
+  white-space: nowrap;
+}
+.pure-focus-overlay.pf-standby .pf-standby-badge.has-prob {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* (4) Today Timeline Bottom Sheet (iOS Screen Time Style) */
+.wf-tl-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.wf-tl-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.wf-tl-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 82dvh;
+  background: #f2f2f7;
+  color: #1d1d1f;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(24px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .wf-tl-sheet {
+  background: #141416;
+  color: #f5f5f7;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+}
+.wf-tl-backdrop.is-open .wf-tl-sheet {
+  transform: translateY(0);
+}
+.wf-tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+}
+.wf-tl-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.wf-tl-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wf-tl-gas-btn {
+  border: none;
+  background: rgba(10, 132, 255, 0.14);
+  color: #0a84ff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.wf-tl-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(120, 120, 128, 0.18);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.wf-tl-body {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px max(22px, env(safe-area-inset-bottom, 22px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wf-tl-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+html[data-theme="dark"] .wf-tl-card {
+  background: #1c1c1f;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.wf-tl-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.wf-tl-total-val {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.wf-tl-total-goal {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.wf-tl-ratio-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(120, 120, 128, 0.16);
+  gap: 2px;
+}
+.wf-tl-ratio-seg {
+  height: 100%;
+  min-width: 4px;
+  transition: width 0.3s ease;
+}
+.wf-tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+.wf-tl-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.wf-tl-leg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.wf-tl-sec-hdr {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 8px 4px;
+}
+.wf-tl-list {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+html[data-theme="dark"] .wf-tl-list {
+  background: #1c1c1f;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.wf-tl-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+}
+.wf-tl-row + .wf-tl-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 0.5px;
+  background: var(--border);
+}
+.wf-tl-row-left {
+  min-width: 0;
+  flex: 1;
+}
+.wf-tl-row-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wf-tl-row-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf-tl-row-right {
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.wf-tl-row-min {
+  font-size: 14px;
+  font-weight: 700;
+}
+.wf-tl-row-diff {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 1px;
+}
+.wf-tl-row-diff.is-fast { color: #30d158; }
+.wf-tl-row-diff.is-slow { color: #ff9f0a; }
+.wf-tl-row-diff.is-even { color: var(--ink-muted); }
+.wf-tl-empty {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* (5) Apple Watch Activity Ring Completion Micro-Feedback */
+.wf-comp-pulse {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 220;
+  transform: translate(-50%, -50%) scale(0.92);
+  padding: 20px 26px;
+  border-radius: 24px;
+  background: rgba(24, 24, 28, 0.90);
+  color: #f5f5f7;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="light"] .wf-comp-pulse {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d1d1f;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
+}
+.wf-comp-pulse.is-show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.wf-comp-ring {
+  width: 56px;
+  height: 56px;
+}
+.wf-comp-ring-bg {
+  fill: none;
+  stroke: rgba(48, 209, 88, 0.18);
+  stroke-width: 5;
+}
+.wf-comp-ring-fg {
+  fill: none;
+  stroke: #30d158;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 150.8;
+  stroke-dashoffset: 150.8;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.wf-comp-pulse.is-show .wf-comp-ring-fg {
+  animation: wfCompRingDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.wf-comp-check {
+  fill: none;
+  stroke: #30d158;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+}
+.wf-comp-pulse.is-show .wf-comp-check {
+  animation: wfCompCheckDraw 0.35s 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes wfCompRingDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes wfCompCheckDraw {
+  to { stroke-dashoffset: 0; }
+}
+.wf-comp-title {
+  font-size: 14px;
+  font-weight: 700;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf-comp-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wf-comp-sub .is-fast { color: #30d158; }
+.wf-comp-sub .is-slow { color: #ff9f0a; }
+
+/* (6) Heavy Drill 1-Tap 5-Minute Break Bar inside #nextMoveModal */
+.nm-heavy-break {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 14px;
+  background: rgba(48, 209, 88, 0.10);
+  border: 0.5px solid rgba(48, 209, 88, 0.24);
+}
+.nm-heavy-break.is-hidden {
+  display: none !important;
+}
+.nm-heavy-break-txt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.nm-heavy-break-btn {
+  border: none;
+  background: #30d158;
+  color: #000000;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nm-heavy-break-btn:active { opacity: 0.78; }
+
+
+/* ===== v128-fusion-r56: Thermal Receipt Printer & Zigzag Paper ===== */
+.tr-modal-card {
+  max-width: 420px !important;
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh !important;
+  overflow: hidden !important;
+}
+.tr-mode-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.tr-printer-housing {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+  border-radius: 16px;
+  padding: 10px 10px 12px;
+  border: 0.5px solid rgba(255,255,255,0.12);
+  overflow: hidden;
+}
+html[data-theme="light"] .tr-printer-housing {
+  background: #e5e5ea;
+  border: 0.5px solid rgba(0,0,0,0.08);
+}
+.tr-printer-slot {
+  height: 22px;
+  border-radius: 999px;
+  background: #0a0a0c;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  margin-bottom: -4px;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+.tr-printer-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 6px rgba(48, 209, 88, 0.8);
+  transition: background 0.15s;
+}
+.tr-printer-led.is-printing {
+  background: #ff9f0a;
+  box-shadow: 0 0 8px rgba(255, 159, 10, 0.9);
+  animation: trLedBlink 0.22s infinite alternate;
+}
+@keyframes trLedBlink { from { opacity: 0.45; } to { opacity: 1; } }
+.tr-printer-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.42);
+}
+.tr-paper-viewport {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 6px 6px;
+  position: relative;
+  z-index: 2;
+}
+.tr-paper-sheet {
+  width: 100%;
+  transform-origin: top center;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.28));
+}
+.tr-paper-sheet.is-feeding {
+  animation: trPaperFeed 1.15s steps(24, end) forwards;
+}
+@keyframes trPaperFeed {
+  0%   { clip-path: inset(0 0 100% 0); transform: translateY(-10px); }
+  100% { clip-path: inset(0 0 0% 0);   transform: translateY(0); }
+}
+.tr-zigzag {
+  height: 8px;
+  width: 100%;
+  background-size: 12px 8px;
+  background-repeat: repeat-x;
+}
+.tr-zigzag-top {
+  background-image: linear-gradient(135deg, transparent 50%, #f7f4ec 50%), linear-gradient(225deg, transparent 50%, #f7f4ec 50%);
+}
+.tr-zigzag-bot {
+  background-image: linear-gradient(45deg, transparent 50%, #f7f4ec 50%), linear-gradient(315deg, transparent 50%, #f7f4ec 50%);
+}
+.tr-paper-body {
+  background: #f7f4ec;
+  color: #1c1c1e;
+  padding: 12px 14px 14px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.tr-head-title {
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.tr-head-sub {
+  text-align: center;
+  font-size: 10px;
+  color: #555558;
+  margin-top: 2px;
+}
+.tr-rule {
+  border: none;
+  border-top: 1px dashed rgba(28,28,30,0.28);
+  margin: 8px 0;
+}
+.tr-kpi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+}
+.tr-kpi-big {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.tr-sec-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #48484a;
+  margin: 2px 0 4px;
+}
+.tr-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding: 1.5px 0;
+}
+.tr-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.tr-item-val {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+.tr-dot-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 40px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  padding: 1.5px 0;
+}
+.tr-dot-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tr-dot-bar {
+  letter-spacing: 1px;
+  font-size: 10px;
+  color: #1c1c1e;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tr-dot-empty {
+  color: rgba(28,28,30,0.2);
+}
+.tr-spark-wrap {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tr-spark-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 5px;
+  height: 38px;
+  padding: 2px 2px 0;
+}
+.tr-spark-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 2px;
+}
+.tr-spark-fill {
+  width: 100%;
+  max-width: 20px;
+  min-height: 2px;
+  background: #1c1c1e;
+  border-radius: 1.5px 1.5px 0 0;
+}
+.tr-spark-fill.is-today {
+  background: #0071e3;
+}
+.tr-spark-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  font-size: 9.5px;
+  color: #555558;
+}
+.tr-barcode {
+  margin-top: 8px;
+  height: 24px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #1c1c1e 0px, #1c1c1e 2px, transparent 2px, transparent 4px,
+    #1c1c1e 4px, #1c1c1e 5px, transparent 5px, transparent 8px,
+    #1c1c1e 8px, #1c1c1e 11px, transparent 11px, transparent 13px,
+    #1c1c1e 13px, #1c1c1e 14px, transparent 14px, transparent 17px
+  );
+  opacity: 0.85;
+}
+.tr-foot-code {
+  text-align: center;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: #555558;
+  margin-top: 3px;
+}
+.tr-action-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.85fr;
+  gap: 8px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+.tr-btn {
+  height: 42px;
+  border-radius: 12px;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.12s ease;
+}
+.tr-btn:active { transform: scale(0.96); }
+.tr-btn-print {
+  background: #0a84ff;
+  color: #ffffff;
+}
+.tr-btn-png {
+  background: var(--ink);
+  color: var(--bg);
+}
+.tr-btn-copy {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+
+/* ===== v128-fusion-r56: Thermal Tear-Off + Pending Sync Absorption + Physical Hanko Stamp ===== */
+
+/* (A) Thermal Receipt Perforation Tear Track */
+.tr-tear-track {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  background: #f5f3ec;
+  border-bottom: 1.5px dashed rgba(28, 28, 30, 0.34);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  transition: height 0.24s ease, opacity 0.22s ease, border-color 0.2s ease;
+}
+.tr-tear-track:active { cursor: grabbing; }
+.tr-tear-track.is-torn {
+  height: 0 !important;
+  opacity: 0;
+  border-bottom-width: 0;
+  pointer-events: none;
+}
+.tr-tear-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(201, 42, 42, 0.16), rgba(201, 42, 42, 0.04));
+  border-right: 2px solid #c92a2a;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.tr-tear-track.is-dragging .tr-tear-fill {
+  opacity: 1;
+}
+.tr-tear-hint {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #636366;
+  pointer-events: none;
+}
+.tr-paper-sheet {
+  transform-origin: top left;
+  will-change: transform;
+}
+.tr-paper-sheet.is-tear-spring {
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tr-paper-sheet.is-torn-drop {
+  animation: trTornDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes trTornDrop {
+  0% { transform: translateY(10px) rotate(-2.4deg); }
+  58% { transform: translateY(22px) rotate(-0.6deg); }
+  100% { transform: translateY(12px) rotate(0deg); }
+}
+.tr-action-row.is-tear-ready .tr-btn-png {
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.32), 0 6px 16px rgba(10, 132, 255, 0.25);
+  transform: scale(1.03);
+}
+
+/* (B) Pending Sync Absorption (Blue Breathing Dot + Parabolic Orb + Pill Bounce) */
+.wf-goal-dot.is-syncing {
+  background: #0a84ff !important;
+  animation: wfSyncPulse 1.05s ease-in-out infinite;
+}
+@keyframes wfSyncPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.55); }
+  50% { transform: scale(1.22); box-shadow: 0 0 0 6px rgba(10, 132, 255, 0); }
+}
+.wf-goal-pill.is-absorb-bounce {
+  animation: wfGoalBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes wfGoalBounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.wf-pending-badge {
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.wf-pending-badge.is-shrinking {
+  transform: scale(0.5);
+  opacity: 0;
+}
+.wf-sync-orb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0a84ff;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.45);
+  will-change: transform, opacity;
+}
+.gas-log-row.is-absorbing {
+  transition: transform 0.26s ease, opacity 0.26s ease;
+  transform: scale(0.92);
+  opacity: 0;
+}
+
+/* (C) Physical Hanko Stamp Completion Micro-Interaction */
+.wf-hanko-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition: background 0.24s ease, opacity 0.28s ease;
+}
+.wf-hanko-stage.is-spotlight {
+  background: rgba(0, 0, 0, 0.36);
+  pointer-events: auto;
+}
+html[data-theme="dark"] .wf-hanko-stage.is-spotlight {
+  background: rgba(0, 0, 0, 0.54);
+}
+.wf-hanko-stage.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+.wf-hanko-card {
+  position: relative;
+  width: min(350px, calc(100vw - 36px));
+  padding: 20px 22px 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #1c1c1e;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.22);
+  transform: translateY(14px) scale(0.95);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  overflow: visible;
+}
+html[data-theme="dark"] .wf-hanko-card {
+  background: #1c1c1f;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.wf-hanko-stage.is-focus .wf-hanko-card {
+  transform: translateY(-6px) scale(1.02);
+  opacity: 1;
+}
+.wf-hanko-card.is-recoil {
+  animation: wfHankoRecoil 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes wfHankoRecoil {
+  0% { transform: translateY(-6px) scale(1.02); }
+  28% { transform: translateY(5px) scale(0.972); }
+  68% { transform: translateY(-2px) scale(1.008); }
+  100% { transform: translateY(0) scale(1); }
+}
+.wf-hanko-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.wf-hanko-title {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-right: 92px;
+}
+.wf-hanko-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.wf-hanko-shadow {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 82px;
+  height: 82px;
+  margin-top: -41px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 58%, transparent 74%);
+  transform: translateY(-68px) scale(1.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.85, 0.45), opacity 0.22s ease;
+}
+.wf-hanko-stage.is-descending .wf-hanko-shadow {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.wf-hanko-stage.is-stamped .wf-hanko-shadow {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.wf-hanko-seal {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 86px;
+  height: 86px;
+  margin-top: -43px;
+  border-radius: 50%;
+  border: 3px solid #c92a2a;
+  color: #c92a2a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: rotate(var(--hanko-rot, -13deg)) scale(1.42);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px rgba(201, 42, 42, 0.42);
+}
+html[data-theme="dark"] .wf-hanko-seal {
+  border-color: #ff5a52;
+  color: #ff5a52;
+  mix-blend-mode: screen;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 90, 82, 0.45);
+}
+.wf-hanko-stage.is-stamped .wf-hanko-seal {
+  opacity: 0.92;
+  transform: rotate(var(--hanko-rot, -13deg)) scale(1);
+  transition: transform 0.11s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.08s ease;
+}
+.wf-hanko-seal-main {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+  padding-left: 0.14em;
+}
+.wf-hanko-seal-rule {
+  width: 56px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.72;
+  margin: 2px 0;
+}
+.wf-hanko-seal-date {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.wf-hanko-seal-time {
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.wf-hanko-sparks {
+  position: absolute;
+  right: 59px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.wf-hanko-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c92a2a;
+  opacity: 0;
+}
+html[data-theme="dark"] .wf-hanko-spark {
+  background: #ff5a52;
+}
+.wf-hanko-stage.is-stamped .wf-hanko-spark {
+  animation: wfSparkBurst 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes wfSparkBurst {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--sx, 24px), var(--sy, -24px)) scale(0.35); }
+}
+.wf-hanko-feel-bar {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  border-radius: 999px;
+  background: rgba(28, 28, 30, 0.88);
+  color: #f5f5f7;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.24s ease;
+}
+html[data-theme="light"] .wf-hanko-feel-bar {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1c1c1e;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+.wf-hanko-stage.is-stamped .wf-hanko-feel-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+.wf-hanko-feel-btn {
+  border: none;
+  width: 32px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.18);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wf-hanko-feel-btn.active {
+  background: #0a84ff;
+  color: #ffffff;
+}
+
+
+/* ===== v128-fusion-r56: Unobstructed Completion Hanko + Authentic Bottom-Up Receipt Feed ===== */
+.wf-hanko-stage {
+  z-index: 9999 !important;
+}
+/* Real countertop thermal printer: slot at bottom, paper feeds UPWARD out of the slot */
+.tr-printer-housing {
+  flex-direction: column-reverse !important;
+  padding: 12px 10px 10px !important;
+}
+.tr-printer-slot {
+  margin-top: -4px !important;
+  margin-bottom: 0 !important;
+  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.85), 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.tr-paper-viewport {
+  padding: 6px 6px 0 !important;
+}
+.tr-paper-viewport.is-feeding-vp {
+  overflow: hidden !important;
+}
+.tr-paper-sheet {
+  transform-origin: bottom center !important;
+}
+.tr-paper-sheet.is-feeding {
+  animation: trPaperFeedUp 1.35s steps(30, end) forwards !important;
+}
+@keyframes trPaperFeedUp {
+  0%   { transform: translateY(100%); }
+  100% { transform: translateY(0%); }
+}
+
+
+/* ===== v128-fusion-r57: Direct Full-Size On-Card Hanko Stamp + Bottom Perforation Exit ===== */
+.wf-hanko-direct-card {
+  position: fixed !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform-origin: center center !important;
+  pointer-events: auto !important;
+  overflow: visible !important;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease !important;
+}
+.wf-hanko-direct-card.is-recoil {
+  animation: wfDirectCardRecoil 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+@keyframes wfDirectCardRecoil {
+  0%   { transform: scale(1); }
+  28%  { transform: scale(0.986); }
+  100% { transform: scale(1); }
+}
+.wf-hanko-direct-card.is-exit {
+  transform: translate3d(115%, -14px, 0) rotateZ(7deg) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.wf-hanko-direct-card .wf-hanko-shadow {
+  right: 20px;
+  top: 50%;
+  width: 98px;
+  height: 98px;
+  margin-top: -49px;
+}
+.wf-hanko-direct-card .wf-hanko-sparks {
+  right: 69px;
+  top: 50%;
+}
+.wf-hanko-direct-card.is-descending .wf-hanko-shadow {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.wf-hanko-direct-card.is-stamped .wf-hanko-shadow {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.wf-hanko-direct-card .wf-hanko-seal {
+  right: 20px;
+  top: 50%;
+  width: 98px;
+  height: 98px;
+  margin-top: -49px;
+  border-width: 3.5px;
+  z-index: 5;
+}
+.wf-hanko-direct-card.is-stamped .wf-hanko-seal {
+  opacity: 0.94;
+  transform: rotate(var(--hanko-rot, -13deg)) scale(1);
+  transition: transform 0.11s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.08s ease;
+}
+.wf-hanko-direct-card .wf-hanko-seal-main {
+  font-size: 21px;
+}
+.wf-hanko-direct-card .wf-hanko-sparks {
+  right: 69px;
+  top: 50%;
+}
+.wf-hanko-direct-card.is-stamped .wf-hanko-spark {
+  animation: wfHankoSparkBurst 0.54s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.wf-hanko-direct-feel {
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(28, 28, 30, 0.92);
+  color: #f5f5f7;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="light"] .wf-hanko-direct-feel {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1c1c1e;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+.wf-hanko-direct-feel.is-show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Bottom perforation bar sitting flush above .tr-printer-slot so paper emerges UPWARD from the perforation */
+.tr-printer-housing .tr-tear-track {
+  margin: 0 6px;
+  height: 38px !important;
+  border-top: 1.5px dashed rgba(28, 28, 30, 0.42) !important;
+  border-bottom: none !important;
+  border-radius: 0 0 2px 2px;
+  background: #f5f3ec;
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+.tr-printer-housing .tr-tear-track.is-torn {
+  height: 0 !important;
+  border-top-width: 0 !important;
+}
+.tr-paper-viewport {
+  padding: 6px 6px 0 !important;
+  margin-bottom: 0 !important;
+}
+
 </style>
 </head>
 <body>
@@ -15206,6 +16417,14 @@ html[data-theme="dark"] .wf-start-cue {
             <span class="set-ios-lbl">暗めモード（夜間・自習室）</span>
             <button class="toggle-chip set-ios-switch" id="btnDarkEye" type="button" aria-pressed="false">OFF</button>
           </div>
+          <div class="set-ios-row">
+            <span class="set-ios-lbl">機械式ティック音（デッキ・時間）</span>
+            <button class="toggle-chip set-ios-switch on" id="btnMechTick" type="button" aria-pressed="true">ON</button>
+          </div>
+          <div class="set-ios-row">
+            <span class="set-ios-lbl">物理スイッチ音（15ms・無音派向け）</span>
+            <button class="toggle-chip set-ios-switch on" id="btnTactileSwitch" type="button" aria-pressed="true">ON</button>
+          </div>
         </div>
 
         <div class="set-ios-sec-lbl">集中環境</div>
@@ -15289,7 +16508,7 @@ html[data-theme="dark"] .wf-start-cue {
               </span>
               <span class="set-ios-text">
                 <span class="set-ios-lbl">学習レシート</span>
-                <span class="set-ios-sub">今日・週次の記録を確認してコピー</span>
+                <span class="set-ios-sub">感熱紙印刷・ラップドットグラフ・PNG保存</span>
               </span>
             </span>
             <span class="set-ios-chev">›</span>
@@ -15440,21 +16659,38 @@ html[data-theme="dark"] .wf-start-cue {
   </div>
 </div>
 
-<!-- Study Receipt Modal -->
+<!-- Study Receipt Modal (v128-r56 Thermal Printer Edition) -->
 <div class="modal-backdrop" id="receiptModal">
-  <div class="modal-card">
+  <div class="modal-card tr-modal-card">
     <div class="modal-head">
-      <div class="modal-title">学習レシート</div>
+      <div class="modal-title">感熱学習レシート</div>
       <button class="close-x" data-close="receiptModal" type="button" aria-label="閉じる">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+    <div class="tr-mode-seg">
       <button class="nap-opt active" id="btnRecToday" type="button">今日のレシート</button>
       <button class="nap-opt" id="btnRecWeek" type="button">週次サマリー</button>
     </div>
-    <div class="receipt-paper" id="receiptPaper"></div>
-    <button class="neo-btn btn-start" id="btnCopyReceipt" style="width:100%;margin-top:12px;" type="button">テキストをコピー</button>
+    <div class="tr-printer-housing">
+      <div class="tr-printer-slot" aria-hidden="true">
+        <span class="tr-printer-led" id="trPrinterLed"></span>
+        <span class="tr-printer-label">THERMAL-80 // DIRECT PRINT</span>
+      </div>
+      <div class="tr-paper-viewport" id="trPaperViewport">
+        <div class="tr-paper-sheet" id="trPaperSheet">
+          <div class="tr-zigzag tr-zigzag-top" aria-hidden="true"></div>
+          <div class="tr-paper-body" id="trThermalBody"></div>
+          <div class="tr-zigzag tr-zigzag-bot" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="receipt-paper" id="receiptPaper" style="display:none;" aria-hidden="true"></div>
+    <div class="tr-action-row">
+      <button class="tr-btn tr-btn-print" id="btnPrintThermal" type="button">印刷する</button>
+      <button class="tr-btn tr-btn-png" id="btnSaveThermalPng" type="button">PNG保存</button>
+      <button class="tr-btn tr-btn-copy" id="btnCopyReceipt" type="button">コピー</button>
+    </div>
   </div>
 </div>
 
@@ -15671,6 +16907,11 @@ html[data-theme="dark"] .wf-start-cue {
         <button class="nm-cp-btn nm-cp-btn-sub" id="btnCpCopyPrompt" type="button">再編成プロンプト</button>
         <button class="nm-cp-btn nm-cp-btn-primary" id="btnCpGasSync" type="button">GAS再同期</button>
       </div>
+    </div>
+
+    <div class="nm-heavy-break is-hidden" id="nmHeavyBreakBar">
+      <span class="nm-heavy-break-txt">60分以上の演習おつかれさま</span>
+      <button class="nm-heavy-break-btn" id="btnNmFiveMinBreak" type="button">5分だけ休憩する</button>
     </div>
 
     <div class="next-move-footer">
@@ -20695,12 +21936,31 @@ html[data-theme="dark"] .wf-start-cue {
       state.dailyTotalSec = (Number(state.dailyTotalSec) || 0) + actualSec;
     }
     state.continuousFocusMin += spentMin;
+    const plannedTotalMin = (() => {
+      if (state.probTimer && state.probTimer.taskId === t.id && Array.isArray(state.probTimer.items) && state.probTimer.items.length >= 2) {
+        const s = state.probTimer.items.reduce((a, b) => a + Math.max(0, Number(b && b.targetSec) || 0), 0);
+        if (s > 0) return Math.max(1, Math.round(s / 60));
+      }
+      return Math.max(1, Math.round((Number(t.targetMin) || Number(t.dbMin) || Math.round((Number(state.targetSec) || 1500) / 60))));
+    })();
+    const compEndMs = Date.now();
+    const compStartMs = compEndMs - Math.max(60, actualSec) * 1000;
     state.completedLogs.push({
       date: todayISO(),
       sub: t.sub,
       title: t.title + (gradeInfo ? ` (${gradeInfo.score}点)` : ''),
-      min: spentMin
+      min: spentMin,
+      plannedMin: plannedTotalMin,
+      startedAt: compStartMs,
+      endedAt: compEndMs
     });
+    window.__lastCompletionMeta = {
+      title: t.title || 'タスク',
+      sub: t.sub || 'other',
+      plannedMin: plannedTotalMin,
+      actualMin: spentMin,
+      isHeavy: (plannedTotalMin >= 60 || spentMin >= 60)
+    };
 
     if (isPartialKeep) {
       const remProbs = (Array.isArray(opts.remainingProblems) && opts.remainingProblems.length)
@@ -20748,7 +22008,9 @@ html[data-theme="dark"] .wf-start-cue {
       return;
     }
 
-    launchGeometricConfetti();
+    if (!(document.body && document.body.classList.contains('ui-mode-wallet'))) {
+      launchGeometricConfetti();
+    }
 
     let breakMin = 0;
     if (state.continuousFocusMin >= 90 || t.isKyote) breakMin = 15;
@@ -20768,7 +22030,7 @@ html[data-theme="dark"] .wf-start-cue {
 
     state.lastCompletedSub = t.sub;
     state.lastOvertimeSec = Math.max(0, actualSec - (t.targetMin * 60));
-    if (typeof v127ShowCompletionOverlay === 'function') {
+    if (typeof v127ShowCompletionOverlay === 'function' && !(document.body && document.body.classList.contains('ui-mode-wallet'))) {
       v127ShowCompletionOverlay(t, actualSec, configuredTargetSec, v127CompletedLapsSnapshot, logEntry);
     }
     state.cumActualSec += actualSec;
@@ -20779,9 +22041,12 @@ html[data-theme="dark"] .wf-start-cue {
     saveProductionState();
 
     if (breakMin > 0) {
-      openAutoBreak(breakMin, state.continuousFocusMin);
-    } else {
-      openNextMoveModal(t.title);
+      const isWalletNow = !!(document.body && document.body.classList.contains('ui-mode-wallet'));
+      if (isWalletNow) {
+        setTimeout(() => openAutoBreak(breakMin, state.continuousFocusMin), 2900);
+      } else {
+        openAutoBreak(breakMin, state.continuousFocusMin);
+      }
     }
   }
 
@@ -22252,6 +23517,7 @@ html[data-theme="dark"] .wf-start-cue {
       return;
     }
     isFlushing = true;
+    if (typeof window.__setSyncDotFlushing === 'function') window.__setSyncDotFlushing(true);
     updateGasUI();
     const payload = pendingLogs[0];
     const bodyStr = JSON.stringify(payload);
@@ -22286,17 +23552,25 @@ html[data-theme="dark"] .wf-start-cue {
           renderStatusStrip();
           if (typeof renderWeakPool === 'function') renderWeakPool();
           renderGasLogList();
+          if (typeof window.__triggerPendingSyncAbsorb === 'function') {
+            window.__triggerPendingSyncAbsorb(sentItem, pendingLogs.length === 0);
+          }
           isFlushing = false;
+          if (pendingLogs.length === 0 && typeof window.__setSyncDotFlushing === 'function') {
+            window.__setSyncDotFlushing(false);
+          }
           updateGasUI();
-          if (pendingLogs.length > 0) flushPendingLogs();
+          if (pendingLogs.length > 0) setTimeout(flushPendingLogs, 240);
           else showToast('GASシートへ記録しました');
         } else {
           isFlushing = false;
+          if (typeof window.__setSyncDotFlushing === 'function') window.__setSyncDotFlushing(false);
           updateGasUI();
         }
       })
       .catch(() => {
         isFlushing = false;
+        if (typeof window.__setSyncDotFlushing === 'function') window.__setSyncDotFlushing(false);
         updateGasUI();
       });
   }
@@ -29418,6 +30692,17 @@ html[data-theme="dark"] .wf-start-cue {
       prevActiveBeforeDirect = null;
       if (focusOverlayActive) setFocusOverlay(false);
       if (uiMode === 'wallet') {
+        try {
+          const fc = (typeof wfCardEls !== 'undefined' && wfCardEls[activeIdx]) ? wfCardEls[activeIdx] : null;
+          if (fc) {
+            const r = fc.getBoundingClientRect();
+            window.__lastCompletedCardSnap = {
+              html: fc.innerHTML,
+              bg: fc.style.background || '',
+              rect: (r && r.width > 80 && r.height > 80) ? { left: r.left, top: r.top, width: r.width, height: r.height } : null
+            };
+          }
+        } catch (_e) {}
         lastSig = '';
         mountDeck();
       }
@@ -29469,6 +30754,37 @@ html[data-theme="dark"] .wf-start-cue {
               const restoredIdx = wfItems.findIndex(x => x.id === p.id);
               if (restoredIdx >= 0) { activeIdx = restoredIdx; scrollPos = restoredIdx; targetPos = restoredIdx; paintDeckCards(); syncSelectedItemToEngine(false); }
             }
+          } else if (p.kind === 'timer_reset') {
+            if (p.suspendedSessions && typeof p.suspendedSessions === 'object') {
+              state.suspendedSessions = JSON.parse(JSON.stringify(p.suspendedSessions));
+            }
+            if (p.restoreActive) {
+              state.activeTaskId = p.activeTaskId;
+              state.elapsedSec = p.elapsedSec;
+              state.baseElapsedSec = p.baseElapsedSec;
+              state.targetSec = p.targetSec;
+              state.maxTargetSec = p.maxTargetSec;
+              state.laps = JSON.parse(JSON.stringify(p.laps || []));
+              state.probTimer = p.probTimer ? JSON.parse(JSON.stringify(p.probTimer)) : null;
+              state.startedAtMs = null;
+              state.running = false;
+              state.paused = p.elapsedSec > 0 || p.paused;
+              if (typeof saveProductionState === 'function') saveProductionState();
+              if (typeof renderAll === 'function') renderAll();
+              mountDeck();
+              if (p.wasInFocus) {
+                setFocusOverlay(true);
+                if (p.wasRunning && typeof startTimer === 'function') startTimer();
+                syncPureFocusUI();
+              }
+            } else {
+              if (typeof saveProductionState === 'function') saveProductionState();
+              mountDeck();
+              if (p.restoreItemId) {
+                const restoredIdx = wfItems.findIndex(x => x.id === p.restoreItemId);
+                if (restoredIdx >= 0) { activeIdx = restoredIdx; scrollPos = restoredIdx; targetPos = restoredIdx; paintDeckCards(); syncSelectedItemToEngine(false); }
+              }
+            }
           }
         });
       }
@@ -29477,10 +30793,11 @@ html[data-theme="dark"] .wf-start-cue {
       if (msgEl) msgEl.textContent = msg;
       bar.classList.add('is-show');
       clearTimeout(wfUndoTimer);
+      const ttl = (payload && Number(payload.durationMs) > 0) ? Number(payload.durationMs) : 3000;
       wfUndoTimer = setTimeout(() => {
         bar.classList.remove('is-show');
         wfUndoPayload = null;
-      }, 3000);
+      }, ttl);
     }
 
     function deferSelectedTask() {
@@ -30298,9 +31615,27 @@ html[data-theme="dark"] .wf-start-cue {
       }
     }
 
-    function resetActiveTimerCleanly() {
+    function resetActiveTimerCleanly(preSuspSnap) {
       const t = typeof getActiveTask === 'function' ? getActiveTask() : null;
+      const wasRunning = Boolean(state.running);
+      const wasInFocus = Boolean(focusOverlayActive);
       if (state.running && typeof pauseTimer === 'function') pauseTimer();
+      const undoSnap = {
+        kind: 'timer_reset',
+        restoreActive: true,
+        durationMs: 5000,
+        wasRunning,
+        wasInFocus,
+        activeTaskId: state.activeTaskId,
+        elapsedSec: Number(state.elapsedSec) || 0,
+        baseElapsedSec: Number(state.baseElapsedSec) || 0,
+        paused: Boolean(state.paused),
+        targetSec: Number(state.targetSec) || 1500,
+        maxTargetSec: Number(state.maxTargetSec) || 1500,
+        laps: JSON.parse(JSON.stringify(state.laps || [])),
+        probTimer: state.probTimer ? JSON.parse(JSON.stringify(state.probTimer)) : null,
+        suspendedSessions: preSuspSnap || JSON.parse(JSON.stringify(state.suspendedSessions || {}))
+      };
       state.running = false;
       state.paused = false;
       state.elapsedSec = 0;
@@ -30322,7 +31657,7 @@ html[data-theme="dark"] .wf-start-cue {
       if (typeof renderAll === 'function') renderAll();
       setFocusOverlay(false);
       mountDeck();
-      if (typeof showToast === 'function') showToast('タイマーをリセットしました');
+      showWfUndoToast('タイマーをリセットしました', undoSnap);
     }
 
     let pfResetArmT = null;
@@ -30627,13 +31962,20 @@ html[data-theme="dark"] .wf-start-cue {
         const rId = rst.dataset.resetId || '';
         const linkedId = (rKind === 'pool' || rKind === 'past') ? ('pool_' + rId) : rId;
         const grpId = (rKind === 'pool' || rKind === 'past') ? ('pool_grp_' + rId) : '';
+        const preSuspSnap = JSON.parse(JSON.stringify(state.suspendedSessions || {}));
         clearPausedSessionByIds([rId, linkedId, grpId, 'task:' + rId, 'task:' + linkedId, 'pool:' + rId, grpId ? ('task:' + grpId) : '']);
         if (state.activeTaskId === rId || state.activeTaskId === linkedId || (grpId && state.activeTaskId === grpId)) {
-          resetActiveTimerCleanly();
+          resetActiveTimerCleanly(preSuspSnap);
         } else {
           if (typeof saveProductionState === 'function') saveProductionState();
           mountDeck();
-          if (typeof showToast === 'function') showToast('中断中のタイマーをリセットしました');
+          showWfUndoToast('中断中のタイマーをリセットしました', {
+            kind: 'timer_reset',
+            restoreActive: false,
+            durationMs: 5000,
+            restoreItemId: rId,
+            suspendedSessions: preSuspSnap
+          });
         }
         return;
       }
@@ -32728,6 +34070,1525 @@ html[data-theme="dark"] .wf-start-cue {
   });
   window.addEventListener('pageshow', onAppResumeRecover);
   window.addEventListener('focus', onAppResumeRecover);
+})();
+</script>
+
+
+<script>
+(function () {
+  // ===== (1) Mechanical Crown Tick Sound (Web Audio Synth, zero audio files) =====
+  const TICK_KEY = 'tt_mech_tick_v1';
+  let mechTickOn = true;
+  try {
+    const saved = localStorage.getItem(TICK_KEY);
+    if (saved === '0') mechTickOn = false;
+  } catch (_e) {}
+
+  let tickCtx = null;
+  let lastTickAt = 0;
+  window.playWfSlideTick = window.__playMechTick = function (strength) {
+    if (!mechTickOn) return;
+    const nowMs = performance.now();
+    if (nowMs - lastTickAt < 26) return;
+    lastTickAt = nowMs;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!tickCtx) tickCtx = new AC();
+      if (tickCtx.state === 'suspended') tickCtx.resume().catch(() => {});
+      const t0 = tickCtx.currentTime;
+      const amp = Math.min(0.11, Math.max(0.025, 0.065 * (Number(strength) || 1)));
+
+      // Crisp 3.5ms damped mechanical crown impulse
+      const osc = tickCtx.createOscillator();
+      const gain = tickCtx.createGain();
+      const hp = tickCtx.createBiquadFilter();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(2150, t0);
+      osc.frequency.exponentialRampToValueAtTime(620, t0 + 0.0045);
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(1100, t0);
+      gain.gain.setValueAtTime(amp, t0);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.005);
+      osc.connect(hp);
+      hp.connect(gain);
+      gain.connect(tickCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.006);
+    } catch (_e) {}
+  };
+
+  const btnMechTick = document.getElementById('btnMechTick');
+  function syncMechTickBtn() {
+    if (!btnMechTick) return;
+    btnMechTick.classList.toggle('on', mechTickOn);
+    btnMechTick.textContent = mechTickOn ? 'ON' : 'OFF';
+    btnMechTick.setAttribute('aria-pressed', String(mechTickOn));
+  }
+  syncMechTickBtn();
+  if (btnMechTick) {
+    btnMechTick.addEventListener('click', () => {
+      mechTickOn = !mechTickOn;
+      try { localStorage.setItem(TICK_KEY, mechTickOn ? '1' : '0'); } catch (_e) {}
+      syncMechTickBtn();
+      if (mechTickOn) window.__playMechTick(1.0);
+    });
+  }
+
+  // ===== (2) StandBy Mode (Portrait & Landscape, 3s idle inside #pureFocusOverlay) =====
+  const pfOverlay = document.getElementById('pureFocusOverlay');
+  if (pfOverlay) {
+    const sbBadge = document.createElement('div');
+    sbBadge.id = 'pfStandbyBadge';
+    sbBadge.className = 'pf-standby-badge';
+    pfOverlay.appendChild(sbBadge);
+
+    let sbTimer = null;
+    function updateStandbyBadge() {
+      try {
+        const pt = (typeof state !== 'undefined' && state.probTimer && Array.isArray(state.probTimer.items)) ? state.probTimer : null;
+        if (pt && pt.items.length >= 2) {
+          const idx = Math.min(pt.items.length - 1, Math.max(0, Number(pt.index) || 0));
+          const lbl = String((pt.items[idx] && pt.items[idx].label) || '').trim();
+          sbBadge.textContent = `${lbl ? lbl + ' · ' : ''}${idx + 1} / ${pt.items.length}`;
+          sbBadge.classList.add('has-prob');
+        } else {
+          sbBadge.textContent = '';
+          sbBadge.classList.remove('has-prob');
+        }
+      } catch (_e) {}
+    }
+
+    function exitStandby() {
+      pfOverlay.classList.remove('pf-standby');
+      clearTimeout(sbTimer);
+      sbTimer = null;
+    }
+
+    function armStandbyTimer() {
+      clearTimeout(sbTimer);
+      sbTimer = null;
+      const isActive = document.body.classList.contains('wallet-focus-active');
+      const isRun = (typeof state !== 'undefined' && !!state.running);
+      if (!isActive || !isRun) {
+        pfOverlay.classList.remove('pf-standby');
+        return;
+      }
+      sbTimer = setTimeout(() => {
+        if (document.body.classList.contains('wallet-focus-active') && typeof state !== 'undefined' && state.running) {
+          updateStandbyBadge();
+          pfOverlay.classList.add('pf-standby');
+        }
+      }, 3000);
+    }
+
+    // Wake StandBy on first tap (swallow wake-up tap so user never accidentally pauses/resets)
+    pfOverlay.addEventListener('pointerdown', (e) => {
+      if (pfOverlay.classList.contains('pf-standby')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        exitStandby();
+        armStandbyTimer();
+        return;
+      }
+      armStandbyTimer();
+    }, true);
+
+    pfOverlay.addEventListener('click', () => {
+      setTimeout(() => {
+        if (typeof state !== 'undefined' && state.running) armStandbyTimer();
+        else exitStandby();
+      }, 40);
+    });
+
+    new MutationObserver(() => {
+      if (document.body.classList.contains('wallet-focus-active')) {
+        exitStandby();
+        armStandbyTimer();
+      } else {
+        exitStandby();
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    setInterval(() => {
+      if (!document.body.classList.contains('wallet-focus-active')) return;
+      if (typeof state !== 'undefined' && !state.running) {
+        if (pfOverlay.classList.contains('pf-standby')) exitStandby();
+      } else if (pfOverlay.classList.contains('pf-standby')) {
+        updateStandbyBadge();
+      }
+    }, 1000);
+  }
+
+  // ===== (4) Today Timeline Bottom Sheet (iOS Screen Time Style) =====
+  const SUB_META = {
+    phys: { name: '物理', color: '#0a84ff' },
+    math: { name: '数学', color: '#ff9f0a' },
+    chem: { name: '化学', color: '#30d158' },
+    eng:  { name: '英語', color: '#bf5af2' },
+    koku: { name: '国語', color: '#ff453a' },
+    word: { name: '単語', color: '#64d2ff' },
+    geo:  { name: '地理', color: '#ffd60a' },
+    info: { name: '情報', color: '#5e5ce6' },
+    other:{ name: 'その他', color: '#8e8e93' }
+  };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const fmtHM = (ms) => {
+    const d = new Date(ms);
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  };
+
+  let tlBackdrop = null;
+  function ensureTimelineSheet() {
+    if (tlBackdrop) return tlBackdrop;
+    tlBackdrop = document.createElement('div');
+    tlBackdrop.id = 'wfTimelineSheetBackdrop';
+    tlBackdrop.className = 'wf-tl-backdrop';
+    tlBackdrop.setAttribute('aria-hidden', 'true');
+    tlBackdrop.innerHTML = `
+      <div class="wf-tl-sheet" role="dialog" aria-modal="true" aria-label="今日のタイムライン">
+        <div class="wf-tl-head">
+          <div class="wf-tl-title">今日のタイムライン</div>
+          <div class="wf-tl-head-actions">
+            <button type="button" class="wf-tl-gas-btn" id="wfTlOpenGas">GAS同期</button>
+            <button type="button" class="wf-tl-close-btn" id="wfTlClose" aria-label="閉じる">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="wf-tl-body" id="wfTlBody"></div>
+      </div>
+    `;
+    document.body.appendChild(tlBackdrop);
+
+    const closeTl = () => {
+      tlBackdrop.classList.remove('is-open');
+      tlBackdrop.setAttribute('aria-hidden', 'true');
+    };
+    tlBackdrop.querySelector('#wfTlClose').addEventListener('click', closeTl);
+    tlBackdrop.addEventListener('click', (e) => { if (e.target === tlBackdrop) closeTl(); });
+    tlBackdrop.querySelector('#wfTlOpenGas').addEventListener('click', () => {
+      closeTl();
+      if (typeof openModal === 'function') openModal('gasModal');
+    });
+    return tlBackdrop;
+  }
+
+  function openTimelineSheet() {
+    const bd = ensureTimelineSheet();
+    const body = bd.querySelector('#wfTlBody');
+    const todayStr = (typeof todayISO === 'function') ? todayISO() : new Date().toISOString().slice(0, 10);
+    const logs = (typeof state !== 'undefined' && Array.isArray(state.completedLogs))
+      ? state.completedLogs.filter(x => x && (!x.date || x.date === todayStr))
+      : [];
+    const totalMin = logs.reduce((a, b) => a + Math.max(0, Number(b.min) || 0), 0) || (typeof state !== 'undefined' ? (Number(state.todayTotalMin) || 0) : 0);
+    const goalHours = (typeof state !== 'undefined' && Number(state.dailyGoalHours)) ? Number(state.dailyGoalHours) : 10;
+    const hh = Math.floor(totalMin / 60);
+    const mm = totalMin % 60;
+
+    // Subject breakdown
+    const bySub = {};
+    logs.forEach(l => {
+      const k = l.sub || 'other';
+      bySub[k] = (bySub[k] || 0) + Math.max(1, Number(l.min) || 0);
+    });
+    const subEntries = Object.entries(bySub).sort((a, b) => b[1] - a[1]);
+    const barTotal = Math.max(1, subEntries.reduce((a, [, v]) => a + v, 0));
+
+    const ratioSegs = subEntries.length
+      ? subEntries.map(([k, v]) => {
+          const col = (SUB_META[k] || SUB_META.other).color;
+          const pct = (v / barTotal) * 100;
+          return `<div class="wf-tl-ratio-seg" style="width:${pct.toFixed(1)}%;background:${col};"></div>`;
+        }).join('')
+      : `<div class="wf-tl-ratio-seg" style="width:0%;"></div>`;
+
+    const legendHtml = subEntries.length
+      ? subEntries.map(([k, v]) => {
+          const meta = SUB_META[k] || SUB_META.other;
+          return `<span class="wf-tl-leg-item"><span class="wf-tl-leg-dot" style="background:${meta.color}"></span>${esc(meta.name)} ${v}分</span>`;
+        }).join('')
+      : `<span class="wf-tl-leg-item">まだ記録がありません</span>`;
+
+    const rowsHtml = logs.length
+      ? logs.slice().reverse().map(l => {
+          const meta = SUB_META[l.sub] || SUB_META.other;
+          const timeRange = (l.startedAt && l.endedAt)
+            ? `${fmtHM(l.startedAt)}–${fmtHM(l.endedAt)}`
+            : '完了済';
+          let diffHtml = '';
+          if (Number.isFinite(Number(l.plannedMin)) && Number(l.plannedMin) > 0) {
+            const d = (Number(l.min) || 0) - Number(l.plannedMin);
+            if (d < 0) diffHtml = `<div class="wf-tl-row-diff is-fast">予定比 ${d}分</div>`;
+            else if (d > 0) diffHtml = `<div class="wf-tl-row-diff is-slow">予定比 +${d}分</div>`;
+            else diffHtml = `<div class="wf-tl-row-diff is-even">予定通り</div>`;
+          }
+          return `<div class="wf-tl-row">
+            <div class="wf-tl-row-left">
+              <div class="wf-tl-row-time"><span class="wf-tl-leg-dot" style="background:${meta.color}"></span><span>${esc(meta.name)}</span><span>·</span><span>${esc(timeRange)}</span></div>
+              <div class="wf-tl-row-title">${esc(l.title || '学習タスク')}</div>
+            </div>
+            <div class="wf-tl-row-right">
+              <div class="wf-tl-row-min">${Math.max(1, Number(l.min) || 0)}分</div>
+              ${diffHtml}
+            </div>
+          </div>`;
+        }).join('')
+      : `<div class="wf-tl-empty">今日完了したタスクがここに時系列で並びます</div>`;
+
+    body.innerHTML = `
+      <div class="wf-tl-card">
+        <div class="wf-tl-total-row">
+          <div class="wf-tl-total-val">${hh}h ${String(mm).padStart(2, '0')}m</div>
+          <div class="wf-tl-total-goal">目標 ${goalHours}h · ${logs.length}件完了</div>
+        </div>
+        <div class="wf-tl-ratio-bar">${ratioSegs}</div>
+        <div class="wf-tl-legend">${legendHtml}</div>
+      </div>
+      <div>
+        <div class="wf-tl-sec-hdr">完了ログ</div>
+        <div class="wf-tl-list">${rowsHtml}</div>
+      </div>
+    `;
+
+    bd.classList.add('is-open');
+    bd.setAttribute('aria-hidden', 'false');
+  }
+
+  // Intercept top-left Today pill to open Today Timeline Sheet (with GAS同期 button inside)
+  const goalPill = document.getElementById('wfBtnGasSync');
+  if (goalPill) {
+    goalPill.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openTimelineSheet();
+    }, true);
+  }
+
+  // ===== (5) Completion Ring Micro-Feedback + (6) Heavy Drill 5-Min Break =====
+  let pulseTimer = null;
+  function showCompletionPulse(meta) {
+    if (!meta) return;
+    let el = document.getElementById('wfCompletePulse');
+    if (el) el.remove();
+    el = document.createElement('div');
+    el.id = 'wfCompletePulse';
+    el.className = 'wf-comp-pulse';
+    const diff = (meta.actualMin || 0) - (meta.plannedMin || 0);
+    let diffTxt = '予定通り';
+    let diffCls = '';
+    if (diff < 0) { diffTxt = `${Math.abs(diff)}分巻き`; diffCls = 'is-fast'; }
+    else if (diff > 0) { diffTxt = `+${diff}分`; diffCls = 'is-slow'; }
+    el.innerHTML = `
+      <svg class="wf-comp-ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="wf-comp-ring-bg" cx="28" cy="28" r="24"></circle>
+        <circle class="wf-comp-ring-fg" cx="28" cy="28" r="24"></circle>
+        <polyline class="wf-comp-check" points="18 29 25 36 39 21"></polyline>
+      </svg>
+      <div class="wf-comp-title">${esc(meta.title || '完了')}</div>
+      <div class="wf-comp-sub">予定${meta.plannedMin}分 → 実測${meta.actualMin}分（<span class="${diffCls}">${diffTxt}</span>）</div>
+    `;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('is-show'));
+    clearTimeout(pulseTimer);
+    pulseTimer = setTimeout(() => {
+      el.classList.remove('is-show');
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 300);
+    }, 1850);
+  }
+
+  window.addEventListener('wf:task-completed', () => {
+    const meta = window.__lastCompletionMeta;
+    if (meta) {
+      if (typeof window.__playHankoCompletion === 'function' && document.body && document.body.classList.contains('ui-mode-wallet')) {
+        window.__playHankoCompletion(meta);
+      } else {
+        showCompletionPulse(meta);
+      }
+      window.__pendingHeavyBreak = !!meta.isHeavy;
+      window.__lastCompletionMeta = null;
+    }
+  });
+
+  // Show/hide 1-tap 5-min break inside #nextMoveModal only after >=60m heavy drills
+  const nmModal = document.getElementById('nextMoveModal');
+  const nmBreakBar = document.getElementById('nmHeavyBreakBar');
+  const btnFiveBreak = document.getElementById('btnNmFiveMinBreak');
+  if (nmModal && nmBreakBar) {
+    new MutationObserver(() => {
+      if (nmModal.classList.contains('open')) {
+        nmBreakBar.classList.toggle('is-hidden', !window.__pendingHeavyBreak);
+      }
+    }).observe(nmModal, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (btnFiveBreak) {
+    btnFiveBreak.addEventListener('click', () => {
+      window.__pendingHeavyBreak = false;
+      if (nmBreakBar) nmBreakBar.classList.add('is-hidden');
+      if (typeof closeModal === 'function') closeModal('nextMoveModal');
+      try {
+        if (typeof state !== 'undefined') {
+          state.napMin = 5;
+          state.napSecLeft = 5 * 60;
+        }
+        if (typeof updateNapDisplay === 'function') updateNapDisplay();
+        if (typeof openModal === 'function') openModal('napModal');
+        const napStartBtn = document.getElementById('btnNapStart');
+        if (napStartBtn && typeof state !== 'undefined' && !state.napRunning) {
+          napStartBtn.click();
+        }
+      } catch (_e) {}
+    });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  // ===== (A) 15ms Tactile Physical Switch Sound (Silent-Study Friendly Web Audio) =====
+  const SW_KEY = 'tt_tactile_switch_v1';
+  let swOn = true;
+  try {
+    if (localStorage.getItem(SW_KEY) === '0') swOn = false;
+  } catch (_e) {}
+
+  let swCtx = null;
+  let swNoiseBuf = null;
+  function getSwCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!swCtx) swCtx = new AC();
+    if (swCtx.state === 'suspended') swCtx.resume().catch(() => {});
+    if (!swNoiseBuf && swCtx) {
+      const len = Math.floor(swCtx.sampleRate * 0.02);
+      swNoiseBuf = swCtx.createBuffer(1, len, swCtx.sampleRate);
+      const data = swNoiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (swCtx.sampleRate * 0.0028));
+      }
+    }
+    return swCtx;
+  }
+
+  window.playTactileSwitch = function (kind) {
+    if (!swOn) return;
+    const ctx = getSwCtx();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime;
+      const noise = ctx.createBufferSource();
+      noise.buffer = swNoiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(kind === 'done' ? 3200 : (kind === 'lap' ? 2800 : 2200), t0);
+      bp.Q.setValueAtTime(2.4, t0);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(kind === 'start' ? 0.14 : 0.11, t0);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.009);
+      noise.connect(bp);
+      bp.connect(ng);
+      ng.connect(ctx.destination);
+      noise.start(t0);
+      noise.stop(t0 + 0.012);
+
+      const osc = ctx.createOscillator();
+      const og = ctx.createGain();
+      osc.type = 'triangle';
+      const fStart = kind === 'done' ? 560 : (kind === 'lap' ? 490 : 390);
+      const fEnd = kind === 'done' ? 220 : 145;
+      osc.frequency.setValueAtTime(fStart, t0);
+      osc.frequency.exponentialRampToValueAtTime(fEnd, t0 + 0.014);
+      og.gain.setValueAtTime(kind === 'start' ? 0.13 : 0.09, t0);
+      og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.015);
+      osc.connect(og);
+      og.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.016);
+
+      if (kind === 'done') {
+        const osc2 = ctx.createOscillator();
+        const og2 = ctx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(720, t0 + 0.028);
+        osc2.frequency.exponentialRampToValueAtTime(320, t0 + 0.042);
+        og2.gain.setValueAtTime(0.09, t0 + 0.028);
+        og2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.043);
+        osc2.connect(og2);
+        og2.connect(ctx.destination);
+        osc2.start(t0 + 0.028);
+        osc2.stop(t0 + 0.045);
+      }
+    } catch (_e) {}
+  };
+
+  const btnSw = document.getElementById('btnTactileSwitch');
+  function syncSwBtn() {
+    if (!btnSw) return;
+    btnSw.classList.toggle('on', swOn);
+    btnSw.textContent = swOn ? 'ON' : 'OFF';
+    btnSw.setAttribute('aria-pressed', String(swOn));
+  }
+  syncSwBtn();
+  if (btnSw) {
+    btnSw.addEventListener('click', () => {
+      swOn = !swOn;
+      try { localStorage.setItem(SW_KEY, swOn ? '1' : '0'); } catch (_e) {}
+      syncSwBtn();
+      if (swOn) window.playTactileSwitch('start');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!swOn || !e.target) return;
+    const t = e.target;
+    if (t.closest('#wfBtnStart, #pfBtnToggle, #btnStartPause')) {
+      window.playTactileSwitch('start');
+    } else if (t.closest('#pfBtnLap, #btnLap, #btnRecordLap, .wf-chip-btn')) {
+      window.playTactileSwitch('lap');
+    } else if (t.closest('#wfBtnComplete, #pfBtnFinish, #btnCompleteTask, #btnConfirmEarlyComplete')) {
+      window.playTactileSwitch('done');
+    }
+  }, true);
+
+  // ===== (B) Thermal Receipt Printer (Stepper Motor Sound + Dot Lap Graph + 7-Day Sparkline + PNG Export) =====
+  let thermalMode = 'today';
+
+  function playStepperPrintSound() {
+    const ctx = getSwCtx();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime;
+      const steps = 22;
+      const stepDur = 0.048;
+      for (let i = 0; i < steps; i++) {
+        const st = t0 + i * stepDur;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        const baseF = 165 + ((i % 3) * 14);
+        osc.frequency.setValueAtTime(baseF, st);
+        osc.frequency.linearRampToValueAtTime(baseF + 25, st + 0.022);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'bandpass';
+        lp.frequency.setValueAtTime(920, st);
+        lp.Q.setValueAtTime(1.8, st);
+        g.gain.setValueAtTime(0.032, st);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 0.032);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(ctx.destination);
+        osc.start(st);
+        osc.stop(st + 0.034);
+      }
+      const cutT = t0 + steps * stepDur + 0.04;
+      const cutNoise = ctx.createBufferSource();
+      cutNoise.buffer = swNoiseBuf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(1800, cutT);
+      const cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.09, cutT);
+      cg.gain.exponentialRampToValueAtTime(0.0001, cutT + 0.018);
+      cutNoise.connect(hp);
+      hp.connect(cg);
+      cg.connect(ctx.destination);
+      cutNoise.start(cutT);
+      cutNoise.stop(cutT + 0.02);
+    } catch (_e) {}
+  }
+
+  function gatherReceiptData() {
+    const now = new Date();
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const isoOf = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const todayStr = isoOf(now);
+    const logs = (typeof state !== 'undefined' && Array.isArray(state.completedLogs)) ? state.completedLogs : [];
+    const todayLogs = logs.filter(l => {
+      if (!l) return false;
+      const d = String(l.date || l.dateISO || '').slice(0, 10);
+      return !d || d === todayStr;
+    });
+
+    const totalSecToday = Math.max(
+      Number((typeof state !== 'undefined' && state.dailyTotalSec) || 0),
+      todayLogs.reduce((a, l) => a + (Number(l.actualSec) || (Number(l.actualMin || l.min || 0) * 60)), 0)
+    );
+    const totalMinToday = Math.round(totalSecToday / 60);
+    const goalHours = Number((typeof state !== 'undefined' && state.goalHours) || 10) || 10;
+    const pct = Math.min(999, Math.round((totalMinToday / (goalHours * 60)) * 100));
+
+    const dayLabels = ['日', '月', '火', '水', '木', '金', '土'];
+    const weekDays = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+      const iso = isoOf(d);
+      let mins = 0;
+      if (offset === 0) {
+        mins = totalMinToday;
+      } else {
+        mins = Math.round(logs
+          .filter(l => l && String(l.date || l.dateISO || '').slice(0, 10) === iso)
+          .reduce((a, l) => a + (Number(l.actualSec) || (Number(l.actualMin || l.min || 0) * 60)), 0) / 60);
+      }
+      weekDays.push({ iso, label: dayLabels[d.getDay()], mins, isToday: offset === 0 });
+    }
+    const weekTotalMin = weekDays.reduce((a, x) => a + x.mins, 0);
+
+    let lapSourceTitle = '';
+    let lapRows = [];
+    if (typeof state !== 'undefined' && Array.isArray(state.laps) && state.laps.length > 0) {
+      const at = typeof getActiveTask === 'function' ? getActiveTask() : null;
+      lapSourceTitle = (at && at.title) ? at.title : '進行中タスク';
+      lapRows = state.laps.slice(0, 8).map((lp, idx) => ({
+        label: String(lp.label || `問${idx + 1}`).slice(0, 8),
+        sec: Math.max(1, Number(lp.splitSec || lp.sec || lp.elapsedSec) || 60)
+      }));
+    } else {
+      const withLaps = todayLogs.find(l => l && Array.isArray(l.laps) && l.laps.length > 0)
+        || logs.find(l => l && Array.isArray(l.laps) && l.laps.length > 0);
+      if (withLaps) {
+        lapSourceTitle = String(withLaps.title || '直近ラップ');
+        lapRows = withLaps.laps.slice(0, 8).map((lp, idx) => ({
+          label: String(lp.label || `問${idx + 1}`).slice(0, 8),
+          sec: Math.max(1, Number(lp.splitSec || lp.sec || lp.elapsedSec) || 60)
+        }));
+      } else if (todayLogs.length > 0) {
+        lapSourceTitle = '本日の実行内訳';
+        lapRows = todayLogs.slice(0, 6).map((l, idx) => ({
+          label: String(l.title || l.sub || `Task ${idx + 1}`).slice(0, 8),
+          sec: Math.max(60, Number(l.actualSec) || (Number(l.actualMin || l.min || 15) * 60))
+        }));
+      }
+    }
+
+    const fmtHM = (m) => `${Math.floor(m / 60)}h ${pad2(m % 60)}m`;
+    const fmtMS = (s) => `${pad2(Math.floor(s / 60))}:${pad2(Math.floor(s % 60))}`;
+    const items = (thermalMode === 'week' ? logs.slice(0, 12) : todayLogs.slice(0, 10)).map(l => {
+      const m = Math.max(1, Math.round((Number(l.actualSec) || (Number(l.actualMin || l.min || 0) * 60)) / 60));
+      const subLbl = (typeof SUB_JP !== 'undefined' && SUB_JP[l.sub]) ? SUB_JP[l.sub] : (l.sub || '');
+      return {
+        name: `${subLbl ? '[' + subLbl + '] ' : ''}${l.title || '学習タスク'}`,
+        val: `${m}m`
+      };
+    });
+
+    return {
+      dateStr: `${now.getFullYear()}/${pad2(now.getMonth() + 1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`,
+      fileDate: todayStr,
+      mode: thermalMode,
+      totalMin: thermalMode === 'week' ? weekTotalMin : totalMinToday,
+      totalHM: fmtHM(thermalMode === 'week' ? weekTotalMin : totalMinToday),
+      goalHours,
+      pct,
+      count: thermalMode === 'week' ? logs.length : todayLogs.length,
+      items,
+      lapSourceTitle,
+      lapRows,
+      weekDays,
+      fmtMS,
+      code: `TT-${todayStr.replace(/-/g, '')}-${String(totalMinToday).padStart(4, '0')}`
+    };
+  }
+
+  function renderThermalDom(animateFeed) {
+    const bodyEl = document.getElementById('trThermalBody');
+    const sheetEl = document.getElementById('trPaperSheet');
+    const ledEl = document.getElementById('trPrinterLed');
+    if (!bodyEl) return;
+
+    const d = gatherReceiptData();
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const maxLapSec = Math.max(60, ...d.lapRows.map(r => r.sec));
+    const maxWeekMin = Math.max(30, ...d.weekDays.map(w => w.mins));
+
+    const itemsHtml = d.items.length
+      ? d.items.map(it => `<div class="tr-item-row"><span class="tr-item-name">${esc(it.name)}</span><span class="tr-item-val">${esc(it.val)}</span></div>`).join('')
+      : `<div class="tr-item-row"><span class="tr-item-name" style="color:#6e6e73;">完了ログはまだありません</span><span class="tr-item-val">0m</span></div>`;
+
+    const lapHtml = d.lapRows.length
+      ? d.lapRows.map(r => {
+          const filled = Math.max(1, Math.min(12, Math.round((r.sec / maxLapSec) * 12)));
+          const dots = '●'.repeat(filled) + `<span class="tr-dot-empty">${'·'.repeat(12 - filled)}</span>`;
+          return `<div class="tr-dot-row"><span class="tr-dot-lbl">${esc(r.label)}</span><span class="tr-dot-bar">${dots}</span><span class="tr-item-val">${d.fmtMS(r.sec)}</span></div>`;
+        }).join('')
+      : `<div class="tr-item-row"><span class="tr-item-name" style="color:#6e6e73;">ラップ計測後にドット表示</span><span class="tr-item-val">--:--</span></div>`;
+
+    const sparkBarsHtml = d.weekDays.map(w => {
+      const hPct = Math.max(6, Math.round((w.mins / maxWeekMin) * 100));
+      return `<div class="tr-spark-col"><div class="tr-spark-fill ${w.isToday ? 'is-today' : ''}" style="height:${w.mins > 0 ? hPct : 5}%;opacity:${w.mins > 0 ? 1 : 0.22};"></div></div>`;
+    }).join('');
+    const sparkDaysHtml = d.weekDays.map(w => `<span style="${w.isToday ? 'font-weight:800;color:#1c1c1e;' : ''}">${w.label}</span>`).join('');
+
+    bodyEl.innerHTML = `
+      <div class="tr-head-title">TASK TIMER RECEIPT</div>
+      <div class="tr-head-sub">${esc(d.dateStr)} · ${d.mode === 'week' ? 'WEEKLY 7D' : 'DAILY LOG'}</div>
+      <hr class="tr-rule">
+      <div class="tr-kpi-row">
+        <span>${d.mode === 'week' ? '7日間合計' : `本日合計 (目標${d.goalHours}h)`}</span>
+        <span class="tr-kpi-big">${esc(d.totalHM)}</span>
+      </div>
+      <div class="tr-item-row" style="color:#555558;font-size:10.5px;">
+        <span>完了タスク: ${d.count}件</span>
+        <span>${d.mode === 'week' ? `ピーク ${maxWeekMin}m/日` : `達成率 ${d.pct}%`}</span>
+      </div>
+      <hr class="tr-rule">
+      <div class="tr-sec-title">COMPLETED ITEMS</div>
+      ${itemsHtml}
+      <hr class="tr-rule">
+      <div class="tr-sec-title">LAP DOT GRAPH${d.lapSourceTitle ? ' · ' + esc(d.lapSourceTitle.slice(0, 14)) : ''}</div>
+      ${lapHtml}
+      <hr class="tr-rule">
+      <div class="tr-sec-title">7-DAY SPARKLINE</div>
+      <div class="tr-spark-wrap">
+        <div class="tr-spark-bars">${sparkBarsHtml}</div>
+        <div class="tr-spark-days">${sparkDaysHtml}</div>
+      </div>
+      <div class="tr-barcode"></div>
+      <div class="tr-foot-code">${esc(d.code)}</div>
+    `;
+
+    if (animateFeed && sheetEl) {
+      const vpEl = document.getElementById('trPaperViewport');
+      if (vpEl) {
+        vpEl.scrollTop = 0;
+        vpEl.classList.add('is-feeding-vp');
+        clearTimeout(vpEl._feedUnlockT);
+        vpEl._feedUnlockT = setTimeout(() => vpEl.classList.remove('is-feeding-vp'), 1400);
+      }
+      sheetEl.classList.remove('is-feeding');
+      void sheetEl.offsetWidth;
+      sheetEl.classList.add('is-feeding');
+      if (ledEl) {
+        ledEl.classList.add('is-printing');
+        setTimeout(() => ledEl.classList.remove('is-printing'), 1380);
+      }
+      playStepperPrintSound();
+      if (typeof haptic === 'function') haptic(12);
+    }
+  }
+
+  function exportThermalPng() {
+    const d = gatherReceiptData();
+    const W = 640;
+    const padX = 44;
+    const zigH = 14;
+    const zigStep = 20;
+    const rowH = 30;
+    const itemCount = Math.max(1, d.items.length);
+    const lapCount = Math.max(1, d.lapRows.length);
+    const H = zigH * 2 + 128 + 90 + (itemCount * rowH + 44) + (lapCount * 28 + 50) + 132 + 94;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W * 2;
+    canvas.height = H * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2, 2);
+
+    ctx.beginPath();
+    ctx.moveTo(0, zigH);
+    for (let x = 0; x < W; x += zigStep) {
+      ctx.lineTo(x + zigStep / 2, 0);
+      ctx.lineTo(Math.min(W, x + zigStep), zigH);
+    }
+    ctx.lineTo(W, H - zigH);
+    for (let x = W; x > 0; x -= zigStep) {
+      ctx.lineTo(x - zigStep / 2, H);
+      ctx.lineTo(Math.max(0, x - zigStep), H - zigH);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#f7f4ec';
+    ctx.fill();
+
+    const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    let y = zigH + 38;
+
+    const drawRule = (ry) => {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(28,28,30,0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(padX, ry);
+      ctx.lineTo(W - padX, ry);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    ctx.fillStyle = '#1c1c1e';
+    ctx.textAlign = 'center';
+    ctx.font = `800 24px ${mono}`;
+    ctx.fillText('TASK TIMER RECEIPT', W / 2, y);
+    y += 24;
+    ctx.fillStyle = '#555558';
+    ctx.font = `500 16px ${mono}`;
+    ctx.fillText(`${d.dateStr}  |  ${d.mode === 'week' ? 'WEEKLY 7D' : 'DAILY LOG'}`, W / 2, y);
+    y += 24;
+    drawRule(y);
+    y += 34;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1c1c1e';
+    ctx.font = `700 19px ${mono}`;
+    ctx.fillText(d.mode === 'week' ? '7日間合計' : `本日合計 (目標${d.goalHours}h)`, padX, y);
+    ctx.textAlign = 'right';
+    ctx.font = `800 30px ${mono}`;
+    ctx.fillText(d.totalHM, W - padX, y);
+    y += 28;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#555558';
+    ctx.font = `500 16px ${mono}`;
+    ctx.fillText(`完了タスク: ${d.count}件`, padX, y);
+    ctx.textAlign = 'right';
+    ctx.fillText(d.mode === 'week' ? `7日合計 ${d.totalMin}m` : `達成率 ${d.pct}%`, W - padX, y);
+    y += 22;
+    drawRule(y);
+    y += 28;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#48484a';
+    ctx.font = `800 15px ${mono}`;
+    ctx.fillText('COMPLETED ITEMS', padX, y);
+    y += 24;
+    ctx.font = `500 17px ${mono}`;
+    if (d.items.length === 0) {
+      ctx.fillStyle = '#6e6e73';
+      ctx.fillText('完了ログはまだありません', padX, y);
+      y += rowH;
+    } else {
+      d.items.forEach(it => {
+        ctx.fillStyle = '#1c1c1e';
+        ctx.textAlign = 'left';
+        const nm = it.name.length > 26 ? it.name.slice(0, 25) + '…' : it.name;
+        ctx.fillText(nm, padX, y);
+        ctx.textAlign = 'right';
+        ctx.font = `700 17px ${mono}`;
+        ctx.fillText(it.val, W - padX, y);
+        ctx.font = `500 17px ${mono}`;
+        y += rowH;
+      });
+    }
+    y += 4;
+    drawRule(y);
+    y += 28;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#48484a';
+    ctx.font = `800 15px ${mono}`;
+    ctx.fillText(`LAP DOT GRAPH${d.lapSourceTitle ? ' · ' + d.lapSourceTitle.slice(0, 14) : ''}`, padX, y);
+    y += 26;
+    const maxLapSec = Math.max(60, ...d.lapRows.map(r => r.sec));
+    if (d.lapRows.length === 0) {
+      ctx.fillStyle = '#6e6e73';
+      ctx.font = `500 16px ${mono}`;
+      ctx.fillText('ラップ計測後にドット表示', padX, y);
+      y += 28;
+    } else {
+      d.lapRows.forEach(r => {
+        ctx.fillStyle = '#1c1c1e';
+        ctx.textAlign = 'left';
+        ctx.font = `600 16px ${mono}`;
+        ctx.fillText(r.label.slice(0, 8), padX, y);
+        const filled = Math.max(1, Math.min(12, Math.round((r.sec / maxLapSec) * 12)));
+        for (let k = 0; k < 12; k++) {
+          ctx.beginPath();
+          ctx.arc(padX + 138 + k * 24, y - 5, k < filled ? 5.5 : 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = k < filled ? '#1c1c1e' : 'rgba(28,28,30,0.22)';
+          ctx.fill();
+        }
+        ctx.fillStyle = '#1c1c1e';
+        ctx.textAlign = 'right';
+        ctx.font = `700 16px ${mono}`;
+        ctx.fillText(d.fmtMS(r.sec), W - padX, y);
+        y += 28;
+      });
+    }
+    y += 6;
+    drawRule(y);
+    y += 28;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#48484a';
+    ctx.font = `800 15px ${mono}`;
+    ctx.fillText('7-DAY SPARKLINE', padX, y);
+    y += 16;
+    const maxWeekMin = Math.max(30, ...d.weekDays.map(w => w.mins));
+    const chartW = W - padX * 2;
+    const colW = chartW / 7;
+    const barMaxH = 56;
+    const baseLineY = y + barMaxH + 6;
+    d.weekDays.forEach((w, i) => {
+      const bh = w.mins > 0 ? Math.max(6, Math.round((w.mins / maxWeekMin) * barMaxH)) : 4;
+      const bx = padX + i * colW + (colW - 32) / 2;
+      ctx.fillStyle = w.isToday ? '#0071e3' : (w.mins > 0 ? '#1c1c1e' : 'rgba(28,28,30,0.2)');
+      ctx.fillRect(bx, baseLineY - bh, 32, bh);
+      ctx.fillStyle = w.isToday ? '#1c1c1e' : '#555558';
+      ctx.textAlign = 'center';
+      ctx.font = `${w.isToday ? '800' : '500'} 15px ${mono}`;
+      ctx.fillText(w.label, bx + 16, baseLineY + 22);
+    });
+    y = baseLineY + 42;
+
+    let bx = padX;
+    const pattern = [4, 3, 2, 5, 6, 3, 2, 4, 5, 2, 3, 6, 2, 4, 3, 5];
+    let pIdx = 0;
+    ctx.fillStyle = '#1c1c1e';
+    while (bx < W - padX - 4) {
+      const bw = pattern[pIdx % pattern.length];
+      if (pIdx % 2 === 0) ctx.fillRect(bx, y, bw, 36);
+      bx += bw + 2;
+      pIdx++;
+    }
+    y += 56;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#555558';
+    ctx.font = `500 14px ${mono}`;
+    ctx.fillText(d.code, W / 2, y);
+
+    try {
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `study_receipt_${d.fileDate}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (typeof showToast === 'function') showToast('感熱レシートをPNG保存しました');
+    } catch (_e) {
+      if (typeof showToast === 'function') showToast('PNG保存に失敗しました');
+    }
+  }
+
+  const btnPrint = document.getElementById('btnPrintThermal');
+  const btnPng = document.getElementById('btnSaveThermalPng');
+  const btnRecToday = document.getElementById('btnRecToday');
+  const btnRecWeek = document.getElementById('btnRecWeek');
+  const recModal = document.getElementById('receiptModal');
+
+  if (btnPrint) btnPrint.addEventListener('click', () => renderThermalDom(true));
+  if (btnPng) btnPng.addEventListener('click', () => {
+    window.playTactileSwitch('done');
+    exportThermalPng();
+  });
+  if (btnRecToday) btnRecToday.addEventListener('click', () => {
+    thermalMode = 'today';
+    renderThermalDom(false);
+  });
+  if (btnRecWeek) btnRecWeek.addEventListener('click', () => {
+    thermalMode = 'week';
+    renderThermalDom(false);
+  });
+  if (recModal) {
+    new MutationObserver(() => {
+      if (recModal.classList.contains('open')) {
+        renderThermalDom(true);
+      }
+    }).observe(recModal, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  // Shared zero-dependency Web Audio helper respecting mute/BGM attenuation
+  let r56Ctx = null;
+  let r56Noise = null;
+  function getR56Audio() {
+    try {
+      if (typeof state !== 'undefined' && state.soundMuted) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!r56Ctx) r56Ctx = new AC();
+      if (r56Ctx.state === 'suspended') r56Ctx.resume().catch(() => {});
+      if (!r56Noise) {
+        const len = Math.floor(r56Ctx.sampleRate * 0.16);
+        r56Noise = r56Ctx.createBuffer(1, len, r56Ctx.sampleRate);
+        const ch = r56Noise.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+      }
+      return r56Ctx;
+    } catch (_e) { return null; }
+  }
+  function getVolScale() {
+    try {
+      if (typeof state !== 'undefined' && state.bgmPlaying && !state.bgmMuted) return 0.45;
+    } catch (_e) {}
+    return 1.0;
+  }
+
+  // ===== (A) Thermal Receipt Perforation Tear-Off Physics =====
+  function playTearFiberSound(isFinalCut) {
+    const ctx = getR56Audio();
+    if (!ctx || !r56Noise) return;
+    try {
+      const t0 = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = r56Noise;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(isFinalCut ? 1650 : (2250 + Math.random() * 450), t0);
+      bp.Q.setValueAtTime(isFinalCut ? 0.85 : 2.6, t0);
+      const g = ctx.createGain();
+      const peak = (isFinalCut ? 0.16 : 0.065) * getVolScale();
+      const dur = isFinalCut ? 0.11 : 0.022;
+      g.gain.setValueAtTime(peak, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+      src.start(t0);
+      src.stop(t0 + dur + 0.01);
+    } catch (_e) {}
+  }
+
+  function initThermalTearOff() {
+    const vp = document.getElementById('trPaperViewport');
+    const sheet = document.getElementById('trPaperSheet');
+    const actionRow = document.querySelector('#receiptModal .tr-action-row');
+    const printBtn = document.getElementById('btnPrintThermal');
+    if (!vp || !sheet || document.getElementById('trTearTrack')) return;
+
+    const track = document.createElement('div');
+    track.id = 'trTearTrack';
+    track.className = 'tr-tear-track';
+    track.innerHTML = `<div class="tr-tear-fill" id="trTearFill"></div><span class="tr-tear-hint">✂ ミシン目を横にスライドしてちぎる →</span>`;
+    const housing = vp.closest('.tr-printer-housing');
+    const slotEl = housing ? housing.querySelector('.tr-printer-slot') : null;
+    if (housing && slotEl && slotEl.nextSibling) {
+      housing.insertBefore(track, slotEl.nextSibling);
+    } else if (housing) {
+      housing.appendChild(track);
+    } else {
+      vp.appendChild(track);
+    }
+    const fill = track.querySelector('#trTearFill');
+
+    let isDragging = false;
+    let isTorn = false;
+    let startX = 0;
+    let trackW = 260;
+    let lastSoundPct = 0;
+    let curPct = 0;
+
+    function resetTear() {
+      isDragging = false;
+      isTorn = false;
+      curPct = 0;
+      lastSoundPct = 0;
+      track.classList.remove('is-torn', 'is-dragging');
+      fill.style.width = '0%';
+      sheet.classList.remove('is-tear-spring', 'is-torn-drop');
+      sheet.style.transform = '';
+      if (actionRow) actionRow.classList.remove('is-tear-ready');
+      if (printBtn) printBtn.textContent = '印刷する';
+    }
+
+    function commitTear() {
+      if (isTorn) return;
+      isTorn = true;
+      isDragging = false;
+      fill.style.width = '100%';
+      track.classList.remove('is-dragging');
+      track.classList.add('is-torn');
+      sheet.classList.remove('is-tear-spring');
+      sheet.style.transform = '';
+      void sheet.offsetWidth;
+      sheet.classList.add('is-torn-drop');
+      if (actionRow) actionRow.classList.add('is-tear-ready');
+      if (printBtn) printBtn.textContent = '再印刷';
+      playTearFiberSound(true);
+      if (typeof haptic === 'function') haptic(18);
+    }
+
+    track.addEventListener('pointerdown', (e) => {
+      if (isTorn) return;
+      isDragging = true;
+      startX = e.clientX;
+      trackW = Math.max(140, track.clientWidth - 20);
+      lastSoundPct = 0;
+      curPct = 0;
+      track.classList.add('is-dragging');
+      sheet.classList.remove('is-tear-spring', 'is-torn-drop');
+      try { track.setPointerCapture(e.pointerId); } catch (_e) {}
+    });
+
+    track.addEventListener('pointermove', (e) => {
+      if (!isDragging || isTorn) return;
+      const dx = Math.abs(e.clientX - startX);
+      curPct = Math.max(0, Math.min(1, dx / trackW));
+      fill.style.width = (curPct * 100).toFixed(1) + '%';
+      const dir = (e.clientX - startX) >= 0 ? -1 : 1;
+      sheet.style.transform = `translateY(${(curPct * 14).toFixed(1)}px) rotate(${(dir * curPct * 2.4).toFixed(2)}deg)`;
+      if (curPct - lastSoundPct >= 0.065) {
+        lastSoundPct = curPct;
+        playTearFiberSound(false);
+        if (typeof haptic === 'function') haptic(3);
+      }
+      if (curPct >= 0.82) {
+        commitTear();
+      }
+    });
+
+    const endDrag = () => {
+      if (!isDragging || isTorn) return;
+      isDragging = false;
+      track.classList.remove('is-dragging');
+      if (curPct >= 0.82) {
+        commitTear();
+      } else {
+        fill.style.width = '0%';
+        sheet.classList.add('is-tear-spring');
+        sheet.style.transform = 'translateY(0px) rotate(0deg)';
+      }
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+
+    if (printBtn) printBtn.addEventListener('click', resetTear);
+    const modal = document.getElementById('receiptModal');
+    if (modal) {
+      new MutationObserver(() => {
+        if (modal.classList.contains('open')) resetTear();
+      }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  initThermalTearOff();
+
+  // ===== (B) Offline Pending Sync (pendingLogs) Absorption Physics =====
+  const PENTA_HZ = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  let syncAbsorbCount = 0;
+
+  function playAbsorbNote(stepIdx, isFinal) {
+    const ctx = getR56Audio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime;
+      const v = 0.045 * getVolScale();
+      const freq = PENTA_HZ[stepIdx % PENTA_HZ.length];
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(v, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + 0.18);
+
+      if (isFinal) {
+        // Quiet 2-note completion landing chord (E5 -> B5)
+        [659.25, 987.77].forEach((f, idx) => {
+          const st = t0 + 0.09 + idx * 0.06;
+          const o2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          o2.type = 'sine';
+          o2.frequency.setValueAtTime(f, st);
+          g2.gain.setValueAtTime(v * 0.85, st);
+          g2.gain.exponentialRampToValueAtTime(0.0001, st + 0.24);
+          o2.connect(g2); g2.connect(ctx.destination);
+          o2.start(st); o2.stop(st + 0.26);
+        });
+      }
+    } catch (_e) {}
+  }
+
+  window.__setSyncDotFlushing = function (active) {
+    const dot = document.getElementById('wfSyncDot');
+    if (dot) dot.classList.toggle('is-syncing', !!active);
+    if (!active) syncAbsorbCount = 0;
+  };
+
+  window.__triggerPendingSyncAbsorb = function (sentItem, isLast) {
+    const pill = document.getElementById('wfBtnGasSync');
+    if (!pill) return;
+    const step = syncAbsorbCount++;
+    const mins = Math.max(1, Math.round((Number(sentItem && (sentItem.actualSec || sentItem.sec)) || (Number(sentItem && (sentItem.actualMin || sentItem.min)) || 15) * 60) / 60));
+
+    // Origin: first visible pending log row if open, else lower center
+    let sx = window.innerWidth * 0.5;
+    let sy = window.innerHeight * 0.72;
+    const row = document.querySelector('#gasLogList .gas-log-row');
+    if (row) {
+      const rr = row.getBoundingClientRect();
+      if (rr.width > 0 && rr.height > 0) {
+        sx = rr.left + rr.width * 0.5;
+        sy = rr.top + rr.height * 0.5;
+        row.classList.add('is-absorbing');
+      }
+    }
+    const tr = pill.getBoundingClientRect();
+    const ex = tr.left + tr.width * 0.45;
+    const ey = tr.top + tr.height * 0.5;
+    const cx = (sx + ex) * 0.5 + (sx > ex ? 44 : -44);
+    const cy = Math.min(sy, ey) - 68;
+
+    const orb = document.createElement('div');
+    orb.className = 'wf-sync-orb';
+    orb.textContent = `+${mins}m`;
+    document.body.appendChild(orb);
+
+    const dur = 380;
+    const tStart = performance.now();
+    function tick(now) {
+      const u = Math.min(1, (now - tStart) / dur);
+      const ease = 1 - Math.pow(1 - u, 3);
+      const inv = 1 - ease;
+      const x = inv * inv * sx + 2 * inv * ease * cx + ease * ease * ex;
+      const y = inv * inv * sy + 2 * inv * ease * cy + ease * ease * ey;
+      const sc = 1 - ease * 0.28;
+      orb.style.transform = `translate3d(${(x - 24).toFixed(1)}px, ${(y - 12).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+      orb.style.opacity = String(u > 0.85 ? (1 - (u - 0.85) / 0.15) : 1);
+      if (u < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        orb.remove();
+        pill.classList.remove('is-absorb-bounce');
+        void pill.offsetWidth;
+        pill.classList.add('is-absorb-bounce');
+        playAbsorbNote(step, isLast);
+        if (typeof haptic === 'function') haptic(isLast ? 14 : 6);
+        if (isLast) {
+          const badge = document.getElementById('wfPendingBadge');
+          if (badge) {
+            badge.classList.add('is-shrinking');
+            setTimeout(() => badge.classList.remove('is-shrinking'), 260);
+          }
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+
+  // ===== (C) Physical Hanko Stamp Completion (~1,080ms Timeline + 3-Layer Web Audio) =====
+  function playHankoStampAudio() {
+    const ctx = getR56Audio();
+    if (!ctx || !r56Noise) return;
+    try {
+      const t0 = ctx.currentTime;
+      const vs = getVolScale();
+      // Layer 1: Low thump (155Hz -> 38Hz)
+      const osc = ctx.createOscillator();
+      const g1 = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(155, t0);
+      osc.frequency.exponentialRampToValueAtTime(38, t0 + 0.115);
+      g1.gain.setValueAtTime(0.24 * vs, t0);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
+      osc.connect(g1); g1.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + 0.14);
+
+      // Layer 2: Crisp paper contact snap
+      const ns = ctx.createBufferSource();
+      ns.buffer = r56Noise;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1900, t0);
+      bp.Q.setValueAtTime(1.4, t0);
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.11 * vs, t0);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.026);
+      ns.connect(bp); bp.connect(g2); g2.connect(ctx.destination);
+      ns.start(t0); ns.stop(t0 + 0.032);
+
+      // Layer 3: Subtle warm completion resonance within 150ms
+      const o3 = ctx.createOscillator();
+      const g3 = ctx.createGain();
+      o3.type = 'sine';
+      o3.frequency.setValueAtTime(587.33, t0 + 0.015);
+      g3.gain.setValueAtTime(0.032 * vs, t0 + 0.015);
+      g3.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
+      o3.connect(g3); g3.connect(ctx.destination);
+      o3.start(t0 + 0.015); o3.stop(t0 + 0.16);
+    } catch (_e) {}
+  }
+
+  let hankoCleanupTimer = null;
+  window.__playHankoCompletion = function (meta) {
+    if (!meta) return;
+    const old = document.getElementById('wfHankoStage');
+    if (old) old.remove();
+    clearTimeout(hankoCleanupTimer);
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const now = new Date();
+    const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+    const actMin = Math.max(1, Number(meta.actualMin) || 1);
+    const planMin = Math.max(1, Number(meta.plannedMin) || actMin);
+    const diff = actMin - planMin;
+    const diffTxt = diff < 0 ? `${Math.abs(diff)}分巻き` : (diff > 0 ? `+${diff}分` : '予定通り');
+    const rot = (-13 + (Math.random() * 4 - 2)).toFixed(1) + 'deg';
+
+    const sparksHtml = [
+      [34, -28], [42, -4], [30, 26], [-28, -32],
+      [-38, 6], [-22, 32], [8, -38], [6, 36]
+    ].map(([sx, sy]) => `<span class="wf-hanko-spark" style="--sx:${sx}px;--sy:${sy}px;"></span>`).join('');
+
+    const stage = document.createElement('div');
+    stage.id = 'wfHankoStage';
+    stage.className = 'wf-hanko-stage';
+    stage.innerHTML = `
+      <div class="wf-hanko-card" id="wfHankoCard">
+        <div class="wf-hanko-meta">
+          <span>完了タスク</span>
+          <span>予定${planMin}分 → 実測${actMin}分</span>
+        </div>
+        <div class="wf-hanko-title">${esc(meta.title || 'タスク完了')}</div>
+        <div class="wf-hanko-sub">${esc(diffTxt)} · 今日の記録に反映済み</div>
+        <div class="wf-hanko-shadow" aria-hidden="true"></div>
+        <div class="wf-hanko-seal" style="--hanko-rot:${rot};" aria-label="完遂スタンプ">
+          <span class="wf-hanko-seal-main">完遂</span>
+          <span class="wf-hanko-seal-rule"></span>
+          <span class="wf-hanko-seal-date">${esc(dateStr)}</span>
+          <span class="wf-hanko-seal-time">${actMin}m</span>
+        </div>
+        <div class="wf-hanko-sparks" aria-hidden="true">${sparksHtml}</div>
+      </div>
+      <div class="wf-hanko-feel-bar" id="wfHankoFeelBar">
+        <span>手応え</span>
+        <button type="button" class="wf-hanko-feel-btn" data-hfeel="◎">◎</button>
+        <button type="button" class="wf-hanko-feel-btn" data-hfeel="○">○</button>
+        <button type="button" class="wf-hanko-feel-btn" data-hfeel="△">△</button>
+      </div>
+    `;
+    document.body.appendChild(stage);
+
+    function dismissStage() {
+      clearTimeout(hankoCleanupTimer);
+      stage.classList.remove('is-spotlight');
+      stage.classList.add('is-fading');
+      setTimeout(() => { if (stage.parentNode) stage.remove(); }, 300);
+    }
+
+    stage.addEventListener('click', (e) => {
+      const fBtn = e.target.closest('.wf-hanko-feel-btn');
+      if (fBtn) {
+        const feel = fBtn.dataset.hfeel;
+        stage.querySelectorAll('.wf-hanko-feel-btn').forEach(b => b.classList.toggle('active', b === fBtn));
+        try {
+          if (typeof state !== 'undefined' && Array.isArray(state.completedLogs) && state.completedLogs[0]) {
+            state.completedLogs[0].feel = feel;
+            const clean = String(state.completedLogs[0].stepSummary || '').replace(/\s*\[手応え:[^\]]+\]/g, '');
+            state.completedLogs[0].stepSummary = `${clean} [手応え:${feel}]`;
+            if (typeof saveProductionState === 'function') saveProductionState();
+          }
+          if (typeof showToast === 'function') showToast(`手応え「${feel}」を記録しました`);
+        } catch (_e) {}
+        if (typeof haptic === 'function') haptic(8);
+        clearTimeout(hankoCleanupTimer);
+        hankoCleanupTimer = setTimeout(dismissStage, 450);
+        return;
+      }
+      if (e.target === stage) dismissStage();
+    });
+
+    // Timeline: 160ms focus + shadow descend -> 440ms stamp impact + recoil + audio -> 1080ms spotlight lift
+    setTimeout(() => {
+      stage.classList.add('is-spotlight', 'is-focus');
+      requestAnimationFrame(() => stage.classList.add('is-descending'));
+    }, 150);
+
+    setTimeout(() => {
+      stage.classList.add('is-stamped');
+      const card = stage.querySelector('#wfHankoCard');
+      if (card) card.classList.add('is-recoil');
+      const pill = document.getElementById('wfBtnGasSync');
+      if (pill) {
+        pill.classList.remove('is-absorb-bounce');
+        void pill.offsetWidth;
+        pill.classList.add('is-absorb-bounce');
+      }
+      playHankoStampAudio();
+      if (typeof haptic === 'function') haptic(22);
+    }, 440);
+
+    hankoCleanupTimer = setTimeout(dismissStage, 3000);
+  };
+})();
+</script>
+
+
+<script>
+(function () {
+  let directHankoTimer = null;
+
+  function playDirectHankoAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = window.__r57HankoCtx || (window.__r57HankoCtx = new AC());
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const t0 = ctx.currentTime;
+      // Low stamp thump
+      const osc = ctx.createOscillator();
+      const g1 = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(155, t0);
+      osc.frequency.exponentialRampToValueAtTime(38, t0 + 0.115);
+      g1.gain.setValueAtTime(0.24, t0);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
+      osc.connect(g1); g1.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + 0.14);
+      // Warm completion overtone
+      const o3 = ctx.createOscillator();
+      const g3 = ctx.createGain();
+      o3.type = 'sine';
+      o3.frequency.setValueAtTime(587.33, t0 + 0.015);
+      g3.gain.setValueAtTime(0.035, t0 + 0.015);
+      g3.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+      o3.connect(g3); g3.connect(ctx.destination);
+      o3.start(t0 + 0.015); o3.stop(t0 + 0.17);
+    } catch (_e) {}
+  }
+
+  window.__playHankoCompletion = function (meta) {
+    if (!meta) return;
+    const oldCard = document.getElementById('wfHankoDirectCard');
+    if (oldCard) oldCard.remove();
+    const oldFeel = document.getElementById('wfHankoDirectFeel');
+    if (oldFeel) oldFeel.remove();
+    const oldStage = document.getElementById('wfHankoStage');
+    if (oldStage) oldStage.remove();
+    clearTimeout(directHankoTimer);
+
+    const snap = window.__lastCompletedCardSnap || null;
+    window.__lastCompletedCardSnap = null;
+
+    // Resolve exact full-size rect of the scrolling deck's front card slot
+    let rect = snap && snap.rect ? snap.rect : null;
+    if (!rect) {
+      const visCards = Array.from(document.querySelectorAll('#wfDeck .wf-card.wf-vis'));
+      visCards.sort((a, b) => (parseInt(b.style.zIndex || '0', 10) - parseInt(a.style.zIndex || '0', 10)));
+      const liveCard = visCards[0] || document.querySelector('#wfDeck .wf-card');
+      if (liveCard) {
+        const r = liveCard.getBoundingClientRect();
+        if (r && r.width > 80 && r.height > 80) rect = { left: r.left, top: r.top, width: r.width, height: r.height };
+      }
+    }
+    if (!rect) {
+      const deck = document.getElementById('wfDeck');
+      if (deck) {
+        const dr = deck.getBoundingClientRect();
+        const ch = Math.min(244, Math.max(180, dr.height - 32));
+        rect = { left: dr.left, top: dr.bottom - ch - 12, width: dr.width, height: ch };
+      }
+    }
+    if (!rect) {
+      const w = Math.min(360, window.innerWidth - 32);
+      rect = { left: (window.innerWidth - w) / 2, top: window.innerHeight * 0.34, width: w, height: 224 };
+    }
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const now = new Date();
+    const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+    const actMin = Math.max(1, Number(meta.actualMin) || 1);
+    const planMin = Math.max(1, Number(meta.plannedMin) || actMin);
+    const rot = (-13 + (Math.random() * 4 - 2)).toFixed(1) + 'deg';
+    const sparksHtml = [
+      [38, -32], [46, -4], [34, 28], [-32, -36],
+      [-42, 6], [-26, 34], [10, -42], [8, 40]
+    ].map(([sx, sy]) => `<span class="wf-hanko-spark" style="--sx:${sx}px;--sy:${sy}px;"></span>`).join('');
+
+    const card = document.createElement('div');
+    card.id = 'wfHankoDirectCard';
+    card.className = 'wf-card wf-vis wf-hanko-direct-card';
+    card.style.setProperty('left', rect.left.toFixed(1) + 'px', 'important');
+    card.style.setProperty('top', rect.top.toFixed(1) + 'px', 'important');
+    card.style.setProperty('width', rect.width.toFixed(1) + 'px', 'important');
+    card.style.setProperty('height', rect.height.toFixed(1) + 'px', 'important');
+    card.style.setProperty('right', 'auto', 'important');
+    card.style.setProperty('bottom', 'auto', 'important');
+    card.style.background = (snap && snap.bg) ? snap.bg : 'var(--wf-c0)';
+
+    const baseInner = (snap && snap.html) ? snap.html : `
+      <div>
+        <div class="wf-card-top">
+          <span class="wf-meta">完了タスク</span>
+          <span class="wf-min">${actMin}分</span>
+        </div>
+        <div class="wf-title">${esc(meta.title || 'タスク完了')}</div>
+        <div class="wf-subline">予定${planMin}分 → 実測${actMin}分</div>
+      </div>
+      <div class="wf-card-foot"><span>完了記録済み</span></div>
+    `;
+    card.innerHTML = baseInner + `
+      <div class="wf-hanko-shadow" aria-hidden="true"></div>
+      <div class="wf-hanko-seal" style="--hanko-rot:${rot};" aria-label="完遂スタンプ">
+        <span class="wf-hanko-seal-main">完遂</span>
+        <span class="wf-hanko-seal-rule"></span>
+        <span class="wf-hanko-seal-date">${esc(dateStr)}</span>
+        <span class="wf-hanko-seal-time">${actMin}m</span>
+      </div>
+      <div class="wf-hanko-sparks" aria-hidden="true">${sparksHtml}</div>
+    `;
+    document.body.appendChild(card);
+
+    // Compact floating 手応え pill tucked cleanly below the stamped card
+    const feelBar = document.createElement('div');
+    feelBar.id = 'wfHankoDirectFeel';
+    feelBar.className = 'wf-hanko-direct-feel';
+    const feelTop = Math.min(window.innerHeight - 58, rect.top + rect.height + 12);
+    feelBar.style.top = Math.max(54, feelTop).toFixed(1) + 'px';
+    feelBar.style.left = (rect.left + rect.width / 2).toFixed(1) + 'px';
+    feelBar.innerHTML = `
+      <span>手応え</span>
+      <button type="button" class="wf-hanko-feel-btn" data-hfeel="◎">◎</button>
+      <button type="button" class="wf-hanko-feel-btn" data-hfeel="○">○</button>
+      <button type="button" class="wf-hanko-feel-btn" data-hfeel="△">△</button>
+    `;
+    document.body.appendChild(feelBar);
+
+    let dismissed = false;
+    function dismissDirectHanko() {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(directHankoTimer);
+      card.classList.remove('is-recoil');
+      card.classList.add('is-exit');
+      feelBar.classList.remove('is-show');
+      setTimeout(() => {
+        if (card.parentNode) card.remove();
+        if (feelBar.parentNode) feelBar.remove();
+      }, 360);
+    }
+
+    card.addEventListener('click', dismissDirectHanko);
+    feelBar.addEventListener('click', (e) => {
+      const fBtn = e.target.closest('.wf-hanko-feel-btn');
+      if (!fBtn) return;
+      const feel = fBtn.dataset.hfeel;
+      feelBar.querySelectorAll('.wf-hanko-feel-btn').forEach(b => b.classList.toggle('active', b === fBtn));
+      try {
+        if (typeof state !== 'undefined' && Array.isArray(state.completedLogs) && state.completedLogs[0]) {
+          state.completedLogs[0].feel = feel;
+          const clean = String(state.completedLogs[0].stepSummary || '').replace(/\s*\[手応え:[^\]]+\]/g, '');
+          state.completedLogs[0].stepSummary = `${clean} [手応え:${feel}]`;
+          if (typeof saveProductionState === 'function') saveProductionState();
+        }
+        if (typeof showToast === 'function') showToast(`手応え「${feel}」を記録しました`);
+      } catch (_e) {}
+      if (typeof haptic === 'function') haptic(8);
+      clearTimeout(directHankoTimer);
+      directHankoTimer = setTimeout(dismissDirectHanko, 380);
+    });
+
+    // Direct On-Card Stamp Timeline: 90ms shadow descends -> 310ms stamp impact + recoil + audio -> 2100ms glide off deck
+    setTimeout(() => {
+      requestAnimationFrame(() => card.classList.add('is-descending'));
+    }, 90);
+
+    setTimeout(() => {
+      card.classList.add('is-stamped', 'is-recoil');
+      feelBar.classList.add('is-show');
+      const pill = document.getElementById('wfBtnGasSync');
+      if (pill) {
+        pill.classList.remove('is-absorb-bounce');
+        void pill.offsetWidth;
+        pill.classList.add('is-absorb-bounce');
+      }
+      playDirectHankoAudio();
+      if (typeof haptic === 'function') haptic(22);
+    }, 310);
+
+    directHankoTimer = setTimeout(dismissDirectHanko, 2200);
+  };
 })();
 </script>
 
