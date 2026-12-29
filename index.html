@@ -13917,15 +13917,18 @@ transition: opacity 0.7s ease;
 background: #000000 !important;
 }
 #pureFocusOverlay.oled-dim .pf-dial{
-opacity: 0.30 !important;
+opacity: 1 !important;
+}
+#pureFocusOverlay.oled-dim .pf-time{
+color: #ffffff !important;
 }
 #pureFocusOverlay.oled-dim .pf-meta,
 #pureFocusOverlay.oled-dim .pf-prob-strip{
-opacity: 0.22 !important;
+opacity: 0.16 !important;
 }
 #pureFocusOverlay.oled-dim .pf-controls,
 #pureFocusOverlay.oled-dim .pf-quiet-row{
-opacity: 0.14 !important;
+opacity: 0.12 !important;
 }
 .pf-oled-hint{
 position: fixed;
@@ -13948,7 +13951,7 @@ opacity: 1;
 background: #000000 !important;
 }
 #v127AppShell.oled-dim .dial-wrap{
-opacity: 0.30 !important;
+opacity: 1 !important;
 transition: opacity 0.7s ease;
 }
 #v127AppShell.oled-dim .app-header,
@@ -14179,26 +14182,21 @@ html[data-theme="dark"] .wf-start-cue {
   background: #000000 !important;
 }
 .pure-focus-overlay.pf-standby .pf-controls {
-  opacity: 0 !important;
+  opacity: 0.14 !important;
   pointer-events: none !important;
-  transform: translateY(16px) !important;
 }
 .pure-focus-overlay.pf-standby .pf-meta {
-  opacity: 0 !important;
+  opacity: 0.18 !important;
   pointer-events: none !important;
-  transform: translateY(-10px) !important;
 }
 .pure-focus-overlay.pf-standby .pf-dial {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  margin: 0 !important;
-  transform: translate(-50%, -50%) scale(1.18) !important;
+  opacity: 1 !important;
+  transform: scale(1.04) !important;
   z-index: 5 !important;
 }
 @media (orientation: landscape) and (max-height: 540px) {
   .pure-focus-overlay.pf-standby .pf-dial {
-    transform: translate(-50%, -50%) scale(1.26) !important;
+    transform: scale(1.06) !important;
   }
 }
 .pure-focus-overlay.pf-standby .pf-time {
@@ -14207,7 +14205,10 @@ html[data-theme="dark"] .wf-start-cue {
   letter-spacing: -0.03em !important;
 }
 .pure-focus-overlay.pf-standby .pf-ring-bg {
-  stroke: rgba(255, 255, 255, 0.10) !important;
+  stroke: rgba(255, 255, 255, 0.14) !important;
+}
+.pure-focus-overlay.pf-standby .pf-ring-fg {
+  opacity: 1 !important;
 }
 .pf-standby-badge {
   position: fixed;
