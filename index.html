@@ -9232,7 +9232,9 @@ display: flex;
 flex-direction: column;
 align-items: center;
 gap: 4px;
-pointer-events: none;
+padding: 4px 6px;
+pointer-events: auto;
+cursor: ns-resize;
 }
 .wf-pip{
 width: 3.5px;
@@ -9246,6 +9248,24 @@ transition: height 0.2s ease, opacity 0.2s ease, background 0.2s ease;
 height: 14px;
 opacity: 1;
 background: var(--accent-blue);
+}
+.wf-pips-track{
+position: relative;
+width: 4px;
+height: 144px;
+border-radius: 99px;
+background: rgba(142, 142, 147, 0.24);
+overflow: hidden;
+}
+.wf-pips-thumb{
+position: absolute;
+left: 0;
+top: 0;
+width: 100%;
+height: 22px;
+border-radius: 99px;
+background: var(--accent-blue);
+will-change: transform;
 }
 .wf-empty{
 position: absolute;
@@ -10763,12 +10783,13 @@ margin: 0 !important;
 }
 .pf-title{font-size: 24px !important;}
 .pf-dial{
-width: 320px !important;
-height: 320px !important;
+width: clamp(390px, min(46dvh, 62vw), 520px) !important;
+height: clamp(390px, min(46dvh, 62vw), 520px) !important;
 margin: 0 !important;
+flex-shrink: 0 !important;
 }
 .pf-ring-svg{width: 100% !important;height: 100% !important;}
-.pf-time{font-size: 76px !important;}
+.pf-time{font-size: clamp(96px, min(11.5dvh, 15vw), 128px) !important;}
 .pf-controls{
 position: static !important;
 margin: 6px 0 0 !important;
@@ -10993,16 +11014,37 @@ align-items: center;
 gap: 5px;
 flex-shrink: 0;
 }
-.pure-focus-overlay{
-flex-direction: row !important;
-justify-content: center !important;
-gap: 56px !important;
-padding: 32px 56px !important;
+body.ui-mode-wallet .pure-focus-overlay{
+display: grid !important;
+grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+align-items: center !important;
+justify-items: center !important;
+gap: clamp(24px, 3vw, 44px) !important;
+padding: 24px clamp(24px, 3.2vw, 44px) !important;
 }
-.pf-dial{width: 310px !important;height: 310px !important;}
-.pf-time{font-size: 74px !important;}
-.pf-meta{max-width: 340px;text-align: left !important;}
-.pf-title{font-size: 24px !important;}
+.pf-dial{
+grid-column: 2 !important;
+justify-self: center !important;
+width: clamp(380px, min(58dvh, 42vw), 520px) !important;
+height: clamp(380px, min(58dvh, 42vw), 520px) !important;
+flex-shrink: 0 !important;
+}
+.pf-time{font-size: clamp(92px, min(14dvh, 10.2vw), 126px) !important;}
+.pf-meta{
+grid-column: 1 !important;
+justify-self: end !important;
+max-width: 260px;
+width: 100%;
+text-align: left !important;
+align-items: flex-start !important;
+}
+.pf-controls{
+grid-column: 3 !important;
+justify-self: start !important;
+max-width: 280px !important;
+width: 100%;
+}
+.pf-title{font-size: 23px !important;}
 .pf-circle{width: 92px !important;height: 92px !important;font-size: 15.5px !important;}
 }
 .pf-meta{
@@ -29996,6 +30038,9 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     let wfItems = [];
     let wfCardEls = [];
     let wfPipEls = [];
+    let wfPipThumbEl = null;
+    let wfPipTrackH = 144;
+    let wfPipThumbH = 22;
 
     // Silky time-normalized spring & inertia physics
     let scrollPos = 0;
@@ -30385,6 +30430,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       wfPips.innerHTML = '';
       wfCardEls = [];
       wfPipEls = [];
+      wfPipThumbEl = null;
 
       if (wfItems.length === 0) {
         wfDeck.innerHTML = `<div class="wf-empty"><div>このデッキに表示するタスクがありません</div><button class="wf-chip-btn" id="wfEmptyAdd" type="button">＋ タスクを追加</button></div>`;
@@ -30445,13 +30491,25 @@ html[data-theme="light"] .wf-hanko-direct-feel {
         deckFrag.appendChild(card);
         wfCardEls.push(card);
 
-        if (i < 10) {
+        if (wfItems.length <= 16) {
           const pip = document.createElement('div');
           pip.className = 'wf-pip' + (i === activeIdx ? ' active' : '');
           pipFrag.appendChild(pip);
           wfPipEls.push(pip);
         }
       });
+      if (wfItems.length > 16) {
+        const track = document.createElement('div');
+        track.className = 'wf-pips-track';
+        const thumb = document.createElement('div');
+        thumb.className = 'wf-pips-thumb';
+        wfPipTrackH = 144;
+        wfPipThumbH = Math.max(16, Math.min(44, Math.round(wfPipTrackH * Math.min(1, 5 / wfItems.length))));
+        thumb.style.height = wfPipThumbH + 'px';
+        track.appendChild(thumb);
+        pipFrag.appendChild(track);
+        wfPipThumbEl = thumb;
+      }
       wfDeck.appendChild(deckFrag);
       if (typeof invalidatePeekCap === 'function') invalidatePeekCap();
       wfPips.appendChild(pipFrag);
@@ -30527,9 +30585,16 @@ html[data-theme="light"] .wf-hanko-direct-feel {
             ? `このタスクを開始（${fmtClock(displaySec)} · ${autoSplitCount}問分割）`
             : `このタスクを開始（${fmtClock(displaySec)}）`);
       if ($w('wfBtnComplete')) $w('wfBtnComplete').disabled = false;
-      const pipActiveIdx = Math.min(activeIdx, wfPipEls.length - 1);
-      for (let idx = 0; idx < wfPipEls.length; idx++) {
-        wfPipEls[idx].classList.toggle('active', idx === pipActiveIdx);
+      if (wfPipThumbEl) {
+        const maxIdx = Math.max(1, wfItems.length - 1);
+        const frac = Math.max(0, Math.min(1, activeIdx / maxIdx));
+        const y = frac * (wfPipTrackH - wfPipThumbH);
+        wfPipThumbEl.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      } else if (wfPipEls.length > 0) {
+        const pipActiveIdx = Math.max(0, Math.min(activeIdx, wfPipEls.length - 1));
+        for (let idx = 0; idx < wfPipEls.length; idx++) {
+          wfPipEls[idx].classList.toggle('active', idx === pipActiveIdx);
+        }
       }
       if (typeof syncIpadSidebarActive === 'function') syncIpadSidebarActive();
     }
@@ -31029,6 +31094,11 @@ html[data-theme="light"] .wf-hanko-direct-feel {
 
       // Separate clamped deck index from soft boundary rubber-band overscroll
       const clampedPos = Math.max(0, Math.min(maxIdx, scrollPos));
+      if (wfPipThumbEl && maxIdx > 0) {
+        const pFrac = clampedPos / maxIdx;
+        const pY = pFrac * (wfPipTrackH - wfPipThumbH);
+        wfPipThumbEl.style.transform = `translate3d(0, ${pY.toFixed(1)}px, 0)`;
+      }
       const overStart = scrollPos < 0 ? scrollPos : 0;           // negative when pushing card #0 back
       const overEnd = scrollPos > maxIdx ? (scrollPos - maxIdx) : 0; // positive when pulling last card forward
 
