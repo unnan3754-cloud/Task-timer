@@ -10085,6 +10085,15 @@ height: clamp(232px, 28.5dvh, 272px) !important;
 padding: 17px 20px 16px !important;
 border-radius: 26px !important;
 }
+#walletDeckSection.wf-has-grpbar .wf-stage{
+height: clamp(284px, calc(41dvh - 50px), 340px) !important;
+margin-top: 6px !important;
+}
+#walletDeckSection.wf-has-grpbar .wf-card{
+height: clamp(202px, calc(28.5dvh - 28px), 240px) !important;
+bottom: 6px !important;
+padding: 14px 18px 13px !important;
+}
 .wf-sub{
 font-size: 13.5px !important;
 }
@@ -10720,6 +10729,13 @@ height: 268px !important;
 bottom: 10px !important;
 padding: 24px 28px 22px !important;
 border-radius: 30px !important;
+}
+#walletDeckSection.wf-has-grpbar .wf-stage{
+height: 342px !important;
+}
+#walletDeckSection.wf-has-grpbar .wf-card{
+height: 238px !important;
+padding: 20px 26px 18px !important;
 }
 .wf-title{font-size: 24px !important;line-height: 1.3 !important;}
 .wf-subline{font-size: 15.5px !important;}
@@ -13761,6 +13777,17 @@ animation: wfCtxSwapIn 0.30s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 overflow: visible !important;
 clip-path: inset(0px -32px -48px -32px);
 -webkit-clip-path: inset(0px -32px -48px -32px);
+}
+.wf-stage::after{
+content: "";
+position: absolute;
+top: 0;
+left: -18px;
+right: -18px;
+height: 26px;
+background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
+pointer-events: none;
+z-index: 120;
 }
 .wf-deck{
 overflow: visible !important;
@@ -30349,7 +30376,10 @@ html[data-theme="light"] .wf-hanko-direct-feel {
 
     function mountDeck() {
       const grpBar = $w('wfPoolGroupBar');
-      if (grpBar) grpBar.classList.toggle('is-hidden', !(wfTab === 'pool' || wfTab === 'past'));
+      const hasGrpBar = (wfTab === 'pool' || wfTab === 'past');
+      if (grpBar) grpBar.classList.toggle('is-hidden', !hasGrpBar);
+      const deckSec = $w('walletDeckSection');
+      if (deckSec) deckSec.classList.toggle('wf-has-grpbar', hasGrpBar);
       wfItems = getDeckItems();
       wfDeck.innerHTML = '';
       wfPips.innerHTML = '';
@@ -30967,9 +30997,8 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       if (stageH <= 0 || cardH <= 0) return basePeek;
       const cs = window.getComputedStyle(sampleCard);
       const cardBottom = parseFloat(cs.bottom) || 8;
-      const headroom = Math.max(30, stageH - cardH - cardBottom - 10);
-      const topShrink = cardH * (1 - 0.862) * 0.5;
-      const maxPeek = Math.floor((headroom + topShrink) / 3);
+      const headroom = Math.max(26, stageH - cardH - cardBottom - 18);
+      const maxPeek = Math.floor(headroom / 2.65);
       return Math.max(14, Math.min(basePeek, maxPeek));
     }
     const invalidatePeekCap = () => { cachedPeekStepCap = 0; };
@@ -31036,7 +31065,14 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           tz = -offset * 34;
           rx = Math.max(-14, -offset * 4);
           sc = Math.max(0.80, 1 - offset * 0.046);
-          op = Math.max(0, 1 - offset * 0.17);
+          if (offset <= 1) {
+            op = 1 - offset * 0.14;
+          } else if (offset <= 2) {
+            op = 0.86 - (offset - 1) * 0.34;
+          } else {
+            const tFade = Math.max(0, Math.min(1, (offset - 2) / 1.15));
+            op = 0.52 * (1 - tFade) * (1 - tFade);
+          }
         } else {
           ty = -offset * 165;
           tz = -offset * 40;
