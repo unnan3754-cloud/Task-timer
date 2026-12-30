@@ -14152,6 +14152,15 @@ html[data-theme="dark"] .wf-start-cue {
 }
 
 /* Subtle progressive highlight while swiping left (後回し / 見送り) */
+.wf-del-btn {
+  color: rgba(255, 69, 58, 0.82) !important;
+  border-color: rgba(255, 69, 58, 0.24) !important;
+  background: rgba(255, 69, 58, 0.08) !important;
+}
+.wf-del-btn:active {
+  background: rgba(255, 69, 58, 0.22) !important;
+  transform: scale(0.95) !important;
+}
 .wf-defer-btn.is-swipe-active {
   transform: scale(1.07) !important;
   background: rgba(255, 159, 10, 0.18) !important;
@@ -15008,7 +15017,8 @@ html[data-theme="light"] .tr-printer-housing {
   background: rgba(0, 0, 0, 0.36);
   pointer-events: auto;
 }
-html[data-theme="dark"] .wf-hanko-stage.is-spotlight {
+html[data-theme="dark"] .wf-hanko-stage.is-spotlight,
+body.dark-eye .wf-hanko-stage.is-spotlight {
   background: rgba(0, 0, 0, 0.54);
 }
 .wf-hanko-stage.is-fading {
@@ -15029,7 +15039,8 @@ html[data-theme="dark"] .wf-hanko-stage.is-spotlight {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
   overflow: visible;
 }
-html[data-theme="dark"] .wf-hanko-card {
+html[data-theme="dark"] .wf-hanko-card,
+body.dark-eye .wf-hanko-card {
   background: #1c1c1f;
   color: #f5f5f7;
   border-color: rgba(255, 255, 255, 0.12);
@@ -15113,11 +15124,13 @@ html[data-theme="dark"] .wf-hanko-card {
   pointer-events: none;
   box-shadow: inset 0 0 0 1.5px rgba(201, 42, 42, 0.42);
 }
-html[data-theme="dark"] .wf-hanko-seal {
-  border-color: #ff5a52;
-  color: #ff5a52;
-  mix-blend-mode: screen;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 90, 82, 0.45);
+html[data-theme="dark"] .wf-hanko-seal,
+body.dark-eye .wf-hanko-seal {
+  border-color: #ff6259 !important;
+  color: #ff6259 !important;
+  mix-blend-mode: normal !important;
+  background: rgba(255, 98, 89, 0.12) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 98, 89, 0.55), 0 0 18px rgba(255, 98, 89, 0.22) !important;
 }
 .wf-hanko-stage.is-stamped .wf-hanko-seal {
   opacity: 0.92;
@@ -15165,8 +15178,9 @@ html[data-theme="dark"] .wf-hanko-seal {
   background: #c92a2a;
   opacity: 0;
 }
-html[data-theme="dark"] .wf-hanko-spark {
-  background: #ff5a52;
+html[data-theme="dark"] .wf-hanko-spark,
+body.dark-eye .wf-hanko-spark {
+  background: #ff6259 !important;
 }
 .wf-hanko-stage.is-stamped .wf-hanko-spark {
   animation: wfSparkBurst 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -15613,7 +15627,6 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       </button>
     </div>
     <div class="wf-topbar-right">
-      <button type="button" class="wf-top-pill mode-btn" id="btnSwitchToClock" aria-label="時計UIへ切替">時計UI</button>
       <button type="button" class="wf-top-pill" id="wfBtnBgm" aria-label="集中BGMと仮眠">BGM</button>
       <button type="button" class="wf-top-icon" id="wfBtnSettings" aria-label="外観・設定">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
@@ -18034,8 +18047,9 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     return buf;
   }
 
-  function audioBufferToWavUrl(buf, repeats) {
+  function audioBufferToWavUrl(buf, repeats, gainScale) {
     const reps = Math.max(1, Math.floor(repeats || 1));
+    const gScale = (typeof gainScale === 'number' && Number.isFinite(gainScale)) ? Math.max(0, Math.min(1, gainScale)) : 1.0;
     const numCh = Math.min(2, buf.numberOfChannels);
     const sr = buf.sampleRate;
     const len = buf.length;
@@ -18063,11 +18077,11 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     let off = 44;
     for (let r = 0; r < reps; r++) {
       for (let i = 0; i < len; i++) {
-        const s0 = Math.max(-1, Math.min(1, ch0[i]));
+        const s0 = Math.max(-1, Math.min(1, ch0[i] * gScale));
         dv.setInt16(off, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true);
         off += 2;
         if (numCh > 1) {
-          const s1 = Math.max(-1, Math.min(1, ch1[i]));
+          const s1 = Math.max(-1, Math.min(1, ch1[i] * gScale));
           dv.setInt16(off, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true);
           off += 2;
         }
@@ -18143,7 +18157,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     return buf;
   }
 
-  const AudioEngine = {
+  const AudioEngine = window.__AudioEngine = {
     ctx: null,
     masterGain: null,
     currentSource: null,
@@ -18200,8 +18214,19 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           if (this.ctx !== ctx) return;
           if (ctx.state === 'running') {
             this.disarmGestureRecovery();
-          } else if (this.mode && !this.pausedByMediaSession && document.visibilityState === 'visible') {
-            this.armGestureRecovery();
+            // Clamp masterGain cleanly on resume to prevent any iOS route-switch volume jump
+            if (this.masterGain) {
+              try {
+                const now = ctx.currentTime;
+                this.masterGain.gain.cancelScheduledValues(now);
+                this.masterGain.gain.setValueAtTime(this.getTargetVol(), now);
+              } catch (_e) {}
+            }
+          } else if (this.mode && !state.bgmMuted) {
+            // Handle both 'suspended' and iOS Bluetooth Multipoint 'interrupted' state
+            if (document.visibilityState === 'visible') {
+              this.armGestureRecovery();
+            }
           }
           if (typeof updateAudioUI === 'function') updateAudioUI();
         };
@@ -18254,11 +18279,16 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     },
 
     recoverAudio(fromGesture) {
+      // On foreground return or user gesture, clear OS/Bluetooth-triggered MediaSession pause if user still has BGM enabled
       if (this.pausedByMediaSession) {
-        this.disarmGestureRecovery();
-        return;
+        if ((fromGesture || document.visibilityState === 'visible') && state.bgmPlaying && !state.bgmMuted && state.bgmTrack && state.bgmTrack !== 'silent') {
+          this.pausedByMediaSession = false;
+        } else {
+          this.disarmGestureRecovery();
+          return;
+        }
       }
-      const shouldPlayBgm = Boolean(state.running && !state.bgmMuted && state.bgmTrack && state.bgmTrack !== 'silent' && this.mode !== 'nap');
+      const shouldPlayBgm = Boolean((state.bgmPlaying || state.running) && !state.bgmMuted && state.bgmTrack && state.bgmTrack !== 'silent' && this.mode !== 'nap');
       if (!this.mode) {
         if (shouldPlayBgm) {
           this.playBgm(state.bgmTrack);
@@ -18270,7 +18300,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
         }
         return;
       }
-      if (this.mode === 'bgm' && (!state.running || state.bgmMuted || state.bgmTrack === 'silent')) {
+      if (this.mode === 'bgm' && (state.bgmMuted || state.bgmTrack === 'silent' || (!state.bgmPlaying && !state.running))) {
         this.stop();
         this.disarmGestureRecovery();
         return;
@@ -18463,6 +18493,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       if (this.fallbackActive && this.audioEl) {
         this.fallbackActive = false;
         try {
+          this.audioEl.pause();
           const silentUrl = this.getSilentWavUrl();
           this.audioEl.src = silentUrl;
           this.audioEl.loop = true;
@@ -18487,7 +18518,8 @@ html[data-theme="light"] .wf-hanko-direct-feel {
 
       src.connect(gain);
       gain.connect(this.masterGain);
-      this.masterGain.gain.setTargetAtTime(this.getTargetVol(), now, 0.02);
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(this.getTargetVol(), now);
 
       const startOff = (buf._beat0Offset && buf._beat0Offset > 0 && buf._beat0Offset < buf.duration) ? buf._beat0Offset : 0;
       src.start(now, startOff);
@@ -18507,10 +18539,12 @@ html[data-theme="light"] .wf-hanko-direct-feel {
 
     getLongWavUrl(mode, id, buf) {
       const cache = mode === 'nap' ? this.napCache : this.wavCache;
-      if (cache[id]) return cache[id];
+      const vol = this.getTargetVol();
+      const volKey = id + '_v' + Math.round(vol * 20);
+      if (cache[volKey]) return cache[volKey];
       const reps = Math.max(1, Math.ceil(240 / Math.max(1, buf.duration)));
-      const url = audioBufferToWavUrl(buf, reps);
-      cache[id] = url;
+      const url = audioBufferToWavUrl(buf, reps, vol);
+      cache[volKey] = url;
       return url;
     },
 
@@ -18530,9 +18564,8 @@ html[data-theme="light"] .wf-hanko-direct-feel {
 
     handleVisibilityChange() {
       clearTimeout(this.bgCheckTimer);
-      if (this.pausedByMediaSession) return;
       if (document.visibilityState === 'hidden') {
-        if (!this.mode) return;
+        if (this.pausedByMediaSession || !this.mode) return;
         this.bgCheckTimer = setTimeout(() => {
           if (document.visibilityState !== 'hidden' || !this.mode || this.pausedByMediaSession) return;
           if (!this.fallbackActive && this.currentBuffer && (!this.ctx || this.ctx.state !== 'running')) {
@@ -18540,7 +18573,16 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           }
         }, 180);
       } else {
+        // Returning from another app or Bluetooth Multipoint switch: always attempt clean recovery
         this.recoverAudio(false);
+        setTimeout(() => {
+          if (document.visibilityState === 'visible' && this.mode && !state.bgmMuted) {
+            if ((this.fileAudioActive && this.fileAudio && this.fileAudio.paused) || (!this.fileAudioActive && this.ctx && this.ctx.state !== 'running')) {
+              this.recoverAudio(false);
+              this.armGestureRecovery();
+            }
+          }
+        }, 350);
       }
     },
 
@@ -18611,7 +18653,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
         }
       });
       a.addEventListener('pause', () => {
-        if (this.fileAudioActive && this.mode === 'bgm' && state.running && !state.bgmMuted && !this.pausedByMediaSession && document.visibilityState === 'visible') {
+        if (this.fileAudioActive && this.mode === 'bgm' && !state.bgmMuted && (state.bgmPlaying || state.running)) {
           this.armGestureRecovery();
         }
         if (typeof updateAudioUI === 'function') updateAudioUI();
@@ -23399,6 +23441,20 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           }
         } else {
           resetDailyCountersForNewDay(todayKey);
+          // Carry over any unfinished/in-progress timer from previous day(s) safely in paused state
+          const prevElapsed = (typeof saved.elapsedSec === 'number' && saved.elapsedSec > 0)
+            ? saved.elapsedSec
+            : (typeof saved.baseElapsedSec === 'number' && saved.baseElapsedSec > 0 ? saved.baseElapsedSec : 0);
+          if (prevElapsed > 0 && state.activeTaskId && state.tasks.some(t => t.id === state.activeTaskId && !t.done)) {
+            state.elapsedSec = prevElapsed;
+            state.baseElapsedSec = prevElapsed;
+            state.running = false;
+            state.paused = true;
+            state.startedAtMs = null;
+            setTimeout(() => {
+              try { if (typeof showToast === 'function') showToast('前回の途中タスクを引き継ぎました'); } catch (_e) {}
+            }, 600);
+          }
         }
         // If active task had 日次目標 bug repaired while idle at 00:00, sync timer targetSec/maxTargetSec
         const actTaskRestored = state.tasks.find(x => x.id === state.activeTaskId);
@@ -23516,8 +23572,34 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           done: Boolean(t.completed)
         };
       });
+      // Filter out tasks the user explicitly deleted today so GAS sync won't resurrect them
+      let dismissedTodaySet = new Set();
+      try {
+        const dRaw = localStorage.getItem('tt_dismissed_today_v1');
+        if (dRaw) {
+          const dObj = JSON.parse(dRaw);
+          if (dObj && dObj.date === todayISO() && Array.isArray(dObj.ids)) {
+            dismissedTodaySet = new Set(dObj.ids);
+          }
+        }
+      } catch (_e) {}
+      const filteredSheetMapped = dismissedTodaySet.size
+        ? sheetMapped.filter(x => !dismissedTodaySet.has(x.id))
+        : sheetMapped;
+      const sheetIdSet = new Set(filteredSheetMapped.map(x => x.id));
+      const suspMap = (state.suspendedSessions && typeof state.suspendedSessions === 'object') ? state.suspendedSessions : {};
+      const hasInProgressTimer = (t) => {
+        if (!t || t.done) return false;
+        if (t.id === state.activeTaskId && (state.elapsedSec || 0) > 0) return true;
+        const sk = (typeof getTaskSessionKey === 'function') ? getTaskSessionKey(t) : ('task:' + t.id);
+        const sEntry = suspMap[sk] || suspMap['task:' + t.id] || Object.values(suspMap).find(s => s && s.taskId === t.id);
+        return !!(sEntry && (sEntry.elapsedSec || 0) > 0);
+      };
+      const carriedOverSheet = state.tasks.filter(x =>
+        String(x.id).startsWith('sh_') && !sheetIdSet.has(x.id) && hasInProgressTimer(x)
+      ).map(x => ({ ...x, carriedOver: true }));
       const existingCustom = state.tasks.filter(x => !String(x.id).startsWith('sh_') && !isSampleTask(x) && !x.done);
-      state.tasks = [...sheetMapped, ...existingCustom];
+      state.tasks = [...carriedOverSheet, ...filteredSheetMapped, ...existingCustom];
       if (!state.tasks.some(x => x.id === state.activeTaskId) && state.tasks.length) {
         loadTaskIntoTimer(state.tasks[0].id);
       } else if (!state.running && state.elapsedSec === 0 && !state.probTimer) {
@@ -30477,6 +30559,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           <div class="wf-card-foot">
             <span>${item.groupCount > 1 ? `全${item.groupCount}問（${i + 1}/${wfItems.length}束）` : `${i + 1} / ${wfItems.length}`}</span>
             <span class="wf-foot-actions">
+              ${(item.kind === 'today' || item.kind === 'sr') ? `<button class="wf-foot-btn wf-del-btn" data-wf-del-idx="${i}" type="button" aria-label="タスクを削除">削除</button>` : ''}
               ${item.kind === 'pool' ? `<button class="wf-shuffle-btn" data-shuffle-idx="${i}" type="button">3問</button>` : ''}
               <button class="wf-foot-btn wf-defer-btn" data-wf-defer="1" type="button">${item.kind === 'today' ? '後回し' : '見送り'}</button>
               ${item.groupCount > 1
@@ -31310,7 +31393,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     let ptrStartScrollPos = 0;
     wfStage.addEventListener('pointerdown', e => {
       if (uiMode !== 'wallet' || focusOverlayActive || !wfItems.length || document.body.classList.contains('wf-sheet-open')) return;
-      if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn') || e.target.closest('.wf-paused-reset-btn') || e.target.closest('.wf-min:not(.is-paused)') || e.target.closest('.wf-shuffle-btn')) return;
+      if (e.target.closest('.wf-rail-btn') || e.target.closest('.wf-card-expand-btn') || e.target.closest('.wf-paused-reset-btn') || e.target.closest('.wf-min:not(.is-paused)') || e.target.closest('.wf-shuffle-btn') || e.target.closest('.wf-del-btn')) return;
       prevCoastVel = (!snapMode && Math.abs(vel) > 0.08) ? vel : 0;
       ptrDownTs = performance.now();
       isDown = true;
@@ -32086,7 +32169,56 @@ html[data-theme="light"] .wf-hanko-direct-feel {
         mountDeck();
       });
     }
+    function recordDismissedTodayId(taskId) {
+      if (!taskId) return;
+      try {
+        const key = 'tt_dismissed_today_v1';
+        const today = (typeof todayISO === 'function') ? todayISO() : new Date().toISOString().slice(0, 10);
+        let obj = { date: today, ids: [] };
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.date === today && Array.isArray(p.ids)) obj = p;
+        }
+        if (!obj.ids.includes(taskId)) obj.ids.push(taskId);
+        localStorage.setItem(key, JSON.stringify(obj));
+      } catch (_e) {}
+    }
+    window.__recordDismissedTodayId = recordDismissedTodayId;
+
     wfDeck.addEventListener('click', e => {
+      const delBtn = e.target.closest('.wf-del-btn[data-wf-del-idx]');
+      if (delBtn) {
+        e.stopPropagation();
+        const idx = parseInt(delBtn.dataset.wfDelIdx, 10);
+        const target = wfItems[idx];
+        if (!target) return;
+        if (target.kind === 'today') {
+          recordDismissedTodayId(target.id);
+          state.tasks = (state.tasks || []).filter(x => x.id !== target.id);
+          if (state.suspendedSessions && typeof state.suspendedSessions === 'object') {
+            Object.keys(state.suspendedSessions).forEach(k => {
+              const s = state.suspendedSessions[k];
+              if (k === 'task:' + target.id || (s && s.taskId === target.id)) delete state.suspendedSessions[k];
+            });
+          }
+          if (state.activeTaskId === target.id) {
+            state.running = false;
+            state.paused = false;
+            state.elapsedSec = 0;
+            state.baseElapsedSec = 0;
+            state.startedAtMs = null;
+            state.activeTaskId = (state.tasks.find(x => !x.done) || {}).id || null;
+          }
+        } else if (target.kind === 'sr') {
+          state.tasks.push({ id: target.id, done: true, title: target.title, sub: target.subKey || 'other', targetMin: target.min });
+        }
+        if (typeof saveProductionState === 'function') saveProductionState();
+        if (typeof renderAll === 'function') renderAll();
+        mountDeck();
+        if (typeof showToast === 'function') showToast(`「${target.title}」を削除しました`);
+        return;
+      }
       const rst = e.target.closest('.wf-paused-reset-btn');
       if (rst) {
         e.stopPropagation();
@@ -32335,19 +32467,19 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     } catch (_e) {}
   };
 
-  // 2. Unified SFX Audio Engine (Single Shared AudioContext + iOS First-Gesture Unlock)
+  // 2. Unified SFX Audio Engine (Single Shared AudioContext + Instant-On iOS Silent-Mode Primer)
   const SfxAudio = (function () {
     let ctx = null;
     let primerEl = null;
     let primerUrl = '';
-    let iosPrimed = false;
     let ctxUnlocked = false;
+    let lastPrimeAt = 0;
 
-    function buildTinySilentWavUrl() {
+    function buildSilentWavUrl() {
       if (primerUrl) return primerUrl;
       try {
         const sr = 8000;
-        const samples = 400; // 50ms silent PCM16 mono
+        const samples = sr * 2; // 2.0s silent PCM16 mono (~32KB): holds iOS playback route hot across full swipe/tap burst, then auto-stops
         const buf = new ArrayBuffer(44 + samples * 2);
         const v = new DataView(buf);
         const ws = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
@@ -32369,6 +32501,26 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       return primerUrl;
     }
 
+    function ensurePrimerEl() {
+      if (primerEl) return primerEl;
+      try {
+        const url = buildSilentWavUrl();
+        if (!url) return null;
+        primerEl = document.createElement('audio');
+        primerEl.id = 'sfxIosPrimer';
+        primerEl.loop = false;
+        primerEl.preload = 'auto';
+        primerEl.setAttribute('playsinline', '');
+        primerEl.setAttribute('webkit-playsinline', '');
+        primerEl.volume = 1;
+        primerEl.src = url;
+        if (document.body) document.body.appendChild(primerEl);
+      } catch (_e) {
+        primerEl = null;
+      }
+      return primerEl;
+    }
+
     function setPlaybackSession() {
       try {
         if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
@@ -32378,17 +32530,23 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     }
 
     function ensureCtx() {
+      // Reuse AudioEngine's single shared AudioContext so BGM + SFX never fight over 2 contexts on iOS/Multipoint
+      if (window.__AudioEngine && typeof window.__AudioEngine.ensureContext === 'function') {
+        const shared = window.__AudioEngine.ensureContext();
+        if (shared && shared.state !== 'closed') {
+          if (ctx !== shared) {
+            ctx = shared;
+            ctxUnlocked = false;
+          }
+          return ctx;
+        }
+      }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       if (!ctx || ctx.state === 'closed') {
         try {
           ctx = new AC();
           ctxUnlocked = false;
-          ctx.onstatechange = () => {
-            if (ctx && ctx.state !== 'running') {
-              iosPrimed = false;
-            }
-          };
         } catch (_e) {
           return null;
         }
@@ -32396,34 +32554,28 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       return ctx;
     }
 
-    function primeIosHtmlAudio() {
-      if (iosPrimed) return;
+    function isBgmAudioActive() {
       try {
         const bgmEl = document.getElementById('bgBgmAudio');
-        if (bgmEl && !bgmEl.paused) {
-          iosPrimed = true;
-          return;
-        }
-        const url = buildTinySilentWavUrl();
-        if (!url) return;
-        if (!primerEl) {
-          primerEl = document.createElement('audio');
-          primerEl.id = 'sfxIosPrimer';
-          primerEl.loop = false;
-          primerEl.preload = 'auto';
-          primerEl.setAttribute('playsinline', '');
-          primerEl.setAttribute('webkit-playsinline', '');
-          primerEl.volume = 1;
-          primerEl.src = url;
-          document.body.appendChild(primerEl);
-        }
-        primerEl.currentTime = 0;
-        const p = primerEl.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => { iosPrimed = true; }).catch(() => {});
-        } else {
-          iosPrimed = true;
-        }
+        const fileEl = document.getElementById('bgFileAudio');
+        return !!((bgmEl && !bgmEl.paused) || (fileEl && !fileEl.paused));
+      } catch (_e) {
+        return false;
+      }
+    }
+
+    function primeIosHtmlAudio() {
+      try {
+        if (isBgmAudioActive()) return;
+        const el = ensurePrimerEl();
+        if (!el) return;
+        const now = performance.now();
+        // Re-arm whenever primer has finished/paused (or >1.2s elapsed) so iOS Silent Mode never re-mutes SFX
+        if (!el.paused && !el.ended && (now - lastPrimeAt) < 1200) return;
+        lastPrimeAt = now;
+        try { el.currentTime = 0; } catch (_e) {}
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       } catch (_e) {}
     }
 
@@ -32437,14 +32589,14 @@ html[data-theme="light"] .wf-hanko-direct-feel {
           if (rp && typeof rp.catch === 'function') rp.catch(() => {});
         } catch (_e) {}
       }
-      if (!ctxUnlocked) {
+      if (!ctxUnlocked || c.state !== 'running') {
         try {
           const b = c.createBuffer(1, 1, c.sampleRate || 22050);
           const s = c.createBufferSource();
           s.buffer = b;
           s.connect(c.destination);
           s.start(0);
-          ctxUnlocked = true;
+          if (c.state === 'running') ctxUnlocked = true;
         } catch (_e) {}
       }
       primeIosHtmlAudio();
@@ -32452,18 +32604,22 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     }
 
     function withRunningCtx(fn) {
+      setPlaybackSession();
       const c = ensureCtx();
       if (!c) return;
+      primeIosHtmlAudio();
       if (c.state === 'running') {
         try { fn(c); } catch (_e) {}
         return;
       }
       const calledAt = performance.now();
+      unlock();
       try {
         const rp = c.resume();
         if (rp && typeof rp.then === 'function') {
           rp.then(() => {
-            if (c.state === 'running' && (performance.now() - calledAt) <= 150) {
+            // Allow up to 500ms on cold iOS/AirPods wake so the very first tap/swipe never drops its SFX
+            if (c.state === 'running' && (performance.now() - calledAt) <= 500) {
               try { fn(c); } catch (_e) {}
             }
           }).catch(() => {});
@@ -32471,19 +32627,37 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       } catch (_e) {}
     }
 
-    ['touchstart', 'pointerdown', 'mousedown', 'click', 'keydown'].forEach(ev => {
+    // Eagerly pre-warm AudioContext + silent primer on app launch (instant sound where autoplay is permitted, zero-latency on iOS 1st touch)
+    try {
+      setPlaybackSession();
+      ensurePrimerEl();
+      const bootCtx = ensureCtx();
+      if (bootCtx && bootCtx.state === 'suspended') {
+        const br = bootCtx.resume();
+        if (br && typeof br.catch === 'function') br.catch(() => {});
+      }
+    } catch (_e) {}
+
+    ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'click', 'keydown'].forEach(ev => {
       window.addEventListener(ev, unlock, { capture: true, passive: true });
     });
 
     const onReturnForeground = () => {
-      iosPrimed = false;
       setPlaybackSession();
-      if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted')) {
-        try { ctx.resume().catch(() => {}); } catch (_e) {}
+      const c = ensureCtx();
+      if (c && (c.state === 'suspended' || c.state === 'interrupted')) {
+        try { c.resume().catch(() => {}); } catch (_e) {}
+      }
+      if (window.__AudioEngine && typeof window.__AudioEngine.recoverAudio === 'function') {
+        try { window.__AudioEngine.recoverAudio(false); } catch (_e) {}
       }
     };
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') onReturnForeground();
+      if (document.visibilityState === 'hidden') {
+        try { if (primerEl && !primerEl.paused) primerEl.pause(); } catch (_e) {}
+      } else if (document.visibilityState === 'visible') {
+        onReturnForeground();
+      }
     });
     window.addEventListener('pageshow', onReturnForeground);
     window.addEventListener('focus', onReturnForeground);
@@ -33420,6 +33594,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     } else if (act === 'delete') {
       const delItem = ctxItem;
       if (delItem.kind === 'today') {
+        if (typeof window.__recordDismissedTodayId === 'function') window.__recordDismissedTodayId(delItem.id);
         state.tasks = (state.tasks || []).filter(x => x.id !== delItem.id);
       } else if (delItem.kind === 'pool' || delItem.kind === 'past') {
         const ids = new Set((delItem.groupCount > 1 && Array.isArray(delItem.groupList)) ? delItem.groupList.map(x => x.id) : [delItem.id]);
@@ -33728,11 +33903,30 @@ html[data-theme="light"] .wf-hanko-direct-feel {
     }, OLED_IDLE_MS);
   }
 
+  // Global wake-tap swallow guard: blocks click/mouseup/touchend/pointerup from the wake tap so NO button fires
+  if (typeof window.__armWakeSwallow !== 'function') {
+    window.__wakeSwallowUntil = 0;
+    window.__armWakeSwallow = function (ms) {
+      window.__wakeSwallowUntil = Math.max(window.__wakeSwallowUntil || 0, performance.now() + (ms || 450));
+    };
+    ['click', 'mouseup', 'touchend', 'pointerup'].forEach(ev => {
+      document.addEventListener(ev, (evObj) => {
+        if (performance.now() < (window.__wakeSwallowUntil || 0)) {
+          evObj.preventDefault();
+          evObj.stopImmediatePropagation();
+          evObj.stopPropagation();
+        }
+      }, true);
+    });
+  }
+
   // Wake on first tap cleanly (absorbs first tap when dimmed to prevent accidental button presses)
   function handleWakeEvent(e) {
     if (isDimmed) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      e.stopPropagation();
+      window.__armWakeSwallow(450);
       resetOledIdleTimer();
       return;
     }
@@ -33740,6 +33934,7 @@ html[data-theme="light"] .wf-hanko-direct-feel {
   }
 
   document.addEventListener('pointerdown', handleWakeEvent, true);
+  document.addEventListener('touchstart', handleWakeEvent, { capture: true, passive: false });
   document.addEventListener('keydown', () => resetOledIdleTimer(), true);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') resetOledIdleTimer();
@@ -34379,17 +34574,21 @@ html[data-theme="light"] .wf-hanko-direct-feel {
       }, 3000);
     }
 
-    // Wake StandBy on first tap (swallow wake-up tap so user never accidentally pauses/resets)
-    pfOverlay.addEventListener('pointerdown', (e) => {
+    // Wake StandBy on first tap (swallow wake-up tap & its trailing click so NO button reacts until bright)
+    const onStandbyTouch = (e) => {
       if (pfOverlay.classList.contains('pf-standby')) {
         e.preventDefault();
         e.stopImmediatePropagation();
+        e.stopPropagation();
+        if (typeof window.__armWakeSwallow === 'function') window.__armWakeSwallow(450);
         exitStandby();
         armStandbyTimer();
         return;
       }
       armStandbyTimer();
-    }, true);
+    };
+    pfOverlay.addEventListener('pointerdown', onStandbyTouch, true);
+    pfOverlay.addEventListener('touchstart', onStandbyTouch, { capture: true, passive: false });
 
     pfOverlay.addEventListener('click', () => {
       setTimeout(() => {
